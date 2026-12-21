@@ -125,8 +125,8 @@ export default function KiTransparenz() {
           <p className="mb-3">
             Die redaktionelle Verantwortung trägt namentlich{' '}
             <a href="/ueber-uns" className="text-green hover:text-green-mid underline">Seydhan Cakmak</a>{' '}
-            (Cakmak Digital). Fachlich geprüfte Energie-Themen kennzeichnen wir zusätzlich mit dem Namen
-            des prüfenden Ingenieurs. Jeder Artikel trägt sichtbar den Hinweis „KI-gestützt erstellt ·
+            (Cakmak Digital). Hat ein Ingenieur einen Energie-Artikel zusätzlich geprüft, steht sein
+            Name mit Datum im Artikel. Jeder Artikel trägt sichtbar den Hinweis „KI-gestützt erstellt ·
             redaktionell geprüft“ sowie das Datum der letzten inhaltlichen Aktualisierung.
           </p>
           <p>

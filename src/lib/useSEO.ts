@@ -186,7 +186,6 @@ export function articleSchema(opts: {
   datePublished?: string
   dateModified?: string
   tags?: string[]
-  reviewedBy?: object
   author?: object
   quellen?: { label: string; url: string }[]
 }): object {
@@ -216,8 +215,6 @@ export function articleSchema(opts: {
     mainEntityOfPage: { '@type': 'WebPage', '@id': opts.url },
     // Schema.org accepts both array and CSV — array is preferred per spec
     keywords: opts.tags && opts.tags.length > 0 ? opts.tags : undefined,
-    // Fachlicher Reviewer (nur wo wahrheitsgemäß geprüft, z. B. Energie-Artikel)
-    reviewedBy: opts.reviewedBy,
     inLanguage: 'de-DE',
   }
 }

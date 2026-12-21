@@ -1,13 +1,13 @@
 # ImmoPrüf — SEO/AEO/GEO-Plan: Ziel 2.000 Klicks/Monat
 
-## Nachtrag 13. Dezember 2026 (gilt vor allem, was weiter unten steht)
+## Nachtrag 21. Dezember 2026 (gilt vor allem, was weiter unten steht)
 
-**Gemessen in der Search Console:** 30 von 150 Seiten im Index, 44 gelesen und abgelehnt, 84 Google unbekannt.
-Letzte 3 Monate: 236 Klicks bei 18.700 Impressionen, Position im Schnitt 12,8. Google hat in 90 Tagen nur
-538 Abrufe gemacht, davon unter 1 % zum Entdecken neuer Seiten. Externe Links: 5, alle von luna-goods.de.
+**Messwerte** stehen nicht mehr hier, weil dieses Repo öffentlich ist. Sie liegen lokal in `immopruef/pruefskripte/LIESMICH.md`.
 
-**Folgerung:** Nicht mehr Artikel, sondern weniger und bessere. 11 doppelte Artikel und 32 fast gleiche Länderseiten
-sind zusammengelegt. Der Engpass sind unabhängige Links. Fertige Texte dafür: `LINKS-AUFBAUEN.md` im Ordner `immopruef`.
+**Folgerung:** Nicht mehr Artikel, sondern weniger und bessere. Doppelte Artikel und fast gleiche Länderseiten sind
+zusammengelegt. Der Engpass sind unabhängige Links. Fertige Texte dafür: `LINKS-AUFBAUEN.md` im Ordner `immopruef`.
+Am besten eignen sich die beiden Preiskarten (`/immobilienpreise-nrw`, `/hauspreise-landkreise`), weil sie auf offenen
+amtlichen Daten beruhen: Open.NRW, GovData und openCode führen solche Anwendungen in eigenen Listen.
 
 **Veraltet weiter unten:**
 - Betreiber ist Cakmak Digital (Seydhan Cakmak), nicht mehr die Neuralpfad UG.
@@ -18,6 +18,10 @@ sind zusammengelegt. Der Engpass sind unabhängige Links. Fertige Texte dafür: 
 - Keine Links kaufen oder tauschen. Google hat 2026 fünf Spam-Updates ausgerollt, zuletzt am 8. Dezember.
 
 **Pflegekalender:**
+- **Sobald im Bundesgesetzblatt verkündet:** Reform des Baugesetzbuchs (Bundesrat 18.12.2026). In `vorkaufsrecht-gemeinde-milieuschutz` und im Prompt von `analyze` von „beschlossen“ auf „gilt seit“ umstellen.
+- **Sobald der Bundesrat entschieden hat:** Mietrechtsreform (Bundestag 17.12.2026), Artikel `wohnung-kaufen-vermieten-kapitalanlage`.
+- **1. Januar 2027:** Kündigungssperrfrist in Baden-Württemberg gilt dann in 133 statt 130 Gemeinden (`src/lib/vermietet.ts`). Alle Länder dort einmal im Jahr prüfen.
+- **Einmal im Jahr:** Kaufpreise NRW (`scripts/nrw-preise.mjs`, danach `scripts/karten-bild.mjs`), Hauspreise je Landkreis (`scripts/landkreise.mjs`, nächster Bericht 2027), Abschläge für vermietete Wohnungen (Hamburg, Berlin), Links der amtlichen Karten (`src/lib/lagekarten.ts`).
 - **Anfang Januar 2027:** Jahreszahlen in den Titeln (rund 15 Artikel, 4 Rechner) erst dann auf 2027 stellen, wenn der Inhalt für 2027 geprüft ist. Nur das Datum zu ändern schadet.
 - **Ende Januar, April, Juli, Oktober:** neue Quadratmeterpreise aus dem ImmoScout24 WohnBarometer eintragen (`quadratmeterpreis-bewerten`). Der Verhandlungsspielraum kommt einmal im Jahr im Februar.
 - **Monatlich:** Bauzinsen prüfen. Standard in allen Rechnern und Beispielen ist 4,0 %.

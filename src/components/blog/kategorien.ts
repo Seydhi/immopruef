@@ -74,9 +74,9 @@ export const KATEGORIEN: Kategorie[] = [
     name: 'Energie',
     titel: 'Energie & Heizung beim Immobilienkauf',
     beschreibung:
-      'Energieausweis lesen, Heizungsarten vergleichen, Förderung nutzen: Ratgeber zur Energie-Seite des Hauskaufs — fachlich geprüft von einem Energie-Ingenieur.',
+      'Energieausweis lesen, Heizungsarten vergleichen, Förderung nutzen: Was Sie vor dem Hauskauf über Energieklasse, Heizkosten und Zuschüsse wissen sollten.',
     intro:
-      'Energieklasse und Heizung gehören zu den größten Kostenhebeln einer Immobilie — beim Kaufpreis, bei den laufenden Kosten und bei der Sanierungspflicht. Diese Ratgeber werden fachlich von Ahmad El Chouli (Projektingenieur Energiemanagement) geprüft.',
+      'Energieklasse und Heizung entscheiden mit, was ein Haus Sie kostet: beim Kauf, im Alltag und bei der Sanierung. Hier lesen Sie, was im Energieausweis steht, welche Heizung was kostet und welche Förderung es gibt.',
     tools: [],
   },
   {

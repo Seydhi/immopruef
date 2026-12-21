@@ -11,7 +11,7 @@ import { germanDateToIso } from '../../lib/datum'
 import { zahlMitEinheit } from '../../lib/text'
 
 // Benannter Autor (E-E-A-T): Seydhan Cakmak ist laut /ueber-uns redaktionell
-// verantwortlich für die Inhalte; Energie-Artikel prüft zusätzlich Ahmad El Chouli.
+// verantwortlich für die Inhalte.
 const AUTHOR_PERSON = {
   '@type': 'Person',
   '@id': FOUNDER_ID,
@@ -34,6 +34,12 @@ export interface BlogMeta {
    * ein hochgesetztes dateModified ohne echte Änderung ist ein Spam-Signal.
    */
   updated?: string
+  /**
+   * Tag, an dem Ahmad El Chouli den Artikel fachlich geprüft hat (gleiches Format wie `date`).
+   * Nur nach einer echten Prüfung setzen. Wird der Artikel danach inhaltlich geändert,
+   * verschwindet der Hinweis von selbst.
+   */
+  geprueftAm?: string
   /**
    * Optionale Kurzantwort (40–60 Wörter), sichtbar direkt über dem Artikeltext.
    * Darf nur zusammenfassen, was der Artikel selbst sagt.
@@ -171,15 +177,7 @@ export default function BlogLayout({ meta, rechner, children }: BlogLayoutProps)
   const isoUpdated = meta.updated ? germanDateToIso(meta.updated) : undefined
   const kategorie = kategorieForTags(meta.tags)
 
-  // Energie-Artikel werden fachlich von Ahmad El Chouli geprüft (real, eingewilligt)
-  const energyReviewer = meta.tags.includes('Energie')
-    ? {
-        '@type': 'Person',
-        name: 'Ahmad El Chouli',
-        jobTitle: 'Projektingenieur für Energiemanagement',
-        url: 'https://immopruef.de/ueber-uns',
-      }
-    : undefined
+  const fachgeprueft = !!meta.geprueftAm && germanDateToIso(meta.geprueftAm) >= (isoUpdated ?? isoDate)
 
   useSEO({
     title: meta.title,
@@ -199,7 +197,6 @@ export default function BlogLayout({ meta, rechner, children }: BlogLayoutProps)
         datePublished: isoDate,
         dateModified: isoUpdated || isoDate,
         tags: meta.tags,
-        reviewedBy: energyReviewer,
         author: AUTHOR_PERSON,
         quellen: meta.quellen,
       }),
@@ -253,9 +250,9 @@ export default function BlogLayout({ meta, rechner, children }: BlogLayoutProps)
           {' '}(ImmoPrüf-Redaktion) ·{' '}
           <a href="/ki-transparenz" className="text-green hover:text-green-mid">KI-gestützt erstellt</a>
           , redaktionell geprüft
-          {meta.tags.includes('Energie') && (
+          {fachgeprueft && (
             <>
-              {' '}· fachlich geprüft von{' '}
+              {' '}· fachlich geprüft am {meta.geprueftAm} von{' '}
               <a href="/ueber-uns" className="text-green hover:text-green-mid">Ahmad El Chouli</a>
               {' '}(Projektingenieur Energiemanagement)
             </>
