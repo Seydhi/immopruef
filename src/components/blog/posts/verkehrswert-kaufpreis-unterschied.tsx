@@ -1,7 +1,7 @@
 export default function VerkehrswertKaufpreisUnterschied() {
   return (
     <>
-      <p>Verkehrswert, Angebotspreis, Kaufpreis, Beleihungswert — beim Immobilienkauf kursieren vier Begriffe, die alle „den Wert" meinen und doch vier verschiedene Zahlen bezeichnen. Wer sie verwechselt, zieht falsche Schlüsse: Ein Angebotspreis ist kein Marktwert, ein Verkehrswert ist keine Preisgarantie, und die Bank rechnet intern mit einer fünften Zahl, die niedriger liegt als alles andere.</p>
+      <p>Verkehrswert, Angebotspreis, Kaufpreis, Beleihungswert — beim Immobilienkauf kursieren vier Begriffe, die alle „den Wert“ meinen und doch vier verschiedene Zahlen bezeichnen. Wer sie verwechselt, zieht falsche Schlüsse: Ein Angebotspreis ist kein Marktwert, ein Verkehrswert ist keine Preisgarantie, und die Bank rechnet intern mit einer fünften Zahl, die niedriger liegt als alles andere.</p>
       <p>Dieser Artikel erklärt die vier Begriffe, ihr typisches Verhältnis zueinander und was das praktisch für Ihre Kaufentscheidung und Finanzierung bedeutet. Wie Profis den Wert methodisch ermitteln, vertieft <a href="/blog/immobilie-bewerten-leitfaden">Immobilienbewertung aus Käufersicht</a>; die Preiseinordnung in der Praxis zeigt <a href="/blog/angebotspreis-fair">Ist der Angebotspreis fair?</a>.</p>
 
       <h2>Verkehrswert: der objektive Marktwert</h2>
@@ -18,7 +18,7 @@ export default function VerkehrswertKaufpreisUnterschied() {
 
       <h2>Beleihungswert: die vorsichtige Zahl der Bank</h2>
       <p>Der <strong>Beleihungswert</strong> ist der Wert, den die Bank ihrer Finanzierung zugrunde legt — bewusst konservativ ermittelt, weil er auch in schlechten Marktphasen über die gesamte Kreditlaufzeit halten soll. Er liegt in der Praxis meist rund 10 bis 20 Prozent unter dem Verkehrswert.</p>
-      <p>Praktische Folge: Die Bank finanziert nicht „den Kaufpreis", sondern orientiert ihre Konditionen am Beleihungswert und am Beleihungsauslauf (Kreditsumme im Verhältnis zum Beleihungswert). Wer mehr zahlt, als die Bank ansetzt, muss die Differenz mit Eigenkapital decken — ein überteuerter Kauf verschlechtert also doppelt: höherer Preis und schlechtere Zinskondition.</p>
+      <p>Praktische Folge: Die Bank finanziert nicht „den Kaufpreis“, sondern orientiert ihre Konditionen am Beleihungswert und am Beleihungsauslauf (Kreditsumme im Verhältnis zum Beleihungswert). Wer mehr zahlt, als die Bank ansetzt, muss die Differenz mit Eigenkapital decken — ein überteuerter Kauf verschlechtert also doppelt: höherer Preis und schlechtere Zinskondition.</p>
 
       <h2>Die vier Begriffe im Überblick</h2>
       <table role="table" className="karten-handy">
@@ -36,7 +36,7 @@ export default function VerkehrswertKaufpreisUnterschied() {
       <h2>Was das für Käufer praktisch bedeutet</h2>
       <ul>
       <li><strong>Vergleichen Sie nie Angebotspreise mit Angebotspreisen allein.</strong> Sie vergleichen dann Forderungen mit Forderungen. Ziehen Sie amtliche Anker hinzu: den <a href="/blog/bodenrichtwert-verstehen-abfragen">Bodenrichtwert</a> für den Grundstücksanteil und — wo verfügbar — Grundstücksmarktberichte der Gutachterausschüsse mit echten Kaufpreisen.</li>
-      <li><strong>Ein Kaufpreis über dem Verkehrswert braucht einen Grund.</strong> Emotionale Aufschläge („unser Traumhaus") sind legitim — aber sie sollten bewusst gezahlt werden, nicht aus Unkenntnis.</li>
+      <li><strong>Ein Kaufpreis über dem Verkehrswert braucht einen Grund.</strong> Emotionale Aufschläge („unser Traumhaus“) sind legitim — aber sie sollten bewusst gezahlt werden, nicht aus Unkenntnis.</li>
       <li><strong>Denken Sie die Bank mit.</strong> Liegt Ihr Kaufpreis deutlich über dem, was die Bank als Beleihungswert ansetzt, steigen Eigenkapitalbedarf und Zinssatz. Fragen Sie im Finanzierungsgespräch ruhig, wie die Bank das Objekt bewertet — die Antwort ist ein kostenloser Realitätscheck.</li>
       <li><strong>Ein volles Verkehrswertgutachten (meist 2.000 bis 5.000 €) lohnt sich nicht für jede Vorauswahl</strong> — wohl aber bei ernsthaften Kandidaten mit Auffälligkeiten oder für die Verhandlung. Für die Vorauswahl reicht eine strukturierte Ersteinschätzung mit Marktvergleich.</li>
       </ul>

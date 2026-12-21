@@ -5,7 +5,7 @@ export default function GrunderwerbsteuerSparenInventar() {
       <p>Dieser Ratgeber erklärt, wie die Aufteilung funktioniert, welche Werte das Finanzamt akzeptiert, wo die Grenzen und Risiken liegen — und warum ein alter Spartrick (Instandhaltungsrücklage) seit 2020 nicht mehr funktioniert. Die Grundlagen zur Steuer selbst liefert <a href="/blog/grunderwerbsteuer-2026-bundeslaender">Grunderwerbsteuer 2026 nach Bundesland</a>.</p>
 
       <h2>Das Prinzip: Steuer nur auf die Immobilie, nicht aufs Inventar</h2>
-      <p>Die Grunderwerbsteuer besteuert den Erwerb eines <strong>Grundstücks</strong> samt seiner wesentlichen Bestandteile — also des Gebäudes und allem, was fest damit verbunden ist. Bewegliche Sachen, die mitverkauft werden, gehören nicht dazu. Steht im Kaufvertrag nur ein Gesamtpreis, besteuert das Finanzamt die volle Summe. Wird der Kaufpreis dagegen aufgeteilt — „420.000 € gesamt, davon 15.000 € für mitverkauftes Inventar" —, unterliegt nur der Immobilienanteil der Steuer.</p>
+      <p>Die Grunderwerbsteuer besteuert den Erwerb eines <strong>Grundstücks</strong> samt seiner wesentlichen Bestandteile — also des Gebäudes und allem, was fest damit verbunden ist. Bewegliche Sachen, die mitverkauft werden, gehören nicht dazu. Steht im Kaufvertrag nur ein Gesamtpreis, besteuert das Finanzamt die volle Summe. Wird der Kaufpreis dagegen aufgeteilt — „420.000 € gesamt, davon 15.000 € für mitverkauftes Inventar“ —, unterliegt nur der Immobilienanteil der Steuer.</p>
       <p>Ein Rechenbeispiel:</p>
       <table>
       <thead>
@@ -38,7 +38,7 @@ export default function GrunderwerbsteuerSparenInventar() {
       <ol>
       <li><strong>Zeitwert, nicht Neupreis:</strong> Maßgeblich ist der aktuelle Wert der gebrauchten Sachen. Eine zehn Jahre alte Einbauküche, die einmal 15.000 € gekostet hat, ist heute realistisch eher 2.000 bis 4.000 € wert. Wer den Neupreis ansetzt, riskiert die Streichung.</li>
       <li><strong>Faustregel 15 %:</strong> Bleibt der Inventaranteil unter etwa 15 % des Kaufpreises, akzeptieren Finanzämter die Angabe erfahrungsgemäß meist ohne vertiefte Prüfung — eine interne Praxis, kein Rechtsanspruch. Darüber wird regelmäßig nachgefragt.</li>
-      <li><strong>Belegbar machen:</strong> Eine Inventarliste mit Einzelpositionen und Wertansätzen als Anlage zum Kaufvertrag, idealerweise gestützt auf alte Rechnungen oder Fotos. Pauschale Rundsummen („20.000 € für Inventar") ohne Aufschlüsselung provozieren Rückfragen.</li>
+      <li><strong>Belegbar machen:</strong> Eine Inventarliste mit Einzelpositionen und Wertansätzen als Anlage zum Kaufvertrag, idealerweise gestützt auf alte Rechnungen oder Fotos. Pauschale Rundsummen („20.000 € für Inventar“) ohne Aufschlüsselung provozieren Rückfragen.</li>
       <li><strong>Ehrlich bleiben:</strong> Bewusst überhöhte Werte sind keine Gestaltung mehr, sondern Steuerhinterziehung — für Käufer und Verkäufer, die den Vertrag beide unterschreiben.</li>
       </ol>
 

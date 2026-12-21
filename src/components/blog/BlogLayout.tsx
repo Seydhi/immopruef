@@ -3,8 +3,10 @@ import { BLOG_POSTS } from './posts'
 import verwandte from './verwandte.json'
 import { kategorieForTags } from './kategorien'
 import AiImage from './AiImage'
+import ArtikelCheck from './ArtikelCheck'
 import { useSEO, articleSchema, breadcrumbSchema, faqSchema, FOUNDER_ID } from '../../lib/useSEO'
 import { track } from '../../lib/track'
+import { ARTIKEL_MIT_RECHNER } from '../../lib/artikelrechner'
 import { zahlMitEinheit } from '../../lib/text'
 
 // Benannter Autor (E-E-A-T): Seydhan Cakmak ist laut /ueber-uns redaktionell
@@ -156,7 +158,7 @@ function findRelatedPosts(slug: string): BlogMeta[] {
 // Hinweis auf den kostenlosen Sofort-Check, passend zur Lage, in der der Artikel gelesen wird.
 function checkHinweis(meta: BlogMeta): { titel: string; text: string } {
   const s = meta.slug
-  if (s === 'keine-rueckmeldung-makler' || s === 'immobilienanfragen-bearbeiten') {
+  if (s === 'immobilienanfragen-bearbeiten') {
     return { titel: 'Exposé da, aber der Makler antwortet nicht?', text: 'Der kostenlose Check zeigt in einer Minute, welche Angaben fehlen, und formuliert die passenden Fragen für Ihre nächste Nachricht.' }
   }
   if (s.includes('besichtigung')) {
@@ -302,19 +304,23 @@ export default function BlogLayout({ meta, children }: BlogLayoutProps) {
         </section>
       )}
 
-      <aside aria-label="Kostenloser Exposé-Check" className="mb-8 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 bg-white border border-ink/12 rounded-lg px-5 py-4">
-        <div className="flex-1">
-          <p className="font-medium text-ink text-[15px] mb-0.5">{hinweis.titel}</p>
-          <p className="text-ink-mid text-sm leading-relaxed">{hinweis.text}</p>
-        </div>
-        <a
-          href="/kostenloser-expose-check"
-          onClick={() => track('artikel_zum_check')}
-          className="shrink-0 inline-block text-center bg-green text-cream font-medium text-sm px-5 py-2.5 rounded-lg hover:bg-green-mid transition-colors"
-        >
-          Kostenlos prüfen
-        </a>
-      </aside>
+      {ARTIKEL_MIT_RECHNER.has(meta.slug) ? (
+        <ArtikelCheck slug={meta.slug} />
+      ) : (
+        <aside aria-label="Kostenloser Exposé-Check" className="mb-8 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 bg-white border border-ink/12 rounded-lg px-5 py-4">
+          <div className="flex-1">
+            <p className="font-medium text-ink text-[15px] mb-0.5">{hinweis.titel}</p>
+            <p className="text-ink-mid text-sm leading-relaxed">{hinweis.text}</p>
+          </div>
+          <a
+            href="/kostenloser-expose-check"
+            onClick={() => track('artikel_zum_check')}
+            className="shrink-0 inline-block text-center bg-green text-cream font-medium text-sm px-5 py-2.5 rounded-lg hover:bg-green-mid transition-colors"
+          >
+            Kostenlos prüfen
+          </a>
+        </aside>
+      )}
 
       <div className="prose-immo">
         {children}

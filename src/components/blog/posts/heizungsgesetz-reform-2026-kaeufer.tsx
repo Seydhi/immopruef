@@ -1,11 +1,11 @@
 export default function HeizungsgesetzReform2026Kaeufer() {
   return (
     <>
-      <p>Kaum ein Gesetz hat Immobilienkäufer in den vergangenen Jahren so verunsichert wie das „Heizungsgesetz". Wer ein Haus mit alter Gas- oder Ölheizung ins Auge fasste, rechnete schnell mit einem teuren Pflichttausch kurz nach dem Kauf. Am 10. Juli 2026 hat der Bundestag dieses Gesetz grundlegend reformiert — mit spürbaren Folgen für die Kaufentscheidung.</p>
+      <p>Kaum ein Gesetz hat Immobilienkäufer in den vergangenen Jahren so verunsichert wie das „Heizungsgesetz“. Wer ein Haus mit alter Gas- oder Ölheizung ins Auge fasste, rechnete schnell mit einem teuren Pflichttausch kurz nach dem Kauf. Am 10. Juli 2026 hat der Bundestag dieses Gesetz grundlegend reformiert — mit spürbaren Folgen für die Kaufentscheidung.</p>
       <p>Dieser Ratgeber ordnet die Reform aus Käufersicht ein: Was der Bundestag beschlossen hat, was Sie mit einer bestehenden Heizung im gekauften Haus dürfen, was beim Neueinbau gilt — und was sich trotz aller Schlagzeilen <strong>nicht</strong> ändert. Alle Angaben geben den Stand vom 30. Juli 2026 wieder und ersetzen keine Rechts-, Steuer- oder Finanzberatung.</p>
 
       <h2>Was der Bundestag am 10. Juli 2026 beschlossen hat</h2>
-      <p>Der Bundestag hat am 10. Juli 2026 mit 323 zu 271 Stimmen (bei 0 Enthaltungen) das <a href="https://www.bundestag.de/dokumente/textarchiv/2026/kw28-de-heizungsgesetz-1194534" target="_blank" rel="noopener noreferrer">Gebäudemodernisierungsgesetz (GModG)</a> beschlossen — offiziell das „Gesetz zur Änderung des Gebäudeenergiegesetzes und weiterer Vorschriften im Wärmebereich". Der Bundesrat billigte die Novelle am selben Tag.</p>
+      <p>Der Bundestag hat am 10. Juli 2026 mit 323 zu 271 Stimmen (bei 0 Enthaltungen) das <a href="https://www.bundestag.de/dokumente/textarchiv/2026/kw28-de-heizungsgesetz-1194534" target="_blank" rel="noopener noreferrer">Gebäudemodernisierungsgesetz (GModG)</a> beschlossen — offiziell das „Gesetz zur Änderung des Gebäudeenergiegesetzes und weiterer Vorschriften im Wärmebereich“. Der Bundesrat billigte die Novelle am selben Tag.</p>
       <p>Kernpunkt der Reform: Die vieldiskutierte <strong>65-Prozent-Regel wurde gestrichen</strong>. Bislang musste jede neu eingebaute Heizung grundsätzlich zu mindestens 65 Prozent mit erneuerbaren Energien betrieben werden. An ihre Stelle tritt Technologieoffenheit — Eigentümer wählen wieder frei zwischen Wärmepumpe, Fernwärme, Biomasse und auch Gas- oder Ölheizung. Der Weiterbetrieb und Neueinbau von Öl- und Gasheizungen soll laut Gesetzestext langfristig möglich bleiben.</p>
       <p><strong>Das Gesetz ist inzwischen in Kraft.</strong> Verkündet wurde es am 28. Juli 2026 im Bundesgesetzblatt (BGBl. 2026 I Nr. 226); die Heizungsregeln gelten seit dem 29. Juli 2026. Weitere Teile treten gestaffelt später in Kraft — die Vorgaben zur Umsetzung der EU-Gebäuderichtlinie rund ein halbes Jahr danach, der Nullemissionsstandard für behördliche Neubauten 2028 und für übrige Neubauten 2030. Für die Frage, ob Sie eine alte Heizung im gekauften Haus behalten oder ersetzen, sind die seit dem 29. Juli 2026 geltenden Heizungsregeln entscheidend.</p>
 
@@ -29,7 +29,7 @@ export default function HeizungsgesetzReform2026Kaeufer() {
       </table>
       <p>Deshalb lohnt sich schon vor dem Kauf ein genauer Blick auf Heizungsart, Baujahr des Wärmeerzeugers und Kesseltyp. Der <a href="/blog/energieausweis-expose">Energieausweis im Exposé</a> nennt häufig das Baujahr der Heizung und gibt erste Hinweise; wie Sie aus Baujahr und bisherigen Modernisierungen den Handlungsbedarf ableiten, zeigt der Beitrag <a href="/blog/baujahr-und-modernisierung">Baujahr und Modernisierung</a>.</p>
 
-      <h2>Neue Heizung einbauen: die „Bio-Treppe" ab 2029</h2>
+      <h2>Neue Heizung einbauen: die „Bio-Treppe“ ab 2029</h2>
       <p>Wer nach der Reform eine neue Heizung einbaut, kann wieder zwischen allen Systemen wählen — auch eine neue Gas- oder Ölheizung ist ohne die 65-Prozent-Hürde möglich. Neu ist allerdings die sogenannte <strong>Bio-Treppe</strong>: Für neue fossile Heizungen gilt ab 2029 eine gestaffelte Pflicht, dem Brennstoff einen wachsenden Anteil biogener Brennstoffe oder Wasserstoff beizumischen.</p>
       <table>
       <thead>

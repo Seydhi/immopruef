@@ -1,14 +1,14 @@
 export default function ChatgptExposePruefen() {
   return (
     <>
-      <p>Die Idee liegt nahe: Exposé-Text in ChatGPT kopieren, „Bewerte dieses Immobilienangebot" tippen — und in Sekunden eine Einschätzung bekommen, kostenlos. Tatsächlich kann ein Sprachmodell beim Exposé-Lesen helfen, und wer die Grenzen kennt, holt einen echten Nutzen heraus. Wer sie nicht kennt, riskiert das Gegenteil: eine überzeugend formulierte Einschätzung, die auf erfundenen Marktwerten und Rechenfehlern basiert — und eine sechsstellige Entscheidung, die darauf aufbaut.</p>
+      <p>Die Idee liegt nahe: Exposé-Text in ChatGPT kopieren, „Bewerte dieses Immobilienangebot“ tippen — und in Sekunden eine Einschätzung bekommen, kostenlos. Tatsächlich kann ein Sprachmodell beim Exposé-Lesen helfen, und wer die Grenzen kennt, holt einen echten Nutzen heraus. Wer sie nicht kennt, riskiert das Gegenteil: eine überzeugend formulierte Einschätzung, die auf erfundenen Marktwerten und Rechenfehlern basiert — und eine sechsstellige Entscheidung, die darauf aufbaut.</p>
       <p>Dieser Praxis-Guide zeigt, wofür sich ChatGPT und ähnliche KI-Assistenten bei der Exposé-Prüfung wirklich eignen, wo sie systematisch scheitern, mit welchen Prompts Sie das Beste herausholen — und wann ein spezialisiertes Werkzeug oder ein Mensch übernehmen sollte. Die grundsätzliche Einordnung, was KI-Bewertungen 2026 leisten, vertieft <a href="/blog/ki-immobilienbewertung-2026-grenzen">KI-Immobilienbewertung: Möglichkeiten und Grenzen</a>.</p>
 
       <h2>Was ChatGPT beim Exposé gut kann</h2>
       <p>Sprachmodelle sind stark, wenn es um Text geht — und ein Exposé ist zunächst Text. Vier Aufgaben erledigen sie zuverlässig genug, um Ihnen Zeit zu sparen:</p>
       <ul>
       <li><strong>Struktur in den Text bringen:</strong> Eckdaten extrahieren, fehlende Pflichtangaben auflisten, das Exposé in eine Prüf-Tabelle verwandeln. Das funktioniert gut, weil alle nötigen Informationen im eingegebenen Text stehen.</li>
-      <li><strong>Maklersprache übersetzen:</strong> Formulierungen wie „Liebhaberobjekt", „gut erhalten" oder „verkehrsgünstig" einordnen und auf Lücken hinweisen. Das ist Sprachanalyse — die Kerndisziplin dieser Modelle.</li>
+      <li><strong>Maklersprache übersetzen:</strong> Formulierungen wie „Liebhaberobjekt“, „gut erhalten“ oder „verkehrsgünstig“ einordnen und auf Lücken hinweisen. Das ist Sprachanalyse — die Kerndisziplin dieser Modelle.</li>
       <li><strong>Fragen generieren:</strong> Aus den Lücken des Exposés eine individuelle Fragenliste für Makler und Besichtigung erstellen. Sehr nützlich als Vorbereitung.</li>
       <li><strong>Begriffe erklären:</strong> Was ist eine Auflassungsvormerkung, was bedeutet Erbbaurecht, was ist ein Bedarfsausweis — als Nachschlagewerk mit Rückfrage-Möglichkeit ist ein Sprachmodell schneller als jede Suche.</li>
       </ul>
@@ -31,8 +31,8 @@ export default function ChatgptExposePruefen() {
       <h2>Die richtigen Prompts: So holen Sie das Maximum heraus</h2>
       <p>Wenn Sie ChatGPT fürs Exposé nutzen, dann für die Textarbeit — mit Prompts, die die Schwächen umgehen. Drei erprobte Vorlagen:</p>
       <p><strong>Prompt 1 — Lücken-Check:</strong> „Hier ist der Text eines Immobilien-Exposés. Erstelle eine Tabelle mit allen genannten Eckdaten (Preis, Fläche, Baujahr, Energieangaben, Hausgeld, Provision). Liste danach auf, welche für eine Kaufentscheidung wichtigen Angaben FEHLEN. Erfinde keine Werte und triff keine Annahmen über fehlende Angaben."</p>
-      <p><strong>Prompt 2 — Formulierungs-Analyse:</strong> „Analysiere die Sprache dieses Exposés: Welche Formulierungen sind konkrete, überprüfbare Fakten und welche sind Werbesprache ohne Substanz? Erstelle zwei Listen."</p>
-      <p><strong>Prompt 3 — Fragenkatalog:</strong> „Erstelle auf Basis dieses Exposés 15 konkrete Fragen für die Besichtigung, sortiert nach Themen (Zustand, Kosten, Recht, Lage). Begründe bei jeder Frage in einem Satz, warum sie wichtig ist."</p>
+      <p><strong>Prompt 2 — Formulierungs-Analyse:</strong> „Analysiere die Sprache dieses Exposés: Welche Formulierungen sind konkrete, überprüfbare Fakten und welche sind Werbesprache ohne Substanz? Erstelle zwei Listen.“</p>
+      <p><strong>Prompt 3 — Fragenkatalog:</strong> „Erstelle auf Basis dieses Exposés 15 konkrete Fragen für die Besichtigung, sortiert nach Themen (Zustand, Kosten, Recht, Lage). Begründe bei jeder Frage in einem Satz, warum sie wichtig ist.“</p>
       <p>Der gemeinsame Nenner: Alle drei Prompts arbeiten nur mit dem eingegebenen Text und verbieten dem Modell explizit das Erfinden. Sobald Sie nach Marktpreisen, Renditen oder Finanzierungsraten fragen, verlassen Sie den sicheren Bereich.</p>
 
       <h2>Der Unterschied zur spezialisierten Analyse</h2>
@@ -45,7 +45,7 @@ export default function ChatgptExposePruefen() {
       <tr><td>Erfundene Marktwerte</td><td>Aktive Web-Recherche mit Quellenangabe zu jedem Marktwert (Bodenrichtwert, Mietspiegel, Vergleichspreise)</td></tr>
       <tr><td>Rechenfehler</td><td>Finanzmathematik (Raten, Restschulden, Nebenkosten) wird deterministisch im Code nachgerechnet, nicht vom Modell geschätzt</td></tr>
       <tr><td>Kein Blick von außen</td><td>Standort-, Risiko- und Preisdaten werden unabhängig vom Exposé erhoben und gegen die Verkäuferangaben gehalten</td></tr>
-      <tr><td>Ungekennzeichnete Schätzungen</td><td>Jeder Wert, der nicht aus dem Exposé stammt, trägt sichtbar das Label „regionaler Schätzwert"</td></tr>
+      <tr><td>Ungekennzeichnete Schätzungen</td><td>Jeder Wert, der nicht aus dem Exposé stammt, trägt sichtbar das Label „regionaler Schätzwert“</td></tr>
       </tbody>
       </table>
       <p>Der ehrliche Rest gilt für beide: Weder ein Chat noch eine spezialisierte Ersteinschätzung ersetzt die Besichtigung, das Gutachten bei Auffälligkeiten oder die rechtliche Prüfung durch den Notar. Wo diese Grenzen genau verlaufen, zeigt der Vergleich in <a href="/blog/kostenlose-immobilienbewertung-serioes">Kostenlose Immobilienbewertungen: seriös oder Datenfalle?</a>.</p>

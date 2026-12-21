@@ -1,7 +1,7 @@
 export default function WieVielHausKannIchMirLeisten() {
   return (
     <>
-      <p>„Wie viel Haus kann ich mir bei meinem Gehalt leisten?" ist die erste Frage jeder Immobiliensuche — und sie lässt sich erstaunlich präzise beantworten. Diese Seite liefert die Tabellen: maximale Monatsrate, mögliche Darlehenssumme und leistbarer Kaufpreis für Nettoeinkommen von 2.000 bis 7.000 €, mit und ohne Eigenkapital. Dazu die Formel dahinter, damit Sie jeden Wert auf Ihre Situation anpassen können.</p>
+      <p>„Wie viel Haus kann ich mir bei meinem Gehalt leisten?“ ist die erste Frage jeder Immobiliensuche — und sie lässt sich erstaunlich präzise beantworten. Diese Seite liefert die Tabellen: maximale Monatsrate, mögliche Darlehenssumme und leistbarer Kaufpreis für Nettoeinkommen von 2.000 bis 7.000 €, mit und ohne Eigenkapital. Dazu die Formel dahinter, damit Sie jeden Wert auf Ihre Situation anpassen können.</p>
       <p>Alle Tabellen rechnen mit denselben transparenten Annahmen (Stand Dezember 2026): <strong>Rate = 35 % des Nettohaushaltseinkommens</strong>, <strong>Sollzins 4,0 %</strong>, <strong>anfängliche Tilgung 2 %</strong>, Kaufnebenkosten 10,6 % (5 % Grunderwerbsteuer, 2 % Notar/Grundbuch, 3,57 % Makler). Aktuelle Angebote mit zehn Jahren Zinsbindung liegen je nach Eigenkapital bei rund 4,0 bis 4,4 % effektivem Jahreszins (Quellen: <a href="https://www.interhyp.de/zinsen/" target="_blank" rel="noopener noreferrer">Interhyp-Zinstabelle</a>, Konditionen vom 6. bis 12. Dezember 2026, und <a href="https://www.drklein.de/aktuelle-bauzinsen.html" target="_blank" rel="noopener noreferrer">Dr. Klein</a>, Stand 13. Dezember 2026). Ihre individuellen Werte — anderes Bundesland, mehr Tilgung, provisionsfrei — rechnet der <a href="/budgetrechner">Budgetrechner</a> in Sekunden durch.</p>
 
       <h2>Schritt 1: Maximale Rate und Darlehen nach Nettoeinkommen</h2>
@@ -44,7 +44,7 @@ export default function WieVielHausKannIchMirLeisten() {
       </table>
       <p>Lesebeispiel: Ein Haushalt mit 4.000 € netto und 100.000 € Eigenkapital kann sich einen Kaufpreis von rund 344.000 € leisten — Darlehen 280.000 € plus Eigenkapital 100.000 €, davon gehen rund 36.000 € Nebenkosten ab. Rechenweg: Kaufpreis = (Darlehen + Eigenkapital) ÷ 1,106.</p>
 
-      <h2>Die Spalte „ohne Eigenkapital" ist Theorie</h2>
+      <h2>Die Spalte „ohne Eigenkapital“ ist Theorie</h2>
       <p>Rechnerisch geht es, praktisch selten: Ohne Eigenkapital muss die Bank Kaufpreis <strong>und</strong> Nebenkosten finanzieren (110-%-Finanzierung). Das akzeptieren nur wenige Institute, bei sehr guter Bonität — und mit deutlichem Zinsaufschlag, der die Tabellenwerte wieder drückt. Realistisch gilt: mindestens die Kaufnebenkosten (5,5 bis rund 12 %) aus eigenen Mitteln, besser zusätzlich 10 bis 20 % des Kaufpreises. Was mit wenig Eigenkapital wirklich möglich ist, ordnet <a href="/blog/hauskauf-ohne-eigenkapital">Hauskauf ohne Eigenkapital</a> ein; wie Sie Ihre EK-Quote strategisch planen, <a href="/blog/eigenkapital-immobilienkauf">Eigenkapital beim Immobilienkauf</a>.</p>
 
       <h2>Warum 35 % — und wann weniger richtig ist</h2>

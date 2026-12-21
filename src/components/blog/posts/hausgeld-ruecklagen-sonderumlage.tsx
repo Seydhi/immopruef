@@ -27,7 +27,7 @@ export default function HausgeldRuecklagenSonderumlage() {
           <tr role="row"><td role="cell">↳ Gartenpflege</td><td role="cell" data-label="Anteil"></td><td role="cell" data-label="Umlagefähig?">Ja</td><td role="cell" data-label="Typische Höhe"></td></tr>
           <tr role="row"><td role="cell">↳ Aufzugkosten</td><td role="cell" data-label="Anteil"></td><td role="cell" data-label="Umlagefähig?">Ja</td><td role="cell" data-label="Typische Höhe"></td></tr>
           <tr role="row"><td role="cell"><strong>Heizkosten-Vorauszahlung</strong></td><td role="cell" data-label="Anteil">15–25 %</td><td role="cell" data-label="Umlagefähig?">Ja</td><td role="cell" data-label="Typische Höhe">0,50–1,50 €/m²</td></tr>
-          <tr role="row"><td role="cell"><strong>Instandhaltungsrücklage</strong></td><td role="cell" data-label="Anteil">15–25 %</td><td role="cell" data-label="Umlagefähig?">Nein</td><td role="cell" data-label="Typische Höhe">0,80–2,50 €/m²</td></tr>
+          <tr role="row"><td role="cell"><strong>Instandhaltungsrücklage</strong></td><td role="cell" data-label="Anteil">15–25 %</td><td role="cell" data-label="Umlagefähig?">Nein</td><td role="cell" data-label="Typische Höhe">0,80–2,00 €/m²</td></tr>
           <tr role="row"><td role="cell"><strong>Verwaltungskosten</strong></td><td role="cell" data-label="Anteil">5–10 %</td><td role="cell" data-label="Umlagefähig?">Nein</td><td role="cell" data-label="Typische Höhe">25–40 €/Einheit/Mon.</td></tr>
         </tbody>
       </table>
@@ -42,8 +42,8 @@ export default function HausgeldRuecklagenSonderumlage() {
         </thead>
         <tbody>
           <tr><td>Unter 2,50 €/m²</td><td>Verdächtig niedrig. Rücklage wahrscheinlich zu gering. Sonderumlage wahrscheinlich.</td></tr>
-          <tr><td>2,50–3,50 €/m²</td><td>Unterer Normalbereich. Bei Altbau prüfen ob Rücklage ausreicht.</td></tr>
-          <tr><td>3,50–4,50 €/m²</td><td>Normaler Bereich. Aufschlüsselung trotzdem prüfen.</td></tr>
+          <tr><td>2,50–3,00 €/m²</td><td>Eher niedrig. Bei älteren Häusern prüfen, ob die Rücklage ausreicht.</td></tr>
+          <tr><td>3,00–4,50 €/m²</td><td>Normaler Bereich. Aufschlüsselung trotzdem prüfen.</td></tr>
           <tr><td>4,50–6,00 €/m²</td><td>Überdurchschnittlich. Prüfen ob teure Leistungen enthalten sind (Aufzug, Tiefgarage, Concierge).</td></tr>
           <tr><td>Über 6,00 €/m²</td><td>Hoch. Entweder Luxusobjekt oder Problemgebäude. Genau prüfen.</td></tr>
         </tbody>
@@ -79,7 +79,7 @@ export default function HausgeldRuecklagenSonderumlage() {
         <tbody>
           <tr><td><strong>Peters'sche Formel</strong></td><td>Herstellungskosten × 1,5 ÷ 80 Jahre</td><td>ca. 37.500 €/Jahr</td></tr>
           <tr><td><strong>Faustregel Kontostand</strong></td><td>50–100 € pro m² Gesamtwohnfläche</td><td>40.000–80.000 € auf dem Konto</td></tr>
-          <tr><td><strong>Zuführung pro Monat</strong></td><td>Mindestens 1,00 €/m² (Neubau) bis 2,50 €/m² (Altbau)</td><td>800–2.000 €/Monat für die WEG</td></tr>
+          <tr><td><strong>Zuführung pro Monat</strong></td><td>Baujahr ab 2010 rund 1,00 €/m², 1991 bis 2009 rund 1,50 €/m², bis 1990 rund 2,00 €/m²</td><td>800, 1.200 oder 1.600 €/Monat für die WEG</td></tr>
         </tbody>
       </table>
 

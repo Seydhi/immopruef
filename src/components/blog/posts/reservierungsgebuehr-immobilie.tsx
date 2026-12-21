@@ -38,10 +38,10 @@ export default function ReservierungsgebuehrImmobilie() {
       <li><strong>Rückzahlung:</strong> Wird die Gebühr zurückgezahlt, wenn der Kauf ohne Ihr Verschulden scheitert, etwa weil der Verkäufer abspringt?</li>
       <li><strong>Höhe und Frist:</strong> Wie hoch ist die Gebühr, für welchen Zeitraum gilt die Reservierung, und was passiert nach Ablauf?</li>
       </ul>
-      <p>Wie die Provisionsteilung bei Wohnimmobilien seit 2020 funktioniert, lesen Sie im Detail in unserem Beitrag zur <a href="/blog/maklerprovision-immobilienkauf">Maklerprovision beim Immobilienkauf</a>. Und ob ein als „provisionsfrei" beworbenes Objekt wirklich günstiger ist, klärt der Artikel <a href="/blog/provisionsfrei-immobilie-bedeutung">Provisionsfrei: Was es bedeutet</a>.</p>
+      <p>Wie die Provisionsteilung bei Wohnimmobilien seit 2020 funktioniert, lesen Sie im Detail in unserem Beitrag zur <a href="/blog/maklerprovision-immobilienkauf">Maklerprovision beim Immobilienkauf</a>. Und ob ein als „provisionsfrei“ beworbenes Objekt wirklich günstiger ist, klärt der Artikel <a href="/blog/provisionsfrei-immobilie-bedeutung">Provisionsfrei: Was es bedeutet</a>.</p>
       
       <h2>Reservierungsgebühr zahlen oder nicht? Eine Entscheidungshilfe</h2>
-      <p>Die ehrliche Antwort lautet in den meisten Fällen: eher nicht — jedenfalls nicht ohne sorgfältige Prüfung. Lassen Sie sich nicht unter Druck setzen. Der Hinweis, es gebe „noch drei andere Interessenten" und die Gebühr sei „reine Formsache", ist ein klassisches Verkaufsargument und kein rechtlicher Zwang. Unterschreiben Sie keine Reservierungsvereinbarung, ohne die Bedingungen zu prüfen — insbesondere, ob und wie die Gebühr zurückgezahlt oder auf die Provision angerechnet wird.</p>
+      <p>Die ehrliche Antwort lautet in den meisten Fällen: eher nicht — jedenfalls nicht ohne sorgfältige Prüfung. Lassen Sie sich nicht unter Druck setzen. Der Hinweis, es gebe „noch drei andere Interessenten“ und die Gebühr sei „reine Formsache“, ist ein klassisches Verkaufsargument und kein rechtlicher Zwang. Unterschreiben Sie keine Reservierungsvereinbarung, ohne die Bedingungen zu prüfen — insbesondere, ob und wie die Gebühr zurückgezahlt oder auf die Provision angerechnet wird.</p>
       <p>Die folgende Übersicht fasst zusammen, worauf es ankommt:</p>
       <table>
       <thead>

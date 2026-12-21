@@ -1,7 +1,7 @@
 export default function PreissenkungPortalDeuten() {
   return (
     <>
-      <p>Ein Objekt, das Sie beobachten, wird plötzlich günstiger: Aus 420.000 € werden 399.000 €, wenige Wochen später 385.000 €. Für viele Käufer ist das ein Signal zum Zuschlagen — „jetzt ist es billig geworden". Tatsächlich verrät eine Preissenkung im Immobilienportal deutlich mehr, als der neue Preis vermuten lässt. Sie ist ein Datenpunkt über den Markt, den Verkäufer und das Objekt — und sie ist eines Ihrer stärksten Verhandlungsargumente.</p>
+      <p>Ein Objekt, das Sie beobachten, wird plötzlich günstiger: Aus 420.000 € werden 399.000 €, wenige Wochen später 385.000 €. Für viele Käufer ist das ein Signal zum Zuschlagen — „jetzt ist es billig geworden“. Tatsächlich verrät eine Preissenkung im Immobilienportal deutlich mehr, als der neue Preis vermuten lässt. Sie ist ein Datenpunkt über den Markt, den Verkäufer und das Objekt — und sie ist eines Ihrer stärksten Verhandlungsargumente.</p>
       <p>Dieser Ratgeber zeigt, was eine oder mehrere Preissenkungen bedeuten, wie Sie sie erkennen und wie Sie sie in der Verhandlung nutzen. Die grundsätzliche Preiseinordnung liefert <a href="/blog/angebotspreis-fair">Ist der Angebotspreis fair?</a>; ob ein Objekt trotz Senkung noch überteuert ist, klärt <a href="/blog/haus-ueberteuert-erkennen">Haus überteuert? 7 Kennzahlen</a>.</p>
 
       <h2>Was eine Preissenkung wirklich signalisiert</h2>
@@ -31,7 +31,7 @@ export default function PreissenkungPortalDeuten() {
       <p>Die Preishistorie steht nicht immer offen im Inserat, lässt sich aber meist rekonstruieren:</p>
       <ul>
       <li><strong>Portale zeigen Änderungen teilweise an</strong> — manche kennzeichnen gesenkte Preise oder blenden eine Verlaufsgrafik ein.</li>
-      <li><strong>Fragen Sie den Makler direkt:</strong> „Seit wann ist das Objekt inseriert, und wurde der Preis seither angepasst?" Eine ehrliche Antwort ist üblich — Ausweichen ist selbst ein Signal.</li>
+      <li><strong>Fragen Sie den Makler direkt:</strong> „Seit wann ist das Objekt inseriert, und wurde der Preis seither angepasst?“ Eine ehrliche Antwort ist üblich — Ausweichen ist selbst ein Signal.</li>
       <li><strong>Eigene Beobachtung:</strong> Wenn Sie den Markt in Ihrer Zielregion über Wochen verfolgen, sehen Sie Senkungen selbst. Das lohnt sich ohnehin, um ein Gefühl für realistische Preise zu bekommen.</li>
       <li><strong>Standdauer als Hilfsgröße:</strong> Auch ohne bekannte Senkung gilt — unter 4 Wochen ist normal, über 3 Monate ein Warnsignal, über 6 Monate deutlich. Lange Standzeit plus Senkung ist die stärkste Kombination für Käufer.</li>
       </ul>
@@ -40,7 +40,7 @@ export default function PreissenkungPortalDeuten() {
       <p>Eine dokumentierte Preissenkung ist ein sachliches Argument — kein Grund, sich mit dem neuen Preis zufriedenzugeben. Denn der gesenkte Preis kann immer noch über dem fairen Wert liegen. Gehen Sie so vor:</p>
       <ol>
       <li><strong>Eigenen Zielpreis unabhängig bestimmen</strong> — über Quadratmeterpreis-Vergleich, Bodenrichtwert und Kaufpreisfaktor, nicht über den (gesenkten) Angebotspreis.</li>
-      <li><strong>Die Senkung als Bestätigung anführen:</strong> „Der Preis wurde bereits zweimal reduziert, das Objekt ist seit fünf Monaten am Markt — das deckt sich mit meiner Einschätzung, dass der faire Wert bei X liegt."</li>
+      <li><strong>Die Senkung als Bestätigung anführen:</strong> „Der Preis wurde bereits zweimal reduziert, das Objekt ist seit fünf Monaten am Markt — das deckt sich mit meiner Einschätzung, dass der faire Wert bei X liegt.“</li>
       <li><strong>Nicht auf dem letzten Preis anhalten:</strong> Eröffnen Sie mit Begründung unter dem gesenkten Preis, wenn Ihre Analyse das trägt.</li>
       </ol>
       <p>Die vollständige Taktik — Limit als Gesamtkosten, belegbare Argumente, realistische Eröffnung — behandelt <a href="/blog/kaufpreis-verhandeln-immobilie">Kaufpreis verhandeln: Strategie und übliche Nachlässe</a>.</p>

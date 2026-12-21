@@ -5,7 +5,7 @@ export default function MaklerprovisionZweifamilienhausBgh() {
       <p>Der Unterschied ist kein Detail: Bei 400.000 € Kaufpreis stehen rund 14.280 € gegen 28.560 €. Dieser Ratgeber ordnet das Urteil aus Käufersicht ein — was entschieden wurde, wo die Grenze zwischen Ein- und Zweifamilienhaus verläuft und wie Sie den Schutz nicht versehentlich verlieren. Alle Angaben geben den Stand vom 27. Juli 2026 wieder und ersetzen keine Rechts-, Steuer- oder Finanzberatung.</p>
 
       <h2>Der Fall: aus zwei Mietparteien wird kein Einfamilienhaus</h2>
-      <p>Ein Makler vermittelte einem privaten Käufer ein bebautes Grundstück. Inseriert war die Immobilie als „vermietetes Zweifamilienhaus"; zum Zeitpunkt des Kaufvertrags waren die beiden Wohneinheiten an zwei verschiedene Mietparteien vermietet. Baurechtlich war das Gebäude ursprünglich als Einfamilienhaus mit Einliegerwohnung geführt worden. Erst nach Abschluss des Maklervertrags teilte der Käufer dem Makler mit, dass er das Haus mit seiner Familie selbst nutzen wolle.</p>
+      <p>Ein Makler vermittelte einem privaten Käufer ein bebautes Grundstück. Inseriert war die Immobilie als „vermietetes Zweifamilienhaus“; zum Zeitpunkt des Kaufvertrags waren die beiden Wohneinheiten an zwei verschiedene Mietparteien vermietet. Baurechtlich war das Gebäude ursprünglich als Einfamilienhaus mit Einliegerwohnung geführt worden. Erst nach Abschluss des Maklervertrags teilte der Käufer dem Makler mit, dass er das Haus mit seiner Familie selbst nutzen wolle.</p>
       <p>Als der Makler seine Provision verlangte, verweigerte der Käufer die Zahlung. Sein Argument: Tatsächlich handele es sich um ein Einfamilienhaus, deshalb greife der Halbteilungsgrundsatz des § 656c BGB. Weil sich Verkäufer und Käufer nicht in gleicher Höhe verpflichtet hätten, sei der Maklervertrag unwirksam — und die Provision damit nicht geschuldet.</p>
       <p>Landgericht Berlin II und Kammergericht Berlin gaben dem Makler recht. Der Bundesgerichtshof wies die Revision des Käufers zurück (<a href="https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2026/2026127.html" target="_blank" rel="noopener noreferrer">Urteil vom 16. Juli 2026, Az. I ZR 111/25</a>). Der Maklervertrag war wirksam, die volle Provision blieb fällig.</p>
 
@@ -21,7 +21,7 @@ export default function MaklerprovisionZweifamilienhausBgh() {
       <li><strong>Abwälzung (§ 656d BGB):</strong> Hat nur eine Seite den Makler beauftragt, ist eine Zahlungspflicht der anderen Seite nur wirksam, wenn die beauftragende Partei mindestens in gleicher Höhe verpflichtet bleibt. Fällig wird der Anspruch erst, wenn sie ihren Teil gezahlt und das nachgewiesen hat.</li>
       <li><strong>Form (§ 656a BGB):</strong> Der Maklervertrag über eine Wohnung oder ein Einfamilienhaus bedarf der Textform. Eine E-Mail genügt, ein Telefonat nicht.</li>
       </ul>
-      <p>Der entscheidende Punkt: § 656c und § 656d sprechen ausdrücklich vom „Kaufvertrag über eine Wohnung oder ein Einfamilienhaus". Alles andere fällt heraus. Die folgende Übersicht fasst zusammen, wo der Schutz greift:</p>
+      <p>Der entscheidende Punkt: § 656c und § 656d sprechen ausdrücklich vom „Kaufvertrag über eine Wohnung oder ein Einfamilienhaus“. Alles andere fällt heraus. Die folgende Übersicht fasst zusammen, wo der Schutz greift:</p>
       <table>
       <thead>
       <tr><th>Objekt und Käufer</th><th>Gilt die Halbteilung?</th></tr>
@@ -56,11 +56,11 @@ export default function MaklerprovisionZweifamilienhausBgh() {
 
       <h2>Einfamilienhaus mit Einliegerwohnung: die heikle Grauzone</h2>
       <p>Genau hier lag der Streit. Ein Einfamilienhaus mit Einliegerwohnung ist nicht automatisch aus dem Schutzbereich heraus — solange der Erwerb erkennbar vorrangig den Wohnzwecken eines einzelnen Haushalts dient, bleibt es der Sache nach ein Einfamilienhaus. Kippen kann das Bild aber, wenn beide Einheiten getrennt vermietet sind und das Objekt als Zweifamilienhaus am Markt angeboten wird.</p>
-      <p>Für die Praxis heißt das: Die Formulierungen im Exposé sind nicht nur Marketing, sie sind Beweismaterial. Bezeichnungen wie „Zweifamilienhaus", „zwei abgeschlossene Wohneinheiten", „vermietet" oder „ideal für Kapitalanleger" prägen das Bild, auf das sich der Makler später berufen kann. Wie Sie solche Signale systematisch auswerten und welche Formulierungen typische Fallen sind, zeigt der Beitrag zu <a href="/blog/warnsignale-expose">Warnsignalen im Exposé</a>.</p>
+      <p>Für die Praxis heißt das: Die Formulierungen im Exposé sind nicht nur Marketing, sie sind Beweismaterial. Bezeichnungen wie „Zweifamilienhaus“, „zwei abgeschlossene Wohneinheiten“, „vermietet“ oder „ideal für Kapitalanleger“ prägen das Bild, auf das sich der Makler später berufen kann. Wie Sie solche Signale systematisch auswerten und welche Formulierungen typische Fallen sind, zeigt der Beitrag zu <a href="/blog/warnsignale-expose">Warnsignalen im Exposé</a>.</p>
 
       <h2>Was Käufer jetzt konkret tun sollten</h2>
       <ol>
-      <li><strong>Objektart vor dem ersten Kontakt einordnen.</strong> Steht im Exposé „Zweifamilienhaus", „Haus mit zwei Wohneinheiten" oder ein Hinweis auf bestehende Mietverhältnisse, gehen Sie zunächst davon aus, dass die Halbteilung <em>nicht</em> automatisch greift.</li>
+      <li><strong>Objektart vor dem ersten Kontakt einordnen.</strong> Steht im Exposé „Zweifamilienhaus“, „Haus mit zwei Wohneinheiten“ oder ein Hinweis auf bestehende Mietverhältnisse, gehen Sie zunächst davon aus, dass die Halbteilung <em>nicht</em> automatisch greift.</li>
       <li><strong>Selbstnutzung früh und in Textform erklären.</strong> Wenn Sie allein einziehen wollen, schreiben Sie das dem Makler, bevor oder spätestens indem Sie den Maklervertrag schließen — nicht erst nach der Besichtigung. Weil § 656a BGB ohnehin Textform verlangt, ist die E-Mail der natürliche Ort dafür.</li>
       <li><strong>Die Provisionsklausel wörtlich lesen.</strong> Wird nur eine Käuferprovision ausgewiesen, ohne dass ein gleich hoher Verkäuferanteil erkennbar ist? Bei einer Wohnung oder einem Einfamilienhaus wäre das angreifbar, beim Zweifamilienhaus dagegen zulässig.</li>
       <li><strong>Verhandeln, solange es geht.</strong> Wo die gesetzliche Teilung nicht greift, ist der Satz der einzige Hebel — und verhandelbar nur, bevor der Maklervertrag zustande kommt. Wie Sie die erste Kontaktaufnahme sauber aufsetzen, beschreibt der Beitrag zum <a href="/blog/immobilienanfragen-bearbeiten">Umgang mit Immobilienanfragen</a>.</li>
@@ -68,7 +68,7 @@ export default function MaklerprovisionZweifamilienhausBgh() {
       </ol>
 
       <h2>Wann der Schutz weiterhin gilt</h2>
-      <p>Das Urteil ändert nichts am Regelfall des privaten Wohnungs- und Hauskaufs. Kaufen Sie als Verbraucher eine <a href="/blog/eigentumswohnung-kaufen-expose">Eigentumswohnung</a>, greifen §§ 656c und 656d BGB unverändert; die Entscheidung betraf allein das Merkmal „Einfamilienhaus". Auch beim klassischen, für einen Haushalt bestimmten Einfamilienhaus bleibt es bei der hälftigen Teilung.</p>
+      <p>Das Urteil ändert nichts am Regelfall des privaten Wohnungs- und Hauskaufs. Kaufen Sie als Verbraucher eine <a href="/blog/eigentumswohnung-kaufen-expose">Eigentumswohnung</a>, greifen §§ 656c und 656d BGB unverändert; die Entscheidung betraf allein das Merkmal „Einfamilienhaus“. Auch beim klassischen, für einen Haushalt bestimmten Einfamilienhaus bleibt es bei der hälftigen Teilung.</p>
       <p>Unberührt bleibt außerdem, dass die Provision eine reine Erfolgsvergütung ist: Sie entsteht erst, wenn durch die Maklertätigkeit ein notarieller Kaufvertrag zustande kommt. Platzt der Kauf vorher, schulden Sie nichts. Und provisionsfreie Angebote gibt es weiterhin — was dieser Begriff wirklich bedeutet, klärt der Beitrag <a href="/blog/provisionsfrei-immobilie-bedeutung">Provisionsfrei: was dahintersteckt</a>.</p>
 
       <h2>Fazit: Der Schutz ist echt, aber schmal</h2>

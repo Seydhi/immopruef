@@ -26,15 +26,15 @@ export default function HausUeberteuertErkennen() {
       <p>Der Markt hat bereits abgestimmt: Steht ein Objekt über 3 Monate online, findet es zum aufgerufenen Preis keinen Käufer — über 6 Monate ist es fast sicher überteuert (oder hat verdeckte Probleme). Preissenkungen in der Historie bestätigen die Diagnose. Fragen Sie den Makler direkt nach Standdauer und Preisänderungen; die Antwort gehört zu Ihren stärksten Verhandlungsargumenten.</p>
 
       <h3>7. Das Bauchgefühl-Gegenmittel: die Gesamtinvestition</h3>
-      <p>Rechnen Sie zum Schluss die ehrliche Summe: Kaufpreis plus Kaufnebenkosten (5,5 bis rund 12 Prozent je Bundesland) plus absehbare Sanierung plus Renovierung vor Einzug. Vergleichen Sie DIESE Zahl — pro Quadratmeter — mit Alternativen. Manche „günstigen" Angebote sind nach dieser Rechnung die teuersten, wie <a href="/blog/zustand-folgekosten">Zustand und Folgekosten</a> an Beispielen zeigt.</p>
+      <p>Rechnen Sie zum Schluss die ehrliche Summe: Kaufpreis plus Kaufnebenkosten (5,5 bis rund 12 Prozent je Bundesland) plus absehbare Sanierung plus Renovierung vor Einzug. Vergleichen Sie DIESE Zahl — pro Quadratmeter — mit Alternativen. Manche „günstigen“ Angebote sind nach dieser Rechnung die teuersten, wie <a href="/blog/zustand-folgekosten">Zustand und Folgekosten</a> an Beispielen zeigt.</p>
 
       <h2>Typische Kaschier-Tricks bei überhöhten Preisen</h2>
       <ul>
       <li><strong>Home Staging und Weitwinkel-Fotos:</strong> Der optische Eindruck rechtfertigt keinen Aufschlag — Räume wirken auf Fotos 20 bis 30 Prozent größer.</li>
-      <li><strong>„Provisionsfrei" als Preisargument:</strong> Die ersparte Provision kann komplett in den Kaufpreis eingerechnet sein. Vergleichen Sie den Gesamtaufwand, nicht das Label.</li>
+      <li><strong>„Provisionsfrei“ als Preisargument:</strong> Die ersparte Provision kann komplett in den Kaufpreis eingerechnet sein. Vergleichen Sie den Gesamtaufwand, nicht das Label.</li>
       <li><strong>Ausstattungs-Nebelkerzen:</strong> Eine 15.000-€-Küche hat nach zehn Jahren noch etwa 2.000 € Restwert — sie rechtfertigt keinen fünfstelligen Preisaufschlag.</li>
-      <li><strong>Fantasie-Vergleiche:</strong> „In der Nachbarschaft wurde für X verkauft" — ohne Beleg wertlos. Echte Transaktionspreise stehen in den Grundstücksmarktberichten der Gutachterausschüsse, nicht in Makler-Anekdoten.</li>
-      <li><strong>Künstlicher Zeitdruck:</strong> „Morgen kommt der nächste Interessent" soll die Preisprüfung verhindern. Seriöse Angebote überstehen 48 Stunden Bedenkzeit.</li>
+      <li><strong>Fantasie-Vergleiche:</strong> „In der Nachbarschaft wurde für X verkauft“ — ohne Beleg wertlos. Echte Transaktionspreise stehen in den Grundstücksmarktberichten der Gutachterausschüsse, nicht in Makler-Anekdoten.</li>
+      <li><strong>Künstlicher Zeitdruck:</strong> „Morgen kommt der nächste Interessent“ soll die Preisprüfung verhindern. Seriöse Angebote überstehen 48 Stunden Bedenkzeit.</li>
       </ul>
 
       <h2>Schnelltest: 5 Fragen, 5 Minuten</h2>

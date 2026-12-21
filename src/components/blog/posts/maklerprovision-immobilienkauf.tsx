@@ -26,17 +26,17 @@ export default function MaklerprovisionImmobilienkauf() {
       <tr><td>600.000 €</td><td>17.880 €</td><td>21.420 €</td></tr>
       </tbody>
       </table>
-      <p>Der genaue Satz steht im Exposé — meist als „Käuferprovision" oder „Courtage" ausgewiesen. Fehlt die Angabe oder ist sie unklar formuliert, fragen Sie vor der Besichtigung schriftlich nach. Worauf Sie im Exposé sonst noch achten sollten, fasst unser Beitrag <a href="/blog/warnsignale-expose">Exposé prüfen</a> zusammen.</p>
+      <p>Der genaue Satz steht im Exposé — meist als „Käuferprovision“ oder „Courtage“ ausgewiesen. Fehlt die Angabe oder ist sie unklar formuliert, fragen Sie vor der Besichtigung schriftlich nach. Worauf Sie im Exposé sonst noch achten sollten, fasst unser Beitrag <a href="/blog/warnsignale-expose">Exposé prüfen</a> zusammen.</p>
       
       <h2>Wann die Provision fällig wird — und wann gar keine anfällt</h2>
       <p>Die Maklerprovision ist eine reine Erfolgsvergütung. Sie entsteht erst, wenn durch die Vermittlung des Maklers tatsächlich ein notarieller Kaufvertrag zustande kommt, und wird in der Regel mit dessen Wirksamkeit fällig. Platzt der Kauf vor dem Notartermin, schulden Sie nichts — egal, wie viele Besichtigungen stattgefunden haben.</p>
       <p>Gar keine Provision zahlen Sie in diesen Fällen:</p>
       <ul>
-      <li><strong>Kauf direkt vom Eigentümer:</strong> Privatverkäufe ohne Makler sind auf den Portalen als „provisionsfrei" gekennzeichnet.</li>
+      <li><strong>Kauf direkt vom Eigentümer:</strong> Privatverkäufe ohne Makler sind auf den Portalen als „provisionsfrei“ gekennzeichnet.</li>
       <li><strong>Kauf vom Bauträger:</strong> Neubauprojekte werden häufig provisionsfrei direkt vom Bauträger vertrieben.</li>
-      <li><strong>Innenprovision:</strong> Manchmal trägt der Verkäufer die komplette Courtage („Außenprovision" für den Käufer entfällt). Auch das steht im Exposé.</li>
+      <li><strong>Innenprovision:</strong> Manchmal trägt der Verkäufer die komplette Courtage („Außenprovision“ für den Käufer entfällt). Auch das steht im Exposé.</li>
       </ul>
-      <p>Beachten Sie: „Provisionsfrei" heißt nicht automatisch günstiger — Verkäufer kalkulieren ihre Maklerkosten oft in den Angebotspreis ein. Ob der Gesamtpreis fair ist, klären Sie am besten systematisch, etwa mit den Methoden aus <a href="/blog/angebotspreis-fair">Angebotspreis fair?</a>.</p>
+      <p>Beachten Sie: „Provisionsfrei“ heißt nicht automatisch günstiger — Verkäufer kalkulieren ihre Maklerkosten oft in den Angebotspreis ein. Ob der Gesamtpreis fair ist, klären Sie am besten systematisch, etwa mit den Methoden aus <a href="/blog/angebotspreis-fair">Angebotspreis fair?</a>.</p>
       
       <h2>Sonderfälle: Wo die 50/50-Regel nicht gilt</h2>
       <p>Die Teilungsregel der §§ 656c/656d BGB ist bewusst eng zugeschnitten. Sie gilt nur für Einfamilienhäuser und Eigentumswohnungen — und nur, wenn der Käufer Verbraucher ist. Nicht erfasst sind:</p>

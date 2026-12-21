@@ -118,7 +118,7 @@ export default function SanierungsbedarfErkennen() {
 
       <h3>6. Niedriges Hausgeld bei älterem Gebäude (ETW)</h3>
       <p>
-        Bei Eigentumswohnungen in Gebäuden ab Baujahr 1990 und älter sollte die Instandhaltungsrücklage im Hausgeld mindestens 1,50–2,50 €/m² pro Monat betragen. Liegt sie deutlich darunter, wurde über Jahre zu wenig zurückgelegt. Die Folge: Wenn das Dach neu muss oder die Heizung ausfällt, kommt eine Sonderumlage — oft 10.000–20.000 € pro Wohneinheit.
+        Bei Eigentumswohnungen in Häusern bis Baujahr 1990 sollten im Hausgeld rund 2,00 €/m² pro Monat für die Instandhaltungsrücklage stecken, bei Häusern von 1991 bis 2009 rund 1,50 €/m². Liegt die Zuführung deutlich darunter, wurde über Jahre zu wenig zurückgelegt. Die Folge: Wenn das Dach neu muss oder die Heizung ausfällt, kommt eine Sonderumlage — oft 10.000–20.000 € pro Wohneinheit.
       </p>
       <p>
         Prüfen Sie in den WEG-Protokollen: Wie hoch ist der aktuelle Kontostand der Rücklage? Stehen größere Maßnahmen an? Wurden in der Vergangenheit bereits Sonderumlagen beschlossen?

@@ -18,7 +18,7 @@ export default function KaufpreisVerhandelnImmobilie() {
       <tr role="row"><td role="cell">Käufermarkt / Objekt mit Schwächen</td><td role="cell" data-label="Spielraum">10–15 % und mehr</td><td role="cell" data-label="Erkennbar an">Über 3–6 Monate online, Preissenkungen, dokumentierbarer Sanierungsstau, Verkäufer unter Zeitdruck</td></tr>
       </tbody>
       </table>
-      <p>Wichtig ist die Reihenfolge: Erst den fairen Wert bestimmen, dann verhandeln. Wer ohne eigene Werteinschätzung feilscht, verhandelt gegen den Anker des Verkäufers — und landet fast immer zu hoch. Ein pauschal geforderter Nachlass ohne Begründung („15 Prozent weniger, sonst kein Interesse") wirkt dagegen unseriös und beendet Gespräche oft, bevor sie beginnen.</p>
+      <p>Wichtig ist die Reihenfolge: Erst den fairen Wert bestimmen, dann verhandeln. Wer ohne eigene Werteinschätzung feilscht, verhandelt gegen den Anker des Verkäufers — und landet fast immer zu hoch. Ein pauschal geforderter Nachlass ohne Begründung („15 Prozent weniger, sonst kein Interesse“) wirkt dagegen unseriös und beendet Gespräche oft, bevor sie beginnen.</p>
 
       <h2>Verhandlungsspielraum nach Stadt: von 0 bis 9 Prozent</h2>
       <p>Wie stark der Ort zählt, zeigt eine Auswertung von ImmoScout24 und Sprengnetter. Verglichen wurden rund 1,4 Millionen Angebotspreise mit rund 339.000 beurkundeten Kaufpreisen von Eigentumswohnungen. Die Tabelle zeigt, wie weit der bezahlte Preis im Schnitt unter dem Angebotspreis lag und was das bei einem Inserat für 400.000 € ausmacht:</p>
@@ -66,7 +66,7 @@ export default function KaufpreisVerhandelnImmobilie() {
       <p>Fordern Sie die Wohnflächenberechnung nach Wohnflächenverordnung an. Häufige Fehler: Balkone voll statt in der Regel zu 25 Prozent angerechnet, Dachschrägen nicht korrekt berücksichtigt, Nutzfläche nach DIN 277 statt Wohnfläche angegeben — das macht bis zu 15 Prozent aus. Eine kleinere reale Fläche senkt den fairen Gesamtpreis proportional. Nutzen Sie das vor dem Notartermin: Danach haben Sie wegen einer falschen Fläche im Exposé in aller Regel keine Ansprüche mehr. Details in <a href="/blog/wohnflaeche-richtig-einordnen">Wohnfläche richtig einordnen</a>.</p>
 
       <h3>4. Fehlende Unterlagen und Pflichtangaben</h3>
-      <p>Ein fehlender Energieausweis, keine Wohnflächenberechnung, keine dokumentierte Sanierungshistorie, bei Wohnungen fehlende WEG-Protokolle: Jede Lücke bedeutet Unsicherheit — und Unsicherheit hat einen Preis. Formulieren Sie es konstruktiv: „Ohne belegte Sanierungshistorie muss ich konservativ kalkulieren und komme auf einen niedrigeren Wert."</p>
+      <p>Ein fehlender Energieausweis, keine Wohnflächenberechnung, keine dokumentierte Sanierungshistorie, bei Wohnungen fehlende WEG-Protokolle: Jede Lücke bedeutet Unsicherheit — und Unsicherheit hat einen Preis. Formulieren Sie es konstruktiv: „Ohne belegte Sanierungshistorie muss ich konservativ kalkulieren und komme auf einen niedrigeren Wert.“</p>
 
       <h3>5. Der Quadratmeterpreis-Vergleich</h3>
       <p>Sammeln Sie 3 bis 5 vergleichbare Angebote aus derselben Lage (gleicher Zustand, ähnliches Baujahr) und rechnen Sie den Quadratmeterpreis gegen. Liegt das Objekt darüber, ist das ein sachliches Argument. Ergänzend liefert der Bodenrichtwert aus dem BORIS-Portal einen amtlichen Anker für den Grundstücksanteil — siehe <a href="/blog/bodenrichtwert-verstehen-abfragen">Bodenrichtwert verstehen und abfragen</a>.</p>
@@ -75,13 +75,13 @@ export default function KaufpreisVerhandelnImmobilie() {
       <p>Ein Bausachverständiger kostet je nach Umfang 300 bis 2.000 € — und liefert dokumentierte Mängel samt Kostenschätzung. Ein Beispiel aus der Praxis: 1.500 € Gutachten decken ein sanierungsbedürftiges Dach mit rund 40.000 € Kostenschätzung auf; mit diesem Beleg sind 25.000 € Nachlass verhandelbar. Wann sich das lohnt, zeigt <a href="/blog/bausachverstaendiger-hauskauf-kosten">Bausachverständiger beim Hauskauf: Kosten</a>.</p>
 
       <h3>7. Ihre eigene Stärke: die gesicherte Finanzierung</h3>
-      <p>Verkäufer wählen nicht nur nach Preis, sondern nach Abwicklungssicherheit. Ein Käufer mit Finanzierungsbestätigung der Bank, der kurzfristig zum Notar kann, ist bares Geld wert — und kann genau damit einen moderaten Nachlass rechtfertigen: „Ich biete 385.000 € statt 400.000 €, dafür haben Sie in sechs Wochen Ihr Geld."</p>
+      <p>Verkäufer wählen nicht nur nach Preis, sondern nach Abwicklungssicherheit. Ein Käufer mit Finanzierungsbestätigung der Bank, der kurzfristig zum Notar kann, ist bares Geld wert — und kann genau damit einen moderaten Nachlass rechtfertigen: „Ich biete 385.000 € statt 400.000 €, dafür haben Sie in sechs Wochen Ihr Geld.“</p>
 
       <h2>Die Verhandlungstaktik: 6 Regeln für das Gespräch</h2>
       <ol>
       <li><strong>Limit vorab festlegen — als Gesamtkosten.</strong> Ihr Maximum ergibt sich aus Ihrer Werteinschätzung und Ihrem Finanzierungsrahmen inklusive Kaufnebenkosten. Wer 450.000 € Gesamtbudget hat und mit rund 11 Prozent Nebenkosten rechnet, kann maximal rund 405.000 € bieten. Schreiben Sie die Zahl auf, bevor das erste Gespräch beginnt, und verschieben Sie sie nie mitten in der Verhandlung.</li>
       <li><strong>Erst prüfen, dann bieten.</strong> Geben Sie kein Gebot vor der Besichtigung ab und keines ohne die wichtigsten Unterlagen. Jede Information, die nach Ihrem Gebot auftaucht, kann nur noch gegen Sie arbeiten.</li>
-      <li><strong>Mit Begründung eröffnen, nicht mit einer nackten Zahl.</strong> „Die Heizung ist 24 Jahre alt, die Energieklasse E bedeutet mittelfristig 30.000 bis 40.000 € Investition — auf dieser Basis biete ich 365.000 €" verhandelt besser als „Ich biete 365.000 €."</li>
+      <li><strong>Mit Begründung eröffnen, nicht mit einer nackten Zahl.</strong> „Die Heizung ist 24 Jahre alt, die Energieklasse E bedeutet mittelfristig 30.000 bis 40.000 € Investition — auf dieser Basis biete ich 365.000 €“ verhandelt besser als „Ich biete 365.000 €.“</li>
       <li><strong>Realistisch eröffnen.</strong> Ein Erstgebot 5 bis 10 Prozent unter dem Angebotspreis (mit Begründung) hält das Gespräch offen. Ein Gebot 20 Prozent darunter beendet es meist — außer das Objekt steht seit Monaten unverkäuflich im Netz.</li>
       <li><strong>Schweigen aushalten und Alternativen haben.</strong> Wer nur dieses eine Objekt will, verhandelt schwach. Besichtigen Sie parallel weitere Objekte — das ist keine Taktik-Floskel, sondern verändert Ihre Position real. Und: Nach Ihrem Gebot ist der Verkäufer am Zug, nicht Sie.</li>
       <li><strong>Zwischenlösungen kennen.</strong> Bewegt sich der Preis nicht, verhandeln Sie Nebenpunkte: Übernahme der Einbauküche, früherer oder späterer Übergabetermin, Reparaturen vor Übergabe, Übernahme von Möbeln — auch das ist Geld.</li>
@@ -104,14 +104,14 @@ export default function KaufpreisVerhandelnImmobilie() {
 
       <h2>Sonderfälle: Bieterverfahren und Festpreis</h2>
       <p>Im <a href="/blog/bieterverfahren-immobilie">Bieterverfahren</a> gelten eigene Regeln: Es gibt keinen klassischen Verhandlungsdialog, sondern ein Gebot innerhalb einer Frist — und der Verkäufer muss das höchste Gebot nicht annehmen. Hier zählt Ihre nüchterne Werteinschätzung plus hartes Limit doppelt, denn das Verfahren ist darauf angelegt, Preise zu treiben.</p>
-      <p>Bei einem echten Festpreis (etwa vom Bauträger) ist der Preis selbst selten verhandelbar — wohl aber Ausstattungsdetails, Sonderwünsche oder die Übernahme von Nebenkosten. Und bei stark nachgefragten Objekten ist die beste „Verhandlung" manchmal, schnell und sauber vorbereitet zum realistischen Preis zuzuschlagen, bevor ein Bieterwettbewerb entsteht.</p>
+      <p>Bei einem echten Festpreis (etwa vom Bauträger) ist der Preis selbst selten verhandelbar — wohl aber Ausstattungsdetails, Sonderwünsche oder die Übernahme von Nebenkosten. Und bei stark nachgefragten Objekten ist die beste „Verhandlung“ manchmal, schnell und sauber vorbereitet zum realistischen Preis zuzuschlagen, bevor ein Bieterwettbewerb entsteht.</p>
 
       <h2>Häufige Fehler bei der Preisverhandlung</h2>
       <ul>
       <li><strong>Pauschalforderungen ohne Begründung</strong> — wirken unseriös und beenden Gespräche.</li>
       <li><strong>Verhandeln ohne eigene Werteinschätzung</strong> — Sie verhandeln dann gegen den Anker des Verkäufers.</li>
       <li><strong>Emotionale Bindung zeigen</strong> — wer erkennbar verliebt ist, zahlt mehr. Bleiben Sie freundlich, aber sachlich.</li>
-      <li><strong>Das Limit im Gespräch verschieben</strong> — der klassische Fehler, besonders unter Zeitdruck („ein anderer Interessent…").</li>
+      <li><strong>Das Limit im Gespräch verschieben</strong> — der klassische Fehler, besonders unter Zeitdruck („ein anderer Interessent…“).</li>
       <li><strong>Nur den Kaufpreis sehen</strong> — Nebenpunkte (Küche, Übergabetermin, Reparaturen) sind ebenfalls Geld.</li>
       </ul>
 

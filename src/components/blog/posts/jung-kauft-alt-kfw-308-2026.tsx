@@ -1,7 +1,7 @@
 export default function JungKauftAltKfw3082026() {
   return (
     <>
-      <p>Familien, die ein altes, energetisch schwaches Haus kaufen wollen, bekommen seit dem 3. August 2026 deutlich mehr Geld von der KfW. Das Programm „Jung kauft Alt" (Kredit Nr. 308, offiziell „Wohneigentum für Familien – Bestandserwerb") wurde spürbar aufgestockt: Der maximale Kreditbetrag steigt je nach Kinderzahl um 30.000 bis 40.000 Euro. Gleichzeitig wird die Sanierungsauflage flexibler.</p>
+      <p>Familien, die ein altes, energetisch schwaches Haus kaufen wollen, bekommen seit dem 3. August 2026 deutlich mehr Geld von der KfW. Das Programm „Jung kauft Alt“ (Kredit Nr. 308, offiziell „Wohneigentum für Familien – Bestandserwerb“) wurde spürbar aufgestockt: Der maximale Kreditbetrag steigt je nach Kinderzahl um 30.000 bis 40.000 Euro. Gleichzeitig wird die Sanierungsauflage flexibler.</p>
       <p>Dieser Ratgeber ordnet das Programm aus Käufersicht ein: was sich genau geändert hat, wer den Kredit bekommt, welche Immobilie förderfähig ist, welche Sanierungspflicht daran hängt — und wo die Fallstricke liegen. Alle Angaben geben den Stand vom 3. August 2026 nach dem <a href="https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Wohneigentum-f%C3%BCr-Familien-Bestandserwerb-(308)/" target="_blank" rel="noopener noreferrer">KfW-Merkblatt Kredit Nr. 308 (Stand 08/2026)</a> wieder und ersetzen keine Rechts-, Steuer- oder Finanzberatung.</p>
 
       <h2>Was sich zum 3. August 2026 geändert hat</h2>
@@ -39,10 +39,10 @@ export default function JungKauftAltKfw3082026() {
       </tbody>
       </table>
       <p>Wichtig ist die Rechenmethode beim Einkommen: Maßgeblich ist nicht das Brutto- oder Nettogehalt, sondern das <strong>zu versteuernde Einkommen laut Einkommensteuerbescheid</strong> — und zwar der Durchschnitt aus dem zweiten und dritten Jahr vor der Antragstellung. Wer 2026 beantragt, reicht also die Bescheide für 2024 und 2023 ein. Ein gutes aktuelles Jahr schadet der Förderung damit nicht.</p>
-      <p>Ausgeschlossen ist die Förderung unter anderem, wenn bereits Baukindergeld (KfW-Produkt 424), das Programm <a href="/blog/kfw-wohneigentum-familien-2026">Wohneigentum für Familien – Neubau (300)</a> oder „Jung kauft Alt" selbst bezogen wurde. Auch Gesellschaften bürgerlichen Rechts, Wohngemeinschaften, Umschuldungen und Nachfinanzierungen sind außen vor. Je Vorhaben wird maximal eine Wohneinheit gefördert.</p>
+      <p>Ausgeschlossen ist die Förderung unter anderem, wenn bereits Baukindergeld (KfW-Produkt 424), das Programm <a href="/blog/kfw-wohneigentum-familien-2026">Wohneigentum für Familien – Neubau (300)</a> oder „Jung kauft Alt“ selbst bezogen wurde. Auch Gesellschaften bürgerlichen Rechts, Wohngemeinschaften, Umschuldungen und Nachfinanzierungen sind außen vor. Je Vorhaben wird maximal eine Wohneinheit gefördert.</p>
 
       <h2>Welche Immobilie förderfähig ist</h2>
-      <p>Hier liegt der entscheidende Filter: Das Gebäude muss zum Zeitpunkt der Antragstellung nach einem gültigen Energiebedarfs- oder Energieverbrauchsausweis in die <strong>Energieeffizienzklasse F, G oder H</strong> eingestuft sein. Das Programm zielt also bewusst auf die schlechtesten Klassen — genau die Häuser, die im Exposé gern als „mit Modernisierungspotenzial" beschrieben werden. Wo Sie diese Klasse im Dokument ablesen, zeigt der Beitrag <a href="/blog/energieausweis-expose">Energieausweis lesen</a>.</p>
+      <p>Hier liegt der entscheidende Filter: Das Gebäude muss zum Zeitpunkt der Antragstellung nach einem gültigen Energiebedarfs- oder Energieverbrauchsausweis in die <strong>Energieeffizienzklasse F, G oder H</strong> eingestuft sein. Das Programm zielt also bewusst auf die schlechtesten Klassen — genau die Häuser, die im Exposé gern als „mit Modernisierungspotenzial“ beschrieben werden. Wo Sie diese Klasse im Dokument ablesen, zeigt der Beitrag <a href="/blog/energieausweis-expose">Energieausweis lesen</a>.</p>
       <p>Zwei Punkte werden dabei häufig übersehen:</p>
       <ul>
       <li><strong>Förderfähig ist der Kaufpreis inklusive Grundstückskosten</strong> — die Kosten der Sanierung sind in diesem Produkt ausdrücklich <em>nicht</em> förderfähig. Sie brauchen dafür eine eigene Finanzierung oder eine Förderung aus der <a href="/blog/energetische-sanierung-foerderung-2026">Bundesförderung für effiziente Gebäude</a>; ob und wie sich beides kombinieren lässt, klären Sie vor der Antragstellung mit Ihrem Finanzierungspartner.</li>
@@ -53,9 +53,9 @@ export default function JungKauftAltKfw3082026() {
       <h2>Die Sanierungspflicht — und die neue Alternative</h2>
       <p>Der günstige Zins ist an eine Gegenleistung geknüpft: Sie verpflichten sich, das Haus <strong>innerhalb von 54 Monaten ab der KfW-Zusage</strong> energetisch zu sanieren. Seit dem 3. August 2026 gibt es dafür zwei Wege.</p>
       <h3>Weg A: Sanierung auf Effizienzhaus-Standard</h3>
-      <p>Das Gebäude wird mindestens auf „Effizienzhaus 85 EE" oder „Effizienzhaus Denkmal EE" gebracht. Dieser Weg verlangt zwingend die Einbindung einer Expertin oder eines Experten für Energieeffizienz aus der Expertenliste des Bundes. Eine Beratung schon <em>vor</em> dem Kauf ist sinnvoll: Sie zeigt, ob das Ziel bei diesem Gebäude überhaupt realistisch erreichbar ist.</p>
+      <p>Das Gebäude wird mindestens auf „Effizienzhaus 85 EE“ oder „Effizienzhaus Denkmal EE“ gebracht. Dieser Weg verlangt zwingend die Einbindung einer Expertin oder eines Experten für Energieeffizienz aus der Expertenliste des Bundes. Eine Beratung schon <em>vor</em> dem Kauf ist sinnvoll: Sie zeigt, ob das Ziel bei diesem Gebäude überhaupt realistisch erreichbar ist.</p>
       <h3>Weg B (neu): kombinierte Einzelmaßnahmen</h3>
-      <p>Alternativ erfüllen Sie die Auflage über energetische Einzelmaßnahmen nach der „Bundesförderung für effiziente Gebäude – Einzelmaßnahmen" (BEG EM), umgesetzt im selben Zeitraum von 54 Monaten:</p>
+      <p>Alternativ erfüllen Sie die Auflage über energetische Einzelmaßnahmen nach der „Bundesförderung für effiziente Gebäude – Einzelmaßnahmen“ (BEG EM), umgesetzt im selben Zeitraum von 54 Monaten:</p>
       <table>
       <thead>
       <tr><th>Maßnahme</th><th>Anforderung</th><th>Typische Kosten (EFH, vor Förderung)</th></tr>
@@ -68,10 +68,10 @@ export default function JungKauftAltKfw3082026() {
       </tbody>
       </table>
       <p>Die Kostenangaben sind Orientierungswerte aus unserer <a href="/blog/sanierungskosten-tabelle-2026">Sanierungskosten-Tabelle 2026</a> für ein Einfamilienhaus mit rund 140 m² und ersetzen kein Angebot. Zwei Ausnahmen entschärfen die Auflage: Vom Heizungstausch ausgenommen sind Anlagen, die bereits 65 Prozent erneuerbare Energien nutzen oder an ein Wärmenetz angeschlossen sind. Von der Dämmpflicht ausgenommen sind Bauteilflächen, die schon die Anforderungen der EnEV 2001 erfüllen. Erfolgt die Sanierung über Einzelmaßnahmen, kann eine Fachunternehmererklärung nach § 35c Einkommensteuergesetz die Einhaltung bestätigen — eine Energieeffizienz-Expertin ist dann nicht zwingend.</p>
-      <p>In beiden Fällen ist nach Abschluss eine „Bestätigung nach Durchführung" einzureichen.</p>
+      <p>In beiden Fällen ist nach Abschluss eine „Bestätigung nach Durchführung“ einzureichen.</p>
 
       <h2>Was passiert, wenn Sie das Sanierungsziel verfehlen</h2>
-      <p>Diese Frage stellt sich in der Praxis öfter, als Käufer beim Notartermin denken. Die Regel: Wird die Sanierung durchgeführt, das vereinbarte Ziel aber nicht erreicht, <strong>erhöht sich der Sollzinssatz um 1,00 Prozentpunkt pro Jahr</strong> — ab Abschluss der Sanierungsmaßnahme, spätestens 54 Monate nach der Förderzusage. Voraussetzung für diese vergleichsweise milde Lösung ist, dass mindestens der Standard „Effizienzhaus 100 EE" erreicht wurde.</p>
+      <p>Diese Frage stellt sich in der Praxis öfter, als Käufer beim Notartermin denken. Die Regel: Wird die Sanierung durchgeführt, das vereinbarte Ziel aber nicht erreicht, <strong>erhöht sich der Sollzinssatz um 1,00 Prozentpunkt pro Jahr</strong> — ab Abschluss der Sanierungsmaßnahme, spätestens 54 Monate nach der Förderzusage. Voraussetzung für diese vergleichsweise milde Lösung ist, dass mindestens der Standard „Effizienzhaus 100 EE“ erreicht wurde.</p>
       <p>Planen Sie den Sanierungspfad deshalb vor dem Kauf durch und nicht danach. Wie sich der Zustand eines Altbaus vorab realistisch einschätzen lässt, zeigt der Leitfaden zu den <a href="/blog/geg-sanierungspflichten-altbau-kauf">GEG-Sanierungspflichten beim Altbau-Kauf</a>; welche Heizungsregeln nach der Reform vom Juli 2026 gelten, fasst der Beitrag zur <a href="/blog/heizungsgesetz-reform-2026-kaeufer">Heizungsgesetz-Reform 2026</a> zusammen.</p>
 
       <h2>Konditionen und Kleingedrucktes</h2>

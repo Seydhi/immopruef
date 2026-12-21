@@ -2,7 +2,7 @@ export default function RauchenDampfenWohnqualitaet() {
   return (
     <>
       <p>
-        Die ersten Sekunden beim Betreten einer Wohnung liefern oft mehr Informationen als das gesamte Exposé. Geruch, Luftqualität, Helligkeit und das diffuse „Raumempfinden" sind keine nachrangigen Eindrücke — sie sind belastbare Hinweise auf die Nutzungsgeschichte einer Immobilie. Besonders intensive Alltagsnutzung in Innenräumen, etwa regelmäßiges Rauchen oder Dampfen, hinterlässt Spuren, die ein Exposé nicht abbilden kann und die erst vor Ort sichtbar werden.
+        Die ersten Sekunden beim Betreten einer Wohnung liefern oft mehr Informationen als das gesamte Exposé. Geruch, Luftqualität, Helligkeit und das diffuse „Raumempfinden“ sind keine nachrangigen Eindrücke — sie sind belastbare Hinweise auf die Nutzungsgeschichte einer Immobilie. Besonders intensive Alltagsnutzung in Innenräumen, etwa regelmäßiges Rauchen oder Dampfen, hinterlässt Spuren, die ein Exposé nicht abbilden kann und die erst vor Ort sichtbar werden.
       </p>
       <p>
         Dieser Ratgeber ordnet ein, welche Innenraumnutzung welche Spuren hinterlassen kann, wie sich Nutzungsmuster bei einer Besichtigung erkennen lassen und welche Konsequenzen sich daraus für Bewertung und Sanierungsaufwand ergeben. Vertieft wird die sinnliche Wahrnehmung bei Besichtigungen in <a href="/blog/besichtigung-vorbereitung">Besichtigungs-Vorbereitung</a>; typische Maklerfloskeln decodiert <a href="/blog/warnsignale-expose">Warnsignale im Exposé</a>.
@@ -13,7 +13,7 @@ export default function RauchenDampfenWohnqualitaet() {
         Bei der Bewertung einer Wohnung konzentrieren sich Käufer verständlicherweise auf messbare Größen: Quadratmeter, Baujahr, Energiekennwert, Zustandsbeschreibung. Was sich bei Besichtigungen aber häufig übersehen lässt, ist das, was die Sinne innerhalb der ersten Minute signalisieren — und das ist weit mehr als subjektives Bauchgefühl.
       </p>
       <p>
-        Der menschliche Geruchssinn reagiert hochempfindlich auf flüchtige Verbindungen in der Raumluft. Lange bevor sich Rückstände analytisch nachweisen lassen, signalisiert die Nase Abweichungen von „neutraler Raumluft" — durch Nuancen, die sich nur schwer beschreiben, aber gut wahrnehmen lassen. Auf der anderen Seite ist der Geruchssinn leicht zu täuschen, etwa durch Duftkerzen, frisch aufgetragene Wandfarbe oder Luftreiniger. Die Wahrnehmung ist also ein starkes, aber nicht unfehlbares Signal.
+        Der menschliche Geruchssinn reagiert hochempfindlich auf flüchtige Verbindungen in der Raumluft. Lange bevor sich Rückstände analytisch nachweisen lassen, signalisiert die Nase Abweichungen von „neutraler Raumluft“ — durch Nuancen, die sich nur schwer beschreiben, aber gut wahrnehmen lassen. Auf der anderen Seite ist der Geruchssinn leicht zu täuschen, etwa durch Duftkerzen, frisch aufgetragene Wandfarbe oder Luftreiniger. Die Wahrnehmung ist also ein starkes, aber nicht unfehlbares Signal.
       </p>
 
       <h2>Typische Innenraumgerüche und wie sie zu deuten sind</h2>
@@ -40,7 +40,7 @@ export default function RauchenDampfenWohnqualitaet() {
 
       <h3>Chemische oder lösemittelartige Gerüche</h3>
       <p>
-        Typisch nach frischen Renovierungsarbeiten, aber potenziell auch ein Hinweis darauf, dass etwas „überdeckt" werden sollte. Eine Besichtigung unmittelbar nach Renovierung ist für den Käufer prinzipiell unvorteilhaft — Gerüche und Oberflächenzustand lassen sich erst nach einigen Wochen realistisch beurteilen.
+        Typisch nach frischen Renovierungsarbeiten, aber potenziell auch ein Hinweis darauf, dass etwas „überdeckt“ werden sollte. Eine Besichtigung unmittelbar nach Renovierung ist für den Käufer prinzipiell unvorteilhaft — Gerüche und Oberflächenzustand lassen sich erst nach einigen Wochen realistisch beurteilen.
       </p>
 
       <h2>Unterschiede zwischen Rauchen und Dampfen in Innenräumen</h2>
@@ -68,7 +68,7 @@ export default function RauchenDampfenWohnqualitaet() {
 
       <h3>Verfärbungen an Wänden und Decken</h3>
       <p>
-        Helle Flächen hinter Bildern, Schränken oder Regalen zeigen oft den ursprünglichen Farbton — der Rest der Wand wirkt im Vergleich gelblich-bräunlich verfärbt. Bei Deckenbereichen oberhalb häufiger Sitzpositionen (Sofaecke, Essplatz) setzen sich Rückstände besonders deutlich ab. Ein frischer Anstrich verdeckt diese Spuren kurzfristig, kann aber ohne Tiefensanierung nach Monaten wieder „durchschlagen".
+        Helle Flächen hinter Bildern, Schränken oder Regalen zeigen oft den ursprünglichen Farbton — der Rest der Wand wirkt im Vergleich gelblich-bräunlich verfärbt. Bei Deckenbereichen oberhalb häufiger Sitzpositionen (Sofaecke, Essplatz) setzen sich Rückstände besonders deutlich ab. Ein frischer Anstrich verdeckt diese Spuren kurzfristig, kann aber ohne Tiefensanierung nach Monaten wieder „durchschlagen“.
       </p>
 
       <h3>Fensterrahmen, Griffe, Schalter</h3>
@@ -78,7 +78,7 @@ export default function RauchenDampfenWohnqualitaet() {
 
       <h3>Textilien und Bodenbeläge</h3>
       <p>
-        Teppichböden, Gardinen, Polstermöbel halten Gerüche besonders hartnäckig fest. Wer bei Besichtigung leicht an Vorhangkanten oder Teppichrändern riecht, bekommt einen ehrlicheren Eindruck als im Zentrum des Raumes. Hersteller-Angaben zu „geruchsneutralen" Teppichreinigungen können kurzfristig täuschen, langfristige Ergebnisse hängen stark von der Imprägnierung ab.
+        Teppichböden, Gardinen, Polstermöbel halten Gerüche besonders hartnäckig fest. Wer bei Besichtigung leicht an Vorhangkanten oder Teppichrändern riecht, bekommt einen ehrlicheren Eindruck als im Zentrum des Raumes. Hersteller-Angaben zu „geruchsneutralen“ Teppichreinigungen können kurzfristig täuschen, langfristige Ergebnisse hängen stark von der Imprägnierung ab.
       </p>
 
       <h3>Bäder, Küchen, Abluftanlagen</h3>
@@ -93,14 +93,14 @@ export default function RauchenDampfenWohnqualitaet() {
 
       <h2>Wie Exposés Nutzungsgeschichte verbergen können</h2>
       <p>
-        Exposés beschreiben in der Regel den Zustand der Immobilie, nicht ihre Nutzungsgeschichte. Formulierungen wie „liebevoll gepflegt", „bezugsfertig", „frisch renoviert" oder „Nichtraucherwohnung" sind weder rechtlich bindend noch nachvollziehbar überprüfbar. Relevante Signale im Exposé:
+        Exposés beschreiben in der Regel den Zustand der Immobilie, nicht ihre Nutzungsgeschichte. Formulierungen wie „liebevoll gepflegt“, „bezugsfertig“, „frisch renoviert“ oder „Nichtraucherwohnung“ sind weder rechtlich bindend noch nachvollziehbar überprüfbar. Relevante Signale im Exposé:
       </p>
       <ul>
-        <li><strong>„Frisch renoviert":</strong> Kann ehrlich gemeint sein — oder dem Zweck dienen, Nutzungsspuren kurzfristig zu überstreichen.</li>
+        <li><strong>„Frisch renoviert“:</strong> Kann ehrlich gemeint sein — oder dem Zweck dienen, Nutzungsspuren kurzfristig zu überstreichen.</li>
         <li><strong>Wenige oder keine Fotos von Wänden:</strong> Fokus auf Möbel, Ausblick, Raumwinkel. Ein Hinweis, genauer hinzuschauen.</li>
         <li><strong>Fehlende Bilder von Decken, Ecken, Fenstern:</strong> Oft dort, wo Rückstände besonders deutlich würden.</li>
         <li><strong>Gegenstände vor Bereichen, die sonst sichtbar wären:</strong> Ein Schrank exakt vor einer Wandstelle, der im Grundriss unlogisch wirkt.</li>
-        <li><strong>„Gerne zeigen wir Ihnen":</strong> Keine Aussage zum tatsächlichen Zustand, aber auch kein Ausschluss von Mängeln.</li>
+        <li><strong>„Gerne zeigen wir Ihnen“:</strong> Keine Aussage zum tatsächlichen Zustand, aber auch kein Ausschluss von Mängeln.</li>
       </ul>
       <p>
         Wichtig ist die Einordnung: Keiner dieser Punkte ist für sich genommen ein Problem. Erst in der Kombination mit Eindrücken vor Ort ergibt sich ein belastbares Bild. Eine strukturierte Vor-Ort-Wahrnehmung verbindet beides — und genau darauf zielt die <a href="/blog/immobilie-zustand-pruefen-leitfaden">realistische Zustandseinschätzung</a> ab.
@@ -146,7 +146,7 @@ export default function RauchenDampfenWohnqualitaet() {
         Wer die sinnliche Wahrnehmung bei Besichtigungen systematisch nutzen will, gewinnt mit einem kurzen Protokoll deutlich an Aussagekraft.
       </p>
       <ul>
-        <li><strong>Minute 1:</strong> Ersten Eindruck festhalten, bevor der Makler erklärt. Geruch, Luftbewegung, Helligkeit, erster „Vibe".</li>
+        <li><strong>Minute 1:</strong> Ersten Eindruck festhalten, bevor der Makler erklärt. Geruch, Luftbewegung, Helligkeit, erster „Vibe“.</li>
         <li><strong>Minute 2–5:</strong> Ohne Sprechen durch alle Räume gehen. Auf Gerüche achten, die sich von Raum zu Raum ändern.</li>
         <li><strong>Gezielte Checks:</strong> Fensterrahmen anfassen, Lichtschalter prüfen, hinter eine Gardinenkante riechen, Bild abheben (nur nach Rücksprache).</li>
         <li><strong>Abluftsystem:</strong> Dunstabzug kurz einschalten, Filter-Zustand beurteilen, Badlüftung checken.</li>
@@ -183,9 +183,9 @@ export default function RauchenDampfenWohnqualitaet() {
         Bei gelegentlicher Nutzung oft kaum, bei intensiver Nutzung über längere Zeiträume schon. Der Geruch ist typischerweise süßlich-aromatisch und weniger penetrant als klassischer Zigarettenrauch, haftet aber ebenfalls an Textilien und kann in schlecht belüfteten Räumen wahrnehmbar bleiben.
       </p>
 
-      <h3>Ist eine als „Nichtraucherwohnung" angebotene Immobilie verlässlich rauchfrei?</h3>
+      <h3>Ist eine als „Nichtraucherwohnung“ angebotene Immobilie verlässlich rauchfrei?</h3>
       <p>
-        Die Bezeichnung ist nicht rechtlich geschützt und wird von Verkäufern unterschiedlich ausgelegt. Manche meinen „vom Verkäufer nicht beraucht", andere „generell rauchfrei über die gesamte Historie". Eine Vor-Ort-Prüfung ist unabhängig von solchen Angaben sinnvoll.
+        Die Bezeichnung ist nicht rechtlich geschützt und wird von Verkäufern unterschiedlich ausgelegt. Manche meinen „vom Verkäufer nicht beraucht“, andere „generell rauchfrei über die gesamte Historie“. Eine Vor-Ort-Prüfung ist unabhängig von solchen Angaben sinnvoll.
       </p>
 
       <h3>Wie lange halten sich Nutzungsgerüche in einer Wohnung?</h3>

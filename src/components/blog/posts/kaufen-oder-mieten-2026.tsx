@@ -9,9 +9,9 @@ export default function KaufenOderMieten2026() {
       
       <h2>Warum das Bauchgefühl bei dieser Frage systematisch danebenliegt</h2>
       
-      <p>Der bekannteste Satz in dieser Debatte lautet: „Miete ist rausgeworfenes Geld." Er klingt einleuchtend und ist trotzdem schief. Denn auch Eigentümer werfen Geld raus — nur an anderer Stelle: Zinsen an die Bank, Kaufnebenkosten an Staat, Notar und Makler, laufende Instandhaltung an Handwerker. Keiner dieser Posten baut Vermögen auf. Vermögen entsteht beim Kauf ausschließlich durch Tilgung und eine eventuelle Wertsteigerung.</p>
+      <p>Der bekannteste Satz in dieser Debatte lautet: „Miete ist rausgeworfenes Geld.“ Er klingt einleuchtend und ist trotzdem schief. Denn auch Eigentümer werfen Geld raus — nur an anderer Stelle: Zinsen an die Bank, Kaufnebenkosten an Staat, Notar und Makler, laufende Instandhaltung an Handwerker. Keiner dieser Posten baut Vermögen auf. Vermögen entsteht beim Kauf ausschließlich durch Tilgung und eine eventuelle Wertsteigerung.</p>
       
-      <p>Der faire Vergleich lautet deshalb nicht „Miete gegen Kreditrate", sondern: Vollkosten des Kaufens gegen Vollkosten des Mietens — plus die Frage, was mit der Differenz passiert. Wer diese Rechnung sauber aufstellt, kommt häufig zu anderen Ergebnissen als das Bauchgefühl. Welche Punkte Sie am konkreten Objekt prüfen sollten, bevor Sie rechnen, zeigt der <a href="/blog/immobilien-check-vor-kauf">Immobilien-Check vor dem Kauf</a>.</p>
+      <p>Der faire Vergleich lautet deshalb nicht „Miete gegen Kreditrate“, sondern: Vollkosten des Kaufens gegen Vollkosten des Mietens — plus die Frage, was mit der Differenz passiert. Wer diese Rechnung sauber aufstellt, kommt häufig zu anderen Ergebnissen als das Bauchgefühl. Welche Punkte Sie am konkreten Objekt prüfen sollten, bevor Sie rechnen, zeigt der <a href="/blog/immobilien-check-vor-kauf">Immobilien-Check vor dem Kauf</a>.</p>
       
       <h2>Der Kaufpreisfaktor: Ihre erste Orientierung in 30 Sekunden</h2>
       
@@ -91,7 +91,7 @@ export default function KaufenOderMieten2026() {
       
       <h2>Fazit: Rechnen Sie Ihren Fall — nicht den Durchschnitt</h2>
       
-      <p>Es gibt keine allgemeingültige Antwort auf die Frage „Kaufen oder Mieten 2026". Es gibt nur Ihre Antwort — und die ergibt sich aus dem Kaufpreisfaktor Ihres konkreten Objekts, den Vollkosten Ihrer Finanzierung, Ihrer realistischen Haltedauer und Ihrer ehrlichen Selbsteinschätzung beim Sparen. Wer diese Punkte durchrechnet, statt Stammtischweisheiten zu folgen, trifft eine Entscheidung, die auch in zehn Jahren noch trägt.</p>
+      <p>Es gibt keine allgemeingültige Antwort auf die Frage „Kaufen oder Mieten 2026“. Es gibt nur Ihre Antwort — und die ergibt sich aus dem Kaufpreisfaktor Ihres konkreten Objekts, den Vollkosten Ihrer Finanzierung, Ihrer realistischen Haltedauer und Ihrer ehrlichen Selbsteinschätzung beim Sparen. Wer diese Punkte durchrechnet, statt Stammtischweisheiten zu folgen, trifft eine Entscheidung, die auch in zehn Jahren noch trägt.</p>
       
       <p>Wenn Sie ein konkretes Objekt im Blick haben, nimmt Ihnen <strong>ImmoPrüf</strong> genau diese Rechenarbeit ab: Jede Analyse enthält einen Kaufen-vs.-Mieten-Vergleich über 20 Jahre sowie Finanzierungs-Szenarien mit Stresstest — damit Sie nicht nur wissen, ob sich der Kauf heute rechnet, sondern auch, ob er steigende Zinsen und unerwartete Kosten verkraftet. Laden Sie das Exposé hoch und erhalten Sie meist innerhalb von 30 Minuten eine strukturierte Ersteinschätzung.</p>
     </>
