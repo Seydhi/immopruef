@@ -80,7 +80,7 @@ export default function KaufnebenkostenImmobilienkauf() {
 
       <h3>5. Sofortige Sanierung und Renovierung</h3>
       <p>
-        Kaum eine Bestandsimmobilie ist ohne Investition bezugsfertig. Selbst bei "gut erhaltenen" Objekten fallen häufig an:
+        Kaum eine Bestandsimmobilie ist ohne Investition bezugsfertig. Selbst bei „gut erhaltenen“ Objekten fallen häufig an:
       </p>
       <ul>
         <li>Malerarbeiten und Bodenbeläge: 5.000–15.000 €</li>

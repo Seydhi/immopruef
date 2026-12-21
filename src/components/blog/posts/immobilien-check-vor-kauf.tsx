@@ -67,7 +67,7 @@ export default function ImmobilienCheckVorKauf() {
       <ul>
         <li>Baujahr und Sanierungshistorie: Was wurde wann gemacht?</li>
         <li>Fotos analysieren: Zeigen sie alle Räume? Keller? Heizungsraum?</li>
-        <li>Formulierungen deuten: "Gepflegt" ≠ saniert, "Liebhaberobjekt" = sanierungsbedürftig</li>
+        <li>Formulierungen deuten: „Gepflegt“ ≠ saniert, „Liebhaberobjekt“ = sanierungsbedürftig</li>
         <li>Bauteil-Lebensdauern abgleichen: Ist die Heizung älter als 20 Jahre? Die Fenster älter als 30?</li>
       </ul>
       <p>
@@ -75,7 +75,7 @@ export default function ImmobilienCheckVorKauf() {
       </p>
       <ul>
         <li>Baujahr vor 1980 ohne dokumentierte Sanierung</li>
-        <li>Formulierungen ohne Jahreszahl ("modernisiert" — aber wann?)</li>
+        <li>Formulierungen ohne Jahreszahl („modernisiert“ — aber wann?)</li>
         <li>Fehlende Fotos von Keller, Bad oder Heizungsraum</li>
         <li>Frischer Anstrich in allen Räumen — verdeckt möglicherweise Mängel</li>
       </ul>
@@ -154,7 +154,7 @@ export default function ImmobilienCheckVorKauf() {
         <li><strong>Altlasten:</strong> Ehemalige Industrienutzung, Tankstelle, chemische Reinigung</li>
       </ul>
       <p>
-        <strong>Warnsignal:</strong> Im Exposé steht "Erbbaurecht" — das reduziert den Wert erheblich und verursacht laufende Kosten. Prüfen Sie den Erbbauzins und die Restlaufzeit.
+        <strong>Warnsignal:</strong> Im Exposé steht „Erbbaurecht“ — das reduziert den Wert erheblich und verursacht laufende Kosten. Prüfen Sie den Erbbauzins und die Restlaufzeit.
       </p>
 
       <h2>Kostenlose Quellen zur Lage: Lärm, Hochwasser, Bodenrichtwert, Internet</h2>

@@ -127,7 +127,7 @@ export default function KiTransparenz() {
             <a href="/ueber-uns" className="text-green hover:text-green-mid underline">Seydhan Cakmak</a>{' '}
             (Cakmak Digital). Fachlich geprüfte Energie-Themen kennzeichnen wir zusätzlich mit dem Namen
             des prüfenden Ingenieurs. Jeder Artikel trägt sichtbar den Hinweis „KI-gestützt erstellt ·
-            redaktionell geprüft" sowie das Datum der letzten inhaltlichen Aktualisierung.
+            redaktionell geprüft“ sowie das Datum der letzten inhaltlichen Aktualisierung.
           </p>
           <p>
             Wir kennzeichnen das freiwillig und unabhängig davon, ob eine gesetzliche Pflicht im

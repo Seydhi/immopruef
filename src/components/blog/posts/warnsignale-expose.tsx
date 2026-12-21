@@ -52,13 +52,13 @@ export default function WarnsignaleExpose() {
           <tr><th>Formulierung</th><th>Mögliche Realität</th></tr>
         </thead>
         <tbody>
-          <tr><td>"Liebhaberobjekt"</td><td>Stark sanierungsbedürftig, unwirtschaftlich</td></tr>
-          <tr><td>"Gut erhalten"</td><td>Nicht modernisiert, Originalzustand der 70er/80er</td></tr>
-          <tr><td>"Ruhige Lage"</td><td>Abgelegen, schlechte ÖPNV-Anbindung</td></tr>
-          <tr><td>"Verkehrsgünstig gelegen"</td><td>Straßenlärm, direkt an der Hauptstraße</td></tr>
-          <tr><td>"In Kürze bezugsfertig"</td><td>Noch nicht bezugsfertig, Zeitrahmen unklar</td></tr>
-          <tr><td>"Ideal für Handwerker"</td><td>Umfangreiche Eigenleistung nötig, kein Einzug möglich</td></tr>
-          <tr><td>"Kompakt geschnitten"</td><td>Klein, möglicherweise ungünstige Raumaufteilung</td></tr>
+          <tr><td>„Liebhaberobjekt“</td><td>Stark sanierungsbedürftig, unwirtschaftlich</td></tr>
+          <tr><td>„Gut erhalten“</td><td>Nicht modernisiert, Originalzustand der 70er/80er</td></tr>
+          <tr><td>„Ruhige Lage“</td><td>Abgelegen, schlechte ÖPNV-Anbindung</td></tr>
+          <tr><td>„Verkehrsgünstig gelegen“</td><td>Straßenlärm, direkt an der Hauptstraße</td></tr>
+          <tr><td>„In Kürze bezugsfertig“</td><td>Noch nicht bezugsfertig, Zeitrahmen unklar</td></tr>
+          <tr><td>„Ideal für Handwerker“</td><td>Umfangreiche Eigenleistung nötig, kein Einzug möglich</td></tr>
+          <tr><td>„Kompakt geschnitten“</td><td>Klein, möglicherweise ungünstige Raumaufteilung</td></tr>
         </tbody>
       </table>
       <p>
@@ -67,7 +67,7 @@ export default function WarnsignaleExpose() {
 
       <h3>7. Fehlende oder ungenaue Wohnflächenangabe</h3>
       <p>
-        Die Wohnfläche ist die Grundlage für den Quadratmeterpreis. Fehlt eine exakte Angabe oder steht nur "ca. 85 m²" ohne Berechnungsgrundlage, sollten Sie hellhörig werden. Häufige Fehlerquellen:
+        Die Wohnfläche ist die Grundlage für den Quadratmeterpreis. Fehlt eine exakte Angabe oder steht nur „ca. 85 m²“ ohne Berechnungsgrundlage, sollten Sie hellhörig werden. Häufige Fehlerquellen:
       </p>
       <ul>
         <li>Balkone zu 100 % statt korrekt zu 25 % angerechnet</li>
@@ -99,7 +99,7 @@ export default function WarnsignaleExpose() {
 
       <h3>10. Unklare Modernisierungshinweise</h3>
       <p>
-        Formulierungen wie "teilsaniert" oder "modernisiert" sind ohne Jahreszahl und Umfang wertlos. Was genau wurde saniert? Nur die Fassade oder auch Dach, Fenster, Elektrik und Leitungen? Fragen Sie nach:
+        Formulierungen wie „teilsaniert“ oder „modernisiert“ sind ohne Jahreszahl und Umfang wertlos. Was genau wurde saniert? Nur die Fassade oder auch Dach, Fenster, Elektrik und Leitungen? Fragen Sie nach:
       </p>
       <ul>
         <li>Welche Sanierungen wurden wann durchgeführt?</li>
@@ -107,7 +107,7 @@ export default function WarnsignaleExpose() {
         <li>Wurden Arbeiten fachgerecht oder in Eigenleistung ausgeführt?</li>
       </ul>
       <p>
-        Ein "frisch renoviertes" Bad mit Laminat und günstigen Fliesen kann kosmetische Überarbeitung sein, die grundlegende Probleme wie marode Leitungen verdeckt.
+        Ein „frisch renoviertes“ Bad mit Laminat und günstigen Fliesen kann kosmetische Überarbeitung sein, die grundlegende Probleme wie marode Leitungen verdeckt.
       </p>
 
       <h2>Warnsignale im Zusammenspiel erkennen</h2>
@@ -120,7 +120,7 @@ export default function WarnsignaleExpose() {
         Preis auf Neubauniveau, aber Baujahr 1975 und Energieklasse E? Hier stimmt etwas nicht. Entweder wurde umfassend saniert (dann sollte das dokumentiert sein) oder der Preis ist zu hoch. Rechnen Sie die Sanierungskosten gegen und vergleichen Sie die Gesamtinvestition mit echten Neubauten.
       </p>
 
-      <h3>Kombination 2: Wenig Fotos + "Liebhaberobjekt" + kein Energieausweis</h3>
+      <h3>Kombination 2: Wenig Fotos + „Liebhaberobjekt“ + kein Energieausweis</h3>
       <p>
         Diese Dreifach-Kombination deutet auf ein Objekt hin, bei dem erhebliche Investitionen nötig sind, die der Verkäufer nicht transparent machen möchte. Besichtigen Sie nur mit einem Bausachverständigen.
       </p>
@@ -180,7 +180,7 @@ export default function WarnsignaleExpose() {
         <li>Wie ist das Verhältnis zu den Nachbarn?</li>
       </ol>
       <p>
-        Lassen Sie sich nicht drängen. Der Satz "morgen schon vergeben" ist oft nur Taktik. Welche Fragen in den Termin selbst gehören, steht unter <a href="/blog/besichtigung-vorbereitung">Besichtigung vorbereiten</a>.
+        Lassen Sie sich nicht drängen. Der Satz „morgen schon vergeben“ ist oft nur Taktik. Welche Fragen in den Termin selbst gehören, steht unter <a href="/blog/besichtigung-vorbereitung">Besichtigung vorbereiten</a>.
       </p>
 
       <h2>Fazit: Kritisch prüfen heißt besser kaufen</h2>

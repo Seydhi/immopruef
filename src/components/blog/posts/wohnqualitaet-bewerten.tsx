@@ -46,7 +46,7 @@ export default function WohnqualitaetBewerten() {
       <ul>
         <li><strong>Fensterfläche:</strong> Als Faustregel sollte die Fensterfläche mindestens 1/8 bis 1/10 der Raumgrundfläche betragen. Unter diesem Wert wirkt ein Raum selbst bei Sonne matt.</li>
         <li><strong>Himmelsrichtung:</strong> Wohnräume nach Süden und Westen bekommen Nachmittags- und Abendsonne — angenehm, aber im Sommer schnell überhitzt ohne außenliegende Verschattung. Schlaf- und Arbeitsräume nach Osten oder Norden sind kühler und gleichmäßig belichtet.</li>
-        <li><strong>Verschattung durch Umgebung:</strong> Steht direkt gegenüber ein höheres Gebäude oder ein dichter Baumbestand, verliert ein formal "Süd-orientierter" Raum im Winter einen Großteil seiner direkten Sonne. Das ist im Grundriss unsichtbar, aber bei Google Maps / Street View gut abschätzbar.</li>
+        <li><strong>Verschattung durch Umgebung:</strong> Steht direkt gegenüber ein höheres Gebäude oder ein dichter Baumbestand, verliert ein formal „Süd-orientierter“ Raum im Winter einen Großteil seiner direkten Sonne. Das ist im Grundriss unsichtbar, aber bei Google Maps / Street View gut abschätzbar.</li>
         <li><strong>Innenliegende Räume:</strong> Bäder ohne Fenster sind in Altbauten häufig — mit Lüftung akzeptabel. Innenliegende Küchen ohne Fenster sind komfortmäßig ein deutlicher Abzug. Wohnräume ohne direkte Fenster (selten, aber es gibt sie) sind ein Ausschlusskriterium für die meisten Käufer.</li>
       </ul>
 
@@ -65,11 +65,11 @@ export default function WohnqualitaetBewerten() {
 
       <h3>4. Lage und Mikroumfeld</h3>
       <p>
-        Die Lage ist der am häufigsten zitierte und am schwersten zu fassende Faktor. Sie umfasst nicht nur "Stadtteil X" oder "Süden vs. Norden", sondern sehr konkrete Mikrofaktoren:
+        Die Lage ist der am häufigsten zitierte und am schwersten zu fassende Faktor. Sie umfasst nicht nur „Stadtteil X“ oder „Süden vs. Norden“, sondern sehr konkrete Mikrofaktoren:
       </p>
       <ul>
-        <li><strong>Erreichbarkeit:</strong> Supermarkt, Apotheke, ÖPNV, Arbeitsplatz, Schule — in Minuten gemessen, nicht in Kilometern. Was nutzt ein "naher Supermarkt", der hinter einer stark befahrenen Kreuzung liegt, die man mit Kinderwagen nur umständlich überquert?</li>
-        <li><strong>Gewachsene Struktur vs. reines Wohngebiet:</strong> Gastronomie, Cafés, Parks, Handwerk in der Nähe schaffen Lebensqualität — können aber auch Lärm und Parkdruck bringen. Was "gut" ist, hängt von Ihrer Lebensphase ab.</li>
+        <li><strong>Erreichbarkeit:</strong> Supermarkt, Apotheke, ÖPNV, Arbeitsplatz, Schule — in Minuten gemessen, nicht in Kilometern. Was nutzt ein „naher Supermarkt“, der hinter einer stark befahrenen Kreuzung liegt, die man mit Kinderwagen nur umständlich überquert?</li>
+        <li><strong>Gewachsene Struktur vs. reines Wohngebiet:</strong> Gastronomie, Cafés, Parks, Handwerk in der Nähe schaffen Lebensqualität — können aber auch Lärm und Parkdruck bringen. Was „gut“ ist, hängt von Ihrer Lebensphase ab.</li>
         <li><strong>Sicherheit und Atmosphäre:</strong> Subjektiv, aber wichtig. Das Gefühl beim Nachhauseweg um 22 Uhr ist ein gültiger Qualitätsfaktor — auch wenn es keine Statistik dafür gibt.</li>
         <li><strong>Entwicklungsrichtung:</strong> Ein Viertel im Aufschwung ist etwas anderes als eines im Abschwung. Bauaktivität, Leerstand, Sanierungstätigkeit geben Hinweise.</li>
       </ul>
@@ -174,7 +174,7 @@ export default function WohnqualitaetBewerten() {
 
       <h2>Prüf-Checkliste: Wohnqualität vor dem Kauf</h2>
       <p>
-        Die folgenden Fragen sollten Sie vor einer Kaufentscheidung ehrlich beantworten können. Je mehr Punkte Sie mit "unklar" markieren, desto höher ist das Risiko, dass im Alltag Überraschungen kommen.
+        Die folgenden Fragen sollten Sie vor einer Kaufentscheidung ehrlich beantworten können. Je mehr Punkte Sie mit „unklar“ markieren, desto höher ist das Risiko, dass im Alltag Überraschungen kommen.
       </p>
       <ol>
         <li>Wie viel der Wohnfläche ist Verkehrsfläche, wie viel nutzbare Fläche?</li>

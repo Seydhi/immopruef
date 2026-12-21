@@ -44,7 +44,7 @@ export default function EinfamilienhausKaufenExpose() {
 
       <h3>Was im Exposé steht</h3>
       <p>
-        Meistens nichts. Manchmal "Dach erneuert" ohne Jahreszahl.
+        Meistens nichts. Manchmal „Dach erneuert“ ohne Jahreszahl.
       </p>
 
       <h3>Was Sie wissen müssen</h3>

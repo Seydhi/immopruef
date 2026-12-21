@@ -1,13 +1,13 @@
 export default function KfwWohneigentumFamilien2026() {
   return (
     <>
-      <p>Wer als Familie ein Haus baut oder erstmals kauft, steht 2026 vor hohen Preisen und spürbaren Bauzinsen. Eine zinsverbilligte Förderung kann die monatliche Belastung deutlich senken – genau hier setzt das KfW-Programm "Wohneigentum für Familien" (WEF, Programmnummer 300) an.</p>
+      <p>Wer als Familie ein Haus baut oder erstmals kauft, steht 2026 vor hohen Preisen und spürbaren Bauzinsen. Eine zinsverbilligte Förderung kann die monatliche Belastung deutlich senken – genau hier setzt das KfW-Programm „Wohneigentum für Familien“ (WEF, Programmnummer 300) an.</p>
       
       <p>Das Programm richtet sich an Familien mit mindestens einem minderjährigen Kind im Haushalt, die ein selbst genutztes, klimafreundliches Wohngebäude neu bauen oder als Ersterwerb kaufen. Im Gegenzug für strenge Energie- und Einkommensvoraussetzungen erhalten Sie einen Kredit zu Konditionen unter dem Marktniveau.</p>
       
       <p>Dieser Artikel erklärt, welche Voraussetzungen gelten, wo die Einkommensgrenzen liegen, wie sich das WEF-Programm vom allgemeinen KfW-Wohneigentumsprogramm unterscheidet und worauf Sie beim Antrag achten müssen. Alle hier genannten Zahlen sind der Stand 2026 – prüfen Sie konkrete Zinssätze und Höchstbeträge vor dem Antrag immer auf kfw.de. Den größeren Zusammenhang zwischen Förderung, Bankdarlehen und Eigenkapital zeigt <a href="/blog/baufinanzierung-leitfaden">den großen Baufinanzierungs-Leitfaden</a>.</p>
       
-      <h2>Was ist das KfW-Programm "Wohneigentum für Familien"?</h2>
+      <h2>Was ist das KfW-Programm „Wohneigentum für Familien“?</h2>
       
       <p>Das WEF-Programm (Programmnummer 300) ist ein zinsverbilligter Kredit der staatlichen Förderbank KfW. Förderfähig sind Familien, die ein selbst genutztes, klimafreundliches Wohngebäude neu bauen oder erstmals als sogenannten Ersterwerb kaufen. Ersterwerb bedeutet: Sie kaufen ein neu errichtetes oder noch nicht bezogenes Gebäude, nicht eine bereits bewohnte Bestandsimmobilie.</p>
       
@@ -153,7 +153,7 @@ export default function KfwWohneigentumFamilien2026() {
       
       <h2>Fazit: Für die richtige Zielgruppe ein starker Hebel</h2>
       
-      <p>Das KfW-Programm "Wohneigentum für Familien" ist kein Programm für jeden, aber für die passende Zielgruppe ein wirksamer Hebel. Wer mindestens ein minderjähriges Kind hat, die Einkommensgrenze von 90.000 € (plus 10.000 € je weiterem Kind) einhält und einen energieeffizienten Neubau oder Ersterwerb plant, kann mit dem zinsverbilligten Kredit die Finanzierungskosten spürbar senken. Erfüllen Sie die Voraussetzungen nicht, bleibt das Programm 124 als marktnähere Alternative ohne Einkommens- und Energie-Auflage.</p>
+      <p>Das KfW-Programm „Wohneigentum für Familien“ ist kein Programm für jeden, aber für die passende Zielgruppe ein wirksamer Hebel. Wer mindestens ein minderjähriges Kind hat, die Einkommensgrenze von 90.000 € (plus 10.000 € je weiterem Kind) einhält und einen energieeffizienten Neubau oder Ersterwerb plant, kann mit dem zinsverbilligten Kredit die Finanzierungskosten spürbar senken. Erfüllen Sie die Voraussetzungen nicht, bleibt das Programm 124 als marktnähere Alternative ohne Einkommens- und Energie-Auflage.</p>
       
       <p>Entscheidend ist, die Förderung früh in die Planung einzubeziehen, den aktuellen Stand der Konditionen auf kfw.de zu prüfen und die Gesamtfinanzierung realistisch durchzurechnen. Ob ein konkretes Angebot überhaupt zu Ihrer Finanzierung passt, lässt sich vorab strukturiert klären: <strong>ImmoPrüf</strong> erstellt aus dem Link zum Exposé eine strukturierte Ersteinschätzung mit Preisbewertung, Kaufnebenkosten, Standort, Risiken und verschiedenen Finanzierungs-Szenarien – so erkennen Sie schon vor der Besichtigung, ob Kaufpreis, Monatsrate und Ihre Förderoptionen zusammenpassen.</p>
     </>

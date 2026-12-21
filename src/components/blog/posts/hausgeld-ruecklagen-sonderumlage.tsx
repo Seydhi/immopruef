@@ -51,7 +51,7 @@ export default function HausgeldRuecklagenSonderumlage() {
 
       <h3>Was im Exposé steht — und was fehlt</h3>
       <p>
-        Im Exposé steht meistens nur die Gesamtsumme: "Hausgeld 340 €/Monat". Was fehlt:
+        Im Exposé steht meistens nur die Gesamtsumme: „Hausgeld 340 €/Monat“. Was fehlt:
       </p>
       <ul>
         <li>Aufschlüsselung nach Positionen</li>
@@ -134,7 +134,7 @@ export default function HausgeldRuecklagenSonderumlage() {
       </p>
       <ul>
         <li><strong>Beschlossene Sonderumlagen:</strong> Bereits verabschiedet, Zahlung steht bevor</li>
-        <li><strong>Geplante Maßnahmen:</strong> Noch nicht beschlossen, aber diskutiert (z.B. "Dachsanierung 2027 vorgesehen")</li>
+        <li><strong>Geplante Maßnahmen:</strong> Noch nicht beschlossen, aber diskutiert (z.B. „Dachsanierung 2027 vorgesehen“)</li>
         <li><strong>Instandhaltungsplanung:</strong> Manche WEGs haben einen langfristigen Sanierungsplan</li>
         <li><strong>Angebote von Handwerkern:</strong> Wenn Kostenvoranschläge eingeholt wurden, steht eine Maßnahme bevor</li>
       </ul>
@@ -245,11 +245,11 @@ export default function HausgeldRuecklagenSonderumlage() {
 
       <h2>5 Fragen die Sie dem Verkäufer stellen müssen</h2>
       <ol>
-        <li><strong>"Wie hoch ist der aktuelle Kontostand der Instandhaltungsrücklage?"</strong> — Die wichtigste einzelne Frage beim Wohnungskauf.</li>
-        <li><strong>"Sind Sonderumlagen geplant oder in den letzten 3 Jahren beschlossen worden?"</strong> — Auch "geplant" zählt. Was in den Protokollen diskutiert wird, kommt meist auch.</li>
-        <li><strong>"Wie hat sich das Hausgeld in den letzten 5 Jahren entwickelt?"</strong> — Zeigt den Trend und ob die WEG vorausschauend wirtschaftet.</li>
-        <li><strong>"Gibt es Eigentümer mit Zahlungsrückständen?"</strong> — Zahlungsausfälle treffen alle — auch Sie.</li>
-        <li><strong>"Kann ich die WEG-Protokolle der letzten 3 Jahre einsehen?"</strong> — Die Antwort auf diese Frage sagt mehr als die Antwort selbst. Zögern = Warnsignal.</li>
+        <li><strong>„Wie hoch ist der aktuelle Kontostand der Instandhaltungsrücklage?“</strong> — Die wichtigste einzelne Frage beim Wohnungskauf.</li>
+        <li><strong>„Sind Sonderumlagen geplant oder in den letzten 3 Jahren beschlossen worden?“</strong> — Auch „geplant“ zählt. Was in den Protokollen diskutiert wird, kommt meist auch.</li>
+        <li><strong>„Wie hat sich das Hausgeld in den letzten 5 Jahren entwickelt?“</strong> — Zeigt den Trend und ob die WEG vorausschauend wirtschaftet.</li>
+        <li><strong>„Gibt es Eigentümer mit Zahlungsrückständen?“</strong> — Zahlungsausfälle treffen alle — auch Sie.</li>
+        <li><strong>„Kann ich die WEG-Protokolle der letzten 3 Jahre einsehen?“</strong> — Die Antwort auf diese Frage sagt mehr als die Antwort selbst. Zögern = Warnsignal.</li>
       </ol>
 
       <h2>Fazit: Niedriges Hausgeld ist kein Vorteil</h2>

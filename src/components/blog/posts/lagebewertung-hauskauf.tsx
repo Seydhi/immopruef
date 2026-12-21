@@ -2,7 +2,7 @@ export default function LagebewertungHauskauf() {
   return (
     <>
       <p>
-        Im Exposé steht "begehrte Lage" oder "ruhiges Wohnviertel". Doch was bedeutet das konkret? Die Lage ist der wichtigste Wertfaktor einer Immobilie und lässt sich im Gegensatz zu Zustand oder Ausstattung nicht verändern. Trotzdem verlassen sich viele Käufer auf den Stadtteilnamen oder die Beschreibung des Maklers, ohne die Mikrolage tatsächlich zu prüfen.
+        Im Exposé steht „begehrte Lage“ oder „ruhiges Wohnviertel“. Doch was bedeutet das konkret? Die Lage ist der wichtigste Wertfaktor einer Immobilie und lässt sich im Gegensatz zu Zustand oder Ausstattung nicht verändern. Trotzdem verlassen sich viele Käufer auf den Stadtteilnamen oder die Beschreibung des Maklers, ohne die Mikrolage tatsächlich zu prüfen.
       </p>
       <p>
         Dieser Ratgeber zeigt, welche Lagefaktoren wirklich zählen, wo Exposé-Sprache und Realität auseinanderklaffen und wie Sie die Lage einer Immobilie systematisch bewerten. Für die Alltagstauglichkeit kommen Ärzte, Arbeitsweg und Freizeit dazu, gewichtet nach Ihrer Lebenssituation. Den größeren Zusammenhang zeigt <a href="/blog/immobilie-bewerten-leitfaden">wie Sie ein Immobilienangebot richtig bewerten</a>.
@@ -43,7 +43,7 @@ export default function LagebewertungHauskauf() {
         Die Entfernung zur nächsten Haltestelle ist einer der stärksten Preisfaktoren. Eine Faustregel: Jede Minute Fußweg zur U- oder S-Bahn kostet ca. 1–3 % Wertverlust. Ideal sind maximal 5–8 Minuten Fußweg. Prüfen Sie nicht nur die Entfernung, sondern auch die Taktung — eine Bushaltestelle mit Stundentakt ist weniger wert als eine S-Bahn im 10-Minuten-Takt.
       </p>
       <p>
-        Im Exposé steht oft "gute Verkehrsanbindung". Prüfen Sie das konkret: Welche Linie? Wie oft? Wie lange zum Hauptbahnhof oder Arbeitsplatz?
+        Im Exposé steht oft „gute Verkehrsanbindung“. Prüfen Sie das konkret: Welche Linie? Wie oft? Wie lange zum Hauptbahnhof oder Arbeitsplatz?
       </p>
 
       <h3>2. Schulen und Kinderbetreuung</h3>
@@ -131,7 +131,7 @@ export default function LagebewertungHauskauf() {
 
       <h2>Infrastruktur im Alltag: Ärzte, Arbeitsweg, Freizeit</h2>
       <p>
-        "Gute Infrastruktur" im Exposé sagt nichts Konkretes. Prüfen Sie diese drei Punkte selbst.
+        „Gute Infrastruktur“ im Exposé sagt nichts Konkretes. Prüfen Sie diese drei Punkte selbst.
       </p>
 
       <h3>Ärztliche Versorgung</h3>
@@ -158,12 +158,12 @@ export default function LagebewertungHauskauf() {
           <tr><th>Im Exposé</th><th>Prüfen Sie</th></tr>
         </thead>
         <tbody>
-          <tr><td>"Begehrte Lage"</td><td>Begehrte Lage laut wem? Prüfen Sie Bodenrichtwert und Preisentwicklung.</td></tr>
-          <tr><td>"Ruhige Wohnlage"</td><td>Ruhig = abgelegen? Wie weit zum nächsten Supermarkt, Bus, Arzt?</td></tr>
-          <tr><td>"Zentrale Lage"</td><td>Zentral = laut? Lärmkarte prüfen, Besichtigung zu Stoßzeiten.</td></tr>
-          <tr><td>"Familienfreundlich"</td><td>Gibt es tatsächlich Spielplätze, Schulen, Kinderärzte in der Nähe?</td></tr>
-          <tr><td>"Aufstrebendes Viertel"</td><td>Aufstrebend oder Wunschdenken? Konkrete Bauprojekte, Investitionen?</td></tr>
-          <tr><td>"Naturnahe Lage"</td><td>Natur = kein ÖPNV, keine Infrastruktur? Oder wirklich Park nebenan?</td></tr>
+          <tr><td>„Begehrte Lage“</td><td>Begehrte Lage laut wem? Prüfen Sie Bodenrichtwert und Preisentwicklung.</td></tr>
+          <tr><td>„Ruhige Wohnlage“</td><td>Ruhig = abgelegen? Wie weit zum nächsten Supermarkt, Bus, Arzt?</td></tr>
+          <tr><td>„Zentrale Lage“</td><td>Zentral = laut? Lärmkarte prüfen, Besichtigung zu Stoßzeiten.</td></tr>
+          <tr><td>„Familienfreundlich“</td><td>Gibt es tatsächlich Spielplätze, Schulen, Kinderärzte in der Nähe?</td></tr>
+          <tr><td>„Aufstrebendes Viertel“</td><td>Aufstrebend oder Wunschdenken? Konkrete Bauprojekte, Investitionen?</td></tr>
+          <tr><td>„Naturnahe Lage“</td><td>Natur = kein ÖPNV, keine Infrastruktur? Oder wirklich Park nebenan?</td></tr>
         </tbody>
       </table>
       <p>
@@ -214,7 +214,7 @@ export default function LagebewertungHauskauf() {
       <h2>Praktische Checkliste: Lage bewerten in 30 Minuten</h2>
       <ol>
         <li><strong>Google Maps:</strong> Entfernungen zu ÖPNV, Schule, Supermarkt, Arzt messen</li>
-        <li><strong>Lärmkarte:</strong> Stadt + "Lärmkarte" googeln, Dezibel-Werte für die Adresse prüfen</li>
+        <li><strong>Lärmkarte:</strong> Stadt + „Lärmkarte“ googeln, Dezibel-Werte für die Adresse prüfen</li>
         <li><strong>Hochwasserkarte:</strong> Landesumweltamt, Adresse eingeben</li>
         <li><strong>Bodenrichtwert:</strong> BORIS-Portal des Bundeslandes</li>
         <li><strong>Breitbandatlas:</strong> breitbandatlas.de — Verfügbarkeit prüfen</li>

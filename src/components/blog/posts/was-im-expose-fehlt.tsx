@@ -10,13 +10,13 @@ export default function WasImExposeFehlt() {
 
       <h2>1. Konkrete Sanierungshistorie</h2>
       <p>
-        Was im Exposé steht: "Modernisiert" oder "gepflegter Zustand".
+        Was im Exposé steht: „Modernisiert“ oder „gepflegter Zustand“.
       </p>
       <p>
         Was fehlt: <strong>Was</strong> wurde <strong>wann</strong> von <strong>wem</strong> saniert?
       </p>
       <p>
-        Ein "modernisiertes" Haus kann bedeuten, dass 2023 Dach, Heizung und Fenster komplett erneuert wurden — oder dass 2019 das Gäste-WC neue Fliesen bekommen hat. Ohne Jahreszahl und Umfang ist jede Zustandsbeschreibung wertlos. Fordern Sie an:
+        Ein „modernisiertes“ Haus kann bedeuten, dass 2023 Dach, Heizung und Fenster komplett erneuert wurden — oder dass 2019 das Gäste-WC neue Fliesen bekommen hat. Ohne Jahreszahl und Umfang ist jede Zustandsbeschreibung wertlos. Fordern Sie an:
       </p>
       <ul>
         <li>Liste aller Sanierungsmaßnahmen mit Jahreszahl</li>
@@ -29,7 +29,7 @@ export default function WasImExposeFehlt() {
 
       <h2>2. Baujahr und Zustand der Heizung</h2>
       <p>
-        Was im Exposé steht: "Gaszentralheizung" oder "Ölheizung".
+        Was im Exposé steht: „Gaszentralheizung“ oder „Ölheizung“.
       </p>
       <p>
         Was fehlt: <strong>Wie alt</strong> ist die Heizung? Wann war die <strong>letzte Wartung</strong>?
@@ -48,7 +48,7 @@ export default function WasImExposeFehlt() {
 
       <h2>3. Vollständiger Energieausweis</h2>
       <p>
-        Was im Exposé steht: "Energieeffizienzklasse D, 118 kWh/m²a".
+        Was im Exposé steht: „Energieeffizienzklasse D, 118 kWh/m²a“.
       </p>
       <p>
         Was fehlt: Der <strong>vollständige Energieausweis</strong> mit allen Details.
@@ -66,7 +66,7 @@ export default function WasImExposeFehlt() {
 
       <h2>4. Hausgeld-Aufschlüsselung (bei ETW)</h2>
       <p>
-        Was im Exposé steht: "Hausgeld 320 €/Monat".
+        Was im Exposé steht: „Hausgeld 320 €/Monat“.
       </p>
       <p>
         Was fehlt: <strong>Woraus</strong> setzt sich das Hausgeld zusammen?
@@ -117,7 +117,7 @@ export default function WasImExposeFehlt() {
 
       <h2>6. Grundriss und Wohnflächenberechnung</h2>
       <p>
-        Was im Exposé steht: "85 m² Wohnfläche" und vielleicht ein kleiner Grundriss.
+        Was im Exposé steht: „85 m² Wohnfläche“ und vielleicht ein kleiner Grundriss.
       </p>
       <p>
         Was fehlt: Die <strong>offizielle Wohnflächenberechnung</strong> nach Wohnflächenverordnung (WoFlV).
@@ -183,7 +183,7 @@ export default function WasImExposeFehlt() {
 
       <h2>9. Mikrolage und Umgebungsfaktoren</h2>
       <p>
-        Was im Exposé steht: "Ruhige Wohnlage" oder "zentral gelegen".
+        Was im Exposé steht: „Ruhige Wohnlage“ oder „zentral gelegen“.
       </p>
       <p>
         Was fehlt: <strong>Konkrete Daten</strong> zu Lärm, Hochwasser, Altlasten und Bebauungsplan.

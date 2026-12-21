@@ -26,10 +26,10 @@ export default function WohnflaecheRichtigEinordnen() {
         </tbody>
       </table>
       <p>
-        <strong>Praxisbeispiel:</strong> Eine Dachgeschosswohnung wird mit "95 m²" beworben. Nach DIN 277 stimmt das. Nach WoFlV sind es nur 82 m² — weil 8 m² unter Schrägen und 5 m² Balkon korrekt angerechnet wurden. Der Quadratmeterpreis steigt von 3.684 €/m² auf 4.268 €/m² — ein Unterschied von 16 %.
+        <strong>Praxisbeispiel:</strong> Eine Dachgeschosswohnung wird mit „95 m²“ beworben. Nach DIN 277 stimmt das. Nach WoFlV sind es nur 82 m² — weil 8 m² unter Schrägen und 5 m² Balkon korrekt angerechnet wurden. Der Quadratmeterpreis steigt von 3.684 €/m² auf 4.268 €/m² — ein Unterschied von 16 %.
       </p>
       <p>
-        <strong>Was Sie tun sollten:</strong> Fragen Sie immer nach der Berechnungsgrundlage. Fordern Sie die Wohnflächenberechnung an. Wenn dort "DIN 277" oder "Grundfläche" steht, rechnen Sie 10–15 % ab, um die tatsächliche Wohnfläche nach WoFlV zu erhalten.
+        <strong>Was Sie tun sollten:</strong> Fragen Sie immer nach der Berechnungsgrundlage. Fordern Sie die Wohnflächenberechnung an. Wenn dort „DIN 277“ oder „Grundfläche“ steht, rechnen Sie 10–15 % ab, um die tatsächliche Wohnfläche nach WoFlV zu erhalten.
       </p>
 
       <h2>Dachschrägen: Die größte Flächenillusion</h2>
@@ -89,7 +89,7 @@ export default function WohnflaecheRichtigEinordnen() {
         </tbody>
       </table>
       <p>
-        <strong>Rechenbeispiel:</strong> Ein 15-m²-Balkon zählt nach WoFlV in der Regel als 3,75 m². Wenn er im Exposé zu 100 % angerechnet wurde, sind 11,25 m² zu viel — bei 4.000 €/m² entspricht das 45.000 € "Phantomfläche".
+        <strong>Rechenbeispiel:</strong> Ein 15-m²-Balkon zählt nach WoFlV in der Regel als 3,75 m². Wenn er im Exposé zu 100 % angerechnet wurde, sind 11,25 m² zu viel — bei 4.000 €/m² entspricht das 45.000 € „Phantomfläche“.
       </p>
 
       <h2>Raumhöhe: Der vergessene Faktor</h2>
@@ -108,12 +108,12 @@ export default function WohnflaecheRichtigEinordnen() {
         </tbody>
       </table>
       <p>
-        Ein 20-m²-Zimmer mit 2,40 m Decke fühlt sich beengt an. Das gleiche Zimmer mit 3,20 m Decke wirkt großzügig. Im Exposé steht aber beides als "20 m²". Die Raumhöhe wird fast nie angegeben — aber bei der Besichtigung spüren Sie den Unterschied sofort.
+        Ein 20-m²-Zimmer mit 2,40 m Decke fühlt sich beengt an. Das gleiche Zimmer mit 3,20 m Decke wirkt großzügig. Im Exposé steht aber beides als „20 m²“. Die Raumhöhe wird fast nie angegeben — aber bei der Besichtigung spüren Sie den Unterschied sofort.
       </p>
 
       <h2>Nutzbare Fläche vs. nominale Fläche</h2>
       <p>
-        Die ehrlichere Kennzahl wäre "nutzbare Fläche" — aber die gibt es in keinem Exposé. So berechnen Sie sie selbst:
+        Die ehrlichere Kennzahl wäre „nutzbare Fläche“ — aber die gibt es in keinem Exposé. So berechnen Sie sie selbst:
       </p>
       <p>
         <strong>Nutzbare Fläche = Wohnfläche (WoFlV) − Flure − eingeschränkte Dachschrägen − überbewertete Außenflächen</strong>
@@ -158,7 +158,7 @@ export default function WohnflaecheRichtigEinordnen() {
       <ul>
         <li>Balkon-Anrechnung prüfen (häufigster Fehler)</li>
         <li>Wohnfläche mit der Teilungserklärung vergleichen und bei Abweichungen nach der Berechnung fragen</li>
-        <li>Kellerraum zählt nie zur Wohnfläche, auch wenn er als "Hobbyraum" angepriesen wird</li>
+        <li>Kellerraum zählt nie zur Wohnfläche, auch wenn er als „Hobbyraum“ angepriesen wird</li>
         <li>Tiefgaragenstellplatz zählt nicht zur Wohnfläche</li>
       </ul>
 

@@ -34,7 +34,7 @@ export default function BilderImExposeBewerten() {
         Professionelles Home Staging geht über Aufräumen hinaus: Möbel werden platziert (oft kleiner als Standardmaße um den Raum größer wirken zu lassen), Dekoelemente arrangiert, Blumen aufgestellt. Bei leerstehenden Wohnungen wird manchmal virtuelles Staging eingesetzt — digital eingesetzte Möbel die in der Realität nicht existieren.
       </p>
       <p>
-        <strong>Wie Sie es erkennen:</strong> Ungewöhnlich kleine Möbel (Miniatur-Bett, schmales Sofa), perfekte Symmetrie, kein einziger persönlicher Gegenstand. Bei virtuellem Staging: Schatten passen nicht zum Lichteinfall, Möbel "schweben" leicht über dem Boden.
+        <strong>Wie Sie es erkennen:</strong> Ungewöhnlich kleine Möbel (Miniatur-Bett, schmales Sofa), perfekte Symmetrie, kein einziger persönlicher Gegenstand. Bei virtuellem Staging: Schatten passen nicht zum Lichteinfall, Möbel „schweben“ leicht über dem Boden.
       </p>
 
       <h2>Was Fotos zeigen können: Die versteckten Details</h2>

@@ -2,7 +2,7 @@ export default function SanierungsbedarfErkennen() {
   return (
     <>
       <p>
-        Im Exposé steht "gepflegtes Objekt in gutem Zustand". Doch hinter dieser Formulierung kann eine Immobilie stecken, die in den nächsten fünf Jahren 50.000 € oder mehr an Sanierung verschlingt. Die gute Nachricht: Viele Hinweise auf versteckten Sanierungsbedarf lassen sich bereits aus dem Exposé ablesen — wenn man weiß, worauf man achten muss.
+        Im Exposé steht „gepflegtes Objekt in gutem Zustand“. Doch hinter dieser Formulierung kann eine Immobilie stecken, die in den nächsten fünf Jahren 50.000 € oder mehr an Sanierung verschlingt. Die gute Nachricht: Viele Hinweise auf versteckten Sanierungsbedarf lassen sich bereits aus dem Exposé ablesen — wenn man weiß, worauf man achten muss.
       </p>
       <p>
         In diesem Ratgeber zeigen wir, welche Exposé-Angaben auf absehbaren Sanierungsbedarf hindeuten, welche Kosten typischerweise anfallen und wann Sie einen Sachverständigen einschalten sollten. Hintergrund zur Bauepoche liefert <a href="/blog/baujahr-und-modernisierung">Baujahr und Modernisierung</a>; die langfristigen finanziellen Folgen rechnet <a href="/blog/zustand-folgekosten">Zustand und Folgekosten</a> durch. Den größeren Zusammenhang zeigt <a href="/blog/immobilie-zustand-pruefen-leitfaden">wie Sie Bausubstanz &amp; Zustand vor dem Kauf prüfen</a>.
@@ -28,9 +28,9 @@ export default function SanierungsbedarfErkennen() {
         <strong>Wichtig:</strong> Wenn im Exposé kein Baujahr steht, ist das an sich schon ein Warnsignal. Fragen Sie sofort nach — und seien Sie skeptisch, wenn die Antwort vage bleibt.
       </p>
 
-      <h2>Was "saniert" wirklich bedeutet</h2>
+      <h2>Was „saniert“ wirklich bedeutet</h2>
       <p>
-        Die Begriffe "saniert", "modernisiert" und "renoviert" werden im Exposé oft austauschbar verwendet. Dabei meinen sie Verschiedenes:
+        Die Begriffe „saniert“, „modernisiert“ und „renoviert“ werden im Exposé oft austauschbar verwendet. Dabei meinen sie Verschiedenes:
       </p>
       <table role="table" className="karten-handy">
         <thead role="rowgroup">
@@ -44,7 +44,7 @@ export default function SanierungsbedarfErkennen() {
         </tbody>
       </table>
       <p>
-        Die entscheidende Frage ist immer: <strong>Was genau wurde wann saniert?</strong> "Modernisiert 2018" kann bedeuten, dass nur das Gäste-WC neue Fliesen bekommen hat — oder dass Dach, Heizung und Fenster komplett erneuert wurden. Ohne Jahreszahl und Umfang ist jede Zustandsbeschreibung wertlos.
+        Die entscheidende Frage ist immer: <strong>Was genau wurde wann saniert?</strong> „Modernisiert 2018“ kann bedeuten, dass nur das Gäste-WC neue Fliesen bekommen hat — oder dass Dach, Heizung und Fenster komplett erneuert wurden. Ohne Jahreszahl und Umfang ist jede Zustandsbeschreibung wertlos.
       </p>
 
       <h2>6 Exposé-Signale die auf Sanierungsbedarf hindeuten</h2>
@@ -65,18 +65,18 @@ export default function SanierungsbedarfErkennen() {
 
       <h3>2. Heizungstyp Öl oder Gas ohne Altersangabe</h3>
       <p>
-        Wenn im Exposé "Ölzentralheizung" oder "Gaszentralheizung" steht, aber kein Alter genannt wird, ist die Heizung wahrscheinlich alt. Denn neue Heizungen sind ein Verkaufsargument — sie würden erwähnt. Eine gesetzliche Austauschpflicht für Öl- und Gasheizungen über 30 Jahre gibt es seit dem 29. Juli 2026 nicht mehr — sie ist mit dem Gebäudemodernisierungsgesetz entfallen, ebenso die 65-Prozent-Regel für neue Heizungen. Welche Pflichten beim Altbaukauf noch greifen, lesen Sie unter <a href="/blog/geg-sanierungspflichten-altbau-kauf">die GEG-Sanierungspflichten beim Altbau-Kauf</a>. Wirtschaftlich bleibt eine 30 Jahre alte Anlage trotzdem ein Austauschkandidat.
+        Wenn im Exposé „Ölzentralheizung“ oder „Gaszentralheizung“ steht, aber kein Alter genannt wird, ist die Heizung wahrscheinlich alt. Denn neue Heizungen sind ein Verkaufsargument — sie würden erwähnt. Eine gesetzliche Austauschpflicht für Öl- und Gasheizungen über 30 Jahre gibt es seit dem 29. Juli 2026 nicht mehr — sie ist mit dem Gebäudemodernisierungsgesetz entfallen, ebenso die 65-Prozent-Regel für neue Heizungen. Welche Pflichten beim Altbaukauf noch greifen, lesen Sie unter <a href="/blog/geg-sanierungspflichten-altbau-kauf">die GEG-Sanierungspflichten beim Altbau-Kauf</a>. Wirtschaftlich bleibt eine 30 Jahre alte Anlage trotzdem ein Austauschkandidat.
       </p>
       <p>
         Fragen Sie konkret: Welches Baujahr hat die Heizung? Wann war die letzte Wartung? Liegt das Schornsteinfegerprotokoll vor?
       </p>
 
-      <h3>3. Formulierungen wie "gepflegt" oder "gut erhalten" bei Altbau</h3>
+      <h3>3. Formulierungen wie „gepflegt“ oder „gut erhalten“ bei Altbau</h3>
       <p>
-        "Gepflegt" bedeutet: Der Eigentümer hat die Immobilie sauber gehalten. Es bedeutet nicht, dass technisch investiert wurde. Ein "gepflegter Altbau Baujahr 1972" hat mit hoher Wahrscheinlichkeit die Originalheizung, Originalleitungen und Originalfenster — alles am Ende der Lebensdauer.
+        „Gepflegt“ bedeutet: Der Eigentümer hat die Immobilie sauber gehalten. Es bedeutet nicht, dass technisch investiert wurde. Ein „gepflegter Altbau Baujahr 1972“ hat mit hoher Wahrscheinlichkeit die Originalheizung, Originalleitungen und Originalfenster — alles am Ende der Lebensdauer.
       </p>
       <p>
-        Achten Sie auf den Unterschied: "gepflegt" beschreibt den optischen Eindruck. "Saniert 2019: Dach, Heizung, Fenster" beschreibt den technischen Zustand. Nur letzteres ist kaufrelevant.
+        Achten Sie auf den Unterschied: „gepflegt“ beschreibt den optischen Eindruck. „Saniert 2019: Dach, Heizung, Fenster“ beschreibt den technischen Zustand. Nur letzteres ist kaufrelevant.
       </p>
 
       <h3>4. Keine Angabe zur letzten Sanierung</h3>
@@ -160,7 +160,7 @@ export default function SanierungsbedarfErkennen() {
         <li>Baujahr vor 1980 ohne dokumentierte Sanierung</li>
         <li>Energieklasse E oder schlechter</li>
         <li>Keller zeigt Feuchtigkeitsspuren</li>
-        <li>Exposé erwähnt "Liebhaberobjekt" oder "Handwerkerobjekt"</li>
+        <li>Exposé erwähnt „Liebhaberobjekt“ oder „Handwerkerobjekt“</li>
         <li>Kaufpreis liegt deutlich unter Vergleichsobjekten</li>
         <li>Verkäufer kann keine Sanierungsbelege vorlegen</li>
       </ul>

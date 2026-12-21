@@ -13,7 +13,7 @@ export default function AsbestImHausErkennen() {
       <h2>Typische Fundorte: Wo Asbest im Haus steckt</h2>
       <p>Asbest versteckt sich an Stellen, die man auf den ersten Blick nicht vermutet. Die folgenden Bauteile gehören zu den typischen Fundorten in Wohngebäuden der kritischen Bauperiode:</p>
       <ul>
-      <li>Faserzement-Platten an Dach und Fassade, oft unter dem Markennamen "Eternit" bekannt</li>
+      <li>Faserzement-Platten an Dach und Fassade, oft unter dem Markennamen „Eternit“ bekannt</li>
       <li>Alte Bodenbeläge wie Vinyl-Asbest-Fliesen, sogenannte Floor-Flex-Platten, sowie Cushion-Vinyl</li>
       <li>Fliesenkleber und Spachtelmassen</li>
       <li>Rohrisolierungen</li>

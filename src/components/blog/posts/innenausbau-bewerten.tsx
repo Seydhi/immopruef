@@ -63,12 +63,12 @@ export default function InnenausbauBewerten() {
 
       <h3>Parkett (Massiv, Mehrschicht, Fertigparkett)</h3>
       <p>
-        Echtholz-Boden mit höchstem Wiederverkaufswert. Massivparkett lässt sich 3–5 Mal schleifen, Lebensdauer von 50+ Jahren realistisch. Empfindlich gegen Feuchte, Eindrücke, Kratzer. Renovierung (schleifen + neu versiegeln) ca. 40–70 €/m². Akustisch warm, optisch wertsteigernd — der "Qualitätsklassiker" im Wohnbereich.
+        Echtholz-Boden mit höchstem Wiederverkaufswert. Massivparkett lässt sich 3–5 Mal schleifen, Lebensdauer von 50+ Jahren realistisch. Empfindlich gegen Feuchte, Eindrücke, Kratzer. Renovierung (schleifen + neu versiegeln) ca. 40–70 €/m². Akustisch warm, optisch wertsteigernd — der „Qualitätsklassiker“ im Wohnbereich.
       </p>
 
       <h3>Laminat</h3>
       <p>
-        Günstig (15–40 €/m² Material), einfach zu verlegen, in Optik sehr vielseitig. Aber: nicht feuchteresistent, Abnutzung in Hochverkehrszonen schnell sichtbar, nicht aufarbeitbar — bei Schaden ganze Fläche ersetzen. In Bestandsimmobilien häufig als "Einfachheitslösung" für schnellen Verkauf eingebaut, typischer Austauschhorizont nach 10–15 Jahren.
+        Günstig (15–40 €/m² Material), einfach zu verlegen, in Optik sehr vielseitig. Aber: nicht feuchteresistent, Abnutzung in Hochverkehrszonen schnell sichtbar, nicht aufarbeitbar — bei Schaden ganze Fläche ersetzen. In Bestandsimmobilien häufig als „Einfachheitslösung“ für schnellen Verkauf eingebaut, typischer Austauschhorizont nach 10–15 Jahren.
       </p>
 
       <h3>Vinyl / Designboden (LVT)</h3>
@@ -175,7 +175,7 @@ export default function InnenausbauBewerten() {
         </tbody>
       </table>
       <p>
-        Ein Objekt, das zwar das Baujahr 1985 hat, aber laut Exposé "Bad 2018, Küche 2020, Fußböden 2019 erneuert" ist, wird bewerterisch fast wie ein Neubau behandelt — bei geringeren Kaufpreisen als vergleichbarer Neubau. Wie solche Modernisierungs­historien das Gesamtbild prägen, zeigt <a href="/blog/baujahr-und-modernisierung">Baujahr und Modernisierung</a>.
+        Ein Objekt, das zwar das Baujahr 1985 hat, aber laut Exposé „Bad 2018, Küche 2020, Fußböden 2019 erneuert“ ist, wird bewerterisch fast wie ein Neubau behandelt — bei geringeren Kaufpreisen als vergleichbarer Neubau. Wie solche Modernisierungs­historien das Gesamtbild prägen, zeigt <a href="/blog/baujahr-und-modernisierung">Baujahr und Modernisierung</a>.
       </p>
 
       <h2>Innenausbau in der Immobilienbewertung</h2>
@@ -183,7 +183,7 @@ export default function InnenausbauBewerten() {
         Klassische Bewertungs­verfahren arbeiten mit Ausstattungs­stufen (einfach/mittel/gehoben/luxuriös) — die Innenausbau-Qualität fließt darüber pauschal ein. Zwei Wohnungen mit gleichem Baujahr und gleicher Fläche können dabei identisch bewertet werden, obwohl die eine hochwertig ausgestattet ist (Parkett, Fliesen-Feinsteinzeug, Massiv­holztüren) und die andere kompromiss­materialiell ausgeführt wurde.
       </p>
       <p>
-        Für Käufer heißt das: Die Differenz zwischen formaler Bewertung und realem Modernisierungs­bedarf ist ein Verhandlungs­hebel — vorausgesetzt, die Kompromisse sind konkret benennbar. Wer bei der Besichtigung "Laminat in Wohnbereich, Plastik­duschkabine im Bad, Aufputz-Heizkörper" notiert, hat später drei konkrete Diskussions­punkte gegenüber dem Verkäufer. Wie Käufer-orientierte Bewertung jenseits der Schablone funktioniert, behandelt <a href="/blog/immobilie-bewerten-leitfaden">Immobilienbewertung aus Käufer-Perspektive</a>; wie Sanierungs­bedarf systematisch erkannt wird, zeigt <a href="/blog/sanierungsbedarf-erkennen">Sanierungsbedarf erkennen</a>.
+        Für Käufer heißt das: Die Differenz zwischen formaler Bewertung und realem Modernisierungs­bedarf ist ein Verhandlungs­hebel — vorausgesetzt, die Kompromisse sind konkret benennbar. Wer bei der Besichtigung „Laminat in Wohnbereich, Plastik­duschkabine im Bad, Aufputz-Heizkörper“ notiert, hat später drei konkrete Diskussions­punkte gegenüber dem Verkäufer. Wie Käufer-orientierte Bewertung jenseits der Schablone funktioniert, behandelt <a href="/blog/immobilie-bewerten-leitfaden">Immobilienbewertung aus Käufer-Perspektive</a>; wie Sanierungs­bedarf systematisch erkannt wird, zeigt <a href="/blog/sanierungsbedarf-erkennen">Sanierungsbedarf erkennen</a>.
       </p>
 
       <h2>Prüf-Checkliste: Innenausbau vor dem Kauf</h2>

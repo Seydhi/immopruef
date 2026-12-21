@@ -35,7 +35,7 @@ export default function ImmobilienkaufMitFamilie() {
         Die Mindestformel: <strong>Anzahl Familienmitglieder + 1 Zimmer</strong>. Bei einer 4-köpfigen Familie also mindestens 5 Zimmer (Elternschlafzimmer, 2 Kinderzimmer, Wohnzimmer, Arbeitszimmer/Gäste). Weniger geht, aber Sie werden es bereuen wenn das zweite Kind kommt oder Homeoffice dauerhaft bleibt.
       </p>
       <p>
-        <strong>Im Exposé prüfen:</strong> Zimmeranzahl ist immer angegeben. Aber: Zählt der Makler die Küche als Zimmer? Ist das "4. Zimmer" ein 7-m²-Durchgangszimmer? Grundriss anfordern und Raumgrößen prüfen. Ein Kinderzimmer unter 10 m² ist funktional kaum nutzbar.
+        <strong>Im Exposé prüfen:</strong> Zimmeranzahl ist immer angegeben. Aber: Zählt der Makler die Küche als Zimmer? Ist das „4. Zimmer“ ein 7-m²-Durchgangszimmer? Grundriss anfordern und Raumgrößen prüfen. Ein Kinderzimmer unter 10 m² ist funktional kaum nutzbar.
       </p>
 
       <h3>2. Grundriss: Familientauglich oder Kompromiss?</h3>
@@ -70,7 +70,7 @@ export default function ImmobilienkaufMitFamilie() {
         <li><strong>Schulqualität:</strong> Online-Bewertungen, Erfahrungsberichte, Tag der offenen Tür. Eine gute Schule im Einzugsgebiet steigert den Immobilienwert nachweislich.</li>
       </ul>
       <p>
-        <strong>Im Exposé prüfen:</strong> "Familienfreundlich" steht oft im Text — aber ohne konkrete Angaben zu Schulen und Kitas. Recherchieren Sie selbst über Google Maps und die Website der Gemeinde.
+        <strong>Im Exposé prüfen:</strong> „Familienfreundlich“ steht oft im Text — aber ohne konkrete Angaben zu Schulen und Kitas. Recherchieren Sie selbst über Google Maps und die Website der Gemeinde.
       </p>
 
       <h3>4. Garten und Außenfläche</h3>
@@ -113,7 +113,7 @@ export default function ImmobilienkaufMitFamilie() {
 
       <h3>7. Lage: Alltagstauglichkeit für Familien</h3>
       <p>
-        Was für Singles eine "ruhige Lage" ist, kann für Familien "zu abgelegen" sein:
+        Was für Singles eine „ruhige Lage“ ist, kann für Familien „zu abgelegen“ sein:
       </p>
       <table>
         <thead>
@@ -193,7 +193,7 @@ export default function ImmobilienkaufMitFamilie() {
 
       <h3>Fehler 1: Zu kurzfristig denken</h3>
       <p>
-        "Das Baby braucht ja nur ein kleines Zimmer." Stimmt — aber in 3 Jahren braucht das Kind ein richtiges Zimmer mit Schreibtisch. Und in 6 Jahren braucht es Privatsphäre. Kaufen Sie nicht für heute, sondern für die nächsten 15 Jahre.
+        „Das Baby braucht ja nur ein kleines Zimmer.“ Stimmt — aber in 3 Jahren braucht das Kind ein richtiges Zimmer mit Schreibtisch. Und in 6 Jahren braucht es Privatsphäre. Kaufen Sie nicht für heute, sondern für die nächsten 15 Jahre.
       </p>
 
       <h3>Fehler 2: Schule ignorieren</h3>

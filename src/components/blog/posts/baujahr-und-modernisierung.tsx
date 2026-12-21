@@ -27,7 +27,7 @@ export default function BaujahrUndModernisierung() {
         </tbody>
       </table>
       <p>
-        Gleiches Baujahr, völlig verschiedene Immobilien. Deshalb ist die erste Frage bei jedem Altbau nicht "Wie alt?" sondern <strong>"Was wurde wann erneuert?"</strong>
+        Gleiches Baujahr, völlig verschiedene Immobilien. Deshalb ist die erste Frage bei jedem Altbau nicht „Wie alt?“ sondern <strong>„Was wurde wann erneuert?“</strong>
       </p>
 
       <h2>Bauepochen im Überblick: Merkmale und Schwachstellen nach Baujahr</h2>
@@ -58,7 +58,7 @@ export default function BaujahrUndModernisierung() {
 
       <h2>Die 6 Bauteile die Sie einzeln bewerten müssen</h2>
       <p>
-        Jedes Bauteil hat eine eigene Lebensdauer. "Saniert" kann bedeuten, dass alle sechs erneuert wurden — oder nur eines. Prüfen Sie jedes einzeln:
+        Jedes Bauteil hat eine eigene Lebensdauer. „Saniert“ kann bedeuten, dass alle sechs erneuert wurden — oder nur eines. Prüfen Sie jedes einzeln:
       </p>
 
       <h3>1. Heizung</h3>
@@ -75,7 +75,7 @@ export default function BaujahrUndModernisierung() {
         </tbody>
       </table>
       <p>
-        <strong>Schlüsselfrage:</strong> "Wann wurde die Heizung installiert?" Steht sie nicht im Exposé, ist sie wahrscheinlich alt. Neue Heizungen sind ein Verkaufsargument und würden prominent erwähnt.
+        <strong>Schlüsselfrage:</strong> „Wann wurde die Heizung installiert?“ Steht sie nicht im Exposé, ist sie wahrscheinlich alt. Neue Heizungen sind ein Verkaufsargument und würden prominent erwähnt.
       </p>
 
       <h3>2. Fenster</h3>
@@ -85,7 +85,7 @@ export default function BaujahrUndModernisierung() {
         <li><strong>Ab 2010:</strong> Dreifachverglasung (U-Wert 0,5–0,7). Aktueller Standard. Kein Handlungsbedarf.</li>
       </ul>
       <p>
-        Kosten Fenstertausch: 500–800 € pro Fenster. Bei 15 Fenstern: 7.500–12.000 €. Oft unterschätzt, weil man Fenster nicht als "kaputt" wahrnimmt — sie funktionieren ja noch, sind nur energetisch schlecht.
+        Kosten Fenstertausch: 500–800 € pro Fenster. Bei 15 Fenstern: 7.500–12.000 €. Oft unterschätzt, weil man Fenster nicht als „kaputt“ wahrnimmt — sie funktionieren ja noch, sind nur energetisch schlecht.
       </p>
 
       <h3>3. Dach</h3>
@@ -149,7 +149,7 @@ export default function BaujahrUndModernisierung() {
         <strong>Beispiel:</strong> Baujahr 1972, kernsaniert 2021 (Dach, Heizung, Fenster, Elektrik, Bäder, Fassade).
       </p>
       <p>
-        <strong>Bewertung:</strong> Technisch ein junges Gebäude in alter Hülle. Preis darf nahe Neubauniveau liegen. Aber: "Kernsaniert" muss belegt sein. Fordern Sie Handwerkerrechnungen an und prüfen Sie den Umfang. Manchmal wird "kernsaniert" verwendet obwohl nur Oberflächen gemacht wurden.
+        <strong>Bewertung:</strong> Technisch ein junges Gebäude in alter Hülle. Preis darf nahe Neubauniveau liegen. Aber: „Kernsaniert“ muss belegt sein. Fordern Sie Handwerkerrechnungen an und prüfen Sie den Umfang. Manchmal wird „kernsaniert“ verwendet obwohl nur Oberflächen gemacht wurden.
       </p>
 
       <h3>Kombination 2: Altes Baujahr + Teilsanierung</h3>
@@ -162,7 +162,7 @@ export default function BaujahrUndModernisierung() {
 
       <h3>Kombination 3: Altes Baujahr + keine Sanierung</h3>
       <p>
-        <strong>Beispiel:</strong> Baujahr 1975, "gepflegter Zustand", keine Sanierung dokumentiert.
+        <strong>Beispiel:</strong> Baujahr 1975, „gepflegter Zustand“, keine Sanierung dokumentiert.
       </p>
       <p>
         <strong>Bewertung:</strong> Alle Bauteile sind 50+ Jahre alt. Komplettsanierung absehbar: 60.000–120.000 €. Preis muss deutlich unter Markt liegen. Sachverständiger bei Besichtigung dringend empfohlen. Mögliche Schadstoffe (Asbest, KMF) prüfen lassen.
@@ -184,7 +184,7 @@ export default function BaujahrUndModernisierung() {
         <strong>Bewertung:</strong> Auch neue Gebäude brauchen Wartung. Eine 18 Jahre alte Heizung ohne Wartung kann deutlich früher ausfallen. WDVS ohne Pflege (Reinigung, Anstrich) altert schneller. Hier ist nicht das Baujahr das Problem, sondern die Vernachlässigung. Einzelne Maßnahmen absehbar: 10.000–25.000 €.
       </p>
 
-      <h2>Was "modernisiert" im Exposé wirklich bedeutet</h2>
+      <h2>Was „modernisiert“ im Exposé wirklich bedeutet</h2>
       <p>
         Drei verschiedene Exposés, drei verschiedene Bedeutungen:
       </p>
@@ -193,13 +193,13 @@ export default function BaujahrUndModernisierung() {
           <tr><th>Im Exposé</th><th>Was tatsächlich gemacht wurde</th><th>Was noch fehlt</th></tr>
         </thead>
         <tbody>
-          <tr><td>"Komplett modernisiert 2022"</td><td>Neue Böden, Wände gestrichen, Bad gefliest, Küche neu</td><td>Heizung, Dach, Fenster, Elektrik — alles original</td></tr>
-          <tr><td>"Kernsaniert 2022"</td><td>Dach, Heizung, Fenster, Elektrik, Bäder, Fassade erneuert</td><td>Wenig bis nichts</td></tr>
-          <tr><td>"Teilsaniert 2022"</td><td>Unklar — könnte alles zwischen neuem Bad und neuem Dach bedeuten</td><td>Unklar — deshalb nachfragen</td></tr>
+          <tr><td>„Komplett modernisiert 2022“</td><td>Neue Böden, Wände gestrichen, Bad gefliest, Küche neu</td><td>Heizung, Dach, Fenster, Elektrik — alles original</td></tr>
+          <tr><td>„Kernsaniert 2022“</td><td>Dach, Heizung, Fenster, Elektrik, Bäder, Fassade erneuert</td><td>Wenig bis nichts</td></tr>
+          <tr><td>„Teilsaniert 2022“</td><td>Unklar — könnte alles zwischen neuem Bad und neuem Dach bedeuten</td><td>Unklar — deshalb nachfragen</td></tr>
         </tbody>
       </table>
       <p>
-        Die Unterschiede in den Kosten: "Komplett modernisiert" (Oberflächen) kostet 20.000–40.000 €. "Kernsaniert" (Substanz) kostet 80.000–150.000 €. Beides wird mit dem gleichen Wort "modernisiert" beschrieben. Deshalb ist die Frage nach <strong>konkreten Maßnahmen mit Jahreszahl und Beleg</strong> unverzichtbar.
+        Die Unterschiede in den Kosten: „Komplett modernisiert“ (Oberflächen) kostet 20.000–40.000 €. „Kernsaniert“ (Substanz) kostet 80.000–150.000 €. Beides wird mit dem gleichen Wort „modernisiert“ beschrieben. Deshalb ist die Frage nach <strong>konkreten Maßnahmen mit Jahreszahl und Beleg</strong> unverzichtbar.
       </p>
 
       <h2>Energieklasse als Sanierungsindikator</h2>

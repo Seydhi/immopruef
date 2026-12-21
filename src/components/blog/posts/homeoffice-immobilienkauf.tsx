@@ -2,7 +2,7 @@ export default function HomeofficeImmobilienkauf() {
   return (
     <>
       <p>
-        Seit der Pandemie hat sich das Verhältnis von Arbeit und Wohnen strukturell verschoben. Was früher eine Nischenfrage für Selbständige war, ist heute für viele Angestellte Alltag: zwei, drei oder mehr Tage pro Woche im Homeoffice. Das verändert die Anforderungen an eine Immobilie grundlegend — und es betrifft nicht nur die Einrichtung, sondern die Substanz: Grundriss, Licht, Akustik, Internet, Elektrik. Wer heute eine Immobilie kauft, sollte nicht nur fragen "Wie wohne ich hier?", sondern auch "Wie arbeite ich hier — über Jahre, ohne Rückenschmerzen und Zoom-Stress?".
+        Seit der Pandemie hat sich das Verhältnis von Arbeit und Wohnen strukturell verschoben. Was früher eine Nischenfrage für Selbständige war, ist heute für viele Angestellte Alltag: zwei, drei oder mehr Tage pro Woche im Homeoffice. Das verändert die Anforderungen an eine Immobilie grundlegend — und es betrifft nicht nur die Einrichtung, sondern die Substanz: Grundriss, Licht, Akustik, Internet, Elektrik. Wer heute eine Immobilie kauft, sollte nicht nur fragen „Wie wohne ich hier?“, sondern auch „Wie arbeite ich hier — über Jahre, ohne Rückenschmerzen und Zoom-Stress?“.
       </p>
       <p>
         Dieser Ratgeber zeigt, welche Faktoren beim <strong>Homeoffice im Immobilienkauf</strong> wirklich zählen, wie Sie die Homeoffice-Tauglichkeit bereits im Exposé einschätzen können und warum dieser Aspekt zunehmend Teil einer seriösen Immobilienbewertung wird. Wenn Sie Grundrisse genauer lesen möchten, hilft <a href="/blog/grundriss-richtig-lesen">Grundriss richtig lesen: Was Käufer daraus erkennen</a>; die methodische Vor-Prüfung behandelt <a href="/blog/warnsignale-expose">Warnsignale im Exposé</a>.
@@ -10,7 +10,7 @@ export default function HomeofficeImmobilienkauf() {
 
       <h2>Warum Homeoffice-Tauglichkeit zum Kaufkriterium wird</h2>
       <p>
-        Noch vor fünf Jahren war der "Arbeitsbereich" in deutschen Wohnungen selten ein eigenes Thema. Heute ist er für viele Kaufinteressenten zentral. Drei strukturelle Veränderungen treiben das:
+        Noch vor fünf Jahren war der „Arbeitsbereich“ in deutschen Wohnungen selten ein eigenes Thema. Heute ist er für viele Kaufinteressenten zentral. Drei strukturelle Veränderungen treiben das:
       </p>
       <ul>
         <li><strong>Hybride Arbeitsmodelle sind normal.</strong> Viele Arbeitgeber erwarten 2–3 Präsenztage, den Rest zu Hause. Eine Immobilie, die das nicht sauber abbildet, kostet im Alltag Energie — und bei Weiterverkauf Wert.</li>
@@ -31,7 +31,7 @@ export default function HomeofficeImmobilienkauf() {
         Achten Sie im Grundriss auf:
       </p>
       <ul>
-        <li><strong>Ein zusätzliches Zimmer</strong> über dem minimalen Wohnbedarf (z.B. 3 Zimmer bei Paar, 4 Zimmer bei Familie mit einem Kind). Das "eine Zimmer mehr" ist das Arbeitszimmer.</li>
+        <li><strong>Ein zusätzliches Zimmer</strong> über dem minimalen Wohnbedarf (z.B. 3 Zimmer bei Paar, 4 Zimmer bei Familie mit einem Kind). Das „eine Zimmer mehr“ ist das Arbeitszimmer.</li>
         <li><strong>Nischen, Galerien oder gut zonierbare Wohn-Ess-Bereiche</strong>, die sich als halb-abgetrennte Arbeitsecke nutzen lassen. Eine tiefe Erkerlage oder ein Raum mit Schiebetür ist oft besser als gedacht.</li>
         <li><strong>Rückzug für mehrere Arbeitende.</strong> In Paar-Haushalten mit zwei Vollzeit-Homeoffice-Stellen braucht es idealerweise zwei räumlich getrennte Arbeitsbereiche — sonst wird jedes Meeting zum Konflikt.</li>
       </ul>
@@ -146,7 +146,7 @@ export default function HomeofficeImmobilienkauf() {
 
       <h2>Was im Exposé steht — und was fehlt</h2>
       <p>
-        Makler formulieren Exposés oft nicht aus der Homeoffice-Perspektive. Begriffe wie "vielseitig nutzbar", "flexibler Grundriss" oder "Gäste- und Arbeitszimmer" sind Hinweise, aber keine Garantie. Genauso relevant ist, was nicht erwähnt wird: Fehlende Angaben zum Breitbandanschluss, zum Baujahr der Elektrik oder zur Schallschutzqualität der Fenster sind keine Zusicherung, dass alles passt — sie sind ein offener Prüfpunkt.
+        Makler formulieren Exposés oft nicht aus der Homeoffice-Perspektive. Begriffe wie „vielseitig nutzbar“, „flexibler Grundriss“ oder „Gäste- und Arbeitszimmer“ sind Hinweise, aber keine Garantie. Genauso relevant ist, was nicht erwähnt wird: Fehlende Angaben zum Breitbandanschluss, zum Baujahr der Elektrik oder zur Schallschutzqualität der Fenster sind keine Zusicherung, dass alles passt — sie sind ein offener Prüfpunkt.
       </p>
       <p>
         Typische Formulierungen und was sie realistisch bedeuten:
@@ -156,12 +156,12 @@ export default function HomeofficeImmobilienkauf() {
           <tr><th>Exposé-Formulierung</th><th>Was zu prüfen bleibt</th></tr>
         </thead>
         <tbody>
-          <tr><td>"4 Zimmer mit flexibler Raumaufteilung"</td><td>Sind die Räume einzeln abschließbar? Wie ist die Verbindung untereinander?</td></tr>
-          <tr><td>"Zentral gelegen"</td><td>Heißt oft: laute Lage. Lärmkarte prüfen.</td></tr>
-          <tr><td>"Helle Wohnung"</td><td>Welche Himmelsrichtung? Verschattung? Innenhoflage?</td></tr>
-          <tr><td>"Modernisiert 20XX"</td><td>Was genau modernisiert — Bad, Küche, Heizung? Elektrik separat prüfen.</td></tr>
-          <tr><td>"DSL-Anschluss vorhanden"</td><td>Welche Geschwindigkeit? Bundle oder Eigenanschluss? Glasfaser-Verfügbarkeit?</td></tr>
-          <tr><td>"Gehobene Ausstattung"</td><td>Sagt über Homeoffice-Eignung nichts aus. Einzeln prüfen.</td></tr>
+          <tr><td>„4 Zimmer mit flexibler Raumaufteilung“</td><td>Sind die Räume einzeln abschließbar? Wie ist die Verbindung untereinander?</td></tr>
+          <tr><td>„Zentral gelegen“</td><td>Heißt oft: laute Lage. Lärmkarte prüfen.</td></tr>
+          <tr><td>„Helle Wohnung“</td><td>Welche Himmelsrichtung? Verschattung? Innenhoflage?</td></tr>
+          <tr><td>„Modernisiert 20XX“</td><td>Was genau modernisiert — Bad, Küche, Heizung? Elektrik separat prüfen.</td></tr>
+          <tr><td>„DSL-Anschluss vorhanden“</td><td>Welche Geschwindigkeit? Bundle oder Eigenanschluss? Glasfaser-Verfügbarkeit?</td></tr>
+          <tr><td>„Gehobene Ausstattung“</td><td>Sagt über Homeoffice-Eignung nichts aus. Einzeln prüfen.</td></tr>
         </tbody>
       </table>
       <p>
@@ -173,9 +173,9 @@ export default function HomeofficeImmobilienkauf() {
         Klassische Bewertungsverfahren — Vergleichswert, Sachwert, Ertragswert — berücksichtigen Homeoffice-Eignung nicht direkt. Sie fließt aber indirekt über mehrere Faktoren ein:
       </p>
       <ul>
-        <li><strong>Flächenbedarf:</strong> Größere Wohnungen mit einem "zusätzlichen Zimmer" rangieren im Markt tendenziell höher als knapp geschnittene. Der Preisabstand zwischen 3- und 4-Zimmer-Wohnungen auf gleicher Fläche hat sich in den letzten Jahren in vielen Städten vergrößert — ein stiller Indikator für die Homeoffice-Nachfrage.</li>
+        <li><strong>Flächenbedarf:</strong> Größere Wohnungen mit einem „zusätzlichen Zimmer“ rangieren im Markt tendenziell höher als knapp geschnittene. Der Preisabstand zwischen 3- und 4-Zimmer-Wohnungen auf gleicher Fläche hat sich in den letzten Jahren in vielen Städten vergrößert — ein stiller Indikator für die Homeoffice-Nachfrage.</li>
         <li><strong>Ausstattungsqualität:</strong> Breitband, Schallschutz, moderne Elektrik sind Teil der Ausstattungsbewertung und fließen in Sach- und Vergleichswertverfahren ein.</li>
-        <li><strong>Lagefaktoren:</strong> Kombinationen wie "gute Infrastruktur + ruhige Mikrolage + Breitband" werden zunehmend als eigenes Qualitätsmerkmal gehandelt, insbesondere im Umland größerer Städte.</li>
+        <li><strong>Lagefaktoren:</strong> Kombinationen wie „gute Infrastruktur + ruhige Mikrolage + Breitband“ werden zunehmend als eigenes Qualitätsmerkmal gehandelt, insbesondere im Umland größerer Städte.</li>
       </ul>
       <p>
         Wie Bewertungsverfahren grundsätzlich funktionieren und wo ihre Grenzen liegen, ordnet <a href="/blog/immobilie-bewerten-leitfaden">Immobilienbewertung aus Käufer-Perspektive</a> ein.

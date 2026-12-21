@@ -28,6 +28,8 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = join(__dirname, '..')
 const DIST = join(ROOT, 'dist')
 const PORT = 4173
+// So viele Seiten werden gleichzeitig gerendert. Auf Vercel weniger, dort gibt es nur wenige Kerne.
+const PARALLEL = IS_VERCEL ? 3 : 6
 
 const MIME_TYPES = {
   '.html': 'text/html',
@@ -113,8 +115,8 @@ function startServer(distDir, port) {
       res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' })
       createReadStream(filePath).pipe(res)
     } catch {
-      // SPA-Fallback: index.html ausliefern fuer alle Routen ohne File
-      const indexPath = join(distDir, 'index.html')
+      // SPA-Fallback fuer alle Routen ohne File: immer die unveraenderte Huelle, nie die schon gerenderte Startseite
+      const indexPath = join(distDir, 'index.spa.html')
       res.writeHead(200, { 'Content-Type': 'text/html' })
       createReadStream(indexPath).pipe(res)
     }
@@ -202,7 +204,7 @@ async function main() {
   let failed = 0
   const start = Date.now()
 
-  for (const route of routes) {
+  const rendere = async (route) => {
     const t0 = Date.now()
     try {
       const html = await renderRoute(browser, route)
@@ -217,6 +219,10 @@ async function main() {
       failed++
     }
   }
+  const offen = [...routes]
+  await Promise.all(Array.from({ length: PARALLEL }, async () => {
+    while (offen.length) await rendere(offen.shift())
+  }))
 
   await browser.close()
   server.close()

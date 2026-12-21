@@ -7,7 +7,7 @@ export default function GrundbuchLesen() {
       
       <h2>Was das Grundbuch ist und wie es aufgebaut ist</h2>
       <p>Das Grundbuch wird beim zuständigen Amtsgericht geführt und genießt öffentlichen Glauben: Was dort eingetragen ist, gilt im Rechtsverkehr als richtig. Für Käufer ist das ein zentraler Schutz, denn Sie können sich grundsätzlich auf die eingetragenen Eigentums- und Lastenverhältnisse verlassen.</p>
-      <p>Jedes Grundbuchblatt beginnt mit dem <strong>Bestandsverzeichnis</strong>. Hier stehen die Eckdaten des Grundstücks: die Lage, das Flurstück und die Größe. Erst danach folgen die drei Abteilungen. Vereinfacht gesagt klärt das Bestandsverzeichnis die Frage "Um welches Grundstück geht es?", während die Abteilungen die Fragen "Wem gehört es?", "Was lastet darauf?" und "Welche Kredite sind besichert?" beantworten.</p>
+      <p>Jedes Grundbuchblatt beginnt mit dem <strong>Bestandsverzeichnis</strong>. Hier stehen die Eckdaten des Grundstücks: die Lage, das Flurstück und die Größe. Erst danach folgen die drei Abteilungen. Vereinfacht gesagt klärt das Bestandsverzeichnis die Frage „Um welches Grundstück geht es?“, während die Abteilungen die Fragen „Wem gehört es?“, „Was lastet darauf?“ und „Welche Kredite sind besichert?“ beantworten.</p>
       <table>
       <thead>
       <tr>

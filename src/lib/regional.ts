@@ -30,11 +30,11 @@ const SLUGS: Record<string, string> = {
 
 // Verifizierte historische Besonderheiten (Stand 2026)
 const HIST: Record<string, string> = {
-  'Bayern': 'Bayern hat mit 3,5 % den bundesweit niedrigsten Satz und hat ihn seit der Länderhoheit 2006 nie erhöht.',
-  'Bremen': 'Bremen hat den Satz zum 1. Juli 2025 von 5,0 % auf 5,5 % angehoben.',
-  'Thüringen': 'Thüringen hat den Satz zum 1. Januar 2024 von 6,5 % auf 5,0 % gesenkt — eine der wenigen Senkungen bundesweit.',
-  'Sachsen': 'Sachsen hat den Satz 2023 von 3,5 % auf 5,5 % angehoben.',
-  'Hamburg': 'Hamburg hat den Satz zum 1. Januar 2023 von 4,5 % auf 5,5 % angehoben.',
+  'Bayern': 'Bayern hat mit 3,5\u00a0% den bundesweit niedrigsten Satz und hat ihn seit der Länderhoheit 2006 nie erhöht.',
+  'Bremen': 'Bremen hat den Satz zum 1. Juli 2025 von 5,0\u00a0% auf 5,5\u00a0% angehoben.',
+  'Thüringen': 'Thüringen hat den Satz zum 1. Januar 2024 von 6,5\u00a0% auf 5,0\u00a0% gesenkt — eine der wenigen Senkungen bundesweit.',
+  'Sachsen': 'Sachsen hat den Satz 2023 von 3,5\u00a0% auf 5,5\u00a0% angehoben.',
+  'Hamburg': 'Hamburg hat den Satz zum 1. Januar 2023 von 4,5\u00a0% auf 5,5\u00a0% angehoben.',
 }
 
 export const REGIO: Regio[] = GREST.map((g) => ({

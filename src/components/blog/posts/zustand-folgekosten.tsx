@@ -43,7 +43,7 @@ export default function ZustandFolgekosten() {
         </tbody>
       </table>
       <p>
-        Die "günstige" Wohnung A kostet über 20 Jahre fast genauso viel wie die "teure" Wohnung B — bei deutlich schlechterem Wohnkomfort, höherer Instandhaltung und geringerem Wiederverkaufswert. Der Preisunterschied beim Kauf wird durch Sanierung, Heizkosten und Hausgeld aufgefressen.
+        Die „günstige“ Wohnung A kostet über 20 Jahre fast genauso viel wie die „teure“ Wohnung B — bei deutlich schlechterem Wohnkomfort, höherer Instandhaltung und geringerem Wiederverkaufswert. Der Preisunterschied beim Kauf wird durch Sanierung, Heizkosten und Hausgeld aufgefressen.
       </p>
 
       <h2>Die 5 Kostenfallen günstiger Immobilien</h2>
@@ -179,9 +179,9 @@ export default function ZustandFolgekosten() {
 
       <h2>3 Fragen die günstige Angebote entlarven</h2>
       <ol>
-        <li><strong>"Warum ist der Preis so niedrig?"</strong> Wenn der Makler keine klare Antwort hat, gibt es versteckte Gründe. Seriöse Antworten: Erbschaft, Scheidung, Standort. Verdächtig: keine Antwort, ausweichend.</li>
-        <li><strong>"Was wurde seit dem Bau saniert?"</strong> Wenn die Antwort "nichts Wesentliches" ist, haben Sie Ihren Sanierungsbedarf. Rechnen Sie sofort die Kosten.</li>
-        <li><strong>"Wie hoch ist die Instandhaltungsrücklage und wann war die letzte Sonderumlage?"</strong> (bei ETW) Niedrige Rücklage + keine Sonderumlage seit Jahren = die nächste kommt bald.</li>
+        <li><strong>„Warum ist der Preis so niedrig?“</strong> Wenn der Makler keine klare Antwort hat, gibt es versteckte Gründe. Seriöse Antworten: Erbschaft, Scheidung, Standort. Verdächtig: keine Antwort, ausweichend.</li>
+        <li><strong>„Was wurde seit dem Bau saniert?“</strong> Wenn die Antwort „nichts Wesentliches“ ist, haben Sie Ihren Sanierungsbedarf. Rechnen Sie sofort die Kosten.</li>
+        <li><strong>„Wie hoch ist die Instandhaltungsrücklage und wann war die letzte Sonderumlage?“</strong> (bei ETW) Niedrige Rücklage + keine Sonderumlage seit Jahren = die nächste kommt bald.</li>
       </ol>
 
       <h2>Fazit: Den wahren Preis kennen</h2>

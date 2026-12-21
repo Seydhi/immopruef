@@ -30,7 +30,7 @@ export default function ChatgptExposePruefen() {
 
       <h2>Die richtigen Prompts: So holen Sie das Maximum heraus</h2>
       <p>Wenn Sie ChatGPT fürs Exposé nutzen, dann für die Textarbeit — mit Prompts, die die Schwächen umgehen. Drei erprobte Vorlagen:</p>
-      <p><strong>Prompt 1 — Lücken-Check:</strong> „Hier ist der Text eines Immobilien-Exposés. Erstelle eine Tabelle mit allen genannten Eckdaten (Preis, Fläche, Baujahr, Energieangaben, Hausgeld, Provision). Liste danach auf, welche für eine Kaufentscheidung wichtigen Angaben FEHLEN. Erfinde keine Werte und triff keine Annahmen über fehlende Angaben."</p>
+      <p><strong>Prompt 1 — Lücken-Check:</strong> „Hier ist der Text eines Immobilien-Exposés. Erstelle eine Tabelle mit allen genannten Eckdaten (Preis, Fläche, Baujahr, Energieangaben, Hausgeld, Provision). Liste danach auf, welche für eine Kaufentscheidung wichtigen Angaben FEHLEN. Erfinde keine Werte und triff keine Annahmen über fehlende Angaben.“</p>
       <p><strong>Prompt 2 — Formulierungs-Analyse:</strong> „Analysiere die Sprache dieses Exposés: Welche Formulierungen sind konkrete, überprüfbare Fakten und welche sind Werbesprache ohne Substanz? Erstelle zwei Listen.“</p>
       <p><strong>Prompt 3 — Fragenkatalog:</strong> „Erstelle auf Basis dieses Exposés 15 konkrete Fragen für die Besichtigung, sortiert nach Themen (Zustand, Kosten, Recht, Lage). Begründe bei jeder Frage in einem Satz, warum sie wichtig ist.“</p>
       <p>Der gemeinsame Nenner: Alle drei Prompts arbeiten nur mit dem eingegebenen Text und verbieten dem Modell explizit das Erfinden. Sobald Sie nach Marktpreisen, Renditen oder Finanzierungsraten fragen, verlassen Sie den sicheren Bereich.</p>

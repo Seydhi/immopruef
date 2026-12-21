@@ -10,7 +10,7 @@ export default function FehlerImmobilienkauf() {
 
       <h2>Fehler 1: Nur den Kaufpreis sehen</h2>
       <p>
-        <strong>Der Irrtum:</strong> "Die Wohnung kostet 320.000 €, das passt ins Budget."
+        <strong>Der Irrtum:</strong> „Die Wohnung kostet 320.000 €, das passt ins Budget.“
       </p>
       <p>
         <strong>Die Realität:</strong> Die Wohnung kostet 320.000 € plus 19.200 € Grunderwerbsteuer (Berlin, 6 %), plus 5.760 € Notar und Grundbuch, plus 11.424 € Makler. Das sind 356.384 €. Dazu kommen 15.000 € für neue Böden und Bad-Renovierung. Tatsächliche Investition: 371.384 €. Das sind 16 % mehr als der Kaufpreis.
@@ -31,10 +31,10 @@ export default function FehlerImmobilienkauf() {
 
       <h2>Fehler 2: Das Exposé für bare Münze nehmen</h2>
       <p>
-        <strong>Der Irrtum:</strong> "Im Exposé steht 'gut erhalten' und 'ruhige Lage' — dann wird das schon stimmen."
+        <strong>Der Irrtum:</strong> „Im Exposé steht 'gut erhalten' und 'ruhige Lage' — dann wird das schon stimmen.“
       </p>
       <p>
-        <strong>Die Realität:</strong> Ein Exposé ist ein Verkaufsdokument, kein Gutachten. "Gut erhalten" bedeutet nicht saniert. "Ruhige Lage" kann abgelegen heißen. "Lichtdurchflutet" kann Überhitzung im Sommer bedeuten. Makler sind geschult, Positives zu betonen und Negatives zu verschweigen — das ist legal, solange bekannte Mängel nicht aktiv verheimlicht werden.
+        <strong>Die Realität:</strong> Ein Exposé ist ein Verkaufsdokument, kein Gutachten. „Gut erhalten“ bedeutet nicht saniert. „Ruhige Lage“ kann abgelegen heißen. „Lichtdurchflutet“ kann Überhitzung im Sommer bedeuten. Makler sind geschult, Positives zu betonen und Negatives zu verschweigen — das ist legal, solange bekannte Mängel nicht aktiv verheimlicht werden.
       </p>
       <p>
         <strong>So vermeiden Sie es:</strong> Lesen Sie Exposés wie ein Analyst, nicht wie ein Träumer. Konzentrieren Sie sich auf harte Zahlen (Baujahr, Energieklasse, Wohnfläche, Hausgeld) statt auf Adjektive. Und prüfen Sie, was nicht im Exposé steht — fehlende Angaben sind oft aussagekräftiger als vorhandene.
@@ -42,7 +42,7 @@ export default function FehlerImmobilienkauf() {
 
       <h2>Fehler 3: Den Energieausweis ignorieren</h2>
       <p>
-        <strong>Der Irrtum:</strong> "Die Energieklasse ist mir egal, Hauptsache der Preis stimmt."
+        <strong>Der Irrtum:</strong> „Die Energieklasse ist mir egal, Hauptsache der Preis stimmt.“
       </p>
       <p>
         <strong>Die Realität:</strong> Die Energieklasse bestimmt Ihre Heizkosten für die nächsten 20+ Jahre und beeinflusst den Wiederverkaufswert massiv. Eine 85-m²-Wohnung mit Klasse F (180 kWh/m²a) kostet Sie rund 1.530 € Heizkosten pro Jahr. Mit Klasse B (60 kWh/m²a) nur 510 €. Das sind 1.020 € Unterschied — pro Jahr. Über 20 Jahre: 20.400 €.
@@ -56,10 +56,10 @@ export default function FehlerImmobilienkauf() {
 
       <h2>Fehler 4: Die Lage nicht selbst prüfen</h2>
       <p>
-        <strong>Der Irrtum:</strong> "Der Makler sagt 'begehrte Lage', also stimmt die Lage."
+        <strong>Der Irrtum:</strong> „Der Makler sagt 'begehrte Lage', also stimmt die Lage.“
       </p>
       <p>
-        <strong>Die Realität:</strong> "Begehrte Lage" ist eine Marketingaussage, keine Tatsache. Zwei Straßen weiter kann eine Hauptverkehrsstraße verlaufen, der nächste Supermarkt 15 Minuten entfernt sein und die S-Bahn im 20-Minuten-Takt fahren. Die Mikrolage kann innerhalb desselben Stadtteils 20–30 % Preisunterschied bedeuten.
+        <strong>Die Realität:</strong> „Begehrte Lage“ ist eine Marketingaussage, keine Tatsache. Zwei Straßen weiter kann eine Hauptverkehrsstraße verlaufen, der nächste Supermarkt 15 Minuten entfernt sein und die S-Bahn im 20-Minuten-Takt fahren. Die Mikrolage kann innerhalb desselben Stadtteils 20–30 % Preisunterschied bedeuten.
       </p>
       <p>
         <strong>So vermeiden Sie es:</strong> Investieren Sie 10 Minuten in eine eigene Lage-Recherche:
@@ -78,7 +78,7 @@ export default function FehlerImmobilienkauf() {
 
       <h2>Fehler 5: Sanierungsbedarf unterschätzen</h2>
       <p>
-        <strong>Der Irrtum:</strong> "Das Haus sieht doch gut aus, ein bisschen streichen und fertig."
+        <strong>Der Irrtum:</strong> „Das Haus sieht doch gut aus, ein bisschen streichen und fertig.“
       </p>
       <p>
         <strong>Die Realität:</strong> Was man sieht (Wände, Böden, Küche) ist der günstige Teil. Die teuren Probleme sind unsichtbar: veraltete Elektrik, marode Wasserleitungen, undichtes Dach von innen, fehlende Dämmung, Heizung am Ende. Ein unsaniertes Haus Baujahr 1975 hat typischerweise 50.000–100.000 € Sanierungsbedarf — auch wenn es von außen gepflegt aussieht.
@@ -99,7 +99,7 @@ export default function FehlerImmobilienkauf() {
 
       <h2>Fehler 6: WEG-Unterlagen nicht prüfen (bei ETW)</h2>
       <p>
-        <strong>Der Irrtum:</strong> "Ich kaufe eine Wohnung, nicht eine Gemeinschaft."
+        <strong>Der Irrtum:</strong> „Ich kaufe eine Wohnung, nicht eine Gemeinschaft.“
       </p>
       <p>
         <strong>Die Realität:</strong> Bei einer Eigentumswohnung kaufen Sie sich in eine Eigentümergemeinschaft ein. Deren Entscheidungen betreffen direkt Ihr Geld: Sonderumlagen, Hausgeldhöhe, Sanierungsplan, Verwalterwahl. Eine schlecht geführte WEG mit leerer Rücklage und zerstrittenen Eigentümern kann den Wert Ihrer Wohnung um 10–20 % mindern.
@@ -115,7 +115,7 @@ export default function FehlerImmobilienkauf() {
 
       <h2>Fehler 7: Unvorbereitet besichtigen</h2>
       <p>
-        <strong>Der Irrtum:</strong> "Ich schaue mir das mal an und entscheide dann."
+        <strong>Der Irrtum:</strong> „Ich schaue mir das mal an und entscheide dann.“
       </p>
       <p>
         <strong>Die Realität:</strong> Eine Besichtigung ohne Vorbereitung ist wie eine Prüfung ohne Lernen — Sie übersehen systematisch das Wichtige und lassen sich von Unwichtigem beeindrucken. Die schöne Einbauküche fällt auf, die marode Elektrik nicht. Der lichtdurchflutete Wohnraum begeistert, der feuchte Keller wird übersehen.
@@ -131,7 +131,7 @@ export default function FehlerImmobilienkauf() {
 
       <h2>Fehler 8: Unter Zeitdruck kaufen</h2>
       <p>
-        <strong>Der Irrtum:</strong> "Wenn ich nicht sofort zugreife, ist die Wohnung weg."
+        <strong>Der Irrtum:</strong> „Wenn ich nicht sofort zugreife, ist die Wohnung weg.“
       </p>
       <p>
         <strong>Die Realität:</strong> Zeitdruck ist die häufigste Ursache für Fehlkäufe. Ja, gute Objekte gehen schnell. Aber ein vorschneller Kauf eines schlechten Objekts ist teurer als ein verpasstes gutes. In einem normalen Markt haben Sie nach der Erstbesichtigung 1–2 Wochen Zeit für eine Zweitbesichtigung und Prüfung.
@@ -148,7 +148,7 @@ export default function FehlerImmobilienkauf() {
 
       <h2>Fehler 9: Keine Rücklagen einplanen</h2>
       <p>
-        <strong>Der Irrtum:</strong> "Eigenkapital für Nebenkosten reicht, der Rest kommt vom Kredit."
+        <strong>Der Irrtum:</strong> „Eigenkapital für Nebenkosten reicht, der Rest kommt vom Kredit.“
       </p>
       <p>
         <strong>Die Realität:</strong> Nach dem Kauf kommen Kosten die Sie nicht erwarten: Die Waschmaschine geht kaputt, der Garten muss angelegt werden, die Küche passt nicht, der Umzug kostet mehr als geplant. Wenn Ihr gesamtes Eigenkapital in Kaufpreis und Nebenkosten fließt, haben Sie keinen Puffer. Eine unerwartete Reparatur von 5.000 € wird zum Krisenpunkt.
@@ -159,7 +159,7 @@ export default function FehlerImmobilienkauf() {
 
       <h2>Fehler 10: Keine professionelle Hilfe holen</h2>
       <p>
-        <strong>Der Irrtum:</strong> "Einen Gutachter brauche ich nicht, das sieht doch gut aus."
+        <strong>Der Irrtum:</strong> „Einen Gutachter brauche ich nicht, das sieht doch gut aus.“
       </p>
       <p>
         <strong>Die Realität:</strong> Ein Sachverständiger sieht Dinge, die Sie nicht sehen. Risse die auf Setzungsprobleme hindeuten. Feuchtigkeit die unter der frischen Farbe versteckt ist. Elektrik die nicht normgerecht ist. Asbest in den Eternitplatten. Eine Kaufberatung kostet 400–1.500 € — und deckt regelmäßig Mängel auf, die das Zehn- bis Zwanzigfache kosten würden.
@@ -188,7 +188,7 @@ export default function FehlerImmobilienkauf() {
         Private Käufer kaufen ein- oder zweimal im Leben eine Immobilie, Makler erleben den Markt täglich. Wo die Routine fehlt, entscheiden Gefühle mit. Drei Muster führen dann besonders leicht zu den Fehlern oben:
       </p>
       <p>
-        <strong>Zu früh verliebt:</strong> Der Garten ist schön, das Licht stimmt, und nach dem ersten Rundgang steht fest: "Das ist es." Ab diesem Moment suchen Sie unbewusst nach Bestätigung und reden Warnsignale klein ("Die Heizung ist zwar alt, aber das regeln wir schon"). Psychologen nennen das Bestätigungsfehler. Die Folge: Sie übersehen Mängel und verhandeln schwächer. Treffen Sie deshalb keine Entscheidung am Tag der Erstbesichtigung.
+        <strong>Zu früh verliebt:</strong> Der Garten ist schön, das Licht stimmt, und nach dem ersten Rundgang steht fest: „Das ist es.“ Ab diesem Moment suchen Sie unbewusst nach Bestätigung und reden Warnsignale klein („Die Heizung ist zwar alt, aber das regeln wir schon“). Psychologen nennen das Bestätigungsfehler. Die Folge: Sie übersehen Mängel und verhandeln schwächer. Treffen Sie deshalb keine Entscheidung am Tag der Erstbesichtigung.
       </p>
       <p>
         <strong>Nur ein Objekt im Blick:</strong> Ohne Vergleich wissen Sie nicht, ob Preis, Zustand und Lage gut sind oder nur so wirken. Besichtigen Sie mindestens 3 Objekte in Ihrer Preisklasse, bevor Sie ein Angebot abgeben. Bewerten Sie jedes nach demselben Schema: Lage, Preis, Zustand, Energie und Finanzierung mit jeweils 1 bis 10 Punkten. Das stärkt auch Ihre Position in der Verhandlung. Geeignete Kennzahlen nennt <a href="/blog/immobilien-vergleichen">Immobilien vergleichen</a>.

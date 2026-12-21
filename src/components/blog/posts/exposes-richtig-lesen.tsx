@@ -2,7 +2,7 @@ export default function ExposesRichtigLesen() {
   return (
     <>
       <p>
-        Sie suchen Ihre erste Immobilie und klicken sich durch dutzende Exposés auf ImmoScout24 oder Immowelt. Aber je mehr Sie lesen, desto unsicherer werden Sie: Was ist ein guter Quadratmeterpreis? Was bedeutet "Energieeffizienzklasse E"? Und warum steht im Exposé nichts über den Zustand der Heizung?
+        Sie suchen Ihre erste Immobilie und klicken sich durch dutzende Exposés auf ImmoScout24 oder Immowelt. Aber je mehr Sie lesen, desto unsicherer werden Sie: Was ist ein guter Quadratmeterpreis? Was bedeutet „Energieeffizienzklasse E“? Und warum steht im Exposé nichts über den Zustand der Heizung?
       </p>
       <p>
         Dieser Ratgeber ist für alle, die zum ersten Mal eine Immobilie kaufen möchten. Wir erklären Schritt für Schritt, wie Sie ein Exposé lesen, welche Zahlen wichtig sind und welche Informationen Sie aktiv einfordern müssen. Wenn Sie schon erste Exposés gesehen haben, hilft Ihnen <a href="/blog/warnsignale-expose">Warnsignale im Exposé</a> beim systematischen Vorgehen — dort finden Sie auch die Übersetzungstabelle für typische Maklersprache.
@@ -15,7 +15,7 @@ export default function ExposesRichtigLesen() {
 
       <h3>Objektbeschreibung</h3>
       <p>
-        Der Freitext vom Makler oder Verkäufer. Hier wird die Immobilie in positiven Worten beschrieben. Nützlich für einen ersten Eindruck, aber wenig verlässlich für harte Fakten. Achten Sie darauf, ob konkrete Daten genannt werden (Baujahr, letzte Sanierung) oder nur Stimmung gemacht wird ("charmant", "lichtdurchflutet", "einzigartig").
+        Der Freitext vom Makler oder Verkäufer. Hier wird die Immobilie in positiven Worten beschrieben. Nützlich für einen ersten Eindruck, aber wenig verlässlich für harte Fakten. Achten Sie darauf, ob konkrete Daten genannt werden (Baujahr, letzte Sanierung) oder nur Stimmung gemacht wird („charmant“, „lichtdurchflutet“, „einzigartig“).
       </p>
 
       <h3>Eckdaten / Fakten</h3>
@@ -75,7 +75,7 @@ export default function ExposesRichtigLesen() {
         </tbody>
       </table>
       <p>
-        <strong>Einsteiger-Fehler:</strong> "Baujahr 1975" klingt alt, aber wenn 2018 Dach, Heizung und Fenster erneuert wurden, ist das Haus technisch jung. Umgekehrt kann "Baujahr 2002" ohne jede Wartung bereits Probleme haben. Fragen Sie immer nach der Sanierungshistorie.
+        <strong>Einsteiger-Fehler:</strong> „Baujahr 1975“ klingt alt, aber wenn 2018 Dach, Heizung und Fenster erneuert wurden, ist das Haus technisch jung. Umgekehrt kann „Baujahr 2002“ ohne jede Wartung bereits Probleme haben. Fragen Sie immer nach der Sanierungshistorie.
       </p>
 
       <h3>3. Energieeffizienzklasse</h3>
@@ -122,12 +122,12 @@ export default function ExposesRichtigLesen() {
 
       <h3>Die Objektbeschreibung</h3>
       <p>
-        Makler sind Verkäufer. Ihre Beschreibungen betonen Positives und verschweigen Negatives — das ist legal. Formulierungen wie "charmant" (alt), "individuell" (problematischer Grundriss) oder "ruhige Lage" (abgelegen) sind Standard. Fokussieren Sie sich auf die Fakten, nicht auf den Text.
+        Makler sind Verkäufer. Ihre Beschreibungen betonen Positives und verschweigen Negatives — das ist legal. Formulierungen wie „charmant“ (alt), „individuell“ (problematischer Grundriss) oder „ruhige Lage“ (abgelegen) sind Standard. Fokussieren Sie sich auf die Fakten, nicht auf den Text.
       </p>
 
       <h3>Die Lage-Beschreibung</h3>
       <p>
-        "Zentral gelegen", "beliebtes Viertel", "aufstrebender Stadtteil" — das sind Marketingaussagen, keine Fakten. Prüfen Sie die Lage selbst: Wie weit ist die nächste Haltestelle? Was sagen Lärmkarten? Wie entwickelt sich die Bevölkerung?
+        „Zentral gelegen“, „beliebtes Viertel“, „aufstrebender Stadtteil“ — das sind Marketingaussagen, keine Fakten. Prüfen Sie die Lage selbst: Wie weit ist die nächste Haltestelle? Was sagen Lärmkarten? Wie entwickelt sich die Bevölkerung?
       </p>
 
       <h2>Was Einsteiger häufig unterschätzen</h2>

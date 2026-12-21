@@ -105,7 +105,7 @@ export default function ImmobilienVergleichen() {
         </tbody>
       </table>
       <p>
-        So wird die abstrakte Frage "Welche Lage ist besser?" zu einer konkreten Abwägung mit Zahlen.
+        So wird die abstrakte Frage „Welche Lage ist besser?“ zu einer konkreten Abwägung mit Zahlen.
       </p>
 
       <h3>7. Hausgeld pro Quadratmeter (bei ETW)</h3>

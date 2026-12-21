@@ -15,7 +15,7 @@ export default function EigentumswohnungKaufenExpose() {
 
       <h3>Was im Exposé steht</h3>
       <p>
-        Meist nur die Gesamtsumme: "Hausgeld 340 €/Monat". Das sagt wenig. Entscheidend ist die Aufschlüsselung:
+        Meist nur die Gesamtsumme: „Hausgeld 340 €/Monat“. Das sagt wenig. Entscheidend ist die Aufschlüsselung:
       </p>
       <table role="table" className="karten-handy">
         <thead role="rowgroup">
@@ -134,7 +134,7 @@ export default function EigentumswohnungKaufenExpose() {
       <ul>
         <li><strong>Balkon:</strong> Darf nach WoFlV nur zu 25 % angerechnet werden. Ein 12-m²-Balkon zählt als 3 m² Wohnfläche — nicht als 12.</li>
         <li><strong>Dachschrägen:</strong> Unter 2 m Raumhöhe nur 50 %, unter 1 m gar nicht.</li>
-        <li><strong>Kellerraum:</strong> Zählt nie zur Wohnfläche, wird aber manchmal als "Nutzfläche" dazugerechnet.</li>
+        <li><strong>Kellerraum:</strong> Zählt nie zur Wohnfläche, wird aber manchmal als „Nutzfläche“ dazugerechnet.</li>
         <li><strong>DIN 277 vs. WoFlV:</strong> DIN 277 ergibt 10–15 % mehr Fläche. Wenn im Exposé 95 m² steht, fragen Sie welche Berechnung zugrunde liegt.</li>
       </ul>
       <p>

@@ -69,7 +69,7 @@ export default function UebergabeprotokollHauskauf() {
       <p>Welche Unterlagen Sie schon vor dem Kauf prüfen sollten, lesen Sie in unserem Beitrag zu den <a href="/blog/unterlagen-vor-immobilienkauf">wichtigen Unterlagen vor dem Immobilienkauf</a>. Fehlende Dokumente sollten Sie als offenen Punkt vermerken und eine Frist zur Nachreichung vereinbaren.</p>
       
       <h2>Mängel dokumentieren: Fotos sind Ihr bester Beweis</h2>
-      <p>Gehen Sie bei der Übergabe Raum für Raum vor und beschreiben Sie den Zustand sachlich. Notieren Sie jeden Mangel konkret, also nicht nur "Schaden in der Küche", sondern zum Beispiel "Wasserfleck an der Decke über der Spüle, etwa 30 mal 40 Zentimeter".</p>
+      <p>Gehen Sie bei der Übergabe Raum für Raum vor und beschreiben Sie den Zustand sachlich. Notieren Sie jeden Mangel konkret, also nicht nur „Schaden in der Küche“, sondern zum Beispiel „Wasserfleck an der Decke über der Spüle, etwa 30 mal 40 Zentimeter“.</p>
       <p>Fertigen Sie ergänzend Fotos vom Zustand und von den Zählern an und fügen Sie diese dem Protokoll bei. Bilder sind im Streitfall oft aussagekräftiger als jede Beschreibung. Achten Sie darauf, dass auf den Zählerfotos die Zählernummer und der Stand klar lesbar sind.</p>
       <p>Wichtig ist die Abgrenzung: Mängel, die bereits im Kaufvertrag geregelt oder Ihnen vorher bekannt waren, begründen in der Regel keine neuen Ansprüche. Neu festgestellte Schäden, die vorher nicht erkennbar waren, sollten Sie dagegen besonders sorgfältig dokumentieren.</p>
       

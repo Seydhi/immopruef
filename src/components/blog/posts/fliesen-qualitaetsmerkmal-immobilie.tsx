@@ -147,7 +147,7 @@ export default function FliesenQualitaetsmerkmalImmobilie() {
           <tr role="row"><td role="cell">Feuchteschäden / Wassereintritt</td><td role="cell" data-label="Hinweise vor Ort">Muffiger Geruch, Flecken an der Decke unterhalb, Tapetenschimmel angrenzend</td><td role="cell" data-label="Folgekosten">5.000–20.000 € (je nach Schadenbild)</td></tr>
           <tr role="row"><td role="cell">Alte Abwasserleitungen</td><td role="cell" data-label="Hinweise vor Ort">Gluckern beim Spülen, langsamer Ablauf, Geruch aus Siphons</td><td role="cell" data-label="Folgekosten">2.000–8.000 € Rohrauswechslung</td></tr>
           <tr role="row"><td role="cell">Fehlende Abdichtung (Dusche, Wanne)</td><td role="cell" data-label="Hinweise vor Ort">Silikon-Schimmel schnell wieder, Feuchteflecken an Sockelleisten</td><td role="cell" data-label="Folgekosten">3.000–6.000 € (Bad teilweise öffnen)</td></tr>
-          <tr role="row"><td role="cell">Schiefer Untergrund</td><td role="cell" data-label="Hinweise vor Ort">Sichtbare Unebenheiten trotz neuer Fliesen, "wellige" Verlegung</td><td role="cell" data-label="Folgekosten">Estrich-Sanierung 3.000–8.000 €</td></tr>
+          <tr role="row"><td role="cell">Schiefer Untergrund</td><td role="cell" data-label="Hinweise vor Ort">Sichtbare Unebenheiten trotz neuer Fliesen, „wellige“ Verlegung</td><td role="cell" data-label="Folgekosten">Estrich-Sanierung 3.000–8.000 €</td></tr>
           <tr role="row"><td role="cell">Asbesthaltiger Fliesenkleber (Bauten 1960er–90er)</td><td role="cell" data-label="Hinweise vor Ort">Altbauten dieses Zeitraums, nicht sichtbar</td><td role="cell" data-label="Folgekosten">Sanierungskosten verdoppeln sich — Fachfirma erforderlich</td></tr>
         </tbody>
       </table>

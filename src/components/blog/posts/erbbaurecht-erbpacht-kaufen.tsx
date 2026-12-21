@@ -1,13 +1,13 @@
 export default function ErbbaurechtErbpachtKaufen() {
   return (
     <>
-      <p>Ein Haus zu kaufen, ohne das teure Grundstück mitzubezahlen: Genau das verspricht das Erbbaurecht, umgangssprachlich oft "Erbpacht" genannt. Sie erwerben das Gebäude, der Boden darunter bleibt einem anderen Eigentümer, etwa einer Kirche oder Kommune. Für die Nutzung des Grundstücks zahlen Sie dauerhaft einen jährlichen Betrag. Das senkt den Kapitalbedarf beim Einstieg spürbar, bringt aber langfristige Pflichten und Einschränkungen mit sich.</p>
+      <p>Ein Haus zu kaufen, ohne das teure Grundstück mitzubezahlen: Genau das verspricht das Erbbaurecht, umgangssprachlich oft „Erbpacht“ genannt. Sie erwerben das Gebäude, der Boden darunter bleibt einem anderen Eigentümer, etwa einer Kirche oder Kommune. Für die Nutzung des Grundstücks zahlen Sie dauerhaft einen jährlichen Betrag. Das senkt den Kapitalbedarf beim Einstieg spürbar, bringt aber langfristige Pflichten und Einschränkungen mit sich.</p>
       <p>Für Käufer ist das Modell deshalb weder pauschal gut noch schlecht. Es kann den Einstieg in die eigenen vier Wände ermöglichen, wenn der Kaufpreis sonst zu hoch wäre. Gleichzeitig stecken die entscheidenden Risiken im Kleingedruckten des Vertrags: in der Restlaufzeit, der Zinsanpassung und der Regel für das Vertragsende.</p>
       <p>Dieser Artikel erklärt, wie das Erbbaurecht funktioniert, was es Sie über die Jahre kostet, welche Vor- und Nachteile es hat und worauf Sie vor dem Kauf besonders achten sollten.</p>
       
       <h2>Was bedeutet Erbbaurecht (Erbpacht)?</h2>
       <p>Das Erbbaurecht ist das vererbliche und veräußerliche Recht, auf einem fremden Grundstück ein Gebäude zu haben. Vereinfacht gesagt: Sie kaufen das Haus, nicht den Grund. Der Grund und Boden gehört weiterhin dem sogenannten Erbbaugeber, während Ihnen das Bauwerk darauf zusteht. Geregelt ist das Ganze im Erbbaurechtsgesetz (ErbbauRG).</p>
-      <p>Der Begriff "Erbpacht" ist dabei umgangssprachlich verbreitet, juristisch aber eigentlich überholt. Korrekt heißt es Erbbaurecht. Wichtig ist vor allem, was sich dahinter verbirgt: ein langfristiges Nutzungsrecht am Grundstück, kombiniert mit dem Eigentum am Gebäude.</p>
+      <p>Der Begriff „Erbpacht“ ist dabei umgangssprachlich verbreitet, juristisch aber eigentlich überholt. Korrekt heißt es Erbbaurecht. Wichtig ist vor allem, was sich dahinter verbirgt: ein langfristiges Nutzungsrecht am Grundstück, kombiniert mit dem Eigentum am Gebäude.</p>
       <p>Weil das Recht vererblich und veräußerlich ist, können Sie ein Erbbaurecht grundsätzlich verkaufen oder an Ihre Kinder weitergeben. Es ist also kein bloßes Mietverhältnis, sondern ein eigenständiges, im Grundbuch gesichertes Recht – ähnlich wie andere grundbuchlich gesicherte Nutzungsrechte, etwa <a href="/blog/wohnrecht-niessbrauch-immobilie-kaufen">Wohnrecht und Nießbrauch beim Immobilienkauf</a>.</p>
       
       <h2>Der Erbbauzins: Was Sie für den Grund zahlen</h2>
@@ -21,7 +21,7 @@ export default function ErbbaurechtErbpachtKaufen() {
       <p>Rechtlich erhält das Erbbaurecht ein eigenes Erbbaugrundbuch. Es funktioniert ähnlich wie das gewöhnliche Grundbuch, bezieht sich aber auf Ihr Erbbaurecht statt auf das Grundstückseigentum. Dort sind etwa der Erbbauzins, die Laufzeit und mögliche Lasten eingetragen. Wie ein Grundbuch grundsätzlich aufgebaut ist und welche Abteilungen es gibt, erläutert der Beitrag <a href="/blog/grundbuch-lesen">Grundbuch lesen</a>.</p>
       
       <h2>Vorteile: Warum der Einstieg günstiger ist</h2>
-      <p>Der größte Vorteil des Erbbaurechts liegt im geringeren Kapitalbedarf. Weil der teure Grundstückskauf entfällt, müssen Sie nur das Gebäude finanzieren. Gerade in Lagen mit hohen Bodenpreisen kann das den Unterschied zwischen "machbar" und "unbezahlbar" ausmachen.</p>
+      <p>Der größte Vorteil des Erbbaurechts liegt im geringeren Kapitalbedarf. Weil der teure Grundstückskauf entfällt, müssen Sie nur das Gebäude finanzieren. Gerade in Lagen mit hohen Bodenpreisen kann das den Unterschied zwischen „machbar“ und „unbezahlbar“ ausmachen.</p>
       <p>Ein vereinfachtes Beispiel: Kostet eine Immobilie als Volleigentum 450.000 €, davon 200.000 € für das Grundstück, müssen Sie beim Erbbaurecht nur die 250.000 € für das Gebäude finanzieren. Der Einstieg ist also deutlich günstiger, weil der Kaufpreis niedriger liegt und damit auch der nötige Kreditbetrag und das einzusetzende Eigenkapital sinken.</p>
       <p>Das wirkt sich auch auf die benötigte Eigenkapitalbasis aus. Wie viel Eigenkapital beim Immobilienkauf sinnvoll ist, behandelt der Beitrag <a href="/blog/eigenkapital-immobilienkauf">Eigenkapital beim Immobilienkauf</a>. Beim Erbbaurecht fällt der finanzielle Einstieg tendenziell leichter, weil die zu finanzierende Summe kleiner ist. Bedenken Sie aber, dass Sie diesen Vorteil mit der dauerhaften Zinszahlung erkaufen.</p>
       

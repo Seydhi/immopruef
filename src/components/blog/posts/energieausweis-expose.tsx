@@ -128,22 +128,22 @@ export default function EnergieausweisExpose() {
 
       <h2>Typische Missverständnisse beim Energieausweis</h2>
 
-      <h3>Missverständnis 1: "Klasse C ist doch noch gut"</h3>
+      <h3>Missverständnis 1: „Klasse C ist doch noch gut“</h3>
       <p>
         Klasse C (75–100 kWh/m²a) klingt nach Mittelfeld. Aber bei einem Gebäude Baujahr 2020 wäre Klasse C schlecht — da ist Klasse A Standard. Bei einem Altbau Baujahr 1965 ist Klasse C dagegen das Ergebnis einer guten Sanierung. Die Klasse muss immer im Kontext des Baujahrs bewertet werden.
       </p>
 
-      <h3>Missverständnis 2: "Der Energieausweis zeigt den echten Verbrauch"</h3>
+      <h3>Missverständnis 2: „Der Energieausweis zeigt den echten Verbrauch“</h3>
       <p>
         Ein Verbrauchsausweis zeigt den Verbrauch der Vorbewohner — nicht Ihren. Wenn eine alleinstehende Person in einer 100-m²-Wohnung nur das Wohnzimmer beheizt hat, sind die Werte unrealistisch niedrig. Ihr tatsächlicher Verbrauch kann 30–50 % höher liegen.
       </p>
 
-      <h3>Missverständnis 3: "Gute Klasse = keine Sanierung nötig"</h3>
+      <h3>Missverständnis 3: „Gute Klasse = keine Sanierung nötig“</h3>
       <p>
         Der Energieausweis bewertet nur den Energieverbrauch. Er sagt nichts über den Zustand von Dach, Fassade, Elektrik oder Leitungen. Eine Immobilie mit Klasse B kann trotzdem eine neue Elektrik für 15.000 € brauchen. Umgekehrt kann ein Haus mit Klasse E nach einer Heizungserneuerung und Fenstertausch auf Klasse C kommen — bei überschaubaren Kosten.
       </p>
 
-      <h3>Missverständnis 4: "Wärmepumpe = automatisch gute Klasse"</h3>
+      <h3>Missverständnis 4: „Wärmepumpe = automatisch gute Klasse“</h3>
       <p>
         Eine Wärmepumpe in einem schlecht gedämmten Altbau arbeitet ineffizient. Der COP (Leistungszahl) sinkt bei hohen Vorlauftemperaturen, die alte Heizkörper brauchen. Das Ergebnis: hohe Stromkosten trotz moderner Technik. Achten Sie darauf, ob Wärmepumpe und Gebäudehülle zusammenpassen.
       </p>
