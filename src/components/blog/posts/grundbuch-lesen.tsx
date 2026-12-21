@@ -1,113 +1,117 @@
 export default function GrundbuchLesen() {
   return (
     <>
-      <p>Das Grundbuch ist das amtliche Verzeichnis, in dem festgehalten wird, wem ein Grundstück gehört und welche Rechte und Lasten darauf liegen. Wer eine Immobilie kaufen möchte, sollte einen Blick hineinwerfen, denn hier zeigt sich, ob die Wohnung oder das Haus tatsächlich frei verkäuflich ist oder ob versteckte Beschränkungen den Wert mindern.</p>
-      <p>Auf den ersten Blick wirkt ein Grundbuchauszug sperrig: amtliches Deutsch, römische Ziffern, Spalten mit Verweisen. Dabei folgt das Dokument einer klaren Logik. Es besteht aus einem Bestandsverzeichnis und drei Abteilungen, die jeweils einen eigenen Zweck haben.</p>
-      <p>Dieser Artikel erklärt Schritt für Schritt, was in den Abteilungen I, II und III steht, worauf Sie als Käufer besonders achten sollten und wie Sie überhaupt an einen aktuellen Auszug kommen. Mit diesem Wissen lesen Sie einen Grundbuchauszug künftig gezielt statt ratlos. Den größeren Zusammenhang zeigt <a href="/blog/hauskauf-ablauf-leitfaden">der komplette Hauskauf-Ablauf von der Suche bis zur Übergabe</a>.</p>
-      
-      <h2>Was das Grundbuch ist und wie es aufgebaut ist</h2>
-      <p>Das Grundbuch wird beim zuständigen Amtsgericht geführt und genießt öffentlichen Glauben: Was dort eingetragen ist, gilt im Rechtsverkehr als richtig. Für Käufer ist das ein zentraler Schutz, denn Sie können sich grundsätzlich auf die eingetragenen Eigentums- und Lastenverhältnisse verlassen.</p>
-      <p>Jedes Grundbuchblatt beginnt mit dem <strong>Bestandsverzeichnis</strong>. Hier stehen die Eckdaten des Grundstücks: die Lage, das Flurstück und die Größe. Erst danach folgen die drei Abteilungen. Vereinfacht gesagt klärt das Bestandsverzeichnis die Frage „Um welches Grundstück geht es?“, während die Abteilungen die Fragen „Wem gehört es?“, „Was lastet darauf?“ und „Welche Kredite sind besichert?“ beantworten.</p>
-      <table>
-      <thead>
-      <tr>
-      <th>Teil des Grundbuchs</th>
-      <th>Inhalt</th>
-      </tr>
-      </thead>
-      <tbody>
-      <tr>
-      <td>Bestandsverzeichnis</td>
-      <td>Lage, Flurstück, Größe des Grundstücks</td>
-      </tr>
-      <tr>
-      <td>Abteilung I</td>
-      <td>Eigentümer und Eigentumsverhältnisse</td>
-      </tr>
-      <tr>
-      <td>Abteilung II</td>
-      <td>Lasten und Beschränkungen</td>
-      </tr>
-      <tr>
-      <td>Abteilung III</td>
-      <td>Grundpfandrechte (Hypotheken, Grundschulden)</td>
-      </tr>
-      </tbody>
-      </table>
-      
-      <h2>Abteilung I: Wem gehört die Immobilie?</h2>
-      <p>Abteilung I beantwortet die grundlegendste Frage beim Kauf: Wer ist überhaupt der rechtmäßige Eigentümer? Eingetragen sind hier die Eigentümer und die Eigentumsverhältnisse, also wer als Eigentümer geführt wird und auf welcher Grundlage er das Eigentum erworben hat.</p>
-      <p>Gerade bei der Erwerbsgrundlage lohnt der genaue Blick. Steht dort etwa ein Erbe als Eigentümer, sollten Sie prüfen, ob er allein verfügungsberechtigt ist oder ob es eine Erbengemeinschaft gibt; für Erben selbst stellt sich dann oft die Frage, ob sie <a href="/blog/haus-geerbt-verkaufen-vermieten">eine geerbte Immobilie verkaufen, vermieten oder selbst nutzen</a> wollen. Bei mehreren Eigentümern muss klar sein, dass alle dem Verkauf zustimmen. Wer hier in Abteilung I eingetragen ist, muss am Ende auch derjenige sein, der Ihnen die Immobilie verkauft.</p>
-      <p>Praktischer Hinweis: Vergleichen Sie die Namen in Abteilung I mit den Angaben im Exposé und im Kaufvertragsentwurf. Abweichungen sind ein Signal, genauer nachzufragen, bevor Sie weitermachen.</p>
-      
-      <h2>Abteilung II: Lasten und Beschränkungen</h2>
-      <p>Abteilung II ist für Käufer die spannendste und oft unterschätzte Abteilung. Hier stehen alle Lasten und Beschränkungen, die nicht zur Finanzierung gehören. Solche Rechte können die Nutzung einschränken oder den Wert der Immobilie spürbar mindern, ohne dass man sie der Immobilie ansieht.</p>
-      <p>Typische Eintragungen in Abteilung II sind:</p>
-      <ul>
-      <li><strong>Wegerechte und Grunddienstbarkeiten:</strong> Ein Nachbar darf zum Beispiel über Ihr Grundstück fahren, um zu seinem eigenen zu gelangen.</li>
-      <li><strong>Wohnrechte und Nießbrauch:</strong> Eine dritte Person darf in der Immobilie wohnen oder sie nutzen und die Erträge ziehen, oft lebenslang. Das kann den Einzug oder die Vermietung blockieren. Was diese Rechte konkret bedeuten, erklärt der Beitrag zu <a href="/blog/wohnrecht-niessbrauch-immobilie-kaufen">Wohnrecht und Nießbrauch beim Immobilienkauf</a>.</li>
-      <li><strong>Vorkaufsrechte:</strong> Ein Berechtigter darf in den Kaufvertrag eintreten und die Immobilie zu denselben Konditionen erwerben.</li>
-      <li><strong>Erbbaurechte:</strong> Das Gebäude steht auf einem Grundstück, das nicht Ihnen gehört, sondern für das laufend Erbbauzins zu zahlen ist.</li>
-      <li><strong>Auflassungsvormerkung:</strong> Sie sichert den Anspruch eines Käufers auf Eigentumsübertragung ab und verhindert einen Zweitverkauf.</li>
-      <li><strong>Sanierungsvermerke:</strong> Sie weisen darauf hin, dass das Grundstück in einem förmlich festgelegten Sanierungsgebiet liegt, was Genehmigungspflichten nach sich ziehen kann.</li>
-      </ul>
-      <p>Ein Wohnrecht zugunsten der Eltern des Verkäufers kann bedeuten, dass Sie als Käufer die Immobilie auf Jahre nicht selbst bewohnen oder vermieten können. Wer das übersieht, zahlt unter Umständen einen Marktpreis für ein Objekt, das er gar nicht frei nutzen kann. Prüfen Sie Abteilung II deshalb immer im Zusammenhang mit den weiteren <a href="/blog/unterlagen-vor-immobilienkauf">Unterlagen vor dem Immobilienkauf</a>.</p>
-      
-      <h2>Abteilung III: Hypotheken und Grundschulden</h2>
-      <p>Abteilung III enthält die Grundpfandrechte, also Hypotheken und Grundschulden. Das sind die Finanzierungssicherheiten der Banken: Wenn ein Eigentümer einen Immobilienkredit aufnimmt, trägt die Bank zur Absicherung eine Grundschuld in Abteilung III ein. Bleibt der Kredit unbezahlt, kann die Bank die Verwertung der Immobilie betreiben.</p>
-      <p>Für Käufer ist entscheidend zu verstehen: Die in Abteilung III eingetragenen Grundschulden gehören in der Regel zur Finanzierung des bisherigen Eigentümers, nicht zu Ihrer. Sie übernehmen diese Lasten normalerweise nicht. Achten Sie aber darauf, dass alte Grundschulden des Verkäufers im Zuge des Kaufs gelöscht oder abgelöst werden, damit Sie ein lastenfreies Objekt erhalten oder nur Ihre eigene neue Finanzierung darauf liegt.</p>
-      <p>Für Ihre eigene Finanzierung wird Ihre Bank später eine neue Grundschuld in Abteilung III eintragen lassen. Die dafür anfallenden Gebühren erläutert der Beitrag zu den <a href="/blog/notarkosten-grundbuchkosten-immobilienkauf">Notar- und Grundbuchkosten beim Immobilienkauf</a>.</p>
-      
-      <h2>Beispiel: So wirken sich Eintragungen aus</h2>
-      <p>Ein kurzes Rechenbeispiel zeigt, warum die Abteilungen kein Selbstzweck sind. Angenommen, Sie interessieren sich für eine Wohnung zum Kaufpreis von 400.000 €. Im Grundbuch finden Sie folgende Eintragungen:</p>
+      <p>Das Grundbuch hat ein Bestandsverzeichnis und drei Abteilungen. Abteilung 1 nennt den Eigentümer, Abteilung 2 die Rechte anderer Personen, Abteilung 3 die Grundschulden der Bank. Im Auszug stehen dafür römische Zahlen: I, II und III.</p>
+      <p>Für Sie als Käufer ist Abteilung 2 am wichtigsten. Ein Wohnrecht oder Wegerecht bleibt am Grundstück, bis es gelöscht wird. Ein neuer Eigentümer ändert daran nichts.</p>
+
+      <h2>Die vier Teile auf einen Blick</h2>
       <table role="table" className="karten-handy">
-      <thead role="rowgroup">
-      <tr role="row">
-      <th role="columnheader">Abteilung</th>
-      <th role="columnheader">Eintragung im Beispiel</th>
-      <th role="columnheader">Bedeutung für Sie</th>
-      </tr>
-      </thead>
-      <tbody role="rowgroup">
-      <tr role="row">
-      <td role="cell" data-label="Abteilung">I</td>
-      <td role="cell" data-label="Eintragung">Eine Person als Alleineigentümer</td>
-      <td role="cell" data-label="Bedeutung für Sie">Klare Verhältnisse, ein Verkäufer</td>
-      </tr>
-      <tr role="row">
-      <td role="cell" data-label="Abteilung">II</td>
-      <td role="cell" data-label="Eintragung">Lebenslanges Wohnrecht für einen Angehörigen</td>
-      <td role="cell" data-label="Bedeutung für Sie">Eigennutzung blockiert, deutliche Wertminderung</td>
-      </tr>
-      <tr role="row">
-      <td role="cell" data-label="Abteilung">III</td>
-      <td role="cell" data-label="Eintragung">Grundschuld über 250.000 € der Verkäuferbank</td>
-      <td role="cell" data-label="Bedeutung für Sie">Muss bis zur Übergabe abgelöst und gelöscht werden</td>
-      </tr>
-      </tbody>
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader">Teil</th><th role="columnheader">Das steht drin</th><th role="columnheader">Das prüfen Sie</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell">Bestandsverzeichnis</td><td role="cell" data-label="Das steht drin">Flurstück, Lage und Größe. Bei Wohnungen der Miteigentumsanteil und die Nummer der Wohnung.</td><td role="cell" data-label="Das prüfen Sie">Passt alles zum Exposé? Sind Garage und Stellplatz dabei?</td></tr>
+          <tr role="row"><td role="cell">Abteilung 1</td><td role="cell" data-label="Das steht drin">Eigentümer und ihre Anteile</td><td role="cell" data-label="Das prüfen Sie">Wer muss den Kaufvertrag unterschreiben?</td></tr>
+          <tr role="row"><td role="cell">Abteilung 2</td><td role="cell" data-label="Das steht drin">Wohnrecht, Wegerecht, Vorkaufsrecht und Sperrvermerke</td><td role="cell" data-label="Das prüfen Sie">Was wird gelöscht, was bleibt?</td></tr>
+          <tr role="row"><td role="cell">Abteilung 3</td><td role="cell" data-label="Das steht drin">Grundschulden und Hypotheken</td><td role="cell" data-label="Das prüfen Sie">Ist die Löschung im Kaufvertrag geregelt?</td></tr>
+        </tbody>
       </table>
-      <p>Die Grundschuld in Abteilung III ist hier unkritisch, solange der Verkäufer sie mit dem Kaufpreis ablöst und löschen lässt. Das Wohnrecht in Abteilung II dagegen verändert die gesamte Kalkulation: Eine Immobilie, die Sie für die nächsten Jahre weder bewohnen noch frei vermieten können, ist für einen Selbstnutzer schlicht nicht 400.000 € wert. Genau solche Punkte entscheiden, ob ein Angebot fair bepreist ist.</p>
-      
-      <h2>So bekommen Sie Einsicht in das Grundbuch</h2>
-      <p>Das Grundbuch ist kein öffentliches Register, in das jeder beliebig hineinschauen darf. Einsicht erhält nur, wer ein berechtigtes Interesse nachweist (§ 12 GBO). Als reiner Interessent ohne konkrete Kaufabsicht haben Sie dieses Interesse in der Regel noch nicht.</p>
-      <p>Der übliche Weg führt deshalb über den Verkäufer oder den Notar. Ist der Kauf konkret, lassen Sie sich den Auszug vom Verkäufer vorlegen oder über den Notar besorgen. Verlangen Sie dabei einen <strong>aktuellen Auszug</strong>, der nicht älter als drei Monate ist. Nur so haben Sie die Gewähr, dass keine kürzlich erfolgten Eintragungen fehlen.</p>
-      <p>Bestehen Sie auf einem vollständigen Auszug aller drei Abteilungen, nicht nur auf einzelnen Seiten. Welche Termine und Vorlaufzeiten im Kaufprozess sonst noch wichtig sind, fasst der Überblick zu den <a href="/blog/fristen-immobilienkauf">Fristen beim Immobilienkauf</a> zusammen.</p>
-      
-      <h2>Worauf Sie vor dem Kauf besonders achten sollten</h2>
-      <p>Wenn Sie den Auszug in der Hand halten, prüfen Sie ihn systematisch entlang der Abteilungen. Zwei Punkte sind dabei besonders wichtig:</p>
+      <p>Sie dürfen sich auf das Grundbuch verlassen. Was dort steht, gilt für Käufer als richtig, solange sie es nicht besser wissen (<a href="https://www.gesetze-im-internet.de/bgb/__892.html" target="_blank" rel="noopener noreferrer">§ 892 BGB</a>).</p>
+
+      <h2>Abteilung 2: Das bedeuten die Einträge</h2>
+      <p>Bei der Besichtigung sehen Sie von diesen Rechten nichts. Gehen Sie den Auszug deshalb Zeile für Zeile durch:</p>
+      <table role="table" className="karten-handy">
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader">Eintrag</th><th role="columnheader">Bedeutung für Sie</th><th role="columnheader">Was Sie tun</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell">Wohnungsrecht, Wohnrecht</td><td role="cell" data-label="Bedeutung">Jemand anderes darf dort wohnen, oft lebenslang. Sie selbst nicht (<a href="https://www.gesetze-im-internet.de/bgb/__1093.html" target="_blank" rel="noopener noreferrer">§ 1093 BGB</a>).</td><td role="cell" data-label="Was Sie tun">Löschung verlangen oder den Preis deutlich senken.</td></tr>
+          <tr role="row"><td role="cell">Nießbrauch</td><td role="cell" data-label="Bedeutung">Jemand anderes darf die Immobilie nutzen oder vermieten und behält die Miete. Das Recht endet mit seinem Tod (<a href="https://www.gesetze-im-internet.de/bgb/__1061.html" target="_blank" rel="noopener noreferrer">§ 1061 BGB</a>).</td><td role="cell" data-label="Was Sie tun">Löschung verlangen oder den Preis deutlich senken.</td></tr>
+          <tr role="row"><td role="cell">Grunddienstbarkeit</td><td role="cell" data-label="Bedeutung">Der Nachbar darf etwas auf Ihrem Grundstück, zum Beispiel darüberfahren oder Leitungen legen (<a href="https://www.gesetze-im-internet.de/bgb/__1018.html" target="_blank" rel="noopener noreferrer">§ 1018 BGB</a>).</td><td role="cell" data-label="Was Sie tun">Lageplan ansehen: Wo genau, wie breit, wer zahlt die Pflege?</td></tr>
+          <tr role="row"><td role="cell">Beschränkte persönliche Dienstbarkeit</td><td role="cell" data-label="Bedeutung">Das gleiche Prinzip für eine bestimmte Person oder Firma, etwa für die Leitung eines Versorgers (<a href="https://www.gesetze-im-internet.de/bgb/__1090.html" target="_blank" rel="noopener noreferrer">§ 1090 BGB</a>).</td><td role="cell" data-label="Was Sie tun">Klären, ob Sie dort noch bauen dürfen.</td></tr>
+          <tr role="row"><td role="cell">Reallast</td><td role="cell" data-label="Bedeutung">Vom Grundstück sind regelmäßig Leistungen zu erbringen, zum Beispiel eine Rente (<a href="https://www.gesetze-im-internet.de/bgb/__1105.html" target="_blank" rel="noopener noreferrer">§ 1105 BGB</a>).</td><td role="cell" data-label="Was Sie tun">Höhe und Dauer klären, Löschung verlangen.</td></tr>
+          <tr role="row"><td role="cell">Erbbaurecht</td><td role="cell" data-label="Bedeutung">Das Grundstück gehört jemand anderem. Sie zahlen dafür Erbbauzins.</td><td role="cell" data-label="Was Sie tun">Restlaufzeit und Zins prüfen: <a href="/blog/erbbaurecht-erbpacht-kaufen">Erbbaurecht kaufen</a>.</td></tr>
+          <tr role="row"><td role="cell">Vorkaufsrecht</td><td role="cell" data-label="Bedeutung">Eine bestimmte Person darf an Ihrer Stelle kaufen. Nach der Mitteilung über den Vertrag hat sie zwei Monate Zeit (<a href="https://www.gesetze-im-internet.de/bgb/__469.html" target="_blank" rel="noopener noreferrer">§ 469 BGB</a>).</td><td role="cell" data-label="Was Sie tun">Vor dem Notartermin fragen, ob sie verzichtet.</td></tr>
+          <tr role="row"><td role="cell">Auflassungsvormerkung</td><td role="cell" data-label="Bedeutung">Ein anderer hat schon einen Anspruch auf die Immobilie, zum Beispiel ein früherer Käufer oder Eltern nach einer Schenkung (<a href="https://www.gesetze-im-internet.de/bgb/__883.html" target="_blank" rel="noopener noreferrer">§ 883 BGB</a>).</td><td role="cell" data-label="Was Sie tun">Erst zahlen, wenn die Löschung gesichert ist.</td></tr>
+          <tr role="row"><td role="cell">Sanierungsvermerk</td><td role="cell" data-label="Bedeutung">Das Haus liegt in einem Sanierungsgebiet. Die Gemeinde muss den Kauf genehmigen (<a href="https://www.gesetze-im-internet.de/bbaug/__144.html" target="_blank" rel="noopener noreferrer">§ 144 BauGB</a>). Später kann sie einen Ausgleichsbetrag verlangen (<a href="https://www.gesetze-im-internet.de/bbaug/__154.html" target="_blank" rel="noopener noreferrer">§ 154 BauGB</a>).</td><td role="cell" data-label="Was Sie tun">Bei der Gemeinde nach dem Betrag fragen.</td></tr>
+          <tr role="row"><td role="cell">Zwangsversteigerungsvermerk</td><td role="cell" data-label="Bedeutung">Ein Gläubiger lässt die Immobilie versteigern. Der Eigentümer darf sie nicht mehr frei verkaufen (<a href="https://www.gesetze-im-internet.de/zvg/__23.html" target="_blank" rel="noopener noreferrer">§ 23 ZVG</a>).</td><td role="cell" data-label="Was Sie tun">Nur kaufen, wenn der Gläubiger zustimmt. Oder mitbieten: <a href="/blog/zwangsversteigerung-immobilie-kaufen">Zwangsversteigerung</a>.</td></tr>
+          <tr role="row"><td role="cell">Insolvenzvermerk</td><td role="cell" data-label="Bedeutung">Über den Verkauf entscheidet der Insolvenzverwalter (<a href="https://www.gesetze-im-internet.de/inso/__80.html" target="_blank" rel="noopener noreferrer">§ 80 InsO</a>).</td><td role="cell" data-label="Was Sie tun">Den Vertrag nur mit ihm schließen.</td></tr>
+          <tr role="row"><td role="cell">Nacherbenvermerk</td><td role="cell" data-label="Bedeutung">Der Verkäufer ist nur Vorerbe. Der Verkauf kann später unwirksam werden (<a href="https://www.gesetze-im-internet.de/bgb/__2113.html" target="_blank" rel="noopener noreferrer">§ 2113 BGB</a>).</td><td role="cell" data-label="Was Sie tun">Zustimmung der Nacherben verlangen.</td></tr>
+          <tr role="row"><td role="cell">Testamentsvollstreckung</td><td role="cell" data-label="Bedeutung">Der Erbe darf nicht selbst verkaufen (<a href="https://www.gesetze-im-internet.de/bgb/__2211.html" target="_blank" rel="noopener noreferrer">§ 2211 BGB</a>).</td><td role="cell" data-label="Was Sie tun">Der Testamentsvollstrecker muss unterschreiben.</td></tr>
+        </tbody>
+      </table>
+      <p>Ein Wegerecht ist meist kein Grund, auf den Kauf zu verzichten. Ein Wohnrecht oder Nießbrauch dagegen schon, wenn Sie selbst einziehen wollen. Was diese Rechte den Preis kosten, zeigt der Ratgeber <a href="/blog/wohnrecht-niessbrauch-immobilie-kaufen">Immobilie mit Wohnrecht oder Nießbrauch kaufen</a>.</p>
+
+      <h3>So lesen Sie einen Eintrag</h3>
+      <p>Ein Eintrag in Abteilung 2 klingt zum Beispiel so:</p>
+      <blockquote><p>„Beschränkte persönliche Dienstbarkeit (Wohnungsrecht) für Erika Muster, geb. am 4. März 1948; löschbar bei Todesnachweis; gemäß Bewilligung vom 12. Mai 2009 (UR-Nr. 418/2009), eingetragen am 3. Juni 2009.“</p></blockquote>
+      <ul>
+        <li><strong>Wohnungsrecht:</strong> Erika Muster darf in den Räumen wohnen. Sie als Eigentümer dürfen das nicht.</li>
+        <li><strong>Löschbar bei Todesnachweis:</strong> Nach ihrem Tod genügt der Nachweis darüber für die Löschung (<a href="https://www.gesetze-im-internet.de/gbo/__23.html" target="_blank" rel="noopener noreferrer">§ 23 GBO</a>).</li>
+        <li><strong>Gemäß Bewilligung:</strong> Die Einzelheiten stehen nicht im Grundbuch, sondern in dieser Urkunde. Zum Beispiel, welche Räume gemeint sind und wer die Heizkosten zahlt. Lassen Sie sich die Urkunde geben.</li>
+      </ul>
+      <p><strong>Rot unterstrichene</strong> oder rot durchgestrichene Einträge sind gelöscht und gelten nicht mehr (<a href="https://www.gesetze-im-internet.de/gbvfg/__17.html" target="_blank" rel="noopener noreferrer">§ 17 GBV</a>). In einer Schwarz-Weiß-Kopie ist die Linie schwarz.</p>
+
+      <h3>Wer muss die Rechte löschen lassen?</h3>
+      <p>Der Verkäufer. Das gilt sogar, wenn Sie den Eintrag kannten (<a href="https://www.gesetze-im-internet.de/bgb/__442.html" target="_blank" rel="noopener noreferrer">§ 442 Abs. 2 BGB</a>). Im Kaufvertrag kann aber stehen, dass Sie einzelne Rechte übernehmen. Lesen Sie diese Stelle im Entwurf besonders genau und fragen Sie den Notar nach jedem Recht, das bleiben soll.</p>
+
+      <h2>Abteilung 1: Wer verkaufen darf</h2>
+      <p>Hier sollte der Verkäufer stehen. Prüfen Sie drei Punkte:</p>
+      <ul>
+        <li><strong>Mehrere Eigentümer:</strong> Ein Ehepaar oder eine Erbengemeinschaft kann das Haus nur gemeinsam verkaufen (<a href="https://www.gesetze-im-internet.de/bgb/__747.html" target="_blank" rel="noopener noreferrer">§ 747 BGB</a>, <a href="https://www.gesetze-im-internet.de/bgb/__2040.html" target="_blank" rel="noopener noreferrer">§ 2040 BGB</a>). Ist einer dagegen, gibt es keinen Kauf.</li>
+        <li><strong>Der Eigentümer ist gestorben:</strong> Dann muss der Verkäufer nachweisen, dass er geerbt hat. Das geht mit dem Erbschein oder mit einem notariellen Testament samt Eröffnungsprotokoll (<a href="https://www.gesetze-im-internet.de/gbo/__35.html" target="_blank" rel="noopener noreferrer">§ 35 GBO</a>).</li>
+        <li><strong>Ein anderer Name:</strong> Fragen Sie nach dem Grund, bevor Sie Geld für Gutachter oder Kreditunterlagen ausgeben.</li>
+      </ul>
+
+      <h2>Abteilung 3: Grundschulden sind normal</h2>
+      <p>Hier hat sich die Bank des Verkäufers abgesichert. Der Betrag zeigt die Grundschuld bei der Eintragung. Wie viel der Verkäufer heute noch schuldet, steht dort nicht.</p>
+      <p>Sie übernehmen diese Schulden normalerweise nicht. Im Kaufvertrag steht, dass der Verkäufer die Grundschuld löschen lässt. Der Notar holt dafür die Freigabe seiner Bank ein, und ein Teil Ihres Kaufpreises geht meist direkt dorthin. Dazu kommt die neue Grundschuld für Ihre eigene Bank. Was das kostet, steht unter <a href="/blog/notarkosten-grundbuchkosten-immobilienkauf">Notar- und Grundbuchkosten</a>.</p>
+      <p>Genauer hinsehen sollten Sie in zwei Fällen:</p>
+      <ul>
+        <li><strong>Die Summe ist höher als der Kaufpreis.</strong> Dann reicht das Geld vielleicht nicht für alle Schulden. Die Banken müssen die Löschung trotzdem freigeben. Klären Sie das vor dem Notartermin.</li>
+        <li><strong>Dort steht eine Zwangssicherungshypothek.</strong> Ein Gläubiger hat Geld eingeklagt (<a href="https://www.gesetze-im-internet.de/zpo/__867.html" target="_blank" rel="noopener noreferrer">§ 867 ZPO</a>). Das kann auf Zahlungsnot hinweisen. Zahlen Sie nichts, bevor der Notar die Zahlung freigibt.</li>
+      </ul>
+
+      <h2>Das steht nicht im Grundbuch</h2>
+      <p>Ein leerer Auszug heißt nicht, dass es keine Lasten gibt. Diese Punkte müssen Sie woanders erfragen:</p>
+      <table role="table" className="karten-handy">
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader">Thema</th><th role="columnheader">Hier fragen Sie nach</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell">Baulasten, zum Beispiel für Abstandsflächen</td><td role="cell" data-label="Hier fragen">Beim Bauamt, im <a href="/blog/baulasten-grunddienstbarkeiten">Baulastenverzeichnis</a>. In Bayern gibt es keines.</td></tr>
+          <tr role="row"><td role="cell">Mieter</td><td role="cell" data-label="Hier fragen">Beim Verkäufer. Der Mietvertrag läuft nach dem Kauf weiter (<a href="https://www.gesetze-im-internet.de/bgb/__566.html" target="_blank" rel="noopener noreferrer">§ 566 BGB</a>).</td></tr>
+          <tr role="row"><td role="cell">Offene Beiträge für Straße und Kanal</td><td role="cell" data-label="Hier fragen">Bei der Gemeinde: <a href="/blog/erschliessungskosten-erschliessungsbeitrag">Erschließungsbeitrag</a></td></tr>
+          <tr role="row"><td role="cell">Vorkaufsrecht der Gemeinde</td><td role="cell" data-label="Hier fragen">Der Notar fragt an: <a href="/blog/vorkaufsrecht-gemeinde-milieuschutz">Vorkaufsrecht der Gemeinde</a></td></tr>
+          <tr role="row"><td role="cell">Altlasten im Boden</td><td role="cell" data-label="Hier fragen">Beim Umweltamt der Stadt oder des Landkreises</td></tr>
+          <tr role="row"><td role="cell">Überbau durch den Nachbarn</td><td role="cell" data-label="Hier fragen">Vor Ort und im Lageplan: <a href="/blog/ueberbau-grundstuecksgrenze-bgh-2026">Überbau an der Grundstücksgrenze</a></td></tr>
+        </tbody>
+      </table>
+
+      <h2>Grundbuchauszug bekommen: Wer darf, was kostet es?</h2>
+      <p>Einsicht bekommt nur, wer ein berechtigtes Interesse darlegt (<a href="https://www.gesetze-im-internet.de/gbo/__12.html" target="_blank" rel="noopener noreferrer">§ 12 GBO</a>). Neugier reicht nicht. Der einfachste Weg führt über den Verkäufer: Er bestellt den Auszug selbst oder gibt Ihnen eine schriftliche Erlaubnis.</p>
+      <ul>
+        <li><strong>Wo:</strong> beim Grundbuchamt, das zum Amtsgericht gehört.</li>
+        <li><strong>Kosten:</strong> 10 € für den einfachen Ausdruck, 20 € für den amtlichen. Als Datei kostet er 5 € oder 10 € (<a href="https://www.gesetze-im-internet.de/gnotkg/anlage_1.html" target="_blank" rel="noopener noreferrer">Nr. 17000 bis 17003 GNotKG</a>).</li>
+        <li><strong>Vorsicht bei Vermittlern im Internet:</strong> Sie verlangen laut <a href="https://www.verbraucherzentrale-niedersachsen.de/wissen/vertraege-reklamation/kundenrechte/kostenfalle-wie-private-dienstleister-bei-amtlichen-bescheinigungen-abkassieren-119830" target="_blank" rel="noopener noreferrer">Verbraucherzentrale Niedersachsen</a> rund 25 bis 34 €, zum Teil kommt die Gebühr des Amtes noch dazu.</li>
+      </ul>
+      <p>Achten Sie auf das Datum im Auszug. Ein Jahre altes Papier hilft Ihnen nicht, denn seitdem kann viel passiert sein. Kurz vor dem Kaufvertrag sieht auch der Notar noch einmal ins Grundbuch (<a href="https://www.gesetze-im-internet.de/beurkg/__21.html" target="_blank" rel="noopener noreferrer">§ 21 BeurkG</a>).</p>
+
+      <h2>Checkliste für den Grundbuchauszug</h2>
       <ol>
-      <li><strong>Lasten in Abteilung II:</strong> Prüfen Sie jede Eintragung darauf, ob sie die Nutzung einschränkt oder den Wert mindert. Wohnrechte, Nießbrauch und Wegerechte sind die häufigsten Stolpersteine. Klären Sie, ob die Last bestehen bleibt oder gelöscht wird.</li>
-      <li><strong>Alte Grundschulden in Abteilung III:</strong> Vergewissern Sie sich, dass die noch eingetragenen Grundschulden des Verkäufers im Zuge des Kaufs gelöscht werden und nicht auf Sie übergehen.</li>
+        <li>Stimmen Flurstück, Größe und Wohnungsnummer mit dem Exposé überein?</li>
+        <li>Hat die Garage ein eigenes Flurstück oder ein eigenes Blatt? Dann muss sie im Kaufvertrag extra stehen.</li>
+        <li>Steht der Verkäufer in Abteilung 1? Müssen weitere Personen unterschreiben?</li>
+        <li>Welche Einträge aus Abteilung 2 werden gelöscht, welche übernehmen Sie?</li>
+        <li>Haben Sie die Bewilligung zu jedem Recht gelesen, das bleibt?</li>
+        <li>Ist die Löschung der Grundschulden im Vertrag geregelt?</li>
+        <li>Kennt Ihre Bank den Auszug? Ältere Rechte gehen ihrer Grundschuld vor (<a href="https://www.gesetze-im-internet.de/bgb/__879.html" target="_blank" rel="noopener noreferrer">§ 879 BGB</a>).</li>
       </ol>
-      <p>Bei Eigentumswohnungen lohnt zusätzlich ein Blick in die Teilungserklärung, die regelt, welche Teile des Gebäudes Ihnen allein und welche der Gemeinschaft gehören. Wie Sie dabei vorgehen, erklärt der Beitrag zum <a href="/blog/teilungserklaerung-pruefen">Teilungserklärung prüfen</a>.</p>
-      
-      <h2>Vom Auszug zum Eigentum: der zeitliche Ablauf</h2>
-      <p>Wichtig zu wissen: Der Grundbuchauszug zeigt den Stand vor dem Kauf. Zum Eigentümer werden Sie erst, wenn Sie in Abteilung I eingetragen sind. Diese Eintragung ist es, die Sie rechtlich zum Eigentümer macht.</p>
-      <p>Die Umschreibung erfolgt nicht sofort nach der Unterschrift, sondern erst, wenn der Kaufpreis gezahlt ist und das Finanzamt die Unbedenklichkeitsbescheinigung erteilt hat. Diese Bescheinigung bestätigt, dass die Grunderwerbsteuer beglichen ist. Erst danach trägt das Grundbuchamt Sie als neuen Eigentümer ein. Zwischen dem Notartermin und der Eintragung liegen deshalb mehrere Wochen, oft auch Monate. In dieser Zeit schützt Sie die <a href="/blog/auflassungsvormerkung-erklaert">Auflassungsvormerkung</a>.</p>
-      
-      <h2>Fazit: Ein Dokument, das Sie nicht überspringen sollten</h2>
-      <p>Der Grundbuchauszug ist eines der aussagekräftigsten Dokumente beim Immobilienkauf. Abteilung I klärt das Eigentum, Abteilung II die Lasten und Beschränkungen, Abteilung III die Grundpfandrechte der Banken. Wer diese drei Ebenen versteht, erkennt frühzeitig, ob ein Angebot solide ist oder ob versteckte Rechte den Wert drücken. Verlangen Sie immer einen aktuellen, vollständigen Auszug und prüfen Sie vor allem Abteilung II sowie die Löschung alter Grundschulden in Abteilung III.</p>
-      <p>Den Grundbuchauszug prüft ImmoPrüf nicht, das ist Sache des Notars. Den Preis, die Nebenkosten und die Risiken aus dem Inserat ordnen wir für Sie ein: Sie können das <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab 19 €.</p>
+      <p>Bei einer Eigentumswohnung gehört die <a href="/blog/teilungserklaerung-pruefen">Teilungserklärung</a> dazu. Dort steht zum Beispiel, wer Garten und Stellplatz nutzen darf. Alle weiteren Papiere finden Sie in der Liste <a href="/blog/unterlagen-vor-immobilienkauf">Unterlagen vor dem Immobilienkauf</a>.</p>
+
+      <h2>Wann stehen Sie selbst im Grundbuch?</h2>
+      <p>Eigentümer werden Sie erst mit der Eintragung in Abteilung 1 (<a href="https://www.gesetze-im-internet.de/bgb/__873.html" target="_blank" rel="noopener noreferrer">§ 873 BGB</a>), nicht schon mit der Unterschrift beim Notar. Vorher muss das Finanzamt bestätigen, dass steuerlich nichts dagegenspricht (<a href="https://www.gesetze-im-internet.de/grestg_1983/__22.html" target="_blank" rel="noopener noreferrer">§ 22 GrEStG</a>). Bis dahin sichert Sie die <a href="/blog/auflassungsvormerkung-erklaert">Auflassungsvormerkung</a> ab. Alle Schritte in der richtigen Reihenfolge zeigt der <a href="/blog/hauskauf-ablauf-leitfaden">Ablauf beim Hauskauf</a>.</p>
+      <p>Den Grundbuchauszug prüft der Notar, nicht <strong>ImmoPrüf</strong>. Wir lesen das Inserat: Ist der Preis fair, was kommt an Nebenkosten dazu, welche Angaben fehlen? Dafür können Sie Ihr <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab 19 €.</p>
     </>
   )
 }

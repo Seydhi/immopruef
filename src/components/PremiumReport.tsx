@@ -530,7 +530,7 @@ function StandortDossierSlot({ data }: { data: NonNullable<PremiumReportType['st
         <div className="bg-red-50 border border-red-200 rounded-lg px-4 py-3 text-xs text-red-700">
           <span className="font-medium">⚠️ Milieuschutzgebiet:</span> Größere Modernisierungen und Umbauten brauchen eine Genehmigung (§ 172 BauGB).
           Beim Kauf eines Hauses oder Grundstücks kann die Gemeinde außerdem ein Vorkaufsrecht haben und hat dann drei Monate Zeit,
-          es auszuüben (§§ 24, 28 BauGB). Beim Kauf einer Eigentumswohnung gibt es dieses Vorkaufsrecht nicht.
+          es auszuüben (§§ 24, 28 BauGB). Beim Kauf einer Eigentumswohnung gibt es dieses Vorkaufsrecht in der Regel nicht.
         </div>
       )}
     </PremiumSection>

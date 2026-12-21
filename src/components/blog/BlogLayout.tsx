@@ -131,6 +131,10 @@ const RECHNER_FEST: Record<string, string[]> = {
   'exposes-richtig-lesen': ['/wohnflaechen-rechner', '/grunderwerbsteuer-rechner'],
   'maklersprache-glossar': ['/wohnflaechen-rechner'],
   'kaufpreis-verhandeln-immobilie': ['/wohnflaechen-rechner', '/mietrendite-rechner'],
+  'wohnung-kaufen-vermieten-kapitalanlage': ['/mietrendite-rechner', '/tilgungsrechner'],
+  'nebenkosten-laufende-kosten': ['/instandhaltungsruecklage-rechner', '/budgetrechner'],
+  'annuitaetendarlehen-erklaert': ['/tilgungsrechner', '/budgetrechner'],
+  'grundbuch-lesen': ['/notarkosten-rechner'],
 }
 
 function normalize(s: string): string {

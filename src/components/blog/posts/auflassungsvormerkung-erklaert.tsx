@@ -39,7 +39,7 @@ export default function AuflassungsvormerkungErklaert() {
       <h2>Wovor sie nicht schützt</h2>
       <ul>
         <li><strong>Ältere Einträge:</strong> Was schon vorher im Grundbuch stand, bleibt bestehen, etwa die Grundschuld der Bank des Verkäufers. Darum kümmert sich der Notar getrennt, das heißt Lastenfreistellung.</li>
-        <li><strong>Vorkaufsrecht der Gemeinde:</strong> Bei Häusern und Grundstücken muss die Gemeinde bestätigen, dass sie nicht selbst kauft. Bei Eigentumswohnungen gibt es dieses Recht nicht.</li>
+        <li><strong>Vorkaufsrecht der Gemeinde:</strong> Bei Häusern und Grundstücken muss die Gemeinde bestätigen, dass sie nicht selbst kauft. Bei Eigentumswohnungen gibt es dieses Recht in der Regel nicht.</li>
         <li><strong>Unwirksamer Kaufvertrag:</strong> Die Vormerkung sichert nur einen gültigen Anspruch. Steht ein niedrigerer Preis im Vertrag als vereinbart, ist er nichtig, und die Vormerkung hilft Ihnen nicht. Lassen Sie sich nie auf eine Zahlung „nebenbei“ ein.</li>
         <li><strong>Mängel am Haus:</strong> Für den Zustand der Immobilie sagt die Vormerkung nichts aus.</li>
       </ul>

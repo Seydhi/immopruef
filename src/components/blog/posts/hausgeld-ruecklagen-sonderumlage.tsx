@@ -1,264 +1,98 @@
 export default function HausgeldRuecklagenSonderumlage() {
   return (
     <>
-      <p>
-        Der Kaufpreis steht im Exposé. Das Hausgeld manchmal auch. Was dort fast nie steht: wie sich das Hausgeld zusammensetzt, wie hoch die Instandhaltungsrücklage ist und ob in den nächsten Jahren eine Sonderumlage droht. Dabei entscheiden genau diese drei Faktoren ob Ihre Eigentumswohnung wirtschaftlich funktioniert — oder ob Sie nach dem Kauf mit fünfstelligen Nachforderungen überrascht werden.
-      </p>
-      <p>
-        Dieser Ratgeber erklärt Hausgeld, Rücklage und Sonderumlage verständlich und zeigt, welche Unterlagen Sie vor dem Kauf unbedingt einfordern sollten. Wer eine ETW kauft, findet die spezifischen Exposé-Prüfpunkte in <a href="/blog/eigentumswohnung-kaufen-expose">Eigentumswohnung kaufen</a>; die Abgrenzung zu allen anderen monatlichen Kosten leistet <a href="/blog/nebenkosten-laufende-kosten">Nebenkosten und laufende Kosten unterscheiden</a>.
-      </p>
+      <p>Eine Sonderumlage zahlt, wer Eigentümer der Wohnung ist, wenn sie fällig wird. Wann sie beschlossen wurde, ist egal. Wird die Umlage erst nach Ihrer Eintragung im Grundbuch fällig, zahlen Sie als Käufer. Das gilt auch, wenn die Versammlung sie lange vor dem Kauf beschlossen hat (<a href="https://dejure.org/2017,57429" target="_blank" rel="noopener noreferrer">BGH, Urteil vom 15. Dezember 2017, V ZR 257/16</a>).</p>
+      <p>Zwei Dinge schützen Sie davor: die richtigen Unterlagen vor dem Kauf und ein Satz im Kaufvertrag. Beides finden Sie hier.</p>
 
-      <h2>Hausgeld: Ihre monatliche Pflicht als Eigentümer</h2>
-      <p>
-        Das Hausgeld ist die monatliche Vorauszahlung an die Wohnungseigentümergemeinschaft (WEG). Es deckt alle gemeinschaftlichen Kosten des Gebäudes und wird nach Miteigentumsanteilen auf die Eigentümer verteilt.
-      </p>
-
-      <h3>Woraus sich das Hausgeld zusammensetzt</h3>
+      <h2>Käufer oder Verkäufer: Wer zahlt wann?</h2>
       <table role="table" className="karten-handy">
         <thead role="rowgroup">
-          <tr role="row"><th role="columnheader">Position</th><th role="columnheader">Anteil</th><th role="columnheader">Umlagefähig bei Vermietung?</th><th role="columnheader">Typische Höhe</th></tr>
+          <tr role="row"><th role="columnheader">Fall</th><th role="columnheader">Die Gemeinschaft fordert das Geld vom</th></tr>
         </thead>
         <tbody role="rowgroup">
-          <tr role="row"><td role="cell"><strong>Betriebskosten</strong></td><td role="cell" data-label="Anteil">40–55 %</td><td role="cell" data-label="Umlagefähig?">Ja</td><td role="cell" data-label="Typische Höhe">1,50–2,50 €/m²</td></tr>
-          <tr role="row"><td role="cell">↳ Wasser/Abwasser</td><td role="cell" data-label="Anteil"></td><td role="cell" data-label="Umlagefähig?">Ja</td><td role="cell" data-label="Typische Höhe"></td></tr>
-          <tr role="row"><td role="cell">↳ Müllentsorgung</td><td role="cell" data-label="Anteil"></td><td role="cell" data-label="Umlagefähig?">Ja</td><td role="cell" data-label="Typische Höhe"></td></tr>
-          <tr role="row"><td role="cell">↳ Gebäudeversicherung</td><td role="cell" data-label="Anteil"></td><td role="cell" data-label="Umlagefähig?">Ja</td><td role="cell" data-label="Typische Höhe"></td></tr>
-          <tr role="row"><td role="cell">↳ Treppenhausreinigung</td><td role="cell" data-label="Anteil"></td><td role="cell" data-label="Umlagefähig?">Ja</td><td role="cell" data-label="Typische Höhe"></td></tr>
-          <tr role="row"><td role="cell">↳ Gartenpflege</td><td role="cell" data-label="Anteil"></td><td role="cell" data-label="Umlagefähig?">Ja</td><td role="cell" data-label="Typische Höhe"></td></tr>
-          <tr role="row"><td role="cell">↳ Aufzugkosten</td><td role="cell" data-label="Anteil"></td><td role="cell" data-label="Umlagefähig?">Ja</td><td role="cell" data-label="Typische Höhe"></td></tr>
-          <tr role="row"><td role="cell"><strong>Heizkosten-Vorauszahlung</strong></td><td role="cell" data-label="Anteil">15–25 %</td><td role="cell" data-label="Umlagefähig?">Ja</td><td role="cell" data-label="Typische Höhe">0,50–1,50 €/m²</td></tr>
-          <tr role="row"><td role="cell"><strong>Instandhaltungsrücklage</strong></td><td role="cell" data-label="Anteil">15–25 %</td><td role="cell" data-label="Umlagefähig?">Nein</td><td role="cell" data-label="Typische Höhe">0,80–2,00 €/m²</td></tr>
-          <tr role="row"><td role="cell"><strong>Verwaltungskosten</strong></td><td role="cell" data-label="Anteil">5–10 %</td><td role="cell" data-label="Umlagefähig?">Nein</td><td role="cell" data-label="Typische Höhe">25–40 €/Einheit/Mon.</td></tr>
+          <tr role="row"><td role="cell">Beschlossen und fällig, bevor Sie im Grundbuch stehen</td><td role="cell" data-label="Es zahlt der">Verkäufer</td></tr>
+          <tr role="row"><td role="cell">Vorher beschlossen, aber erst nach Ihrer Eintragung fällig</td><td role="cell" data-label="Es zahlt der">Käufer</td></tr>
+          <tr role="row"><td role="cell">Erst nach Ihrer Eintragung beschlossen</td><td role="cell" data-label="Es zahlt der">Käufer</td></tr>
+          <tr role="row"><td role="cell">Zahlung in Raten</td><td role="cell" data-label="Es zahlt der">Eigentümer am Tag, an dem die Rate fällig ist</td></tr>
+          <tr role="row"><td role="cell">Nachzahlung aus der Abrechnung eines früheren Jahres, beschlossen nach Ihrer Eintragung</td><td role="cell" data-label="Es zahlt der">Käufer</td></tr>
+          <tr role="row"><td role="cell">Altes Hausgeld, das der Verkäufer nicht bezahlt hat</td><td role="cell" data-label="Es zahlt der">Verkäufer (<a href="https://www.haufe.de/immobilien/verwaltung/wohnungskaeufer-haftet-nicht-fuer-rueckstaendiges-hausgeld-wohngeld_258_198188.html" target="_blank" rel="noopener noreferrer">BGH, V ZR 209/12</a>)</td></tr>
         </tbody>
       </table>
+      <p>Fällig ist eine Sonderumlage erst, wenn der Verwalter sie anfordert. Nur wenn der Beschluss ausdrücklich ein Datum nennt, gilt dieses Datum. Zwischen Beschluss und Zahlung können deshalb Monate liegen.</p>
+      <p>So war es auch im Fall vor dem Bundesgerichtshof: Im August 2014 beschloss die Gemeinschaft eine Umlage von 60.000 €. Im Oktober wurde der Käufer eingetragen. Im Dezember forderte der Verwalter von ihm 2.400 €. Er musste zahlen (<a href="https://www.haufe.de/immobilien/verwaltung/bgh-erwerber-haftet-fuer-sonderumlage_258_447614.html" target="_blank" rel="noopener noreferrer">Bericht bei Haufe</a>).</p>
+      <p>Kaufen Sie eine neue Wohnung vom Bauträger, zahlen Sie schon früher: sobald Ihre Vormerkung im Grundbuch steht und Sie die Wohnung übernommen haben (<a href="https://www.gesetze-im-internet.de/woeigg/__8.html" target="_blank" rel="noopener noreferrer">§ 8 Abs. 3 WEG</a>). Lesen Sie außerdem die Gemeinschaftsordnung. Sie kann <a href="https://www.haufe.de/id/beitrag/erwerberhaftung-weg-HI636484.html" target="_blank" rel="noopener noreferrer">eigene Regeln zur Haftung des Käufers</a> enthalten.</p>
 
-      <h3>Was ist ein normales Hausgeld?</h3>
-      <p>
-        Durchschnitt: <strong>3,00–4,50 €/m² pro Monat</strong>. Bei einer 80-m²-Wohnung also 240–360 €. Aber der Durchschnitt sagt wenig — entscheidend ist die Zusammensetzung. Die vollständige Einordnungstabelle mit allen Schwellenwerten liefert der <a href="/blog/hausgeld-pro-qm">Hausgeld-Benchmark pro m²</a>.
-      </p>
+      <h2>Dieser Satz gehört in den Kaufvertrag</h2>
+      <p>Untereinander dürfen Käufer und Verkäufer die Kosten anders verteilen. Besprechen Sie mit dem Notar zum Beispiel diese Regelung:</p>
+      <blockquote>„Der Verkäufer trägt alle Sonderumlagen, die bis heute beschlossen sind, auch wenn sie erst später fällig werden. Weitere geplante Sonderumlagen sind ihm nicht bekannt.“</blockquote>
+      <p>Die Gemeinschaft bindet das nicht. Sie fordert das Geld weiter von Ihnen, und Sie holen es sich vom Verkäufer zurück. Einfacher ist es, den Betrag gleich vom Kaufpreis abzuziehen. Was sonst in den Vertrag gehört, steht im Ratgeber <a href="/blog/kaufvertrag-immobilie-pruefen">Kaufvertrag prüfen</a>.</p>
+
+      <h3>Muss der Verkäufer Sie warnen?</h3>
+      <p>Ja, wenn hohe Kosten drohen. Das gilt sogar, bevor eine Umlage beschlossen ist. Es reicht auch nicht, kurz vor dem Notartermin wortlos ein Protokoll in den Datenordner zu legen. Das hat der Bundesgerichtshof 2023 entschieden (<a href="https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2023/2023159.html" target="_blank" rel="noopener noreferrer">V ZR 77/22</a>). In dem Fall ging es um Arbeiten für bis zu 50 Millionen Euro.</p>
+      <p>Fragen Sie trotzdem schriftlich: „Sind Sonderumlagen beschlossen oder im Gespräch? Welche größeren Arbeiten waren Thema der letzten drei Versammlungen?“ Dann haben Sie im Streitfall etwas in der Hand.</p>
+
+      <h2>So rechnen Sie Ihren Anteil aus</h2>
+      <p>Von den Kosten geht zuerst ab, was die Gemeinschaft aus der Rücklage nimmt. Den Rest teilen sich die Eigentümer nach ihren Miteigentumsanteilen (<a href="https://www.gesetze-im-internet.de/woeigg/__16.html" target="_blank" rel="noopener noreferrer">§ 16 Abs. 2 WEG</a>). Ihr Anteil steht in der <a href="/blog/teilungserklaerung-pruefen">Teilungserklärung</a>, meist als Bruchteil von 1.000 oder 10.000. Die Eigentümer können auch einen anderen Schlüssel beschließen.</p>
+      <p>Ein Beispiel: Das neue Dach kostet 120.000 €. Aus der Rücklage kommen 40.000 €. Es fehlen also 80.000 €.</p>
       <table>
         <thead>
-          <tr><th>Hausgeld</th><th>Interpretation</th></tr>
+          <tr><th>Ihr Miteigentumsanteil</th><th>Ihre Sonderumlage</th></tr>
         </thead>
         <tbody>
-          <tr><td>Unter 2,50 €/m²</td><td>Verdächtig niedrig. Rücklage wahrscheinlich zu gering. Sonderumlage wahrscheinlich.</td></tr>
-          <tr><td>2,50–3,00 €/m²</td><td>Eher niedrig. Bei älteren Häusern prüfen, ob die Rücklage ausreicht.</td></tr>
-          <tr><td>3,00–4,50 €/m²</td><td>Normaler Bereich. Aufschlüsselung trotzdem prüfen.</td></tr>
-          <tr><td>4,50–6,00 €/m²</td><td>Überdurchschnittlich. Prüfen ob teure Leistungen enthalten sind (Aufzug, Tiefgarage, Concierge).</td></tr>
-          <tr><td>Über 6,00 €/m²</td><td>Hoch. Entweder Luxusobjekt oder Problemgebäude. Genau prüfen.</td></tr>
+          <tr><td>50 von 1.000</td><td>4.000 €</td></tr>
+          <tr><td>85 von 1.000</td><td>6.800 €</td></tr>
+          <tr><td>120 von 1.000</td><td>9.600 €</td></tr>
         </tbody>
       </table>
 
-      <h3>Was im Exposé steht — und was fehlt</h3>
-      <p>
-        Im Exposé steht meistens nur die Gesamtsumme: „Hausgeld 340 €/Monat“. Was fehlt:
-      </p>
-      <ul>
-        <li>Aufschlüsselung nach Positionen</li>
-        <li>Höhe der Instandhaltungsrücklage (separat)</li>
-        <li>Ob Heizkosten enthalten sind oder separat abgerechnet werden</li>
-        <li>Entwicklung des Hausgeldes über die letzten Jahre</li>
-      </ul>
-      <p>
-        <strong>Was Sie anfordern müssen:</strong> Die aktuelle Hausgeldabrechnung mit vollständiger Aufschlüsselung und den Wirtschaftsplan des laufenden Jahres. Beides muss der Verkäufer bereitstellen können.
-      </p>
-
-      <h2>Instandhaltungsrücklage: Das Sicherheitsnetz</h2>
-      <p>
-        Die Rücklage ist das Sparkonto der WEG für Reparaturen und Sanierungen. Jeden Monat fließt ein Teil des Hausgeldes in diese Rücklage. Wenn das Dach undicht wird, die Heizung ausfällt oder die Fassade saniert werden muss, wird aus der Rücklage bezahlt — statt aus Ihrer Tasche.
-      </p>
-
-      <h3>Wie hoch sollte die Rücklage sein?</h3>
-      <p>
-        Es gibt keine gesetzliche Mindesthöhe, aber bewährte Richtwerte:
-      </p>
-      <table>
-        <thead>
-          <tr><th>Methode</th><th>Berechnung</th><th>Bei 800 m² Gesamtfläche</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>Peters'sche Formel</strong></td><td>Herstellungskosten × 1,5 ÷ 80 Jahre</td><td>ca. 37.500 €/Jahr</td></tr>
-          <tr><td><strong>Faustregel Kontostand</strong></td><td>50–100 € pro m² Gesamtwohnfläche</td><td>40.000–80.000 € auf dem Konto</td></tr>
-          <tr><td><strong>Zuführung pro Monat</strong></td><td>Baujahr ab 2010 rund 1,00 €/m², 1991 bis 2009 rund 1,50 €/m², bis 1990 rund 2,00 €/m²</td><td>800, 1.200 oder 1.600 €/Monat für die WEG</td></tr>
-        </tbody>
-      </table>
-
-      <h3>Kontostand: Die entscheidende Zahl</h3>
-      <p>
-        Der Kontostand der Rücklage steht in keinem Exposé. Sie müssen ihn aktiv anfordern. Was er verrät:
-      </p>
-      <table>
-        <thead>
-          <tr><th>Kontostand (10-Parteien-Haus)</th><th>Bewertung</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Über 80.000 €</td><td>Gut gefüllt. WEG wirtschaftet vorausschauend. Sonderumlage unwahrscheinlich.</td></tr>
-          <tr><td>40.000–80.000 €</td><td>Ausreichend für normale Reparaturen. Bei größerer Maßnahme (Dach, Heizung) könnte es eng werden.</td></tr>
-          <tr><td>20.000–40.000 €</td><td>Unterdurchschnittlich. Eine größere Sanierung muss teilweise über Sonderumlage finanziert werden.</td></tr>
-          <tr><td>Unter 20.000 €</td><td>Kritisch. Jede größere Reparatur erfordert eine Sonderumlage. Warnsignal.</td></tr>
-        </tbody>
-      </table>
-
-      <h3>Was passiert wenn die Rücklage nicht reicht?</h3>
-      <p>
-        Dann kommt eine Sonderumlage. Und die kann wehtun.
-      </p>
-
-      <h2>Sonderumlage: Die unerwartete Rechnung</h2>
-      <p>
-        Eine Sonderumlage ist eine einmalige Zahlung die die Eigentümerversammlung beschließt, wenn die Rücklage für eine notwendige Maßnahme nicht ausreicht. Sie wird nach Miteigentumsanteilen auf alle Eigentümer verteilt — auch auf Sie, wenn Sie gerade erst gekauft haben.
-      </p>
-
-      <h3>Typische Anlässe und Kosten</h3>
+      <h2>So erkennen Sie eine drohende Sonderumlage</h2>
+      <p>Im Exposé steht davon fast nie etwas. Fordern Sie diese fünf Unterlagen an:</p>
       <table role="table" className="karten-handy">
         <thead role="rowgroup">
-          <tr role="row"><th role="columnheader">Maßnahme</th><th role="columnheader">Gesamtkosten (10-Parteien-Haus)</th><th role="columnheader">Ihr Anteil (pro Einheit)</th></tr>
+          <tr role="row"><th role="columnheader">Unterlage</th><th role="columnheader">Was Sie darin finden</th><th role="columnheader">Gesetz</th></tr>
         </thead>
         <tbody role="rowgroup">
-          <tr role="row"><td role="cell">Dachsanierung</td><td role="cell" data-label="Gesamtkosten">80.000–150.000 €</td><td role="cell" data-label="Ihr Anteil">8.000–15.000 €</td></tr>
-          <tr role="row"><td role="cell">Heizungstausch (Zentralheizung)</td><td role="cell" data-label="Gesamtkosten">50.000–120.000 €</td><td role="cell" data-label="Ihr Anteil">5.000–12.000 €</td></tr>
-          <tr role="row"><td role="cell">Fassadendämmung (WDVS)</td><td role="cell" data-label="Gesamtkosten">100.000–200.000 €</td><td role="cell" data-label="Ihr Anteil">10.000–20.000 €</td></tr>
-          <tr role="row"><td role="cell">Aufzugsanierung</td><td role="cell" data-label="Gesamtkosten">30.000–80.000 €</td><td role="cell" data-label="Ihr Anteil">3.000–8.000 €</td></tr>
-          <tr role="row"><td role="cell">Leitungssanierung (Steigleitungen)</td><td role="cell" data-label="Gesamtkosten">50.000–100.000 €</td><td role="cell" data-label="Ihr Anteil">5.000–10.000 €</td></tr>
-          <tr role="row"><td role="cell">Balkonsanierung</td><td role="cell" data-label="Gesamtkosten">40.000–80.000 €</td><td role="cell" data-label="Ihr Anteil">4.000–8.000 €</td></tr>
-          <tr role="row"><td role="cell">Tiefgaragensanierung</td><td role="cell" data-label="Gesamtkosten">60.000–150.000 €</td><td role="cell" data-label="Ihr Anteil">6.000–15.000 €</td></tr>
+          <tr role="row"><td role="cell">Vermögensbericht</td><td role="cell" data-label="Zeigt">Wie viel Geld in der Rücklage liegt</td><td role="cell" data-label="Gesetz"><a href="https://www.gesetze-im-internet.de/woeigg/__28.html" target="_blank" rel="noopener noreferrer">§ 28 Abs. 4 WEG</a></td></tr>
+          <tr role="row"><td role="cell">Beschluss-Sammlung</td><td role="cell" data-label="Zeigt">Alle Beschlüsse seit Juli 2007, auch schon beschlossene Umlagen</td><td role="cell" data-label="Gesetz"><a href="https://www.gesetze-im-internet.de/woeigg/__24.html" target="_blank" rel="noopener noreferrer">§ 24 Abs. 7 WEG</a></td></tr>
+          <tr role="row"><td role="cell">Protokolle der letzten drei Versammlungen</td><td role="cell" data-label="Zeigt">Geplante Arbeiten, eingeholte Angebote, Streit unter den Eigentümern</td><td role="cell" data-label="Gesetz"><a href="https://www.gesetze-im-internet.de/woeigg/__24.html" target="_blank" rel="noopener noreferrer">§ 24 Abs. 6 WEG</a></td></tr>
+          <tr role="row"><td role="cell">Wirtschaftsplan</td><td role="cell" data-label="Zeigt">Das Hausgeld und wie viel davon in die Rücklage geht</td><td role="cell" data-label="Gesetz"><a href="https://www.gesetze-im-internet.de/woeigg/__28.html" target="_blank" rel="noopener noreferrer">§ 28 Abs. 1 WEG</a></td></tr>
+          <tr role="row"><td role="cell">Letzte Jahresabrechnung</td><td role="cell" data-label="Zeigt">Was die Gemeinschaft ausgegeben hat und ob Nachzahlungen kamen</td><td role="cell" data-label="Gesetz"><a href="https://www.gesetze-im-internet.de/woeigg/__28.html" target="_blank" rel="noopener noreferrer">§ 28 Abs. 2 WEG</a></td></tr>
         </tbody>
       </table>
-      <p>
-        <strong>Das Fatale:</strong> Sonderumlagen können auch beschlossen werden, nachdem Sie den Kaufvertrag unterschrieben haben, aber bevor Sie im Grundbuch stehen. Entscheidend ist dabei nicht der Beschluss, sondern die <strong>Fälligkeit</strong>: Wird die Umlage erst nach dem Eigentumsübergang fällig, zahlt sie der neue Eigentümer — auch wenn sie lange vorher beschlossen wurde. War sie schon vorher fällig, schuldet sie gegenüber der WEG der Verkäufer. Weil sich diese Grenze im Einzelfall verschiebt, gehört die Aufteilung ausdrücklich in den Kaufvertrag.
-      </p>
+      <p>Der schnellste Weg ist der Vermögensbericht. Der Verwalter muss ihn jedes Jahr erstellen und jedem Eigentümer geben. Der Verkäufer hat ihn also. Die Beschluss-Sammlung dürfen Sie sogar selbst einsehen, wenn der Verkäufer Ihnen das erlaubt.</p>
 
-      <h3>Wie Sie Sonderumlagen vor dem Kauf erkennen</h3>
-      <p>
-        Die einzige Informationsquelle sind die <strong>WEG-Protokolle</strong>. Dort stehen:
-      </p>
+      <h3>Reicht die Rücklage?</h3>
+      <p>Teilen Sie das Geld in der Rücklage durch die Wohnfläche des ganzen Hauses. Vergleichen Sie das mit den Kosten der nächsten großen Arbeit.</p>
+      <p>Beispiel: Ein Haus mit 1.000 m² Wohnfläche hat 40.000 € Rücklage, also 40 € je m². Ein Dach für 120.000 € kostet 120 € je m². Es fehlen 80 € je m². Bei einer Wohnung mit 80 m² sind das 6.400 €.</p>
+      <p>Prüfen Sie auch, ob genug nachkommt. Als Richtwert sollten jeden Monat rund 2 € je m² in die Rücklage fließen, wenn das Haus bis 1990 gebaut wurde. Bei Baujahr 1991 bis 2009 sind es rund 1,50 €, danach rund 1 €. Für Ihre Wohnung rechnet das der <a href="/instandhaltungsruecklage-rechner">Rücklagen-Rechner</a> aus. Ob das Hausgeld insgesamt passt, zeigt der Ratgeber <a href="/blog/hausgeld-pro-qm">Hausgeld pro m²</a>.</p>
+
+      <h3>Das sind Warnzeichen</h3>
       <ul>
-        <li><strong>Beschlossene Sonderumlagen:</strong> Bereits verabschiedet, Zahlung steht bevor</li>
-        <li><strong>Geplante Maßnahmen:</strong> Noch nicht beschlossen, aber diskutiert (z.B. „Dachsanierung 2027 vorgesehen“)</li>
-        <li><strong>Instandhaltungsplanung:</strong> Manche WEGs haben einen langfristigen Sanierungsplan</li>
-        <li><strong>Angebote von Handwerkern:</strong> Wenn Kostenvoranschläge eingeholt wurden, steht eine Maßnahme bevor</li>
+        <li>In den Protokollen tauchen Dach, Fassade, Heizung oder Leitungen immer wieder auf, aber es passiert nichts.</li>
+        <li>Die Gemeinschaft hat Angebote eingeholt oder ein Gutachten bestellt.</li>
+        <li>Das Hausgeld ist auffällig niedrig, weil kaum etwas in die Rücklage geht.</li>
+        <li>Mehrere Eigentümer zahlen ihr Hausgeld nicht.</li>
+        <li>Der Verkäufer gibt die Protokolle erst kurz vor dem Notartermin heraus.</li>
       </ul>
-      <p>
-        Fordern Sie die Protokolle der letzten 3 Jahre an. Wenn der Verkäufer sie nicht bereitstellt, ist das eines der stärksten Warnsignale überhaupt.
-      </p>
 
-      <h2>Die drei Szenarien: Gut, mittel, schlecht</h2>
+      <h2>Können Sie sich gegen die Umlage wehren?</h2>
+      <p>Als Eigentümer können Sie den Beschluss vor Gericht anfechten. Dafür haben Sie nur einen Monat ab der Versammlung (<a href="https://www.gesetze-im-internet.de/woeigg/__45.html" target="_blank" rel="noopener noreferrer">§ 45 WEG</a>). Bis ein Gericht ihn aufhebt, gilt der Beschluss, und Sie müssen zahlen (<a href="https://www.gesetze-im-internet.de/woeigg/__23.html" target="_blank" rel="noopener noreferrer">§ 23 Abs. 4 WEG</a>). Wurde vor Ihrem Kauf beschlossen, ist die Frist meist schon vorbei.</p>
 
-      <h3>Szenario 1: Gut geführte WEG</h3>
+      <h2>Was Sie bei der Steuer zurückbekommen</h2>
       <ul>
-        <li>Hausgeld angemessen (3,50–4,50 €/m²)</li>
-        <li>Rücklage gut gefüllt (über 70 € pro m² Gesamtfläche)</li>
-        <li>Regelmäßige Sanierungen aus der Rücklage finanziert</li>
-        <li>Keine Sonderumlagen in den letzten 5 Jahren</li>
-        <li>Professionelle Verwaltung, harmonische Eigentümerversammlungen</li>
+        <li><strong>Sie wohnen selbst dort:</strong> 20 % Ihres Anteils am Arbeitslohn der Handwerker gehen direkt von der Steuer ab, höchstens 1.200 € im Jahr. Der Verwalter bescheinigt Ihnen den Betrag (<a href="https://www.gesetze-im-internet.de/estg/__35a.html" target="_blank" rel="noopener noreferrer">§ 35a EStG</a>).</li>
+        <li><strong>Sie vermieten:</strong> Reparaturen setzen Sie ab, sobald die Gemeinschaft das Geld dafür ausgibt. Die Einzahlung in die Rücklage zählt noch nicht (<a href="https://www.bundesfinanzhof.de/de/presse/pressemeldungen/detail/noch-kein-steuerabzug-fuer-hausgeldzahlungen-in-die-erhaltungsruecklage/" target="_blank" rel="noopener noreferrer">BFH, IX R 19/24</a>). Mehr dazu steht in <a href="/blog/wohnung-kaufen-vermieten-kapitalanlage">Wohnung kaufen und vermieten</a>.</li>
+        <li><strong>Beim Kauf:</strong> Eine gut gefüllte Rücklage senkt die Grunderwerbsteuer nicht. Das Geld gehört der Gemeinschaft, nicht dem Verkäufer (<a href="https://www.haufe.de/id/beitrag/erhaltungsruecklage-instandhaltungsruecklage-2-grunderwerbsteuer-HI7558697.html" target="_blank" rel="noopener noreferrer">Haufe zum BFH-Urteil II R 49/17</a>).</li>
       </ul>
-      <p>
-        <strong>Ihr Risiko:</strong> Gering. Das Hausgeld mag höher sein, aber Sie sind vor Überraschungen geschützt. Die Immobilie behält ihren Wert weil das Gebäude gepflegt wird.
-      </p>
 
-      <h3>Szenario 2: Durchschnittliche WEG</h3>
-      <ul>
-        <li>Hausgeld im Mittelfeld (3,00–3,50 €/m²)</li>
-        <li>Rücklage knapp (30–50 € pro m²)</li>
-        <li>Letzte größere Sanierung vor 5–10 Jahren</li>
-        <li>Gelegentlich Sonderumlagen (3.000–5.000 €)</li>
-        <li>Verwaltung funktional, keine größeren Konflikte</li>
-      </ul>
-      <p>
-        <strong>Ihr Risiko:</strong> Mittel. Bei einer größeren Maßnahme (Dach, Heizung) wird eine Sonderumlage nötig. Planen Sie 5.000–15.000 € Puffer ein.
-      </p>
-
-      <h3>Szenario 3: Problematische WEG</h3>
-      <ul>
-        <li>Hausgeld niedrig (unter 2,50 €/m²) — klingt gut, ist schlecht</li>
-        <li>Rücklage fast leer (unter 20 € pro m²)</li>
-        <li>Seit Jahren keine Sanierung trotz altem Gebäude</li>
-        <li>Streitigkeiten unter Eigentümern, blockierte Beschlüsse</li>
-        <li>Zahlungsrückstände einzelner Eigentümer</li>
-      </ul>
-      <p>
-        <strong>Ihr Risiko:</strong> Hoch. Die niedrigen Kosten sind eine Illusion — der Sanierungsstau wird durch massive Sonderumlagen aufgelöst. 15.000–30.000 € innerhalb der ersten 3 Jahre sind realistisch. Dazu: Wertverlust der Wohnung durch vernachlässigtes Gebäude.
-      </p>
-
-      <h2>Hausgeld-Entwicklung: Der versteckte Trend</h2>
-      <p>
-        Fragen Sie nicht nur nach dem aktuellen Hausgeld, sondern nach der Entwicklung:
-      </p>
-      <table>
-        <thead>
-          <tr><th>Hausgeld-Entwicklung</th><th>Was es bedeutet</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Stabil (±2 % pro Jahr)</td><td>Normal. Inflation und leicht steigende Kosten.</td></tr>
-          <tr><td>Moderat steigend (3–5 % pro Jahr)</td><td>Auffällig. Steigende Energiekosten? Rücklage wird aufgestockt?</td></tr>
-          <tr><td>Stark steigend (über 5 % pro Jahr)</td><td>Warnsignal. Entweder Energiekosten explodiert oder Verwaltungskosten gestiegen oder Rücklage wurde jahrelang vernachlässigt und wird jetzt aufgeholt.</td></tr>
-          <tr><td>Sinkend</td><td>Selten und verdächtig. Wird gespart wo nicht gespart werden sollte?</td></tr>
-        </tbody>
-      </table>
-
-      <h2>Was Sie bei Vermietung beachten müssen</h2>
-      <p>
-        Wenn Sie die Wohnung vermieten möchten, ist die Hausgeld-Zusammensetzung doppelt wichtig:
-      </p>
-      <ul>
-        <li><strong>Umlagefähig (auf Mieter):</strong> Betriebskosten, Heizkosten, Wasser, Müll, Versicherung, Aufzug, Gartenpflege</li>
-        <li><strong>Nicht umlagefähig (tragen Sie):</strong> Instandhaltungsrücklage, Verwaltungskosten</li>
-      </ul>
-      <p>
-        Bei einem Hausgeld von 350 €/Monat und 100 € nicht umlagefähigem Anteil bleiben 100 € die Sie als Eigentümer selbst tragen — jeden Monat, zusätzlich zur Kreditrate. Das sind 1.200 €/Jahr die Ihre Mietrendite schmälern.
-      </p>
-
-      <h2>Hausgeld und Kaufpreis: Die Gesamtbelastung</h2>
-      <p>
-        Das Hausgeld bestimmt maßgeblich Ihre monatliche Gesamtbelastung. Ein Vergleich:
-      </p>
-      <table>
-        <thead>
-          <tr><th></th><th>Wohnung A</th><th>Wohnung B</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Kaufpreis</td><td>280.000 €</td><td>310.000 €</td></tr>
-          <tr><td>Kreditrate (4,0 % Zins, 2 % Tilgung)</td><td>1.400 €/Mon.</td><td>1.550 €/Mon.</td></tr>
-          <tr><td>Hausgeld</td><td>420 €/Mon.</td><td>280 €/Mon.</td></tr>
-          <tr><td><strong>Monatliche Belastung</strong></td><td><strong>1.820 €</strong></td><td><strong>1.830 €</strong></td></tr>
-          <tr><td>Sonderumlage-Risiko</td><td>Hoch (leere Rücklage)</td><td>Gering (gut gefüllt)</td></tr>
-        </tbody>
-      </table>
-      <p>
-        Fast die gleiche monatliche Belastung — aber Wohnung A hat ein hohes Sonderumlage-Risiko dazu. Die günstigere Wohnung ist unter dem Strich teurer und riskanter.
-      </p>
-
-      <h2>Checkliste: Was Sie vor dem Kauf prüfen müssen</h2>
-      <table role="table" className="karten-handy">
-        <thead role="rowgroup">
-          <tr role="row"><th role="columnheader">Dokument</th><th role="columnheader">Was darin steht</th><th role="columnheader">Wo anfordern</th></tr>
-        </thead>
-        <tbody role="rowgroup">
-          <tr role="row"><td role="cell"><strong>Hausgeldabrechnung</strong></td><td role="cell" data-label="Was darin steht">Aufschlüsselung aller Positionen, Abrechnungszeitraum</td><td role="cell" data-label="Wo anfordern">Verkäufer oder Verwalter</td></tr>
-          <tr role="row"><td role="cell"><strong>Wirtschaftsplan</strong></td><td role="cell" data-label="Was darin steht">Geplante Kosten des laufenden Jahres, Hausgeldhöhe</td><td role="cell" data-label="Wo anfordern">Verkäufer oder Verwalter</td></tr>
-          <tr role="row"><td role="cell"><strong>Kontoauszug Rücklage</strong></td><td role="cell" data-label="Was darin steht">Aktueller Kontostand der Instandhaltungsrücklage</td><td role="cell" data-label="Wo anfordern">Verwalter</td></tr>
-          <tr role="row"><td role="cell"><strong>WEG-Protokolle (3 Jahre)</strong></td><td role="cell" data-label="Was darin steht">Beschlüsse, Sanierungen, Sonderumlagen, Streitigkeiten</td><td role="cell" data-label="Wo anfordern">Verkäufer oder Verwalter</td></tr>
-          <tr role="row"><td role="cell"><strong>Teilungserklärung</strong></td><td role="cell" data-label="Was darin steht">Kostenverteilungsschlüssel, Sonder-/Gemeinschaftseigentum</td><td role="cell" data-label="Wo anfordern">Verkäufer, Grundbuchamt</td></tr>
-          <tr role="row"><td role="cell"><strong>Instandhaltungsplan</strong></td><td role="cell" data-label="Was darin steht">Langfristige Sanierungsplanung (falls vorhanden)</td><td role="cell" data-label="Wo anfordern">Verwalter</td></tr>
-        </tbody>
-      </table>
-
-      <h2>5 Fragen die Sie dem Verkäufer stellen müssen</h2>
+      <h2>Kurz zusammengefasst</h2>
       <ol>
-        <li><strong>„Wie hoch ist der aktuelle Kontostand der Instandhaltungsrücklage?“</strong> — Die wichtigste einzelne Frage beim Wohnungskauf.</li>
-        <li><strong>„Sind Sonderumlagen geplant oder in den letzten 3 Jahren beschlossen worden?“</strong> — Auch „geplant“ zählt. Was in den Protokollen diskutiert wird, kommt meist auch.</li>
-        <li><strong>„Wie hat sich das Hausgeld in den letzten 5 Jahren entwickelt?“</strong> — Zeigt den Trend und ob die WEG vorausschauend wirtschaftet.</li>
-        <li><strong>„Gibt es Eigentümer mit Zahlungsrückständen?“</strong> — Zahlungsausfälle treffen alle — auch Sie.</li>
-        <li><strong>„Kann ich die WEG-Protokolle der letzten 3 Jahre einsehen?“</strong> — Die Antwort auf diese Frage sagt mehr als die Antwort selbst. Zögern = Warnsignal.</li>
+        <li>Vermögensbericht, Beschluss-Sammlung und drei Protokolle anfordern.</li>
+        <li>Rücklage mit der nächsten großen Reparatur vergleichen.</li>
+        <li>Schriftlich nach geplanten Umlagen fragen.</li>
+        <li>Die Kosten im Kaufvertrag dem Verkäufer zuweisen oder vom Preis abziehen.</li>
       </ol>
-
-      <h2>Fazit: Niedriges Hausgeld ist kein Vorteil</h2>
-      <p>
-        Ein niedriges Hausgeld fühlt sich gut an — aber es kann bedeuten, dass die WEG seit Jahren zu wenig spart. Die Rechnung kommt trotzdem, nur zeitverzögert und als Sonderumlage statt als monatliche Rate. Ein angemessenes Hausgeld mit gut gefüllter Rücklage ist deutlich besser als ein niedriges Hausgeld mit leerer Kasse.
-      </p>
-      <p>
-        <strong>ImmoPrüf</strong> analysiert das Hausgeld im Exposé und setzt es ins Verhältnis zu Baujahr, Gebäudezustand und Vergleichsobjekten. Dazu identifiziert die Analyse Warnsignale bei den WEG-relevanten Daten und generiert ein Makleranschreiben mit genau den Fragen die bei Hausgeld, Rücklage und Sonderumlage entscheidend sind.
-      </p>
+      <p><strong>ImmoPrüf</strong> liest das Exposé einer Eigentumswohnung für Sie aus, ordnet das Hausgeld ein und nennt die Unterlagen, die noch fehlen. Mehr dazu unter <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a> (ab 19 €). Eine Rechtsberatung ersetzt das nicht.</p>
     </>
   )
 }

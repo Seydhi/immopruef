@@ -7,6 +7,7 @@ import {
 import { Auswahl, Chip, Hinweis, Rahmen } from './artikelCheckTeile'
 import { centgenau, jeQm, mitZaehlung, spanne, tausend } from './artikelCheckHilfen'
 import { ElternzeitCheck, KfwCheck, VorfaelligkeitsCheck, VormerkungCheck, ZinsbindungCheck, ZulagenCheck } from './ArtikelCheckKredit'
+import { LaufendeKostenCheck, MietCheck, SonderumlageCheck } from './ArtikelCheckKosten'
 import { ExposeCheckliste, NachfassNachricht, PromptBaukasten } from './ArtikelCheckText'
 
 // Kleine Rechner direkt unter der Kurzantwort. Sie beantworten die Frage, mit der die meisten auf
@@ -217,6 +218,9 @@ export default function ArtikelCheck({ slug }: { slug: string }) {
     case 'was-im-expose-fehlt': return <ExposeCheckliste />
     case 'chatgpt-expose-pruefen': return <PromptBaukasten />
     case 'immobilienkauf-mit-familie': return <ElternzeitCheck />
+    case 'wohnung-kaufen-vermieten-kapitalanlage': return <MietCheck />
+    case 'hausgeld-ruecklagen-sonderumlage': return <SonderumlageCheck />
+    case 'nebenkosten-laufende-kosten': return <LaufendeKostenCheck />
     default: return null
   }
 }

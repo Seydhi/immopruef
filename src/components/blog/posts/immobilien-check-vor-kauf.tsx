@@ -149,7 +149,7 @@ export default function ImmobilienCheckVorKauf() {
         <li><strong>Grundbuch:</strong> Belastungen, Wegerechte, Nießbrauch, Vorkaufsrechte</li>
         <li><strong>Baulastenverzeichnis:</strong> Abstandsflächen, Zufahrtsrechte — nicht im Grundbuch!</li>
         <li><strong>Denkmalschutz:</strong> Massive Auflagen bei Sanierung (Fensterform, Fassadenfarbe, Materialien)</li>
-        <li><strong>Milieuschutz:</strong> Größere Umbauten brauchen eine Genehmigung. Beim Haus kann die Gemeinde ein <a href="/blog/vorkaufsrecht-gemeinde-milieuschutz">Vorkaufsrecht</a> haben, bei der Eigentumswohnung nicht.</li>
+        <li><strong>Milieuschutz:</strong> Größere Umbauten brauchen eine Genehmigung. Beim Haus kann die Gemeinde ein <a href="/blog/vorkaufsrecht-gemeinde-milieuschutz">Vorkaufsrecht</a> haben, bei der Eigentumswohnung in der Regel nicht.</li>
         <li><strong>Erbbaurecht:</strong> Grundstück gehört nicht Ihnen — jährlicher Erbbauzins fällig</li>
         <li><strong>Altlasten:</strong> Ehemalige Industrienutzung, Tankstelle, chemische Reinigung</li>
       </ul>

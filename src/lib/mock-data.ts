@@ -105,7 +105,7 @@ export const MOCK_ANALYSIS_RESULT: AnalysisResult = {
       { kategorie: 'Radon', risiko: 'niedrig', details: 'Berlin liegt in einer Radon-Niedrigrisikozone (<40 kBq/m³).', handlungsempfehlung: 'Kein Handlungsbedarf.' },
       { kategorie: 'Heizung / Erneuerung', risiko: 'mittel', details: 'Gasheizung ca. 15 Jahre alt: keine gesetzliche Tauschpflicht, Erneuerung aber mittelfristig wahrscheinlich. Ihr Anteil: ca. 8.000–14.000 €.', handlungsempfehlung: 'Fördermittel (BEG) einplanen. WEG-Beschlüsse zur Heizung prüfen.' },
       { kategorie: 'Instandhaltungsrücklage WEG', risiko: 'mittel', details: 'Höhe der Rücklage unbekannt. Bei niedrigem Stand drohen Sonderumlagen.', handlungsempfehlung: 'WEG-Protokolle der letzten 3 Jahre und Rücklagen-Stand anfordern.' },
-      { kategorie: 'Milieuschutz', risiko: 'niedrig', details: 'Das Haus liegt in einem Erhaltungsgebiet: Größere Modernisierungen muss der Bezirk genehmigen (§ 172 BauGB). Ein Vorkaufsrecht der Gemeinde gibt es beim Kauf einer Eigentumswohnung nicht (§ 24 Abs. 2 BauGB).', handlungsempfehlung: 'Geplante Umbauten vorab beim Bezirksamt anfragen.' },
+      { kategorie: 'Milieuschutz', risiko: 'niedrig', details: 'Das Haus liegt in einem Erhaltungsgebiet: Größere Modernisierungen muss der Bezirk genehmigen (§ 172 BauGB). Ein Vorkaufsrecht der Gemeinde gibt es beim Kauf einer Eigentumswohnung in der Regel nicht (§ 24 Abs. 2 BauGB).', handlungsempfehlung: 'Geplante Umbauten vorab beim Bezirksamt anfragen.' },
     ],
     redFlags: [
       'Baujahr 1965: Asbest ist möglich, vor jeder Renovierung prüfen lassen',
@@ -135,7 +135,7 @@ export const MOCK_ANALYSIS_RESULT: AnalysisResult = {
     'Die Energieeffizienzklasse D und der absehbare Heizungstausch sind weitere Kostenargumente.',
     'Erkundigen Sie sich nach den WEG-Protokollen der letzten 3 Jahre – geplante Sonderumlagen oder Streitigkeiten offenbaren Risiken.',
     'Bieten Sie eine schnelle, unkomplizierte Abwicklung an – das ist für viele Verkäufer wertvoller als ein höherer Preis.',
-    'Das Haus liegt im Milieuschutzgebiet: Größere Modernisierungen muss der Bezirk genehmigen. Fragen Sie, welche Umbauten zuletzt genehmigt oder abgelehnt wurden. Ein Vorkaufsrecht der Gemeinde gibt es beim Kauf einer Eigentumswohnung nicht.',
+    'Das Haus liegt im Milieuschutzgebiet: Größere Modernisierungen muss der Bezirk genehmigen. Fragen Sie, welche Umbauten zuletzt genehmigt oder abgelehnt wurden. Ein Vorkaufsrecht der Gemeinde gibt es beim Kauf einer Eigentumswohnung in der Regel nicht.',
   ],
   makleranschreiben: `Sehr geehrte Damen und Herren,
 

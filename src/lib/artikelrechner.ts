@@ -17,6 +17,9 @@ export const ARTIKEL_MIT_RECHNER = new Set([
   'was-im-expose-fehlt',
   'chatgpt-expose-pruefen',
   'immobilienkauf-mit-familie',
+  'wohnung-kaufen-vermieten-kapitalanlage',
+  'hausgeld-ruecklagen-sonderumlage',
+  'nebenkosten-laufende-kosten',
 ])
 
 // ─── Hausgeld (Artikel „Hausgeld pro m²“) ───
@@ -224,4 +227,86 @@ export function kfwFamilien(weg: KfwWeg, kinder: number, vergleichszins: number)
   const zinsenKfw = zinsenInZehnJahren(betrag, KFW_ZINS_FAMILIEN)
   const zinsenBank = zinsenInZehnJahren(betrag, vergleichszins)
   return { betrag, einkommen: 90000 + (n - 1) * 10000, zinsenKfw, zinsenBank, vorteil: zinsenBank - zinsenKfw }
+}
+
+// ─── Trägt sich die Wohnung selbst? (Artikel „Wohnung kaufen und vermieten“) ───
+
+/** Was die Miete nach eigenen Kosten an Kredit trägt und was im Monat fehlt oder übrig bleibt */
+export function mietcheck({ kaufpreis, nebenkosten, kaltmiete, kosten, eigenkapital, zins, tilgung }: {
+  kaufpreis: number; nebenkosten: number; kaltmiete: number; kosten: number; eigenkapital: number; zins: number; tilgung: number
+}) {
+  const satz = (zins + tilgung) / 1200
+  if (!(kaufpreis > 0) || !(kaltmiete > 0) || !(satz > 0)) return null
+  const gesamt = kaufpreis * (1 + Math.max(0, nebenkosten) / 100)
+  const darlehen = Math.max(0, gesamt - Math.max(0, eigenkapital))
+  const uebrig = kaltmiete - Math.max(0, kosten)
+  const rate = darlehen * satz
+  const tragbar = Math.max(0, uebrig / satz)
+  return {
+    gesamt, darlehen, rate, uebrig, tragbar,
+    ergebnis: uebrig - rate,
+    noetigesEigenkapital: Math.max(0, gesamt - tragbar),
+    netto: (uebrig * 1200) / gesamt,
+    faktor: kaufpreis / (kaltmiete * 12),
+  }
+}
+
+// ─── Sonderumlage (Artikel „Sonderumlage“) ───
+
+/** Eigener Anteil: Kosten minus eingesetzte Rücklage, verteilt nach Miteigentumsanteil (§ 16 Abs. 2 WEG) */
+export function sonderumlage({ kosten, ruecklage, anteil, alle }: { kosten: number; ruecklage: number; anteil: number; alle: number }) {
+  if (!(kosten > 0) || !(anteil > 0) || !(alle > 0) || anteil > alle) return null
+  const luecke = Math.max(0, kosten - Math.max(0, ruecklage))
+  return { luecke, anteil: (luecke * anteil) / alle, prozent: (anteil / alle) * 100 }
+}
+
+// ─── Laufende Kosten im Monat (Artikel „Nebenkosten Haus und Wohnung“) ───
+
+export type Heizart = 'gas' | 'oel' | 'fernwaerme' | 'waermepumpe' | 'pellets'
+
+/** Heizspiegel 2026, Prognose für das Jahr 2026 mit Warmwasser: Haus mit 130 m², Wohnung mit 70 m² */
+export const HEIZKOSTEN: Record<Heizart, { haus: number; wohnung: number }> = {
+  gas: { haus: 1930, wohnung: 1120 },
+  oel: { haus: 2745, wohnung: 1275 },
+  fernwaerme: { haus: 2055, wohnung: 1310 },
+  waermepumpe: { haus: 1300, wohnung: 735 },
+  pellets: { haus: 1740, wohnung: 860 },
+}
+
+/** Stromspiegel 2025: kWh im Jahr ohne Warmwasser für ein bis vier Personen */
+export const STROM_KWH = { haus: [1800, 2700, 3500, 3800], wohnung: [1200, 1900, 2400, 2600] }
+/** BDEW-Strompreisanalyse, Durchschnitt 2026 */
+export const STROMPREIS = 0.373
+export const RUNDFUNK = 18.36
+/** IW im Auftrag von Haus & Grund: Grundsteuer, Müll und Abwasser für vier Personen im Einfamilienhaus, mittlere Stadt */
+export const GEBUEHREN_HAUS = 1367
+/** Destatis 2025: 2,06 € je m³ und 107,43 € Grundpreis im Jahr; rund 37,5 m³ je Person */
+export const trinkwasser = (personen: number): number => 107.43 + 2.06 * 37.5 * personen
+/** Stiftung Warentest: sehr guter Tarif mit Elementarschutz für das Musterhaus in günstiger Lage */
+export const GEBAEUDEVERSICHERUNG = 635
+/** Betriebskostenspiegel des Mieterbunds: Schornstein 0,04 €, Grundsteuer 0,18 € je m² und Monat */
+const SCHORNSTEIN = 0.04
+const GRUNDSTEUER_WOHNUNG = 0.18
+
+/** Alle Beträge in € je Monat */
+export function laufendeKosten({ art, flaeche, heizung, personen, baujahr }: {
+  art: 'haus' | 'wohnung'; flaeche: number; heizung: Heizart; personen: number; baujahr: number
+}) {
+  if (!(flaeche > 0)) return null
+  const n = Math.min(4, Math.max(1, Math.round(personen)))
+  const strom = (STROM_KWH[art][n - 1] * STROMPREIS) / 12
+  if (art === 'wohnung') {
+    const hausgeldVon = flaeche * 3
+    const hausgeldBis = flaeche * 4.5
+    const fest = flaeche * GRUNDSTEUER_WOHNUNG + strom + RUNDFUNK
+    return { art, posten: { hausgeldVon, hausgeldBis, grundsteuer: flaeche * GRUNDSTEUER_WOHNUNG, strom, rundfunk: RUNDFUNK }, von: fest + hausgeldVon, bis: fest + hausgeldBis } as const
+  }
+  const heizen = (HEIZKOSTEN[heizung].haus / 130) * flaeche / 12
+  const gebuehren = GEBUEHREN_HAUS / 12
+  const wasser = trinkwasser(n) / 12
+  const versicherung = GEBAEUDEVERSICHERUNG / 12
+  const schornstein = heizung === 'waermepumpe' || heizung === 'fernwaerme' ? 0 : flaeche * SCHORNSTEIN
+  const ruecklage = flaeche * ruecklageSatz(baujahr)
+  const summe = heizen + gebuehren + wasser + versicherung + schornstein + strom + RUNDFUNK + ruecklage
+  return { art, posten: { heizen, gebuehren, wasser, versicherung, schornstein, strom, rundfunk: RUNDFUNK, ruecklage }, summe } as const
 }
