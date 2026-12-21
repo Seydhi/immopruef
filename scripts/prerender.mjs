@@ -56,43 +56,15 @@ async function getBlogSlugs() {
   return slugs
 }
 
-const REGIO_SLUGS = [
-  'baden-wuerttemberg', 'bayern', 'berlin', 'brandenburg', 'bremen', 'hamburg', 'hessen',
-  'mecklenburg-vorpommern', 'niedersachsen', 'nordrhein-westfalen', 'rheinland-pfalz', 'saarland',
-  'sachsen', 'sachsen-anhalt', 'schleswig-holstein', 'thueringen',
-]
-
 // Muss mit KATEGORIEN in src/components/blog/kategorien.ts uebereinstimmen
 const THEMA_SLUGS = ['finanzierung', 'checklisten', 'zustand', 'standort', 'energie', 'besichtigung']
 
 async function getRoutes() {
   const blogSlugs = await getBlogSlugs()
   return [
-    '/',
+    ...Object.keys(JSON.parse(await readFile(join(ROOT, 'scripts/lastmod.json'), 'utf-8'))), // feste Seiten
     '/blog',
     ...THEMA_SLUGS.map(s => `/blog/thema/${s}`),
-    '/beispiel-analyse',
-    '/beispiel-premium-report',
-    '/impressum',
-    '/datenschutz',
-    '/agb',
-    '/widerruf',
-    '/ki-transparenz',
-    '/barrierefreiheit',
-    '/rechner',
-    '/grunderwerbsteuer-rechner',
-    '/budgetrechner',
-    '/tilgungsrechner',
-    '/notarkosten-rechner',
-    '/mieten-oder-kaufen-rechner',
-    '/mietrendite-rechner',
-    '/instandhaltungsruecklage-rechner',
-    '/wohnflaechen-rechner',
-    '/kaufnebenkosten-index',
-    '/expose-pruefen-lassen',
-    '/bodenrichtwerte',
-    '/kostenloser-expose-check',
-    '/ueber-uns',
     ...blogSlugs.map(s => `/blog/${s}`),
   ]
 }

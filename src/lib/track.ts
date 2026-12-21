@@ -2,7 +2,7 @@
 // Übertragen werden nur: Ereignisname, aufgerufener Pfad (ohne Parameter) und die
 // Domain, von der jemand kommt. Keine IP-Speicherung, kein Nutzerprofil.
 // Beschrieben in der Datenschutzerklärung, Abschnitt "Anonyme Reichweitenzählung".
-import { supabase } from './supabase'
+import { eingerichtet, rpc } from './supabase'
 
 export type TrackEvent =
   | 'seite'
@@ -29,12 +29,10 @@ function refDomain(): string {
 
 export function track(name: TrackEvent, path = window.location.pathname): void {
   // Nicht zählen: Prerendering, automatisierte Browser, lokale Entwicklung
-  if (!supabase || navigator.webdriver || window.location.hostname !== 'immopruef.de') return
+  if (!eingerichtet || navigator.webdriver || window.location.hostname !== 'immopruef.de') return
   const key = name + path
   if (SEEN.has(key)) return // jedes Ereignis je Seite nur einmal pro Seitenaufruf
   SEEN.add(key)
-  void supabase.rpc('track_event', { p_name: name, p_path: path.slice(0, 120), p_ref: refDomain() }).then(
-    () => undefined,
-    () => undefined,
-  )
+  // keepalive: Die Zählung geht auch durch, wenn der Klick die Seite verlässt.
+  void rpc('track_event', { p_name: name, p_path: path.slice(0, 120), p_ref: refDomain() }, true).catch(() => undefined)
 }

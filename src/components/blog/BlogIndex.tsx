@@ -6,10 +6,6 @@ import { useSEO, breadcrumbSchema } from '../../lib/useSEO'
 import { germanDateToIso } from '../../lib/datum'
 import { zahlMitEinheit } from '../../lib/text'
 
-interface BlogIndexProps {
-  onNavigate: (slug: string) => void
-}
-
 // Markenkonforme Themen-Farbwelten für die generierten Cover.
 // Ein Foto-Pool von 23 Unsplash-Bildern auf 102 Artikel erzeugte massive
 // Dubletten im Raster — generierte Cover sind pro Slug einzigartig und laden ohne externe Requests.
@@ -86,12 +82,10 @@ function CoverArt({ post }: { post: BlogMeta }) {
 }
 
 // Artikel-Karte — auch von den Kategorie-Hubs (BlogKategorie) genutzt.
-// onNavigate optional: ohne Handler navigiert der Link normal (prerenderte Seite).
-export function PostCard({ post, postIndex, onNavigate }: { post: BlogMeta; postIndex: number; onNavigate?: (slug: string) => void }) {
+export function PostCard({ post, postIndex }: { post: BlogMeta; postIndex: number }) {
   return (
     <a
       href={`/blog/${post.slug}`}
-      onClick={onNavigate ? (e) => { e.preventDefault(); onNavigate(post.slug) } : undefined}
       className="text-left bg-white border border-ink/10 rounded-xl overflow-hidden hover:border-green/30 hover:shadow-md transition-all group flex flex-col no-underline"
     >
       {/* Kuratiertes Foto (einzigartig je Artikel); SVG-Cover als Fallback */}
@@ -146,7 +140,7 @@ export function PostCard({ post, postIndex, onNavigate }: { post: BlogMeta; post
   )
 }
 
-export default function BlogIndex({ onNavigate }: BlogIndexProps) {
+export default function BlogIndex() {
   const postCount = BLOG_POSTS.length
   useSEO({
     title: 'Blog: Ratgeber & Tipps zum Immobilienkauf',
@@ -197,7 +191,7 @@ export default function BlogIndex({ onNavigate }: BlogIndexProps) {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {BLOG_POSTS.map((post: BlogMeta, postIndex: number) => (
-          <PostCard key={post.slug} post={post} postIndex={postIndex} onNavigate={onNavigate} />
+          <PostCard key={post.slug} post={post} postIndex={postIndex} />
         ))}
       </div>
     </div>

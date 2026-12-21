@@ -1,113 +1,58 @@
-import { useEffect, useState, useCallback, useRef } from 'react'
+import { Fragment, Suspense, useEffect, useState, useCallback, useRef } from 'react'
 import type { OrderResult, Analysis } from './lib/types'
 import { pollAnalysis, getAnalysisByToken } from './lib/api'
 import Header from './components/Header'
-import Landing from './components/Landing'
 import LoadingView from './components/LoadingView'
-import ResultsView from './components/ResultsView'
-import AnalysisResultView from './components/AnalysisResult'
 import Toast from './components/Toast'
 import ErrorBoundary from './components/ErrorBoundary'
-import Impressum from './components/legal/Impressum'
-import Datenschutz from './components/legal/Datenschutz'
-import AGB from './components/legal/AGB'
-import Widerruf from './components/legal/Widerruf'
-import Barrierefreiheit from './components/legal/Barrierefreiheit'
-import BlogIndex from './components/blog/BlogIndex'
-import BlogLayout from './components/blog/BlogLayout'
-import BlogKategorie from './components/blog/BlogKategorie'
-import BeispielAnalyse from './components/BeispielAnalyse'
-import KiTransparenz from './components/KiTransparenz'
-import { kategorieForSlug } from './components/blog/kategorien'
-import Rechner from './components/Rechner'
-import Budgetrechner from './components/Budgetrechner'
-import Tilgungsrechner from './components/Tilgungsrechner'
-import NotarkostenRechner from './components/NotarkostenRechner'
-import MietenOderKaufen from './components/MietenOderKaufen'
-import MietrenditeRechner from './components/MietrenditeRechner'
-import InstandhaltungRechner from './components/InstandhaltungRechner'
-import WohnflaechenRechner from './components/WohnflaechenRechner'
-import RechnerHub from './components/RechnerHub'
-import Bodenrichtwerte from './components/Bodenrichtwerte'
-import SofortCheck from './components/SofortCheck'
-import KaufnebenkostenIndex from './components/KaufnebenkostenIndex'
-import ExposePruefenLassen from './components/ExposePruefenLassen'
-import UeberUns from './components/UeberUns'
 import { track } from './lib/track'
-import { Suspense } from 'react'
-import { BLOG_POSTS, POST_COMPONENTS } from './components/blog/posts'
+import { seite } from './lib/seite'
+import { ohneSchraegstrich, seiteZu, type Seite } from './seiten'
+
+// Der Bericht ist das größte Stück der App. Er lädt, während der Kunde wartet.
+const ResultsView = seite(() => import('./components/ResultsView'))
+const AnalysisResultView = seite(() => import('./components/AnalysisResult'))
+
+type SeitenAnsicht = { type: 'seite'; pfad: string; Seite: Seite }
 
 type AppView =
-  | { type: 'landing' }
+  | SeitenAnsicht
+  | { type: 'artikel-fehlt' }
   | { type: 'loading'; sessionId: string }
   | { type: 'results'; order: OrderResult; sessionId: string }
   | { type: 'permalink-loading' }
   | { type: 'permalink'; analysis: Analysis }
   | { type: 'error'; message: string }
-  | { type: 'impressum' }
-  | { type: 'datenschutz' }
-  | { type: 'agb' }
-  | { type: 'widerruf' }
-  | { type: 'ki-transparenz' }
-  | { type: 'barrierefreiheit' }
-  | { type: 'beispiel-analyse'; variant: 'standard' | 'premium' }
-  | { type: 'rechner' }
-  | { type: 'budgetrechner' }
-  | { type: 'tilgungsrechner' }
-  | { type: 'notarkosten' }
-  | { type: 'mieten-oder-kaufen' }
-  | { type: 'mietrendite' }
-  | { type: 'instandhaltung' }
-  | { type: 'wohnflaechen' }
-  | { type: 'rechner-hub' }
-  | { type: 'kaufnebenkosten-index' }
-  | { type: 'expose-pruefen-lassen' }
-  | { type: 'bodenrichtwerte' }
-  | { type: 'sofort-check' }
-  | { type: 'ueber-uns' }
-  | { type: 'blog' }
-  | { type: 'blog-kategorie'; slug: string }
-  | { type: 'blog-post'; slug: string }
 
-// Pfad → statische Ansicht. null = kein eigener Pfad (Startseite bzw. Ansichten,
-// die über Query-Parameter gesteuert werden: ?session_id=… / ?result=…).
-function resolveRoute(rawPath: string): AppView | null {
-  // Trailing Slash normalisieren ("/rechner/" → "/rechner"), sonst fällt das
-  // Routing bei Directory-URLs (statisches Hosting) auf die Landing zurück.
-  const path = rawPath.replace(/\/+$/, '') || '/'
-
-  if (path === '/impressum') return { type: 'impressum' }
-  if (path === '/datenschutz') return { type: 'datenschutz' }
-  if (path === '/agb') return { type: 'agb' }
-  if (path === '/widerruf') return { type: 'widerruf' }
-  if (path === '/ki-transparenz') return { type: 'ki-transparenz' }
-  if (path === '/barrierefreiheit') return { type: 'barrierefreiheit' }
-  if (path === '/beispiel-analyse') return { type: 'beispiel-analyse', variant: 'standard' }
-  if (path === '/beispiel-premium-report') return { type: 'beispiel-analyse', variant: 'premium' }
-  if (path === '/grunderwerbsteuer-rechner') return { type: 'rechner' }
-  if (path === '/budgetrechner') return { type: 'budgetrechner' }
-  if (path === '/tilgungsrechner') return { type: 'tilgungsrechner' }
-  if (path === '/notarkosten-rechner') return { type: 'notarkosten' }
-  if (path === '/mieten-oder-kaufen-rechner') return { type: 'mieten-oder-kaufen' }
-  if (path === '/mietrendite-rechner') return { type: 'mietrendite' }
-  if (path === '/instandhaltungsruecklage-rechner') return { type: 'instandhaltung' }
-  if (path === '/wohnflaechen-rechner') return { type: 'wohnflaechen' }
-  if (path === '/rechner') return { type: 'rechner-hub' }
-  if (path === '/kaufnebenkosten-index') return { type: 'kaufnebenkosten-index' }
-  if (path === '/expose-pruefen-lassen') return { type: 'expose-pruefen-lassen' }
-  if (path === '/bodenrichtwerte') return { type: 'bodenrichtwerte' }
-  if (path === '/kostenloser-expose-check') return { type: 'sofort-check' }
-  if (path === '/ueber-uns') return { type: 'ueber-uns' }
-
-  // Blog routing — Kategorie-Hubs VOR dem Artikel-Catch-all matchen
-  if (path === '/blog') return { type: 'blog' }
-  const themaMatch = path.match(/^\/blog\/thema\/([a-z-]+)$/)
-  if (themaMatch && kategorieForSlug(themaMatch[1])) return { type: 'blog-kategorie', slug: themaMatch[1] }
-  const blogMatch = path.match(/^\/blog\/(.+)$/)
-  if (blogMatch) return { type: 'blog-post', slug: blogMatch[1] }
-
-  return null
+const ansicht = (pfad: string): SeitenAnsicht | null => {
+  const Seite = seiteZu(pfad)
+  return Seite && { type: 'seite', pfad, Seite }
 }
+const STARTSEITE = ansicht('/')!
+
+// Adresse → Ansicht. null = Startseite oder Ansichten, die über Parameter gesteuert
+// werden (?session_id=… / ?result=…).
+function resolveRoute(rawPath: string): AppView | null {
+  const pfad = ohneSchraegstrich(rawPath)
+  if (pfad === '/') return null
+  return ansicht(pfad) ?? (pfad.startsWith('/blog/') ? { type: 'artikel-fehlt' } : null)
+}
+
+// Links im Seitenfuß. Sie wechseln ohne Neuladen, damit eine laufende Abfrage weiterläuft.
+const FUSS: [string, string][] = [
+  ['/kostenloser-expose-check', 'Kostenloser Exposé-Check'],
+  ['/expose-pruefen-lassen', 'Exposé prüfen lassen'],
+  ['/blog', 'Blog'],
+  ['/rechner', 'Rechner'],
+  ['/kaufnebenkosten-index', 'Kaufnebenkosten je Bundesland'],
+  ['/ueber-uns', 'Über uns'],
+  ['/ki-transparenz', 'KI-Transparenz'],
+  ['/impressum', 'Impressum'],
+  ['/datenschutz', 'Datenschutz'],
+  ['/agb', 'AGB'],
+  ['/widerruf', 'Widerruf'],
+  ['/barrierefreiheit', 'Barrierefreiheit'],
+]
 
 // ─── Laufende Bestellung merken ───
 // Die Analyse wird serverseitig erst abgeholt (und die Ergebnis-Mail erst verschickt),
@@ -166,8 +111,21 @@ function initialView(): AppView {
   const sessionId = params.get('session_id')
   if (sessionId && SESSION_ID_RE.test(sessionId)) return { type: 'loading', sessionId }
   if (params.get('result')) return { type: 'permalink-loading' }
-  return { type: 'landing' }
+  return STARTSEITE
 }
+
+const BerichtLaedt = () => (
+  <div role="status" className="text-center py-16 text-ink-light text-sm">Analyse wird geladen …</div>
+)
+
+const Ladefehler = () => (
+  <div role="alert" className="text-center py-16">
+    <p className="text-ink-mid text-sm mb-4">Die Seite konnte nicht geladen werden. Bitte prüfen Sie Ihre Internetverbindung.</p>
+    <button onClick={() => window.location.reload()} className="text-green text-sm font-medium hover:text-green-mid transition-colors">
+      Neu laden
+    </button>
+  </div>
+)
 
 export default function App() {
   const [view, setView] = useState<AppView>(initialView)
@@ -186,6 +144,19 @@ export default function App() {
   useEffect(() => { track('seite') }, [view])
   const pollRun = useRef(0)
 
+  // Erst laden, dann wechseln: Die alte Seite bleibt stehen, bis die neue da ist.
+  const wechsel = useRef(0)
+  const zeige = useCallback((ziel: AppView, nachOben = false) => {
+    const nr = ++wechsel.current
+    const fertig = () => {
+      if (nr !== wechsel.current) return // inzwischen wurde etwas anderes geöffnet
+      setView(ziel)
+      if (nachOben) window.scrollTo(0, 0)
+    }
+    if (ziel.type !== 'seite' || ziel.Seite.geladen()) fertig()
+    else ziel.Seite.laden().then(fertig, fertig)
+  }, [])
+
   const startPolling = useCallback(async (sessionId: string, mode: 'foreground' | 'background' = 'foreground') => {
     // Jeder Start entwertet ältere Läufe (Doppel-Start, Zurück-Button, neuer Versuch).
     const run = ++pollRun.current
@@ -198,6 +169,7 @@ export default function App() {
     }
 
     rememberSession(sessionId)
+    void ResultsView.laden().catch(() => undefined)
     setLoadingError(null)
     setTimedOut(false)
     setProgress(null)
@@ -205,7 +177,7 @@ export default function App() {
     if (mode === 'foreground') {
       const next: AppView = { type: 'loading', sessionId }
       viewRef.current = next
-      setView(next)
+      zeige(next)
     }
 
     const startedAt = Date.now()
@@ -257,12 +229,13 @@ export default function App() {
     }
     if (inForeground()) setTimedOut(true)
     else setJob(null)
-  }, [])
+  }, [zeige])
 
   const loadPermalink = useCallback((token: string) => {
     const next: AppView = { type: 'permalink-loading' }
     viewRef.current = next
-    setView(next)
+    zeige(next)
+    void AnalysisResultView.laden().catch(() => undefined)
     const stillWaiting = () => viewRef.current.type === 'permalink-loading'
     getAnalysisByToken(token).then((analysis) => {
       if (!stillWaiting()) return
@@ -276,14 +249,14 @@ export default function App() {
     }).catch(() => {
       if (stillWaiting()) setView({ type: 'error', message: 'Verbindungsfehler.' })
     })
-  }, [])
+  }, [zeige])
 
   useEffect(() => {
     // Ansicht aus der Adresszeile ableiten: beim ersten Laden und bei Zurück/Vor im Browser.
     const sync = (initial: boolean) => {
       const route = resolveRoute(window.location.pathname)
       if (route) {
-        if (!initial) setView(route) // beim ersten Laden steht sie schon im Startzustand
+        if (!initial) zeige(route) // beim ersten Laden steht sie schon im Startzustand
         return
       }
 
@@ -309,7 +282,7 @@ export default function App() {
       } else if (resultToken) {
         loadPermalink(resultToken)
       } else {
-        if (!initial) setView({ type: 'landing' })
+        if (!initial) zeige(STARTSEITE)
         // Startseite ohne Parameter: eine noch offene Bestellung im Hintergrund weiter
         // abfragen (holt das Ergebnis serverseitig ab und löst die Ergebnis-Mail aus).
         const remembered = initial ? readSession() : null
@@ -325,15 +298,18 @@ export default function App() {
       window.removeEventListener('popstate', onPop)
       run.current++ // laufende Abfrage beenden (StrictMode-Doppelstart, Unmount)
     }
-  }, [startPolling, loadPermalink])
+  }, [startPolling, loadPermalink, zeige])
+
+  const gehe = (pfad: string) => {
+    window.history.pushState({}, '', pfad)
+    zeige(ansicht(pfad) ?? STARTSEITE, true)
+  }
 
   const handleBack = () => {
     pollRun.current++
     forgetSession()
     setJob(null)
-    window.history.pushState({}, '', '/')
-    window.scrollTo(0, 0)
-    setView({ type: 'landing' })
+    gehe('/')
     setLoadingError(null)
     setTimedOut(false)
   }
@@ -388,7 +364,28 @@ export default function App() {
           </div>
         )}
 
-        {view.type === 'landing' && <Landing />}
+        {view.type === 'seite' && (
+          <ErrorBoundary key={view.pfad} context={view.pfad} fallback={<Ladefehler />}>
+            <Suspense fallback={<div className="text-center py-16 text-ink-light text-sm">Seite wird geladen …</div>}>
+              {view.pfad !== '/' && !view.pfad.startsWith('/blog') && (
+                <button
+                  onClick={() => gehe('/')}
+                  className="text-green text-sm font-medium hover:text-green-mid transition-colors mb-6 flex items-center gap-1"
+                >
+                  ← Zurück zur Startseite
+                </button>
+              )}
+              <view.Seite />
+            </Suspense>
+          </ErrorBoundary>
+        )}
+
+        {view.type === 'artikel-fehlt' && (
+          <div className="text-center py-16">
+            <div className="text-ink-mid text-sm mb-4">Artikel nicht gefunden.</div>
+            <a href="/blog" className="text-green text-sm font-medium">← Alle Artikel</a>
+          </div>
+        )}
 
         {view.type === 'loading' && (
           <ErrorBoundary context="loading-view">
@@ -403,28 +400,28 @@ export default function App() {
 
         {view.type === 'results' && (
           <ErrorBoundary context="results-view">
-            <ResultsView
-              analyses={view.order.analyses}
-              sessionId={view.sessionId}
-              onBack={handleBack}
-              onRetryStarted={() => startPolling(view.sessionId)}
-            />
+            <Suspense fallback={<BerichtLaedt />}>
+              <ResultsView
+                analyses={view.order.analyses}
+                sessionId={view.sessionId}
+                onBack={handleBack}
+                onRetryStarted={() => startPolling(view.sessionId)}
+              />
+            </Suspense>
           </ErrorBoundary>
         )}
 
-        {view.type === 'permalink-loading' && (
-          <div role="status" className="text-center py-16 text-ink-light text-sm">Analyse wird geladen …</div>
-        )}
+        {view.type === 'permalink-loading' && <BerichtLaedt />}
 
         {view.type === 'permalink' && view.analysis.result && (
           <ErrorBoundary context="permalink-analysis">
-            <div>
+            <Suspense fallback={<BerichtLaedt />}>
               <AnalysisResultView
                 result={view.analysis.result}
                 options={view.analysis.options}
                 url={view.analysis.url}
               />
-            </div>
+            </Suspense>
           </ErrorBoundary>
         )}
 
@@ -440,114 +437,27 @@ export default function App() {
             </div>
           </div>
         )}
-
-        {(view.type === 'impressum' || view.type === 'datenschutz' || view.type === 'agb' || view.type === 'widerruf' || view.type === 'ki-transparenz' || view.type === 'barrierefreiheit' || view.type === 'beispiel-analyse') && (
-          <div>
-            <button
-              onClick={() => { window.history.pushState({}, '', '/'); setView({ type: 'landing' }) }}
-              className="text-green text-sm font-medium hover:text-green-mid transition-colors mb-6 flex items-center gap-1"
-            >
-              ← Zurück zur Startseite
-            </button>
-            {view.type === 'impressum' && <Impressum />}
-            {view.type === 'datenschutz' && <Datenschutz />}
-            {view.type === 'agb' && <AGB />}
-            {view.type === 'widerruf' && <Widerruf />}
-            {view.type === 'ki-transparenz' && <KiTransparenz />}
-            {view.type === 'barrierefreiheit' && <Barrierefreiheit />}
-            {view.type === 'beispiel-analyse' && (
-              <ErrorBoundary context={`beispiel:${view.variant}`}>
-                <BeispielAnalyse variant={view.variant} />
-              </ErrorBoundary>
-            )}
-          </div>
-        )}
-
-        {(view.type === 'rechner' || view.type === 'budgetrechner' || view.type === 'tilgungsrechner' || view.type === 'notarkosten' || view.type === 'mieten-oder-kaufen' || view.type === 'mietrendite' || view.type === 'instandhaltung' || view.type === 'wohnflaechen' || view.type === 'rechner-hub' || view.type === 'kaufnebenkosten-index' || view.type === 'expose-pruefen-lassen' || view.type === 'bodenrichtwerte' || view.type === 'sofort-check' || view.type === 'ueber-uns') && (
-          <div>
-            <button
-              onClick={() => { window.history.pushState({}, '', '/'); setView({ type: 'landing' }) }}
-              className="text-green text-sm font-medium hover:text-green-mid transition-colors mb-6 flex items-center gap-1"
-            >
-              ← Zurück zur Startseite
-            </button>
-            {view.type === 'rechner' && <Rechner />}
-            {view.type === 'budgetrechner' && <Budgetrechner />}
-            {view.type === 'tilgungsrechner' && <Tilgungsrechner />}
-            {view.type === 'notarkosten' && <NotarkostenRechner />}
-            {view.type === 'mieten-oder-kaufen' && <MietenOderKaufen />}
-            {view.type === 'mietrendite' && <MietrenditeRechner />}
-            {view.type === 'instandhaltung' && <InstandhaltungRechner />}
-            {view.type === 'wohnflaechen' && <WohnflaechenRechner />}
-            {view.type === 'rechner-hub' && <RechnerHub />}
-            {view.type === 'kaufnebenkosten-index' && <KaufnebenkostenIndex />}
-            {view.type === 'expose-pruefen-lassen' && <ExposePruefenLassen />}
-            {view.type === 'bodenrichtwerte' && <Bodenrichtwerte />}
-            {view.type === 'sofort-check' && <SofortCheck />}
-            {view.type === 'ueber-uns' && <UeberUns />}
-          </div>
-        )}
-
-        {/* Blog */}
-        {view.type === 'blog-kategorie' && <BlogKategorie slug={view.slug} />}
-
-        {view.type === 'blog' && (
-          <BlogIndex onNavigate={(slug) => {
-            window.history.pushState({}, '', `/blog/${slug}`)
-            setView({ type: 'blog-post', slug })
-            window.scrollTo(0, 0)
-          }} />
-        )}
-
-        {view.type === 'blog-post' && (() => {
-          const meta = BLOG_POSTS.find(p => p.slug === view.slug)
-          const PostComponent = POST_COMPONENTS[view.slug]
-          if (!meta || !PostComponent) {
-            return (
-              <div className="text-center py-16">
-                <div className="text-ink-mid text-sm mb-4">Artikel nicht gefunden.</div>
-                <a href="/blog" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/blog'); setView({ type: 'blog' }); window.scrollTo(0, 0) }} className="text-green text-sm font-medium">← Alle Artikel</a>
-              </div>
-            )
-          }
-          return (
-            <ErrorBoundary context={`blog-post:${view.slug}`}>
-              <Suspense fallback={<div className="text-center py-16 text-ink-light text-sm">Artikel wird geladen...</div>}>
-                <BlogLayout meta={meta}>
-                  <PostComponent />
-                </BlogLayout>
-              </Suspense>
-            </ErrorBoundary>
-          )
-        })()}
       </main>
 
       <footer className="text-center text-[11px] text-ink-light py-6 border-t border-ink/10 mt-10 mx-6">
         <p className="mb-2">KI-Analyse auf Basis öffentlich verfügbarer Daten · Keine Gewähr für Vollständigkeit oder Richtigkeit</p>
         <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 max-w-full">
-          <a href="/kostenloser-expose-check" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/kostenloser-expose-check'); setView({ type: 'sofort-check' }); window.scrollTo(0, 0) }} className="hover:text-green transition-colors">Kostenloser Exposé-Check</a>
-          <span className="text-ink/20">·</span>
-          <a href="/expose-pruefen-lassen" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/expose-pruefen-lassen'); setView({ type: 'expose-pruefen-lassen' }); window.scrollTo(0, 0) }} className="hover:text-green transition-colors">Exposé prüfen lassen</a>
-          <span className="text-ink/20">·</span>
-          <a href="/blog" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/blog'); setView({ type: 'blog' }); window.scrollTo(0, 0) }} className="hover:text-green transition-colors">Blog</a>
-          <span className="text-ink/20">·</span>
-          <a href="/rechner" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/rechner'); setView({ type: 'rechner-hub' }); window.scrollTo(0, 0) }} className="hover:text-green transition-colors">Rechner</a>
-          <span className="text-ink/20">·</span>
-          <a href="/kaufnebenkosten-index" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/kaufnebenkosten-index'); setView({ type: 'kaufnebenkosten-index' }); window.scrollTo(0, 0) }} className="hover:text-green transition-colors">Kaufnebenkosten je Bundesland</a>
-          <span className="text-ink/20">·</span>
-          <a href="/ueber-uns" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/ueber-uns'); setView({ type: 'ueber-uns' }); window.scrollTo(0, 0) }} className="hover:text-green transition-colors">Über uns</a>
-          <span className="text-ink/20">·</span>
-          <a href="/ki-transparenz" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/ki-transparenz'); setView({ type: 'ki-transparenz' }); window.scrollTo(0, 0) }} className="hover:text-green transition-colors">KI-Transparenz</a>
-          <span className="text-ink/20">·</span>
-          <a href="/impressum" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/impressum'); setView({ type: 'impressum' }); window.scrollTo(0, 0) }} className="hover:text-green transition-colors">Impressum</a>
-          <span className="text-ink/20">·</span>
-          <a href="/datenschutz" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/datenschutz'); setView({ type: 'datenschutz' }); window.scrollTo(0, 0) }} className="hover:text-green transition-colors">Datenschutz</a>
-          <span className="text-ink/20">·</span>
-          <a href="/agb" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/agb'); setView({ type: 'agb' }); window.scrollTo(0, 0) }} className="hover:text-green transition-colors">AGB</a>
-          <span className="text-ink/20">·</span>
-          <a href="/widerruf" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/widerruf'); setView({ type: 'widerruf' }); window.scrollTo(0, 0) }} className="hover:text-green transition-colors">Widerruf</a>
-          <span className="text-ink/20">·</span>
-          <a href="/barrierefreiheit" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/barrierefreiheit'); setView({ type: 'barrierefreiheit' }); window.scrollTo(0, 0) }} className="hover:text-green transition-colors">Barrierefreiheit</a>
+          {FUSS.map(([pfad, name], i) => (
+            <Fragment key={pfad}>
+              {i > 0 && <span className="text-ink/20">·</span>}
+              <a
+                href={pfad}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return // neuer Tab
+                  e.preventDefault()
+                  gehe(pfad)
+                }}
+                className="hover:text-green transition-colors"
+              >
+                {name}
+              </a>
+            </Fragment>
+          ))}
         </div>
       </footer>
     </div>

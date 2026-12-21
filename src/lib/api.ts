@@ -1,6 +1,6 @@
 import type { AnalysisOptions, OrderResult, Analysis, Package } from './types'
 import * as mockApi from './mock-api'
-import { supabase, getSupabaseFunctionUrl } from './supabase'
+import { eingerichtet, getSupabaseFunctionUrl, hochladen, rpc } from './supabase'
 
 const USE_MOCKS = import.meta.env.VITE_USE_MOCKS === 'true'
 const ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || ''
@@ -63,7 +63,7 @@ function randomFileId(): string {
 }
 
 export async function uploadExposeFiles(files: File[]): Promise<string[]> {
-  if (!supabase) throw new Error('Supabase not configured')
+  if (!eingerichtet) throw new Error('Supabase not configured')
 
   const paths: string[] = []
   for (const file of files) {
@@ -72,10 +72,9 @@ export async function uploadExposeFiles(files: File[]): Promise<string[]> {
     if (file.size > UPLOAD_MAX_BYTES) throw new Error(`Datei zu groß (max. 20 MB): ${file.name}`)
 
     const path = `uploads/${randomFileId()}.${ext}`
-    const { error } = await supabase.storage
-      .from('exposes')
-      .upload(path, file, { contentType: file.type })
-    if (error) throw new Error(`Upload fehlgeschlagen: ${file.name}`)
+    await hochladen('exposes', path, file).catch(() => {
+      throw new Error(`Upload fehlgeschlagen: ${file.name}`)
+    })
     paths.push(path)
   }
   return paths
@@ -128,20 +127,19 @@ export async function retryAnalysis(analysisId: string, sessionId: string): Prom
 export async function getAnalysisByToken(token: string): Promise<Analysis | null> {
   if (USE_MOCKS) return mockApi.getAnalysisByToken(token)
 
-  if (!supabase) throw new Error('Supabase not configured')
+  if (!eingerichtet) throw new Error('Supabase not configured')
 
   // Zugriff nur über den exakten Token (security-definer-Funktion, Migration 011) —
   // die Tabelle selbst ist für den anon-Key nicht mehr lesbar.
-  const { data: rows, error } = await supabase.rpc('get_analysis_by_token', { p_token: token })
-  const data = Array.isArray(rows) ? rows[0] : rows
-
-  if (error || !data) return null
+  const rows = await rpc('get_analysis_by_token', { p_token: token })
+  const data = (Array.isArray(rows) ? rows[0] : rows) as Analysis | null | undefined
+  if (!data) return null
 
   return {
     id: data.id,
     token: data.token,
     url: data.url,
-    options: data.options as AnalysisOptions,
+    options: data.options,
     status: data.status,
     result: data.result,
     created_at: data.created_at,
