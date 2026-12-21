@@ -77,9 +77,10 @@ export default function HausGeerbtVerkaufenVermieten() {
       <ul>
       <li>Hat der Erblasser die Immobilie <strong>vor mehr als zehn Jahren</strong> gekauft (maßgeblich ist das Datum des notariellen Kaufvertrags), ist der Verkauf durch den Erben <strong>steuerfrei</strong> – egal, wann genau verkauft wird.</li>
       <li>Liegt der Kauf des Erblassers <strong>weniger als zehn Jahre zurück</strong>, kann beim Verkauf innerhalb der Restfrist Spekulationssteuer auf den Wertzuwachs anfallen.</li>
-      <li>Unabhängig von der Zehnjahresfrist ist der Verkauf <strong>steuerfrei, wenn die Immobilie im Verkaufsjahr und in den beiden vorangegangenen Jahren ausschließlich zu eigenen Wohnzwecken genutzt</strong> wurde – das gilt auch für eine kurze Selbstnutzung durch den Erben vor dem Verkauf.</li>
+      <li>Unabhängig von der Zehnjahresfrist ist der Verkauf <strong>steuerfrei, wenn die Immobilie im Jahr des Verkaufs und in den beiden Kalenderjahren davor selbst bewohnt wurde</strong>. Im ersten und im letzten Jahr genügt ein Teil, das mittlere Jahr muss voll sein (<a href="https://lexetius.com/2017,2890" target="_blank" rel="noopener noreferrer">Bundesfinanzhof, IX R 37/16</a>).</li>
+      <li>Hat der Verstorbene selbst dort gewohnt, <strong>zählt diese Zeit für Sie mit</strong>. Wohnte er im Todesjahr und in den beiden Jahren davor im Haus, bleibt der Verkauf steuerfrei, auch wenn es danach leer steht. Vermieten Sie es vor dem Verkauf, kann der Gewinn steuerpflichtig werden (<a href="https://esth.bundesfinanzministerium.de/esth/2023/C-Anhaenge/Anhang-26/inhalt.html" target="_blank" rel="noopener noreferrer">Bundesfinanzministerium, Schreiben vom 5. Oktober 2000</a>).</li>
       </ul>
-      <p>Spekulationssteuer und Familienheim-Befreiung sollten Sie also gemeinsam denken: Selbst kurzes Einziehen kann den späteren Verkauf von der Spekulationssteuer befreien – die zehnjährige Bindung der Familienheim-Befreiung greift dagegen nur, wenn Sie diese Erbschaftsteuer-Befreiung tatsächlich in Anspruch genommen haben und behalten wollen.</p>
+      <p>Spekulationssteuer und Familienheim-Befreiung sollten Sie also gemeinsam denken: Ein Einzug für ein paar Monate reicht für die Spekulationssteuer meist nicht, weil drei Kalenderjahre erfüllt sein müssen. Die zehnjährige Bindung gilt nur, wenn Sie die Familienheim-Befreiung bei der Erbschaftsteuer genutzt haben und behalten wollen. Lassen Sie Ihren Fall vor dem Verkauf von einem Steuerberater prüfen.</p>
       
       <h2>Verkaufen, vermieten oder selbst nutzen – die Entscheidung</h2>
       <p>Die steuerlich beste Option ist nicht automatisch die persönlich beste. Folgende Tabelle ordnet die typischen Vor- und Nachteile ein – als Orientierung, nicht als Pauschalurteil:</p>
@@ -95,7 +96,7 @@ export default function HausGeerbtVerkaufenVermieten() {
       <tr role="row">
       <td role="cell">Verkaufen</td>
       <td role="cell" data-label="Spricht dafür">Liquiditätsbedarf, Sanierungsstau, große Entfernung, Erbengemeinschaft</td>
-      <td role="cell" data-label="Steuer">Steuerfrei nach Ablauf der Zehnjahresfrist des Erblassers oder bei vorheriger Selbstnutzung</td>
+      <td role="cell" data-label="Steuer">Steuerfrei nach Ablauf der Zehnjahresfrist des Erblassers oder bei Selbstnutzung über drei Kalenderjahre</td>
       </tr>
       <tr role="row">
       <td role="cell">Vermieten</td>

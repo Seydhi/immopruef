@@ -188,14 +188,14 @@ export default function BaujahrUndModernisierung() {
       <p>
         Drei verschiedene Exposés, drei verschiedene Bedeutungen:
       </p>
-      <table>
-        <thead>
-          <tr><th>Im Exposé</th><th>Was tatsächlich gemacht wurde</th><th>Was noch fehlt</th></tr>
+      <table role="table" className="karten-handy">
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader">Im Exposé</th><th role="columnheader">Was tatsächlich gemacht wurde</th><th role="columnheader">Was noch fehlt</th></tr>
         </thead>
-        <tbody>
-          <tr><td>„Komplett modernisiert 2022“</td><td>Neue Böden, Wände gestrichen, Bad gefliest, Küche neu</td><td>Heizung, Dach, Fenster, Elektrik — alles original</td></tr>
-          <tr><td>„Kernsaniert 2022“</td><td>Dach, Heizung, Fenster, Elektrik, Bäder, Fassade erneuert</td><td>Wenig bis nichts</td></tr>
-          <tr><td>„Teilsaniert 2022“</td><td>Unklar — könnte alles zwischen neuem Bad und neuem Dach bedeuten</td><td>Unklar — deshalb nachfragen</td></tr>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell">„Komplett modernisiert 2022“</td><td role="cell" data-label="Gemacht wurde">Neue Böden, Wände gestrichen, Bad gefliest, Küche neu</td><td role="cell" data-label="Es fehlt noch">Heizung, Dach, Fenster, Elektrik — alles original</td></tr>
+          <tr role="row"><td role="cell">„Kernsaniert 2022“</td><td role="cell" data-label="Gemacht wurde">Dach, Heizung, Fenster, Elektrik, Bäder, Fassade erneuert</td><td role="cell" data-label="Es fehlt noch">Wenig bis nichts</td></tr>
+          <tr role="row"><td role="cell">„Teilsaniert 2022“</td><td role="cell" data-label="Gemacht wurde">Unklar — könnte alles zwischen neuem Bad und neuem Dach bedeuten</td><td role="cell" data-label="Es fehlt noch">Unklar — deshalb nachfragen</td></tr>
         </tbody>
       </table>
       <p>
@@ -206,15 +206,15 @@ export default function BaujahrUndModernisierung() {
       <p>
         Die Energieklasse verrät indirekt, ob energetisch saniert wurde:
       </p>
-      <table>
-        <thead>
-          <tr><th>Baujahr</th><th>Erwartete Klasse (unsaniert)</th><th>Klasse nach Sanierung</th><th>Interpretation</th></tr>
+      <table role="table" className="karten-handy">
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader">Baujahr</th><th role="columnheader">Erwartete Klasse (unsaniert)</th><th role="columnheader">Klasse nach Sanierung</th><th role="columnheader">Interpretation</th></tr>
         </thead>
-        <tbody>
-          <tr><td>Vor 1960</td><td>G–H</td><td>C–D möglich</td><td>Wenn besser als G: teilweise saniert</td></tr>
-          <tr><td>1960–1979</td><td>E–G</td><td>B–C möglich</td><td>Wenn besser als E: Fenster/Dämmung erneuert</td></tr>
-          <tr><td>1980–1999</td><td>D–E</td><td>B–C möglich</td><td>Wenn besser als D: Heizung/Fenster erneuert</td></tr>
-          <tr><td>Ab 2000</td><td>B–C</td><td>A–B möglich</td><td>Wenn schlechter als C: verdächtig</td></tr>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell">Vor 1960</td><td role="cell" data-label="Unsaniert">G–H</td><td role="cell" data-label="Nach Sanierung">C–D möglich</td><td role="cell" data-label="Bedeutung">Wenn besser als G: teilweise saniert</td></tr>
+          <tr role="row"><td role="cell">1960–1979</td><td role="cell" data-label="Unsaniert">E–G</td><td role="cell" data-label="Nach Sanierung">B–C möglich</td><td role="cell" data-label="Bedeutung">Wenn besser als E: Fenster/Dämmung erneuert</td></tr>
+          <tr role="row"><td role="cell">1980–1999</td><td role="cell" data-label="Unsaniert">D–E</td><td role="cell" data-label="Nach Sanierung">B–C möglich</td><td role="cell" data-label="Bedeutung">Wenn besser als D: Heizung/Fenster erneuert</td></tr>
+          <tr role="row"><td role="cell">Ab 2000</td><td role="cell" data-label="Unsaniert">B–C</td><td role="cell" data-label="Nach Sanierung">A–B möglich</td><td role="cell" data-label="Bedeutung">Wenn schlechter als C: verdächtig</td></tr>
         </tbody>
       </table>
       <p>

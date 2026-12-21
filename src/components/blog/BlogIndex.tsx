@@ -133,7 +133,7 @@ export function PostCard({ post, postIndex, onNavigate }: { post: BlogMeta; post
           })}
         </div>
         <h2 className="font-display text-[15px] font-semibold text-ink group-hover:text-green transition-colors mb-2 leading-snug">
-          {post.title}
+          {zahlMitEinheit(post.title)}
         </h2>
         <p className="text-xs text-ink-mid leading-relaxed mb-3 flex-1">{zahlMitEinheit(post.description)}</p>
         <div className="flex items-center gap-2 text-[10px] text-ink-light mt-auto pt-2 border-t border-ink/8">

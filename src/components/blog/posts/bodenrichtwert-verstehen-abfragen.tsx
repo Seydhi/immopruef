@@ -7,7 +7,7 @@ export default function BodenrichtwertVerstehenAbfragen() {
       
       <h2>Was der Bodenrichtwert ist</h2>
       <p>Der <strong>Bodenrichtwert</strong> ist der durchschnittliche Lagewert des Bodens je Quadratmeter innerhalb einer sogenannten Bodenrichtwertzone. Eine solche Zone fasst Grundstücke zusammen, die in Lage, Nutzung und Wertniveau weitgehend vergleichbar sind. Innerhalb einer Zone gilt also ein einheitlicher Richtwert in Euro je Quadratmeter.</p>
-      <p>Ermittelt wird dieser Wert von den amtlichen <strong>Gutachterausschüssen</strong> auf Grundlage der Kaufpreissammlung, in der die tatsächlich beurkundeten Kaufpreise erfasst werden. Die rechtliche Grundlage dafür ist § 196 BauGB. In der Regel wird der Bodenrichtwert zum Stichtag 1. Januar fortgeschrieben, sodass Sie für jede Zone einen aktuellen Stand abrufen können.</p>
+      <p>Ermittelt wird dieser Wert von den amtlichen <strong>Gutachterausschüssen</strong> auf Grundlage der Kaufpreissammlung, in der die tatsächlich beurkundeten Kaufpreise erfasst werden. Neu ermittelt werden die Werte mindestens alle zwei Jahre, jeweils zum 1. Januar. Die Länder können kürzere Abstände festlegen (<a href="https://www.gesetze-im-internet.de/bbaug/__196.html" target="_blank" rel="noopener noreferrer">§ 196 BauGB</a>). Achten Sie deshalb beim Abfragen auf den Stichtag.</p>
       <p>Wichtig ist, woraus der Wert abgeleitet ist: aus echten Kaufpreisen, nicht aus Angebotspreisen. Er bildet damit ab, was in der Vergangenheit tatsächlich gezahlt wurde, und ist dadurch deutlich belastbarer als eine reine Schätzung.</p>
       
       <h2>Nur der Boden, nicht das Gebäude</h2>
@@ -90,8 +90,8 @@ export default function BodenrichtwertVerstehenAbfragen() {
       <p>Erst aus dem Zusammenspiel dieser Kennzahlen ergibt sich ein belastbares Bild davon, ob ein Angebot zum Markt und zu Ihrer Situation passt. Den größeren Zusammenhang zeigt <a href="/blog/immobilie-bewerten-leitfaden">wie Sie ein Immobilienangebot richtig bewerten</a>.</p>
       
       <h2>Fazit</h2>
-      <p>Der Bodenrichtwert ist eine kostenlose, amtliche Orientierung für den reinen Grundstückswert je Quadratmeter, ermittelt von den Gutachterausschüssen nach § 196 BauGB und in der Regel zum 1. Januar fortgeschrieben. Sie fragen ihn über die BORIS-Portale der Länder oder bundesweit über BORIS-D ab. Mit der Rechnung Bodenrichtwert mal Fläche plausibilisieren Sie den Grundstücksanteil am Kaufpreis, sollten den Wert aber als Durchschnitt für die Zone verstehen, nicht als Preis der Immobilie.</p>
-      <p>Wenn Sie ein konkretes Angebot prüfen, müssen Sie diese Bausteine nicht einzeln zusammentragen. <strong>ImmoPrüf</strong> erstellt aus dem Exposé-Link eine strukturierte Ersteinschätzung mit Preisbewertung, Kaufnebenkosten, Standortanalyse, Risikohinweisen und Finanzierungs-Szenarien. So ordnen Sie den Bodenrichtwert direkt in den Gesamtkontext eines Angebots ein und gehen mit einem klaren Bild in Ihre Entscheidung.</p>
+      <p>Der Bodenrichtwert ist eine kostenlose, amtliche Orientierung für den reinen Grundstückswert je Quadratmeter, ermittelt von den Gutachterausschüssen und mindestens alle zwei Jahre zum 1. Januar neu ermittelt. Sie fragen ihn über die BORIS-Portale der Länder oder bundesweit über BORIS-D ab. Mit der Rechnung Bodenrichtwert mal Fläche plausibilisieren Sie den Grundstücksanteil am Kaufpreis, sollten den Wert aber als Durchschnitt für die Zone verstehen, nicht als Preis der Immobilie.</p>
+      <p>Die Links zu den amtlichen Karten aller Bundesländer stehen auf unserer Seite <a href="/bodenrichtwerte">Bodenrichtwerte abfragen</a>. Haben Sie schon ein Angebot gefunden, können Sie bei ImmoPrüf das <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab 19 €. Der Bericht vergleicht den Preis mit dem Markt und nennt Risiken und Nebenkosten.</p>
     </>
   )
 }

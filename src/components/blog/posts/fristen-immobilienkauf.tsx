@@ -99,14 +99,14 @@ export default function FristenImmobilienkauf() {
 
       <h2>So behalten Sie den Überblick</h2>
       <p>Eine einfache Tabelle reicht. Tragen Sie jede Frist ein, sobald sie feststeht:</p>
-      <table>
-        <thead>
-          <tr><th>Frist</th><th>Beginnt mit</th><th>Endet</th><th>Erinnerung</th></tr>
+      <table role="table" className="karten-handy">
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader">Frist</th><th role="columnheader">Beginnt mit</th><th role="columnheader">Endet</th><th role="columnheader">Erinnerung</th></tr>
         </thead>
-        <tbody>
-          <tr><td>Kaufpreis zahlen</td><td>Zugang der Fälligkeitsmitteilung</td><td>laut Kaufvertrag</td><td>am selben Tag die Bank anrufen</td></tr>
-          <tr><td>Grunderwerbsteuer zahlen</td><td>Bescheid vom Finanzamt</td><td>1 Monat später</td><td>1 Woche vorher</td></tr>
-          <tr><td>Versicherung kündigen</td><td>Umschreibung im Grundbuch</td><td>1 Monat später</td><td>1 Woche vorher</td></tr>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell">Kaufpreis zahlen</td><td role="cell" data-label="Beginnt mit">Zugang der Fälligkeitsmitteilung</td><td role="cell" data-label="Endet">laut Kaufvertrag</td><td role="cell" data-label="Erinnerung">am selben Tag die Bank anrufen</td></tr>
+          <tr role="row"><td role="cell">Grunderwerbsteuer zahlen</td><td role="cell" data-label="Beginnt mit">Bescheid vom Finanzamt</td><td role="cell" data-label="Endet">1 Monat später</td><td role="cell" data-label="Erinnerung">1 Woche vorher</td></tr>
+          <tr role="row"><td role="cell">Versicherung kündigen</td><td role="cell" data-label="Beginnt mit">Umschreibung im Grundbuch</td><td role="cell" data-label="Endet">1 Monat später</td><td role="cell" data-label="Erinnerung">1 Woche vorher</td></tr>
         </tbody>
       </table>
       <p>Unternehmen verwalten Verträge und Fristen mit eigener Software, zum Beispiel <a href="https://deal-strategy.de" rel="sponsored noopener" target="_blank">Deal-Strategy</a> (Anzeige). Für einen privaten Hauskauf genügt die Tabelle.</p>

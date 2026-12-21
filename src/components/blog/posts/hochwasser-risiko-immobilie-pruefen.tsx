@@ -1,119 +1,78 @@
 export default function HochwasserRisikoImmobiliePruefen() {
   return (
     <>
-      <p>Beim Kauf einer Immobilie achten die meisten Käufer auf Preis, Zustand und Lage. Das Hochwasser- und Starkregenrisiko bleibt dagegen häufig unbeachtet, obwohl es im Schadensfall existenzbedrohend werden kann und sich auf die Versicherbarkeit des Hauses auswirkt. Dabei lässt es sich vor dem Kauf mit wenigen Schritten kostenlos einschätzen.</p>
-      <p>Dieser Artikel zeigt Ihnen, wo Sie das Risiko für eine konkrete Adresse nachschlagen, was die Gefährdungsklassen der Versicherer bedeuten und welche Punkte Sie bei Besichtigung und Verkäufergespräch klären sollten. So gehen Sie nicht mit einem blinden Fleck in die Kaufentscheidung.</p>
-      <p>Wichtig vorweg: Ein erhöhtes Risiko ist kein automatischer Ausschlussgrund. Es ist aber ein Faktor, der Folgekosten verursacht und den ein realistischer Kaufpreis abbilden muss.</p>
-      
-      <h2>Warum das Hochwasserrisiko ein unterschätztes Kaufrisiko ist</h2>
-      <p>Hochwasser- und Starkregengefahr gehört zu den am häufigsten übersehenen Risiken beim Immobilienkauf. Anders als ein feuchter Keller oder ein sanierungsbedürftiges Dach ist die Gefahr bei einer Besichtigung an einem trockenen Sommertag nicht sichtbar. Sie zeigt sich erst, wenn das Ereignis eintritt.</p>
-      <p>Dabei betrifft das Thema nicht nur Grundstücke direkt am Fluss. Auch ohne nahes Gewässer kann Starkregen über die Kanalisation zu einem Rückstau führen, bei dem Wasser durch Abflüsse zurück ins Gebäude gedrückt wird. Senken und Hanglagen sammeln zusätzlich Oberflächenwasser, das sich seinen Weg in tieferliegende Räume sucht.</p>
-      <p>Die gute Nachricht: Sie müssen das Risiko nicht erraten. Es gibt amtliche und kommunale Karten, mit denen Sie die Gefahr für eine konkrete Adresse einordnen können, bevor Sie ein Angebot abgeben.</p>
-      
-      <h2>Risiko kostenlos über die Hochwassergefahrenkarten prüfen</h2>
-      <p>Der erste Schritt ist ein Blick in die <strong>Hochwassergefahrenkarten der Bundesländer</strong>. Diese sind kostenlos im Internet einsehbar und zeigen, welche Flächen bei einem Hochwasser überschwemmt würden. Sie navigieren dort wie bei einer Online-Karte zur gesuchten Adresse und sehen, ob und wie stark das Grundstück betroffen wäre.</p>
-      <p>Eine zentrale Kennzahl ist dabei <strong>HQ100</strong>. Sie steht für ein Hochwasser, das statistisch einmal in 100 Jahren auftritt. Liegt ein Grundstück innerhalb der HQ100-Fläche, gilt es als Gebiet mit einem nennenswerten Überflutungsrisiko. Wichtig ist das Wort statistisch: Ein solches Ereignis kann auch zweimal kurz hintereinander auftreten, es ist nur im langjährigen Mittel selten.</p>
-      <p>Ergänzend lohnt der Blick in die <strong>Starkregen- beziehungsweise Sturzflut-Hinweiskarten der Kommunen</strong>. Sie bilden ab, wo sich bei extremem Regen Wasser an der Oberfläche sammelt und abfließt, und decken damit genau die Fälle ab, die fernab von Flüssen entstehen. Nicht jede Kommune stellt solche Karten bereit, eine Anfrage bei der Stadt oder Gemeinde lohnt sich aber.</p>
-      
-      <h2>Die ZÜRS-Gefährdungsklassen der Versicherer verstehen</h2>
-      <p>Versicherer beurteilen das Risiko über das <strong>ZÜRS-System</strong>. Es teilt Adressen in vier Gefährdungsklassen von GK1 bis GK4 ein. Je höher die Klasse, desto höher das statistische Überschwemmungsrisiko an dieser Stelle. Diese Einstufung entscheidet maßgeblich darüber, ob und zu welchem Preis Sie eine Versicherung gegen Naturgefahren bekommen.</p>
-      <p>Die folgende Übersicht ordnet die Klassen grob ein:</p>
+      <p>Das Hochwasserrisiko einer Adresse prüfen Sie kostenlos in drei Schritten: mit dem Hochwasser-Check der Versicherer, der amtlichen Hochwasserkarte und der Starkregenkarte. Danach fragen Sie einen Versicherer nach der Gefährdungsklasse. Von ihr hängt ab, ob der Schutz rund 110 € oder rund 1.800 € im Jahr zusätzlich kostet.</p>
+      <p>Machen Sie das vor dem Notartermin. Bei der Besichtigung an einem trockenen Tag sehen Sie die Gefahr nicht. Und nach dem Kauf ist es zu spät, wenn kein Versicherer das Haus gegen Hochwasser versichern will.</p>
+
+      <h2>So prüfen Sie eine Adresse</h2>
+      <ol>
+        <li><strong>Hochwasser-Check:</strong> Geben Sie die Adresse auf <a href="https://www.dieversicherer.de/versicherer/wohnen/hochwasser-check" target="_blank" rel="noopener noreferrer">dieversicherer.de</a> ein. Sie sehen sofort, wie stark der Ort durch Flüsse und durch Starkregen gefährdet ist. Betreiber ist der Verband der Versicherer.</li>
+        <li><strong>Hochwasserkarte:</strong> Die <a href="https://geoportal.bafg.de/karten/HWRM/" target="_blank" rel="noopener noreferrer">Karte der Bundesanstalt für Gewässerkunde</a> zeigt, welche Flächen bei Hochwasser unter Wasser stehen und wie tief. Sie hat den Stand 2019. Die Bundesländer haben eigene Karten, die oft neuer sind.</li>
+        <li><strong>Starkregenkarte:</strong> Öffnen Sie <a href="https://www.geoportal.de/" target="_blank" rel="noopener noreferrer">geoportal.de</a> und wählen Sie Themen-Karten, dann Klima und Wetter, dann Starkregen. Diese Karte gibt es für 14 Bundesländer. Bayern hat eine <a href="https://www.lfu.bayern.de/wasser/starkregen_und_sturzfluten/hinweiskarte/index.htm" target="_blank" rel="noopener noreferrer">eigene Karte</a>. In Baden-Württemberg fragen Sie bei der Gemeinde nach.</li>
+        <li><strong>Versicherer fragen:</strong> Die genaue Gefährdungsklasse nennt Ihnen nur ein Versicherer. Bitten Sie um ein Angebot für diese Adresse, mit Elementarschutz.</li>
+      </ol>
+      <p>Schritt 3 ist auch weit weg vom Fluss wichtig. Starkregen kann überall fallen. Das Wasser sammelt sich in Senken und am Hangfuß, oder es drückt aus dem Kanal in den Keller zurück.</p>
+
+      <h2>Was HQ100 bedeutet</h2>
+      <p>In den Karten steht oft HQ100. Das ist ein Hochwasser, das im Durchschnitt einmal in 100 Jahren vorkommt. Das klingt selten. Auf die Zeit gerechnet, in der Sie dort wohnen, ist es das nicht: In 30 Jahren liegt die Wahrscheinlichkeit für mindestens ein solches Hochwasser bei 26 %.</p>
+      <p>Flächen, die bei HQ100 unter Wasser stehen, legen die Länder in der Regel als Überschwemmungsgebiet fest. Dort gelten strenge Regeln, die Sie vor dem Kauf kennen sollten:</p>
+      <ul>
+        <li><strong>Anbauen:</strong> Neubau und Anbau sind grundsätzlich verboten. Ausnahmen muss die Behörde im Einzelfall genehmigen (<a href="https://www.gesetze-im-internet.de/whg_2009/__78.html" target="_blank" rel="noopener noreferrer">§ 78 WHG</a>).</li>
+        <li><strong>Ölheizung:</strong> Neue Ölheizungen sind bis auf wenige Ausnahmen verboten. Alte Tanks mussten bis zum 5. Januar 2023 hochwassersicher sein. Lassen Sie sich den Nachweis zeigen (<a href="https://www.gesetze-im-internet.de/whg_2009/__78c.html" target="_blank" rel="noopener noreferrer">§ 78c WHG</a>).</li>
+      </ul>
+
+      <h2>Die vier Gefährdungsklassen der Versicherer</h2>
+      <p>Die Versicherer teilen jede Adresse in eine von vier Hochwasserklassen ein. Das System heißt ZÜRS Geo. Die meisten Häuser liegen in der niedrigsten Klasse:</p>
       <table role="table" className="karten-handy">
-      <thead role="rowgroup">
-      <tr role="row">
-      <th role="columnheader">Gefährdungsklasse</th>
-      <th role="columnheader">Bedeutung (vereinfacht)</th>
-      <th role="columnheader">Auswirkung auf die Versicherung</th>
-      </tr>
-      </thead>
-      <tbody role="rowgroup">
-      <tr role="row">
-      <td role="cell">GK1</td>
-      <td role="cell" data-label="Bedeutung">Geringes Risiko, seltene Betroffenheit</td>
-      <td role="cell" data-label="Versicherung">In der Regel problemlos versicherbar</td>
-      </tr>
-      <tr role="row">
-      <td role="cell">GK2</td>
-      <td role="cell" data-label="Bedeutung">Mittleres Risiko</td>
-      <td role="cell" data-label="Versicherung">Meist versicherbar, je nach Anbieter</td>
-      </tr>
-      <tr role="row">
-      <td role="cell">GK3</td>
-      <td role="cell" data-label="Bedeutung">Hohes Risiko</td>
-      <td role="cell" data-label="Versicherung">Teuer oder nur schwer erhältlich</td>
-      </tr>
-      <tr role="row">
-      <td role="cell">GK4</td>
-      <td role="cell" data-label="Bedeutung">Sehr hohes Risiko</td>
-      <td role="cell" data-label="Versicherung">Teuer oder nur schwer erhältlich</td>
-      </tr>
-      </tbody>
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader">Klasse</th><th role="columnheader">Hochwasser kommt im Durchschnitt</th><th role="columnheader">Anteil der Adressen</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell">Klasse 1</td><td role="cell" data-label="Hochwasser">seltener als einmal in 200 Jahren</td><td role="cell" data-label="Anteil">92,4 %</td></tr>
+          <tr role="row"><td role="cell">Klasse 2</td><td role="cell" data-label="Hochwasser">einmal in 100 bis 200 Jahren</td><td role="cell" data-label="Anteil">6,1 %</td></tr>
+          <tr role="row"><td role="cell">Klasse 3</td><td role="cell" data-label="Hochwasser">einmal in 10 bis 100 Jahren</td><td role="cell" data-label="Anteil">1,1 %</td></tr>
+          <tr role="row"><td role="cell">Klasse 4</td><td role="cell" data-label="Hochwasser">mindestens einmal in 10 Jahren</td><td role="cell" data-label="Anteil">0,4 %</td></tr>
+        </tbody>
       </table>
-      <p>Praktisch heißt das: In den hohen Klassen GK3 und GK4 ist die nötige Elementarschadenversicherung teuer oder nur schwer zu bekommen. Klären Sie deshalb vor dem Kauf, in welche Klasse die Adresse fällt. Das erfahren Sie typischerweise über eine Versicherungsanfrage, da Verbraucher nicht direkt in das System einsehen können.</p>
-      
-      <h2>Warum die normale Gebäudeversicherung nicht ausreicht</h2>
-      <p>Ein verbreiteter Irrtum ist, dass die Wohngebäudeversicherung alle Wasserschäden abdeckt. Das ist nicht der Fall. Schäden durch <strong>Hochwasser, Starkregen und Rückstau</strong> deckt nur eine <strong>Elementarschadenversicherung</strong> ab, die als Zusatzbaustein zur <a href="/blog/wohngebaeudeversicherung-hauskauf">Wohngebäudeversicherung beim Hauskauf</a> abgeschlossen wird. Die normale Gebäudeversicherung allein reicht für diese Gefahren nicht.</p>
-      <p>Der Unterschied ist im Schadensfall erheblich. Steht das Erdgeschoss nach einem Starkregen unter Wasser, leistet die Standard-Police nicht, wenn der Elementarbaustein fehlt. Die Sanierungskosten tragen Sie dann selbst, und sie können schnell einen fünfstelligen Bereich erreichen.</p>
-      <p>Die Bundesregierung will den Elementarschutz zum Standard in jeder Wohngebäudeversicherung machen. Bisher gibt es dazu aber nur ein <a href="https://www.bmjv.de/SharedDocs/Pressemitteilungen/DE/2026/1021_Elementarschadenversicherung.html" target="_blank" rel="noopener noreferrer">Diskussionspapier vom Oktober 2026</a>, kein Gesetz. Prüfen Sie den Versicherungsschutz für die konkrete Adresse deshalb selbst, bevor Sie kaufen. Was geplant ist, steht im Ratgeber zur <a href="/blog/wohngebaeudeversicherung-hauskauf">Wohngebäudeversicherung beim Hauskauf</a>.</p>
-      
-      <h2>Was Sie beim Kauf konkret prüfen sollten</h2>
-      <p>Neben den Karten und der Versicherungsfrage gibt es eine Reihe von Punkten, die Sie am Objekt selbst und im Gespräch mit dem Verkäufer klären sollten. Diese Punkte zeigen, wie verwundbar das konkrete Gebäude ist.</p>
-      <ul>
-      <li><strong>Lage zu Gewässern:</strong> Wie weit ist das nächste Fließgewässer oder stehende Gewässer entfernt, und liegt das Grundstück innerhalb einer ausgewiesenen Gefahrenfläche?</li>
-      <li><strong>Topografie:</strong> Liegt das Grundstück in einer Senke oder am Hangfuß, sodass sich Oberflächenwasser dort sammeln kann?</li>
-      <li><strong>Keller:</strong> Wie wird der Keller genutzt, und wie ist er gegen Wasser abgedichtet? Eine hochwertige Nutzung in einem ungeschützten Keller erhöht das Schadenspotenzial.</li>
-      <li><strong>Frühere Wasserschäden:</strong> Gab es am Objekt oder in der Nachbarschaft bereits Wasserschäden? Fragen Sie sowohl den Verkäufer als auch, wenn möglich, Nachbarn.</li>
-      </ul>
-      <p>Denken Sie dabei an den Rückstau: Auch ohne nahen Fluss kann Starkregen über die Kanalisation Wasser zurück ins Haus drücken. Ein Grundstück muss also nicht am Wasser liegen, um gefährdet zu sein.</p>
-      
-      <h2>Beispielrechnung: Was ein erhöhtes Risiko kosten kann</h2>
-      <p>Ein erhöhtes Risiko schlägt sich an zwei Stellen nieder: in laufenden Versicherungskosten und im möglichen Schaden. Das folgende, bewusst vereinfachte Beispiel verdeutlicht die Größenordnung. Die konkreten Beträge hängen stark von Anbieter, Gefährdungsklasse und Gebäude ab.</p>
-      <table>
-      <thead>
-      <tr>
-      <th>Position</th>
-      <th>Geringes Risiko</th>
-      <th>Erhöhtes Risiko</th>
-      </tr>
-      </thead>
-      <tbody>
-      <tr>
-      <td>Versicherbarkeit Elementarschaden</td>
-      <td>In der Regel gegeben</td>
-      <td>Teuer oder schwer erhältlich</td>
-      </tr>
-      <tr>
-      <td>Beispielhafter Jahresbeitrag Elementar</td>
-      <td>niedriger Zusatzbeitrag</td>
-      <td>deutlich höher, je nach Klasse</td>
-      </tr>
-      <tr>
-      <td>Möglicher Schaden bei vollgelaufenem Keller</td>
-      <td>gering, da seltenes Ereignis</td>
-      <td>mehrere zehntausend Euro denkbar</td>
-      </tr>
-      <tr>
-      <td>Auswirkung auf den Kaufpreis</td>
-      <td>kein Abschlag nötig</td>
-      <td>Argument für Preisnachlass</td>
-      </tr>
-      </tbody>
+      <p>Die Zahlen stammen vom <a href="https://www.gdv.de/resource/blob/14582/2bf9a993dd8d7ed34ea20da557c4dc82/zuers-geo-gefaehrdungsklassen-grafik-data.pdf" target="_blank" rel="noopener noreferrer">Verband der Versicherer</a>. Dazu kommt eine zweite Einteilung für Starkregen mit drei Klassen. Beide zusammen bestimmen den Preis.</p>
+
+      <h2>Was der Elementarschutz kostet</h2>
+      <p>Die normale Gebäudeversicherung zahlt bei Feuer, Sturm und Leitungswasser. Hochwasser, Starkregen und Rückstau sind nur mit dem Zusatz Elementarschutz versichert. Was der Zusatz kostet, hat 2025 eine <a href="https://www.wirtschaftsdienst.eu/inhalt/jahr/2026/heft/1/beitrag/freiwillig-oder-pflicht-kosten-als-grundlage-fuer-entscheidung-zu-elementarschadenversicherung.html" target="_blank" rel="noopener noreferrer">Studie für 1.094 Adressen</a> bei 13 Versicherern ermittelt. Das Musterhaus ist für rund 500.000 € versichert, der Selbstbehalt liegt bei höchstens 500 €.</p>
+      <p>So viel kostet der Zusatz im Durchschnitt pro Jahr. Die Werte gelten für Orte mit niedriger Erdbebengefahr. Die Versicherungssteuer von 19 % haben wir eingerechnet:</p>
+      <table role="table" className="karten-handy">
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader">Hochwasserklasse</th><th role="columnheader">Starkregen niedrig</th><th role="columnheader">Starkregen mittel</th><th role="columnheader">Starkregen hoch</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell">Klasse 1</td><td role="cell" data-label="Starkregen niedrig">111 €</td><td role="cell" data-label="Starkregen mittel">130 €</td><td role="cell" data-label="Starkregen hoch">235 €</td></tr>
+          <tr role="row"><td role="cell">Klasse 2</td><td role="cell" data-label="Starkregen niedrig">284 €</td><td role="cell" data-label="Starkregen mittel">388 €</td><td role="cell" data-label="Starkregen hoch">742 €</td></tr>
+          <tr role="row"><td role="cell">Klasse 3</td><td role="cell" data-label="Starkregen niedrig">1.698 €</td><td role="cell" data-label="Starkregen mittel">1.576 €</td><td role="cell" data-label="Starkregen hoch">1.792 €</td></tr>
+        </tbody>
       </table>
-      <p>Rechnen Sie ein bekanntes Risiko in Ihre Kalkulation ein. Wenn die Elementarschadenversicherung dauerhaft teurer ausfällt, erhöht das Ihre laufenden Kosten über die gesamte Haltedauer. Diese Belastung gehört in dieselbe Übersicht wie die übrigen <a href="/blog/nebenkosten-laufende-kosten">Nebenkosten und laufenden Kosten</a> einer Immobilie.</p>
-      
-      <h2>Schutzmaßnahmen und Konsequenzen für die Verhandlung</h2>
-      <p>Lässt sich ein Risiko nicht vermeiden, können Sie es zumindest begrenzen. Mehrere Maßnahmen reduzieren entweder den möglichen Schaden oder sichern Sie finanziell ab.</p>
+      <p>In Klasse 4 gab es oft gar kein Angebot. Nur ein bis vier der 13 Versicherer machten eines, im Durchschnitt für rund 1.340 bis 2.470 € im Jahr.</p>
+      <p>Vergleichen lohnt sich: In Klasse 2 mit mittlerer Starkregengefahr reichten die Preise von 23 bis 924 €. Holen Sie mehrere Angebote ein. Worauf es im Vertrag ankommt, steht im Ratgeber zur <a href="/blog/wohngebaeudeversicherung-hauskauf">Wohngebäudeversicherung</a>.</p>
+
+      <h2>Was das für den Kaufpreis heißt</h2>
+      <p>Mit diesen Zahlen können Sie verhandeln. Ein Haus in Klasse 3 kostet bei mittlerer Starkregengefahr 1.576 € Zusatzbeitrag im Jahr, in Klasse 1 sind es 130 €. Das sind rund 1.450 € mehr, Jahr für Jahr. In 20 Jahren kommen rund 29.000 € zusammen, selbst wenn der Beitrag nie steigt.</p>
+      <p>Nehmen Sie das Angebot des Versicherers mit in das Gespräch. Eine Zahl auf Papier überzeugt mehr als ein Hinweis auf den Klimawandel. Wie Sie den Preis ansprechen, lesen Sie im Ratgeber <a href="/blog/kaufpreis-verhandeln-immobilie">Kaufpreis verhandeln</a>.</p>
+      <p>Findet sich kein Versicherer, sollten Sie das Haus nur kaufen, wenn Sie einen großen Schaden selbst bezahlen könnten. Klären Sie das auch mit Ihrer Bank. Sie verlangt eine Gebäudeversicherung und kann auf Elementarschutz bestehen.</p>
+
+      <h2>Darauf achten Sie bei der Besichtigung</h2>
       <ul>
-      <li><strong>Elementarschaden-Police abschließen:</strong> Sie ist die wichtigste finanzielle Absicherung gegen Hochwasser, Starkregen und Rückstau.</li>
-      <li><strong>Rückstauklappe einbauen:</strong> Sie verhindert, dass Wasser über die Kanalisation zurück ins Gebäude gedrückt wird.</li>
-      <li><strong>Hochwertige Nutzung im Keller vermeiden:</strong> Wer keine teuren Einbauten, Technik oder Wohnräume im gefährdeten Untergeschoss platziert, senkt das Schadenspotenzial.</li>
+        <li><strong>Keller:</strong> Gibt es dunkle Ränder oder Salzflecken an der Wand? Riecht es muffig? Stehen Heizung und Stromkasten im Keller?</li>
+        <li><strong>Rückstauklappe:</strong> Sie verhindert, dass Wasser aus dem Kanal ins Haus drückt. Fragen Sie, ob es eine gibt und wann sie zuletzt gewartet wurde.</li>
+        <li><strong>Lichtschächte und Kellertreppe:</strong> Liegt die Oberkante höher als das Gelände? Sonst läuft Regenwasser hinein.</li>
+        <li><strong>Lage:</strong> Steht das Haus in einer Senke, am Hangfuß oder am Ende einer abfallenden Straße?</li>
+        <li><strong>Nachbarn:</strong> Fragen Sie, wie es beim letzten starken Regen war.</li>
       </ul>
-      <p>Für die Verhandlung gilt: Ein nachweisbar erhöhtes Risiko ist ein sachliches <strong>Argument für einen Preisnachlass</strong> oder, im Zweifel, gegen den Kauf. Wenn die laufenden Versicherungskosten höher liegen oder die Versicherbarkeit unsicher ist, gehört das in die Preisfindung. Bereiten Sie diese Punkte vor Ihrer <a href="/blog/besichtigung-vorbereitung">Besichtigung</a> vor, damit Sie gezielt nachfragen können.</p>
-      
-      <h2>So ordnen Sie das Risiko in die Gesamtbewertung ein</h2>
-      <p>Das Hochwasserrisiko ist ein Baustein unter mehreren, die zusammen das Bild eines Angebots ergeben. Allein betrachtet sagt es noch nichts darüber aus, ob ein Kauf insgesamt sinnvoll ist. Erst im Zusammenhang mit Lage, Preis und Folgekosten wird daraus eine belastbare Entscheidung.</p>
-      <p>Sinnvoll ist deshalb, das Risiko gemeinsam mit der übrigen <a href="/blog/lagebewertung-hauskauf">Lagebewertung beim Hauskauf</a> zu betrachten. Auch der <a href="/blog/bodenrichtwert-verstehen-abfragen">Bodenrichtwert</a> kann ein Hinweis sein, denn Lagen mit bekannten Gefahren spiegeln sich mitunter im Preisniveau wider. So setzen Sie die einzelnen Karten und Kennzahlen zu einem Gesamtbild zusammen.</p>
-      <p>Wenn Sie ein konkretes Angebot prüfen, müssen Sie diese Bausteine nicht einzeln zusammentragen. <strong>ImmoPrüf</strong> erstellt aus dem Exposé-Link eine strukturierte Ersteinschätzung mit Preisbewertung, Kaufnebenkosten, Standortanalyse, Risikohinweisen und Finanzierungs-Szenarien. So sehen Sie das Hochwasser- und Starkregenthema direkt im Kontext des gesamten Angebots und gehen mit einem klaren Bild in Ihre Entscheidung.</p>
+      <p>Fragen Sie den Verkäufer schriftlich nach früheren Wasserschäden. Verschweigt er einen Schaden arglistig, kann er sich nicht auf den Haftungsausschluss im Kaufvertrag berufen (<a href="https://www.gesetze-im-internet.de/bgb/__444.html" target="_blank" rel="noopener noreferrer">§ 444 BGB</a>). Mehr Fragen finden Sie in der <a href="/blog/besichtigung-vorbereitung">Vorbereitung zur Besichtigung</a>.</p>
+
+      <h2>Kommt eine Pflicht zum Elementarschutz?</h2>
+      <p>Noch gibt es keine Pflicht. Die Bundesregierung will den Schutz zum Standard in jeder Gebäudeversicherung machen. Bisher liegt dazu nur ein <a href="https://www.bmjv.de/SharedDocs/Pressemitteilungen/DE/2026/1021_Elementarschadenversicherung.html" target="_blank" rel="noopener noreferrer">Diskussionspapier vom Oktober 2026</a> vor, kein Gesetz. Verlassen Sie sich beim Kauf deshalb nicht darauf.</p>
+
+      <h2>Fazit</h2>
+      <p>Die Prüfung kostet nichts und dauert nicht lange: Hochwasser-Check, zwei Karten, ein Anruf beim Versicherer. In Klasse 1 und 2 ist der Schutz meist bezahlbar. Ab Klasse 3 gehört der höhere Beitrag in die Preisverhandlung.</p>
+      <p>ImmoPrüf hilft beim Rest: Sie können das <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab 19 €. Der Bericht ordnet Preis, Nebenkosten und Risiken ein. Hinweise zu Hochwasser und Lärm stehen im Standort-Dossier des Premium-Reports. Das Angebot eines Versicherers ersetzt das nicht.</p>
     </>
   )
 }

@@ -41,7 +41,7 @@ export default function KiImmobilienbewertung2026Grenzen() {
       </tr>
       <tr>
       <td>Notar &amp; Grundbuch</td>
-      <td>zusammen rund 1,5 % bis 2 %</td>
+      <td>zusammen rund 2 %</td>
       <td>gebührenrechtlich geregelt</td>
       </tr>
       <tr>

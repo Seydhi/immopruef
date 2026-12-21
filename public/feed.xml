@@ -5,6 +5,7 @@
   <id>https://immopruef.de/blog</id>
   <link rel="alternate" type="text/html" href="https://immopruef.de/blog"/>
   <link rel="self" type="application/atom+xml" href="https://immopruef.de/feed.xml"/>
+  <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <updated>2026-12-21T08:00:00+01:00</updated>
   <author><name>ImmoPrüf-Redaktion</name><uri>https://immopruef.de/ueber-uns</uri></author>
   <entry>
@@ -16,12 +17,148 @@
     <summary>3,00 bis 4,50 € Hausgeld pro m² sind normal, bei 80 m² also 240 bis 360 €. Mit Rechner, Tabelle für 50 bis 120 m² und Richtwerten für die Rücklage.</summary>
   </entry>
   <entry>
+    <title>Wie viel Haus kann ich mir leisten? Netto-Tabelle</title>
+    <id>https://immopruef.de/blog/wie-viel-haus-kann-ich-mir-leisten</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/wie-viel-haus-kann-ich-mir-leisten"/>
+    <published>2026-07-13T08:00:00+01:00</published>
+    <updated>2026-12-21T08:00:00+01:00</updated>
+    <summary>Leistbarer Kaufpreis nach Nettoeinkommen (2.000–7.000 €): Tabelle mit Maximalrate und Darlehen bei 4,0 % Zins — so rechnen Sie Ihr Budget in 2 Minuten aus.</summary>
+  </entry>
+  <entry>
+    <title>Sanierungskosten 2026: Tabelle mit Preisen je Gewerk</title>
+    <id>https://immopruef.de/blog/sanierungskosten-tabelle-2026</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/sanierungskosten-tabelle-2026"/>
+    <published>2026-07-13T08:00:00+01:00</published>
+    <updated>2026-12-21T08:00:00+01:00</updated>
+    <summary>Was kostet die Sanierung 2026? Dach 15.000–30.000 €, Wärmepumpe 18.000–35.000 €, Bad 12.000–20.000 €, Kernsanierung 800–1.500 €/m². Alle Gewerke, mit Förderung.</summary>
+  </entry>
+  <entry>
     <title>Keine Rückmeldung vom Makler: Was Sie jetzt tun</title>
     <id>https://immopruef.de/blog/keine-rueckmeldung-makler</id>
     <link rel="alternate" type="text/html" href="https://immopruef.de/blog/keine-rueckmeldung-makler"/>
     <published>2026-07-10T08:00:00+01:00</published>
     <updated>2026-12-21T08:00:00+01:00</updated>
     <summary>Der Makler antwortet nicht? So lange sollten Sie warten, so fassen Sie nach und wann Sie weitersuchen. Mit drei fertigen Nachrichten zum Kopieren.</summary>
+  </entry>
+  <entry>
+    <title>Exposé mit ChatGPT prüfen: Prompt, Grenzen, Kontrolle</title>
+    <id>https://immopruef.de/blog/chatgpt-expose-pruefen</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/chatgpt-expose-pruefen"/>
+    <published>2026-07-10T08:00:00+01:00</published>
+    <updated>2026-12-21T08:00:00+01:00</updated>
+    <summary>Fertiger Prompt zum Kopieren, was ChatGPT beim Exposé gut kann und zwei Testaufgaben mit Lösung, an denen Sie Rechenfehler sofort erkennen.</summary>
+  </entry>
+  <entry>
+    <title>Notartermin verschieben oder absagen: Kosten beim Hauskauf</title>
+    <id>https://immopruef.de/blog/hauskauf-absagen-vor-notartermin</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/hauskauf-absagen-vor-notartermin"/>
+    <published>2026-07-10T08:00:00+01:00</published>
+    <updated>2026-12-21T08:00:00+01:00</updated>
+    <summary>Verschieben kostet in der Regel nichts. Was eine Absage kostet, wer den Vertragsentwurf bezahlt und wann Schadensersatz droht. Mit Tabelle nach Kaufpreis.</summary>
+  </entry>
+  <entry>
+    <title>Kostenlose Immobilienbewertung: seriös oder Lead-Falle?</title>
+    <id>https://immopruef.de/blog/kostenlose-immobilienbewertung-serioes</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/kostenlose-immobilienbewertung-serioes"/>
+    <published>2026-06-16T08:00:00+01:00</published>
+    <updated>2026-12-21T08:00:00+01:00</updated>
+    <summary>Gratis-Bewertungen sind fast immer verkäuferseitig: Das Ergebnis kostet Ihre Kontaktdaten. Wie die Tools funktionieren und was Käufer wirklich prüfen sollten.</summary>
+  </entry>
+  <entry>
+    <title>Risse im Mauerwerk: Ab wann sie gefährlich sind</title>
+    <id>https://immopruef.de/blog/risse-im-mauerwerk-beurteilen</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/risse-im-mauerwerk-beurteilen"/>
+    <published>2026-06-15T08:00:00+01:00</published>
+    <updated>2026-12-21T08:00:00+01:00</updated>
+    <summary>Rissbreite messen, Verlauf deuten, Ursache eingrenzen: Tabelle von unter 0,1 bis über 25 mm und wann Sie vor dem Hauskauf einen Fachmann holen.</summary>
+  </entry>
+  <entry>
+    <title>Haus geerbt: verkaufen, vermieten oder selbst nutzen?</title>
+    <id>https://immopruef.de/blog/haus-geerbt-verkaufen-vermieten</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/haus-geerbt-verkaufen-vermieten"/>
+    <published>2026-06-15T08:00:00+01:00</published>
+    <updated>2026-12-21T08:00:00+01:00</updated>
+    <summary>Geerbtes Haus 2026: Erbschaftsteuer-Freibeträge, Familienheim-Befreiung, Spekulationssteuer, Erbengemeinschaft und Grundbuch – verständlich erklärt.</summary>
+  </entry>
+  <entry>
+    <title>Bausparvertrag für den Hauskauf: Wann er sich lohnt</title>
+    <id>https://immopruef.de/blog/bausparvertrag-immobilienkauf</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/bausparvertrag-immobilienkauf"/>
+    <published>2026-06-13T08:00:00+01:00</published>
+    <updated>2026-12-21T08:00:00+01:00</updated>
+    <summary>Ab welchem Bauzins sich Bausparen lohnt, was der Vertrag kostet und welche Förderung es 2027 gibt. Mit Tabelle und Rechner für die Eigenheimrente.</summary>
+  </entry>
+  <entry>
+    <title>Hochwasserrisiko prüfen: Karten, ZÜRS-Klassen und Kosten</title>
+    <id>https://immopruef.de/blog/hochwasser-risiko-immobilie-pruefen</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/hochwasser-risiko-immobilie-pruefen"/>
+    <published>2026-06-13T08:00:00+01:00</published>
+    <updated>2026-12-21T08:00:00+01:00</updated>
+    <summary>Hochwasserrisiko einer Adresse kostenlos prüfen: Hochwasser-Check, zwei amtliche Karten, die vier ZÜRS-Klassen und was Elementarschutz je Klasse kostet.</summary>
+  </entry>
+  <entry>
+    <title>Zwangsversteigerung: Ablauf, Kosten und Wertgrenzen</title>
+    <id>https://immopruef.de/blog/zwangsversteigerung-immobilie-kaufen</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/zwangsversteigerung-immobilie-kaufen"/>
+    <published>2026-06-13T08:00:00+01:00</published>
+    <updated>2026-12-21T08:00:00+01:00</updated>
+    <summary>So läuft eine Zwangsversteigerung ab: 10 % Sicherheit ohne Bargeld, Zuschlag ab 50 oder 70 % des Verkehrswerts, Nebenkosten im Vergleich zum normalen Kauf.</summary>
+  </entry>
+  <entry>
+    <title>Bodenrichtwert verstehen und kostenlos abfragen 2026</title>
+    <id>https://immopruef.de/blog/bodenrichtwert-verstehen-abfragen</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/bodenrichtwert-verstehen-abfragen"/>
+    <published>2026-06-13T08:00:00+01:00</published>
+    <updated>2026-12-21T08:00:00+01:00</updated>
+    <summary>Bodenrichtwert verstehen: Was die amtliche Kennzahl aussagt, wie Sie sie über BORIS kostenlos abfragen und den Grundstücksanteil am Kaufpreis prüfen.</summary>
+  </entry>
+  <entry>
+    <title>Vorfälligkeitsentschädigung: Warum sie heute oft 0 € ist</title>
+    <id>https://immopruef.de/blog/vorfaelligkeitsentschaedigung</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/vorfaelligkeitsentschaedigung"/>
+    <published>2026-06-13T08:00:00+01:00</published>
+    <updated>2026-12-21T08:00:00+01:00</updated>
+    <summary>Baukredit vorzeitig ablösen: Entschädigung nach Abschlussjahr als Tabelle, Rechner, Pfandtausch beim Umzug und wann die Bank nichts verlangen darf.</summary>
+  </entry>
+  <entry>
+    <title>KfW-Kredit für Familien: 0,42 % Zins, bis 270.000 €</title>
+    <id>https://immopruef.de/blog/kfw-wohneigentum-familien-2026</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/kfw-wohneigentum-familien-2026"/>
+    <published>2026-06-13T08:00:00+01:00</published>
+    <updated>2026-12-21T08:00:00+01:00</updated>
+    <summary>Wer den KfW-Kredit 300 bekommt, welche Einkommensgrenze gilt und wie viel Zinsen Sie sparen. Mit Rechner, Tabellen und Reihenfolge beim Antrag.</summary>
+  </entry>
+  <entry>
+    <title>Auflassungsvormerkung: Kosten, Schutz und Ablauf</title>
+    <id>https://immopruef.de/blog/auflassungsvormerkung-erklaert</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/auflassungsvormerkung-erklaert"/>
+    <published>2026-06-13T08:00:00+01:00</published>
+    <updated>2026-12-21T08:00:00+01:00</updated>
+    <summary>Was die Vormerkung im Grundbuch kostet, wovor sie Käufer schützt und wann Sie den Kaufpreis zahlen dürfen. Mit Kostentabelle und Rechner.</summary>
+  </entry>
+  <entry>
+    <title>Zinsbindung 10 oder 15 Jahre? So rechnen Sie es aus</title>
+    <id>https://immopruef.de/blog/zinsbindung-10-oder-15-jahre</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/zinsbindung-10-oder-15-jahre"/>
+    <published>2026-06-13T08:00:00+01:00</published>
+    <updated>2026-12-21T08:00:00+01:00</updated>
+    <summary>Ab welchem Bauzins lohnen sich 15 Jahre? Mit Rechner für Ihr Angebot, Bundesbank-Daten seit 2003 und dem Kündigungsrecht nach zehn Jahren.</summary>
+  </entry>
+  <entry>
+    <title>Grundbuch lesen: Abteilung 1, 2 und 3 einfach erklärt</title>
+    <id>https://immopruef.de/blog/grundbuch-lesen</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/grundbuch-lesen"/>
+    <published>2026-06-13T08:00:00+01:00</published>
+    <updated>2026-12-21T08:00:00+01:00</updated>
+    <summary>Was steht in Abteilung 1, 2 und 3 des Grundbuchs? Eigentümer, Wegerecht, Grundschuld: worauf Sie vor dem Kauf achten und wie Sie an einen Grundbuchauszug kommen.</summary>
+  </entry>
+  <entry>
+    <title>Energetische Sanierung fördern 2026: KfW &amp; BAFA</title>
+    <id>https://immopruef.de/blog/energetische-sanierung-foerderung-2026</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/energetische-sanierung-foerderung-2026"/>
+    <published>2026-06-13T08:00:00+01:00</published>
+    <updated>2026-12-21T08:00:00+01:00</updated>
+    <summary>Neue BEG-Richtlinie seit 21. Juli 2026: bis zu 80 % Zuschuss beim Heizungstausch, maximal 22.400 €, 15 % vom BAFA — mit aktuellen Beispielrechnungen.</summary>
   </entry>
   <entry>
     <title>Immobilienanfragen bearbeiten: Ampel-Raster &amp; Prozess</title>
@@ -32,6 +169,14 @@
     <summary>Ampel-Raster für die Vorqualifikation, ein 5-Schritte-Prozess und sinnvolle Automatisierung — und was Käufer aus dem Verkäufer-Workflow lernen können.</summary>
   </entry>
   <entry>
+    <title>Haus kaufen mit Kindern: Förderung, Rate, Checkliste</title>
+    <id>https://immopruef.de/blog/immobilienkauf-mit-familie</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/immobilienkauf-mit-familie"/>
+    <published>2026-04-11T08:00:00+01:00</published>
+    <updated>2026-12-21T08:00:00+01:00</updated>
+    <summary>KfW-Kredite zu 0,42 %, Elterngeld in der Finanzierung, Zimmergrößen, Kita und Schule: Was Familien vor dem Hauskauf klären. Mit Elternzeit-Rechner.</summary>
+  </entry>
+  <entry>
     <title>Hausgeld, Rücklage, Sonderumlage: Kosten der WEG</title>
     <id>https://immopruef.de/blog/hausgeld-ruecklagen-sonderumlage</id>
     <link rel="alternate" type="text/html" href="https://immopruef.de/blog/hausgeld-ruecklagen-sonderumlage"/>
@@ -40,12 +185,28 @@
     <summary>Hausgeld-Aufschlüsselung, Rücklage-Richtwerte (1–3 €/m²), Sonderumlagen und 3 typische WEG-Szenarien — so kalkulieren Sie die echten ETW-Kosten.</summary>
   </entry>
   <entry>
+    <title>Grundriss lesen: 8 Prüfpunkte, Symbole und Maße</title>
+    <id>https://immopruef.de/blog/grundriss-richtig-lesen</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/grundriss-richtig-lesen"/>
+    <published>2026-04-11T08:00:00+01:00</published>
+    <updated>2026-12-21T08:00:00+01:00</updated>
+    <summary>Was Linien und Symbole im Grundriss bedeuten, wie viel Flur normal ist, ob Ihre Möbel passen und ob ein Homeoffice möglich ist. Mit Checkliste.</summary>
+  </entry>
+  <entry>
     <title>Exposé analysieren: 3-Stufen-Filter für Käufer</title>
     <id>https://immopruef.de/blog/expose-analyse-vor-besichtigung</id>
     <link rel="alternate" type="text/html" href="https://immopruef.de/blog/expose-analyse-vor-besichtigung"/>
     <published>2026-04-11T08:00:00+01:00</published>
     <updated>2026-12-21T08:00:00+01:00</updated>
     <summary>In drei Stufen zur Vorauswahl: 2 Minuten Grundcheck, 10 Minuten Kennzahlen, 10 Minuten Recherche. So besichtigen Sie nur Immobilien, die wirklich passen.</summary>
+  </entry>
+  <entry>
+    <title>Was im Exposé fehlt: Diese 10 Unterlagen anfordern</title>
+    <id>https://immopruef.de/blog/was-im-expose-fehlt</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/was-im-expose-fehlt"/>
+    <published>2026-04-11T08:00:00+01:00</published>
+    <updated>2026-12-21T08:00:00+01:00</updated>
+    <summary>Zehn Angaben, die in Exposés oft fehlen, und welche Unterlage Sie dafür verlangen. Mit fertiger Nachricht an den Makler zum Kopieren.</summary>
   </entry>
   <entry>
     <title>Exposé lesen: 5 Schlüsselzahlen jedes Inserats</title>
@@ -70,14 +231,6 @@
     <published>2026-07-13T08:00:00+01:00</published>
     <updated>2026-12-14T08:00:00+01:00</updated>
     <summary>Was „gepflegt“, „Liebhaberobjekt“ oder „VB“ wirklich meinen: 50 Exposé-Floskeln im Klartext, sortiert nach Zustand, Lage und Preis, mit passender Nachfrage.</summary>
-  </entry>
-  <entry>
-    <title>Wie viel Haus kann ich mir leisten? Netto-Tabelle</title>
-    <id>https://immopruef.de/blog/wie-viel-haus-kann-ich-mir-leisten</id>
-    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/wie-viel-haus-kann-ich-mir-leisten"/>
-    <published>2026-07-13T08:00:00+01:00</published>
-    <updated>2026-12-14T08:00:00+01:00</updated>
-    <summary>Leistbarer Kaufpreis nach Nettoeinkommen (2.000–7.000 €): Tabelle mit Maximalrate und Darlehen bei 4,0 % Zins — so rechnen Sie Ihr Budget in 2 Minuten aus.</summary>
   </entry>
   <entry>
     <title>Verkehrswert vs. Kaufpreis: der Unterschied</title>
@@ -328,22 +481,6 @@
     <summary>Was Bestandswohnungen in 8 Großstädten je m² kosten, wie weit der Kaufpreis darunter liegt und welche 7 Faktoren über einen fairen Preis entscheiden.</summary>
   </entry>
   <entry>
-    <title>Sanierungskosten 2026: Tabelle mit Preisen je Gewerk</title>
-    <id>https://immopruef.de/blog/sanierungskosten-tabelle-2026</id>
-    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/sanierungskosten-tabelle-2026"/>
-    <published>2026-07-13T08:00:00+01:00</published>
-    <updated>2026-12-13T08:00:00+01:00</updated>
-    <summary>Was kostet die Sanierung 2026? Dach 15.000–30.000 €, Wärmepumpe 18.000–35.000 €, Bad 12.000–20.000 €, Kernsanierung 800–1.500 €/m². Alle Gewerke, mit Förderung.</summary>
-  </entry>
-  <entry>
-    <title>Notartermin verschieben oder absagen: Kosten beim Hauskauf</title>
-    <id>https://immopruef.de/blog/hauskauf-absagen-vor-notartermin</id>
-    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/hauskauf-absagen-vor-notartermin"/>
-    <published>2026-07-10T08:00:00+01:00</published>
-    <updated>2026-12-13T08:00:00+01:00</updated>
-    <summary>Verschieben kostet in der Regel nichts. Was eine Absage kostet, wer den Vertragsentwurf bezahlt und wann Schadensersatz droht. Mit Tabelle nach Kaufpreis.</summary>
-  </entry>
-  <entry>
     <title>Hauskauf-Ablauf 2026: die 6 Phasen im Überblick</title>
     <id>https://immopruef.de/blog/hauskauf-ablauf-leitfaden</id>
     <link rel="alternate" type="text/html" href="https://immopruef.de/blog/hauskauf-ablauf-leitfaden"/>
@@ -406,5 +543,325 @@
     <published>2026-06-13T08:00:00+01:00</published>
     <updated>2026-12-13T08:00:00+01:00</updated>
     <summary>So setzt sich die Rate eines Annuitätendarlehens aus Zins und Tilgung zusammen: Formel, Beispielrechnung und was die Zinsbindung für Ihre Restschuld bedeutet.</summary>
+  </entry>
+  <entry>
+    <title>Notarkosten beim Hauskauf: Höhe, Beispiele, verhandelbar?</title>
+    <id>https://immopruef.de/blog/notarkosten-grundbuchkosten-immobilienkauf</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/notarkosten-grundbuchkosten-immobilienkauf"/>
+    <published>2026-06-12T08:00:00+01:00</published>
+    <updated>2026-12-13T08:00:00+01:00</updated>
+    <summary>Notar und Grundbuch kosten 1,5 bis 2 % des Kaufpreises, bei 400.000 € rund 7.000 bis 8.000 €. Beispiele, wer zahlt und warum Notarkosten nicht verhandelbar sind.</summary>
+  </entry>
+  <entry>
+    <title>Fristen beim Hauskauf: die 12 wichtigsten als Tabelle</title>
+    <id>https://immopruef.de/blog/fristen-immobilienkauf</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/fristen-immobilienkauf"/>
+    <published>2026-04-19T08:00:00+01:00</published>
+    <updated>2026-12-13T08:00:00+01:00</updated>
+    <summary>Vertragsentwurf, Kaufpreis, Grunderwerbsteuer, Kündigung, Mängel: 12 Fristen beim Hauskauf mit Dauer, Gesetz und Folgen, wenn Sie eine verpassen.</summary>
+  </entry>
+  <entry>
+    <title>Unterlagen beim Hauskauf: die komplette Checkliste (PDF)</title>
+    <id>https://immopruef.de/blog/unterlagen-vor-immobilienkauf</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/unterlagen-vor-immobilienkauf"/>
+    <published>2026-04-11T08:00:00+01:00</published>
+    <updated>2026-12-13T08:00:00+01:00</updated>
+    <summary>Welche Unterlagen Sie beim Hauskauf vom Verkäufer, für die Bank und für den Notar brauchen. Für Haus und Wohnung, mit Mustertext und PDF zum Ausdrucken.</summary>
+  </entry>
+  <entry>
+    <title>Wohnfläche im Exposé: WoFlV, DIN 277 &amp; Dachschrägen</title>
+    <id>https://immopruef.de/blog/wohnflaeche-richtig-einordnen</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/wohnflaeche-richtig-einordnen"/>
+    <published>2026-04-11T08:00:00+01:00</published>
+    <updated>2026-12-13T08:00:00+01:00</updated>
+    <summary>WoFlV oder DIN 277? Dachschrägen zählen nur zur Hälfte, Balkone zu 25 % — warum 90 m² im Exposé selten 90 m² nutzbare Fläche bedeuten. Mit Rechenbeispiel.</summary>
+  </entry>
+  <entry>
+    <title>Hausbesichtigung: Checkliste mit 33 Fragen (PDF)</title>
+    <id>https://immopruef.de/blog/besichtigung-vorbereitung</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/besichtigung-vorbereitung"/>
+    <published>2026-04-11T08:00:00+01:00</published>
+    <updated>2026-12-13T08:00:00+01:00</updated>
+    <summary>33 Fragen für die Hausbesichtigung, sortiert nach 8 Themen, dazu eine Liste für den Rundgang. Als PDF zum Ausdrucken, kostenlos und ohne Anmeldung.</summary>
+  </entry>
+  <entry>
+    <title>Lagebewertung beim Hauskauf: 8 Faktoren im Check</title>
+    <id>https://immopruef.de/blog/lagebewertung-hauskauf</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/lagebewertung-hauskauf"/>
+    <published>2026-04-11T08:00:00+01:00</published>
+    <updated>2026-12-13T08:00:00+01:00</updated>
+    <summary>Makrolage, Mikrolage, Lärmkarten, Hochwasserrisiko und Bodenrichtwert: die 8 Lagefaktoren, die den Immobilienwert bestimmen — mit Prüf-Anleitung.</summary>
+  </entry>
+  <entry>
+    <title>Energieausweis 2027: Was sich für Käufer ändert</title>
+    <id>https://immopruef.de/blog/energieausweis-2027-was-sich-aendert</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/energieausweis-2027-was-sich-aendert"/>
+    <published>2026-11-11T08:00:00+01:00</published>
+    <updated>2026-11-11T08:00:00+01:00</updated>
+    <summary>Ab 1. Januar 2027 gelten neue Regeln für den Energieausweis, ab 1. Februar 2027 sinkt die Heizungsförderung. Was Käufer im Exposé jetzt anders lesen müssen.</summary>
+  </entry>
+  <entry>
+    <title>GEG-Sanierungspflichten beim Altbau-Kauf 2026</title>
+    <id>https://immopruef.de/blog/geg-sanierungspflichten-altbau-kauf</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/geg-sanierungspflichten-altbau-kauf"/>
+    <published>2026-06-15T08:00:00+01:00</published>
+    <updated>2026-11-10T08:00:00+01:00</updated>
+    <summary>Seit 29. Juli 2026 entfällt die Kessel-Austauschpflicht. Welche GEG-Pflichten beim Altbau-Kauf noch greifen, welche Fristen gelten und was Käufer tun.</summary>
+  </entry>
+  <entry>
+    <title>Überbau beim Hauskauf: Was das BGH-Urteil 2026 ändert</title>
+    <id>https://immopruef.de/blog/ueberbau-grundstuecksgrenze-bgh-2026</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/ueberbau-grundstuecksgrenze-bgh-2026"/>
+    <published>2026-08-06T08:00:00+01:00</published>
+    <updated>2026-08-06T08:00:00+01:00</updated>
+    <summary>BGH-Urteil vom 26. Juni 2026: Der Überbau über die Grundstücksgrenze ist nur ein Sachmangel — der Haftungsausschluss im Kaufvertrag greift dann voll.</summary>
+  </entry>
+  <entry>
+    <title>Jung kauft Alt: KfW 308 ab August 2026 bis 180.000 €</title>
+    <id>https://immopruef.de/blog/jung-kauft-alt-kfw-308-2026</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/jung-kauft-alt-kfw-308-2026"/>
+    <published>2026-08-03T08:00:00+01:00</published>
+    <updated>2026-08-03T08:00:00+01:00</updated>
+    <summary>KfW 308 „Jung kauft Alt“: seit 3. August 2026 bis zu 180.000 € Kredit für Familien, die einen Altbau der Klasse F, G oder H kaufen und energetisch sanieren.</summary>
+  </entry>
+  <entry>
+    <title>Heizungsgesetz-Reform 2026: Was Käufer wissen sollten</title>
+    <id>https://immopruef.de/blog/heizungsgesetz-reform-2026-kaeufer</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/heizungsgesetz-reform-2026-kaeufer"/>
+    <published>2026-07-21T08:00:00+01:00</published>
+    <updated>2026-07-30T08:00:00+01:00</updated>
+    <summary>Der Bundestag hat die 65-Prozent-Regel am 10. Juli 2026 gestrichen. Was das Gebäudemodernisierungsgesetz beim Kauf eines Hauses mit alter Heizung bedeutet.</summary>
+  </entry>
+  <entry>
+    <title>Maklerprovision Zweifamilienhaus: BGH-Urteil 2026</title>
+    <id>https://immopruef.de/blog/maklerprovision-zweifamilienhaus-bgh</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/maklerprovision-zweifamilienhaus-bgh"/>
+    <published>2026-07-27T08:00:00+01:00</published>
+    <updated>2026-07-27T08:00:00+01:00</updated>
+    <summary>BGH-Urteil vom 16. Juli 2026: Beim Zweifamilienhaus greift die 50/50-Regel nicht. Käufer können dann statt 3,57 % die volle Provision tragen — bis zu 7,14 %.</summary>
+  </entry>
+  <entry>
+    <title>Immobilienbewertung: Gratis, KI oder Gutachter?</title>
+    <id>https://immopruef.de/blog/immobilienbewertung-vergleich</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/immobilienbewertung-vergleich"/>
+    <published>2026-07-13T08:00:00+01:00</published>
+    <updated>2026-07-13T08:00:00+01:00</updated>
+    <summary>Gratis-Portal, ChatGPT oder Bausachverständiger für 300–2.000 €? Der ehrliche Vergleich inklusive käuferseitiger KI-Analyse ab 19 € und Entscheidungshilfe.</summary>
+  </entry>
+  <entry>
+    <title>Grunderwerbsteuer sparen mit Inventar im Vertrag</title>
+    <id>https://immopruef.de/blog/grunderwerbsteuer-sparen-inventar</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/grunderwerbsteuer-sparen-inventar"/>
+    <published>2026-07-13T08:00:00+01:00</published>
+    <updated>2026-07-13T08:00:00+01:00</updated>
+    <summary>Küche, Möbel und Sauna sind grunderwerbsteuerfrei — wenn ihr Wert im Kaufvertrag getrennt steht. Welche Beträge das Finanzamt akzeptiert und wo Risiken lauern.</summary>
+  </entry>
+  <entry>
+    <title>Elektroinstallation im Altbau prüfen: FI-Schalter &amp; Kosten</title>
+    <id>https://immopruef.de/blog/elektroinstallation-altbau-pruefen</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/elektroinstallation-altbau-pruefen"/>
+    <published>2026-06-15T08:00:00+01:00</published>
+    <updated>2026-07-13T08:00:00+01:00</updated>
+    <summary>Elektroinstallation im Altbau prüfen: Warnzeichen am Sicherungskasten, FI-Schalter-Pflicht, E-Check und realistische Kosten der Sanierung im Überblick.</summary>
+  </entry>
+  <entry>
+    <title>Zweite Besichtigung: Checkliste &amp; Warnsignale</title>
+    <id>https://immopruef.de/blog/zweite-besichtigung-checkliste</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/zweite-besichtigung-checkliste"/>
+    <published>2026-07-10T08:00:00+01:00</published>
+    <updated>2026-07-10T08:00:00+01:00</updated>
+    <summary>Die erste Besichtigung ist Gefühl, die zweite Inspektion. Was Sie beim Zweittermin gezielt prüfen, welches Werkzeug hilft — inklusive Prüftabelle.</summary>
+  </entry>
+  <entry>
+    <title>Preissenkung im Immobilienportal richtig deuten</title>
+    <id>https://immopruef.de/blog/preissenkung-portal-deuten</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/preissenkung-portal-deuten"/>
+    <published>2026-07-10T08:00:00+01:00</published>
+    <updated>2026-07-10T08:00:00+01:00</updated>
+    <summary>Ein gesenkter Preis ist kein Kaufsignal, sondern ein Marktsignal: Der Erstpreis wurde abgelehnt. So deuten Sie Senkungen und nutzen sie in der Verhandlung.</summary>
+  </entry>
+  <entry>
+    <title>KI-Immobilienbewertung 2026: Was sie kann und ihre Grenzen</title>
+    <id>https://immopruef.de/blog/ki-immobilienbewertung-2026-grenzen</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/ki-immobilienbewertung-2026-grenzen"/>
+    <published>2026-06-16T08:00:00+01:00</published>
+    <updated>2026-06-16T08:00:00+01:00</updated>
+    <summary>KI-Immobilienbewertung 2026 ehrlich erklärt: Was AVM und Online-Ersteinschätzung bei Preis, Lage und Risiken leisten – und wo Fachleute unverzichtbar bleiben.</summary>
+  </entry>
+  <entry>
+    <title>Photovoltaik beim Hauskauf bewerten: Eigentum oder Pacht?</title>
+    <id>https://immopruef.de/blog/photovoltaik-immobilie-bewerten</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/photovoltaik-immobilie-bewerten"/>
+    <published>2026-06-15T08:00:00+01:00</published>
+    <updated>2026-06-15T08:00:00+01:00</updated>
+    <summary>PV-Anlage beim Hauskauf prüfen: Eigentum oder Pachtvertrag, Alter von Modulen und Wechselrichter, EEG-Vergütung 2026 und 0 % Steuer einfach erklärt.</summary>
+  </entry>
+  <entry>
+    <title>Wohnrecht und Nießbrauch: Immobilie mit Belastung kaufen</title>
+    <id>https://immopruef.de/blog/wohnrecht-niessbrauch-immobilie-kaufen</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/wohnrecht-niessbrauch-immobilie-kaufen"/>
+    <published>2026-06-15T08:00:00+01:00</published>
+    <updated>2026-06-15T08:00:00+01:00</updated>
+    <summary>Wohnrecht (§ 1093) oder Nießbrauch (§ 1030) im Grundbuch? So mindern sie den Wert, das droht Käufern – und so prüfen Sie ein belastetes Objekt richtig.</summary>
+  </entry>
+  <entry>
+    <title>Bausachverständiger beim Hauskauf: Kosten und Nutzen</title>
+    <id>https://immopruef.de/blog/bausachverstaendiger-hauskauf-kosten</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/bausachverstaendiger-hauskauf-kosten"/>
+    <published>2026-06-13T08:00:00+01:00</published>
+    <updated>2026-06-13T08:00:00+01:00</updated>
+    <summary>Bausachverständiger beim Hauskauf: Was ein Baugutachter kostet (rund 300 bis 2.000 €), was er leistet und wann sich das Gutachten für Käufer lohnt.</summary>
+  </entry>
+  <entry>
+    <title>Übergabeprotokoll beim Hauskauf: Checkliste für die Übergabe</title>
+    <id>https://immopruef.de/blog/uebergabeprotokoll-hauskauf</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/uebergabeprotokoll-hauskauf"/>
+    <published>2026-06-13T08:00:00+01:00</published>
+    <updated>2026-06-13T08:00:00+01:00</updated>
+    <summary>Übergabeprotokoll beim Hauskauf: Welche Zählerstände, Schlüssel und Unterlagen gehören hinein? Mit Checkliste für eine sichere Übergabe ohne späteren Streit.</summary>
+  </entry>
+  <entry>
+    <title>Dach prüfen beim Hauskauf: Zustand, Alter und Kosten</title>
+    <id>https://immopruef.de/blog/dach-pruefen-hauskauf</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/dach-pruefen-hauskauf"/>
+    <published>2026-06-13T08:00:00+01:00</published>
+    <updated>2026-06-13T08:00:00+01:00</updated>
+    <summary>Dach prüfen beim Hauskauf: So erkennen Sie Schäden, schätzen das Alter richtig ein und kalkulieren Sanierungskosten von 20.000 bis 50.000 € realistisch.</summary>
+  </entry>
+  <entry>
+    <title>Asbest im Haus erkennen: Risiko prüfen und richtig handeln</title>
+    <id>https://immopruef.de/blog/asbest-im-haus-erkennen</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/asbest-im-haus-erkennen"/>
+    <published>2026-06-13T08:00:00+01:00</published>
+    <updated>2026-06-13T08:00:00+01:00</updated>
+    <summary>Asbest im Haus erkennen: Wo der Baustoff steckt, wann er gefährlich wird, was Probe und Sanierung kosten und wie Käufer von Häusern 1950 bis 1990 vorgehen.</summary>
+  </entry>
+  <entry>
+    <title>Grundstück kaufen: Worauf Sie vor dem Bau achten müssen</title>
+    <id>https://immopruef.de/blog/grundstueck-kaufen-worauf-achten</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/grundstueck-kaufen-worauf-achten"/>
+    <published>2026-06-13T08:00:00+01:00</published>
+    <updated>2026-06-13T08:00:00+01:00</updated>
+    <summary>Grundstück kaufen leicht gemacht: Bebaubarkeit, Erschließung, Baugrund, Grundbuch und Grunderwerbsteuer im Überblick. So vermeiden Sie teure Fehler vor dem Bau.</summary>
+  </entry>
+  <entry>
+    <title>Erbbaurecht (Erbpacht): Haus auf fremdem Grund kaufen</title>
+    <id>https://immopruef.de/blog/erbbaurecht-erbpacht-kaufen</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/erbbaurecht-erbpacht-kaufen"/>
+    <published>2026-06-13T08:00:00+01:00</published>
+    <updated>2026-06-13T08:00:00+01:00</updated>
+    <summary>Erbbaurecht statt Grundstückskauf: Wie der Erbbauzins funktioniert, was beim Heimfall passiert und worauf Käufer bei Laufzeit und Vertrag achten sollten.</summary>
+  </entry>
+  <entry>
+    <title>Reservierungsgebühr Immobilie: zahlen oder lieber nicht?</title>
+    <id>https://immopruef.de/blog/reservierungsgebuehr-immobilie</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/reservierungsgebuehr-immobilie"/>
+    <published>2026-06-13T08:00:00+01:00</published>
+    <updated>2026-06-13T08:00:00+01:00</updated>
+    <summary>Reservierungsgebühr beim Immobilienkauf: Was sie kostet, warum der BGH sie kritisch sieht und wann Sie gezahlte Gebühren zurückfordern können – ein Überblick.</summary>
+  </entry>
+  <entry>
+    <title>Bonität und SCHUFA bei der Baufinanzierung im Blick</title>
+    <id>https://immopruef.de/blog/bonitaet-schufa-baufinanzierung</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/bonitaet-schufa-baufinanzierung"/>
+    <published>2026-06-13T08:00:00+01:00</published>
+    <updated>2026-06-13T08:00:00+01:00</updated>
+    <summary>Bonität und SCHUFA bei der Baufinanzierung: Was Banken prüfen, wie der Score den Zins beeinflusst und wie Sie sich mit Datenkopie und Konditionsanfrage vorbereiten.</summary>
+  </entry>
+  <entry>
+    <title>Erschließungskosten beim Grundstückskauf: Wer zahlt was?</title>
+    <id>https://immopruef.de/blog/erschliessungskosten-erschliessungsbeitrag</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/erschliessungskosten-erschliessungsbeitrag"/>
+    <published>2026-06-13T08:00:00+01:00</published>
+    <updated>2026-06-13T08:00:00+01:00</updated>
+    <summary>Erschließungskosten und Erschließungsbeitrag verstehen: Wer zahlt Straße und Hausanschlüsse, welche Nachzahlungen drohen und was Sie vor dem Kauf klären müssen.</summary>
+  </entry>
+  <entry>
+    <title>Baulasten und Grunddienstbarkeiten erkennen</title>
+    <id>https://immopruef.de/blog/baulasten-grunddienstbarkeiten</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/baulasten-grunddienstbarkeiten"/>
+    <published>2026-06-13T08:00:00+01:00</published>
+    <updated>2026-06-13T08:00:00+01:00</updated>
+    <summary>Baulasten und Grunddienstbarkeiten mindern Wert und Bebaubarkeit. Wo sie stehen, wie Sie Grundbuch und Baulastenverzeichnis prüfen und was das kostet.</summary>
+  </entry>
+  <entry>
+    <title>Denkmalschutz-Immobilie kaufen: Auflagen &amp; Denkmal-AfA</title>
+    <id>https://immopruef.de/blog/denkmalschutz-immobilie-kaufen</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/denkmalschutz-immobilie-kaufen"/>
+    <published>2026-06-13T08:00:00+01:00</published>
+    <updated>2026-06-13T08:00:00+01:00</updated>
+    <summary>Denkmalimmobilie kaufen: Auflagen der Behörde, teurere Sanierung — und die Denkmal-AfA, die bei Vermietung 100 % der Sanierungskosten in 12 Jahren abschreibt.</summary>
+  </entry>
+  <entry>
+    <title>Sondertilgung: Wann sie sich lohnt und wann nicht</title>
+    <id>https://immopruef.de/blog/sondertilgung-sinnvoll</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/sondertilgung-sinnvoll"/>
+    <published>2026-06-13T08:00:00+01:00</published>
+    <updated>2026-06-13T08:00:00+01:00</updated>
+    <summary>Sondertilgung sinnvoll? Wie sie Zinsen spart und die Laufzeit verkürzt, ein Rechenbeispiel, die Abwägung Tilgen oder Anlegen und wann Sie besser warten.</summary>
+  </entry>
+  <entry>
+    <title>Anschlussfinanzierung &amp; Forward-Darlehen einfach erklärt</title>
+    <id>https://immopruef.de/blog/anschlussfinanzierung-forward-darlehen</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/anschlussfinanzierung-forward-darlehen"/>
+    <published>2026-06-13T08:00:00+01:00</published>
+    <updated>2026-06-13T08:00:00+01:00</updated>
+    <summary>Anschlussfinanzierung erklärt: Prolongation oder Umschuldung, wie ein Forward-Darlehen den Zins sichert, Rechenbeispiel und der richtige Zeitpunkt.</summary>
+  </entry>
+  <entry>
+    <title>Provisionsfrei: Was bedeutet das beim Wohnungskauf?</title>
+    <id>https://immopruef.de/blog/provisionsfrei-immobilie-bedeutung</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/provisionsfrei-immobilie-bedeutung"/>
+    <published>2026-06-13T08:00:00+01:00</published>
+    <updated>2026-06-13T08:00:00+01:00</updated>
+    <summary>Provisionsfrei heißt: Sie zahlen keine Maklerprovision, bei 400.000 € bis zu 14.280 € gespart. Warum die Wohnung trotzdem nicht automatisch günstiger ist.</summary>
+  </entry>
+  <entry>
+    <title>Teilungserklärung prüfen: Worauf ETW-Käufer achten müssen</title>
+    <id>https://immopruef.de/blog/teilungserklaerung-pruefen</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/teilungserklaerung-pruefen"/>
+    <published>2026-06-13T08:00:00+01:00</published>
+    <updated>2026-06-13T08:00:00+01:00</updated>
+    <summary>Teilungserklärung prüfen vor dem Wohnungskauf: Sondereigentum, Gemeinschaftseigentum, Miteigentumsanteile und Sondernutzungsrechte verständlich erklärt.</summary>
+  </entry>
+  <entry>
+    <title>Kaufpreisfaktor und Mietrendite: Immobilienpreise einordnen</title>
+    <id>https://immopruef.de/blog/kaufpreisfaktor-mietrendite</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/kaufpreisfaktor-mietrendite"/>
+    <published>2026-06-12T08:00:00+01:00</published>
+    <updated>2026-06-12T08:00:00+01:00</updated>
+    <summary>Kaufpreisfaktor berechnen und einordnen: Formel, Tabelle von günstig bis teuer, Brutto- und Nettomietrendite mit Beispielrechnung — und die Grenzen der Kennzahl.</summary>
+  </entry>
+  <entry>
+    <title>Innenausbau bewerten: Bodenbeläge &amp; Folgekosten</title>
+    <id>https://immopruef.de/blog/innenausbau-bewerten</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/innenausbau-bewerten"/>
+    <published>2026-04-22T08:00:00+01:00</published>
+    <updated>2026-04-22T08:00:00+01:00</updated>
+    <summary>Fliesen, Parkett, Laminat, Vinyl im Vergleich — plus Türen, Sanitär und Heizkörper. So schätzen Käufer die Ausbau-Qualität und die Renovierungskosten ein.</summary>
+  </entry>
+  <entry>
+    <title>Fliesen beim Hauskauf: Qualität &amp; Asbest prüfen</title>
+    <id>https://immopruef.de/blog/fliesen-qualitaetsmerkmal-immobilie</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/fliesen-qualitaetsmerkmal-immobilie"/>
+    <published>2026-04-22T08:00:00+01:00</published>
+    <updated>2026-04-22T08:00:00+01:00</updated>
+    <summary>Feinsteinzeug oder Naturstein, Fugenzustand, Rutschklasse und Asbest-Risiko im Altbau: Woran Sie erkennen, wie es um Bausubstanz und Modernisierung steht.</summary>
+  </entry>
+  <entry>
+    <title>Rauchspuren in der Wohnung erkennen und sanieren</title>
+    <id>https://immopruef.de/blog/rauchen-dampfen-wohnqualitaet</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/rauchen-dampfen-wohnqualitaet"/>
+    <published>2026-04-19T08:00:00+01:00</published>
+    <updated>2026-04-19T08:00:00+01:00</updated>
+    <summary>Gerüche, Verfärbungen, Nikotinfilm auf Wand, Decke und Tapete: So erkennen Sie Rauch- und Dampfspuren bei der Besichtigung — und was die Sanierung kostet.</summary>
+  </entry>
+  <entry>
+    <title>Exposé-Fotos lesen: Weitwinkel, HDR, Home Staging</title>
+    <id>https://immopruef.de/blog/bilder-im-expose-bewerten</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/bilder-im-expose-bewerten"/>
+    <published>2026-04-11T08:00:00+01:00</published>
+    <updated>2026-04-11T08:00:00+01:00</updated>
+    <summary>Wie Exposé-Bilder entstehen, welche Tricks Makler nutzen (Weitwinkel, HDR, Home Staging) und welche Details die Fotos trotzdem verraten — vor der Besichtigung.</summary>
   </entry>
 </feed>

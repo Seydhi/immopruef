@@ -46,13 +46,13 @@ export default function Energieausweis2027WasSichAendert() {
       <h2>Heizungsförderung: Was sich ab 1. Februar 2027 ändert</h2>
       <p>Die zweite Frist betrifft Käufer, die nach dem Einzug die Heizung tauschen wollen. Die KfW fördert den Austausch gegen eine klimafreundliche Heizung im Programm 458 mit einer Grundförderung von 30 Prozent. Für selbst genutzte Wohnungen kommt der <strong>Klimageschwindigkeitsbonus von derzeit 16 Prozent</strong> hinzu. Laut KfW sinkt dieser Bonus erstmals zum 1. Februar 2027 und danach jeweils zum 1. Februar und 1. August um 4 Prozentpunkte. Für Anträge ab dem 1. August 2028 gibt es ihn nicht mehr.</p>
       <p>Auch die förderfähigen Höchstkosten für die erste Wohneinheit von derzeit 28.000 Euro sinken erstmals am 1. Februar 2027 und danach halbjährlich um 750 Euro.</p>
-      <table>
-        <thead>
-          <tr><th>Antrag</th><th>Förderfähige Kosten (max.)</th><th>Grundförderung + Klimabonus</th><th>Zuschuss (max.)</th></tr>
+      <table role="table" className="karten-handy">
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader">Antrag</th><th role="columnheader">Förderfähige Kosten (max.)</th><th role="columnheader">Grundförderung + Klimabonus</th><th role="columnheader">Zuschuss (max.)</th></tr>
         </thead>
-        <tbody>
-          <tr><td>bis 31. Januar 2027</td><td>28.000 €</td><td>30 % + 16 % = 46 %</td><td>12.880 €</td></tr>
-          <tr><td>ab 1. Februar 2027</td><td>27.250 €</td><td>30 % + 12 % = 42 %</td><td>11.445 €</td></tr>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell">bis 31. Januar 2027</td><td role="cell" data-label="Förderfähige Kosten">28.000 €</td><td role="cell" data-label="Fördersatz">30 % + 16 % = 46 %</td><td role="cell" data-label="Zuschuss höchstens">12.880 €</td></tr>
+          <tr role="row"><td role="cell">ab 1. Februar 2027</td><td role="cell" data-label="Förderfähige Kosten">27.250 €</td><td role="cell" data-label="Fördersatz">30 % + 12 % = 42 %</td><td role="cell" data-label="Zuschuss höchstens">11.445 €</td></tr>
         </tbody>
       </table>
       <p>Die Rechnung gilt für ein selbst genutztes Einfamilienhaus ohne Einkommensbonus und mit förderfähigen Kosten in Höhe des Höchstbetrags. Der Unterschied liegt in diesem Beispiel bei 1.435 Euro. Mit Einkommensbonus fällt der Zuschuss höher aus; insgesamt sind höchstens 80 Prozent möglich.</p>

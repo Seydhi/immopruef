@@ -1,161 +1,109 @@
 export default function KfwWohneigentumFamilien2026() {
   return (
     <>
-      <p>Wer als Familie ein Haus baut oder erstmals kauft, steht 2026 vor hohen Preisen und spürbaren Bauzinsen. Eine zinsverbilligte Förderung kann die monatliche Belastung deutlich senken – genau hier setzt das KfW-Programm „Wohneigentum für Familien“ (WEF, Programmnummer 300) an.</p>
-      
-      <p>Das Programm richtet sich an Familien mit mindestens einem minderjährigen Kind im Haushalt, die ein selbst genutztes, klimafreundliches Wohngebäude neu bauen oder als Ersterwerb kaufen. Im Gegenzug für strenge Energie- und Einkommensvoraussetzungen erhalten Sie einen Kredit zu Konditionen unter dem Marktniveau.</p>
-      
-      <p>Dieser Artikel erklärt, welche Voraussetzungen gelten, wo die Einkommensgrenzen liegen, wie sich das WEF-Programm vom allgemeinen KfW-Wohneigentumsprogramm unterscheidet und worauf Sie beim Antrag achten müssen. Alle hier genannten Zahlen sind der Stand 2026 – prüfen Sie konkrete Zinssätze und Höchstbeträge vor dem Antrag immer auf kfw.de. Den größeren Zusammenhang zwischen Förderung, Bankdarlehen und Eigenkapital zeigt <a href="/blog/baufinanzierung-leitfaden">den großen Baufinanzierungs-Leitfaden</a>.</p>
-      
-      <h2>Was ist das KfW-Programm „Wohneigentum für Familien“?</h2>
-      
-      <p>Das WEF-Programm (Programmnummer 300) ist ein zinsverbilligter Kredit der staatlichen Förderbank KfW. Förderfähig sind Familien, die ein selbst genutztes, klimafreundliches Wohngebäude neu bauen oder erstmals als sogenannten Ersterwerb kaufen. Ersterwerb bedeutet: Sie kaufen ein neu errichtetes oder noch nicht bezogenes Gebäude, nicht eine bereits bewohnte Bestandsimmobilie.</p>
-      
-      <p>Der Kern des Programms ist der Zinsvorteil. Weil der Bund die Zinsen subventioniert, liegt der Sollzins typischerweise unter dem, was Sie bei einer normalen Bankfinanzierung zahlen würden. Über eine lange Laufzeit kann das die Gesamtkosten der Finanzierung merklich reduzieren. Die Förderung ersetzt dabei nicht Ihre gesamte Finanzierung, sondern ergänzt sie als günstiger Baustein.</p>
-      
-      <h2>Voraussetzungen: Wer wird gefördert?</h2>
-      
-      <p>Damit Sie das WEF-Programm nutzen können, müssen mehrere Bedingungen gleichzeitig erfüllt sein:</p>
-      
-      <ul>
-      <li><strong>Mindestens ein minderjähriges Kind:</strong> Im Haushalt muss zum Zeitpunkt der Antragstellung mindestens ein Kind unter 18 Jahren leben.</li>
-      <li><strong>Selbstnutzung:</strong> Sie müssen das geförderte Wohngebäude selbst bewohnen. Eine reine Kapitalanlage zur Vermietung ist nicht förderfähig.</li>
-      <li><strong>Kein bestehendes Wohneigentum:</strong> Im Haushalt darf zum Zeitpunkt der Antragstellung noch kein selbst genutztes oder vermietetes Wohneigentum vorhanden sein.</li>
-      <li><strong>Hoher energetischer Standard:</strong> Das Gebäude muss mindestens den Standard Effizienzhaus 40 erfüllen und darf nicht mit Öl, Gas oder Biomasse heizen (Förderstufe Klimafreundliches Wohngebäude). Das Qualitätssiegel Nachhaltiges Gebäude (QNG) ist dafür nicht zwingend – es ist erst für die höhere Förderstufe nötig und hebt dann den maximalen Kreditbetrag an.</li>
-      </ul>
-      
-      <p>Gerade die Energie-Anforderung ist eine hohe Hürde. Ein Effizienzhaus 40 verbraucht nur einen Bruchteil der Energie eines durchschnittlichen Neubaus. Wer zusätzlich das QNG-Siegel erreicht, kommt in die höhere Förderstufe mit größerem Kreditrahmen – Pflicht für die Förderung ist das QNG aber nicht. In der Praxis ist das WEF-Programm dadurch fast immer ein Neubau-Thema. Wer stattdessen über eine bestehende Immobilie nachdenkt, findet in unserem Beitrag <a href="/blog/altbau-oder-neubau-kaufen">Altbau oder Neubau kaufen</a> eine Einordnung der grundsätzlichen Abwägung.</p>
-      
-      <h2>Einkommensgrenzen: Bis zu welchem Einkommen wird gefördert?</h2>
-      
-      <p>Das WEF-Programm ist bewusst auf Familien mit mittlerem Einkommen zugeschnitten. Maßgeblich ist das zu versteuernde Jahreshaushaltseinkommen – nicht das Brutto- und nicht das Nettoeinkommen. Gerechnet wird dabei der Durchschnitt aus dem zweiten und dritten Kalenderjahr vor der Antragstellung; es zählen also zwei Steuerbescheide, nicht der aktuelle.</p>
-      
-      <p>Die Grenze liegt bei einem Kind bei maximal 90.000 € zu versteuerndem Jahreshaushaltseinkommen. Je weiterem Kind erhöht sich diese Grenze um 10.000 €. Die folgende Tabelle zeigt das Schema, Stand 2026:</p>
-      
+      <p>Familien mit Kindern bekommen von der staatlichen Förderbank KfW derzeit Baukredite für 0,42 % Zins. Bei der Bank kostet dasselbe Geld rund 4 %. Auf 170.000 € gerechnet sparen Sie in zehn Jahren etwa 56.500 € Zinsen.</p>
+      <p>Der Haken: Gefördert werden nur besonders sparsame Neubauten oder Altbauten, die Sie sanieren. Und das Einkommen darf nicht zu hoch sein. Hier lesen Sie, was Ihnen zusteht und in welcher Reihenfolge Sie vorgehen müssen.</p>
+
+      <h2>Welches KfW-Programm passt zu Ihnen?</h2>
+      <table role="table" className="karten-handy">
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader">Programm</th><th role="columnheader">Wofür</th><th role="columnheader">Zins</th><th role="columnheader">Höchstens</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><strong>300</strong> Wohneigentum für Familien</td><td role="cell" data-label="Wofür">Neubau oder Kauf im ersten Jahr nach der Bauabnahme</td><td role="cell" data-label="Zins">0,42 %</td><td role="cell" data-label="Höchstens">270.000 €</td></tr>
+          <tr role="row"><td role="cell"><strong>308</strong> Jung kauft Alt</td><td role="cell" data-label="Wofür">Altbau der Energieklasse F, G oder H kaufen und sanieren</td><td role="cell" data-label="Zins">0,42 %</td><td role="cell" data-label="Höchstens">180.000 €</td></tr>
+          <tr role="row"><td role="cell"><strong>124</strong> Wohneigentumsprogramm</td><td role="cell" data-label="Wofür">jeder Kauf oder Bau zum Selbstwohnen, auch ohne Kinder</td><td role="cell" data-label="Zins">4,30 %</td><td role="cell" data-label="Höchstens">100.000 €</td></tr>
+        </tbody>
+      </table>
+      <p>Sollzinsen für 25 Jahre Laufzeit, drei tilgungsfreie Jahre und zehn Jahre Zinsbindung, <a href="https://www.kfw-formularsammlung.de/KonditionenanzeigerINet/KonditionenAnzeiger?ProgrammNameNr=300" target="_blank" rel="noopener noreferrer">Konditionen der KfW</a> vom 21. Dezember 2026. Die KfW passt sie laufend an.</p>
+      <p>Die Programme 300 und 124 lassen sich kombinieren. Dieser Artikel behandelt vor allem den Neubau (300). Alles zum Altbau steht unter <a href="/blog/jung-kauft-alt-kfw-308-2026">Jung kauft Alt</a>.</p>
+
+      <h2>So viel sparen Sie mit dem KfW-Kredit 300</h2>
       <table>
-      <thead>
-      <tr>
-      <th>Anzahl minderjähriger Kinder im Haushalt</th>
-      <th>Maximales zu versteuerndes Jahreshaushaltseinkommen</th>
-      </tr>
-      </thead>
-      <tbody>
-      <tr>
-      <td>1 Kind</td>
-      <td>90.000 €</td>
-      </tr>
-      <tr>
-      <td>2 Kinder</td>
-      <td>100.000 €</td>
-      </tr>
-      <tr>
-      <td>3 Kinder</td>
-      <td>110.000 €</td>
-      </tr>
-      <tr>
-      <td>4 Kinder</td>
-      <td>120.000 €</td>
-      </tr>
-      </tbody>
+        <thead>
+          <tr><th>Kredit</th><th>Zinsen in 10 Jahren bei der KfW</th><th>bei der Bank (4 %)</th><th>Vorteil</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>170.000 €</td><td>6.400 €</td><td>62.900 €</td><td><strong>56.500 €</strong></td></tr>
+          <tr><td>200.000 €</td><td>7.500 €</td><td>74.000 €</td><td><strong>66.400 €</strong></td></tr>
+          <tr><td>220.000 €</td><td>8.300 €</td><td>81.400 €</td><td><strong>73.100 €</strong></td></tr>
+          <tr><td>270.000 €</td><td>10.100 €</td><td>99.800 €</td><td><strong>89.700 €</strong></td></tr>
+        </tbody>
       </table>
-      
-      <p>Wichtig ist der Unterschied zwischen Brutto und zu versteuerndem Einkommen. Das zu versteuernde Einkommen liegt nach Abzug von Werbungskosten, Vorsorgeaufwendungen und weiteren absetzbaren Posten in vielen Fällen deutlich unter dem Bruttoeinkommen. Eine Familie mit zwei Kindern und einem höheren Bruttoeinkommen kann die Grenze von 100.000 € also durchaus einhalten. Den genauen Wert finden Sie in Ihrem Steuerbescheid – prüfen Sie ihn, bevor Sie die Förderung als unerreichbar abhaken.</p>
-      
-      <h2>Wie hoch ist der Förderkredit?</h2>
-      
-      <p>Die maximale Kredithöhe im WEF-Programm ist nach Kinderzahl und energetischem Standard gestaffelt. Mehr Kinder und ein höherer Nachhaltigkeitsstandard führen zu einem höheren Höchstbetrag. Konkrete Zinssätze und Höchstbeträge ändern sich jedoch laufend und werden von der KfW angepasst – verlassen Sie sich deshalb nicht auf Zahlen aus älteren Quellen, sondern prüfen Sie den aktuellen Stand vor dem Antrag direkt auf kfw.de.</p>
-      
-      <p>Entscheidend für Ihre Planung ist, dass der KfW-Kredit in der Regel nur einen Teil der Gesamtfinanzierung abdeckt. Den darüber hinausgehenden Betrag finanzieren Sie über ein klassisches Bankdarlehen und Ihr Eigenkapital. Wie viel Eigenkapital sinnvoll ist und welche Rolle es für den Zinssatz spielt, erläutert unser Beitrag zum <a href="/blog/eigenkapital-immobilienkauf">Eigenkapital beim Immobilienkauf</a>. Ob ein Kauf auch ganz ohne eigene Mittel funktionieren kann, beleuchtet ergänzend der Artikel <a href="/blog/hauskauf-ohne-eigenkapital">Hauskauf ohne Eigenkapital</a>.</p>
-      
-      <h2>WEF (300) oder Wohneigentumsprogramm (124): der Unterschied</h2>
-      
-      <p>Neben dem familienspezifischen WEF-Programm gibt es das allgemeine KfW-Wohneigentumsprogramm mit der Programmnummer 124. Beide fördern selbst genutztes Wohneigentum, unterscheiden sich aber grundlegend in Voraussetzungen und Konditionen.</p>
-      
-      <table role="table" className="karten-handy">
-      <thead role="rowgroup">
-      <tr role="row">
-      <th role="columnheader">Merkmal</th>
-      <th role="columnheader">WEF (300) – Wohneigentum für Familien</th>
-      <th role="columnheader">Wohneigentumsprogramm (124)</th>
-      </tr>
-      </thead>
-      <tbody role="rowgroup">
-      <tr role="row">
-      <td role="cell">Zielgruppe</td>
-      <td role="cell" data-label="WEF (300)">Familien mit mindestens einem minderjährigen Kind</td>
-      <td role="cell" data-label="Programm 124">alle Selbstnutzer, ohne Familienbindung</td>
-      </tr>
-      <tr role="row">
-      <td role="cell">Einkommensgrenze</td>
-      <td role="cell" data-label="WEF (300)">ja, gestaffelt nach Kinderzahl</td>
-      <td role="cell" data-label="Programm 124">nein</td>
-      </tr>
-      <tr role="row">
-      <td role="cell">Energetische Auflage</td>
-      <td role="cell" data-label="WEF (300)">Effizienzhaus 40 (QNG nur für die höhere Förderstufe)</td>
-      <td role="cell" data-label="Programm 124">keine Energie-Auflage</td>
-      </tr>
-      <tr role="row">
-      <td role="cell">Konditionen</td>
-      <td role="cell" data-label="WEF (300)">stark zinsverbilligt</td>
-      <td role="cell" data-label="Programm 124">marktnäher, geringerer Zinsvorteil</td>
-      </tr>
-      </tbody>
+      <p>Eigene Rechnung, gerundet, für dieselbe Laufzeit und Tilgung bei KfW und Bank. Ihren Fall können Sie oben im Rechner einstellen.</p>
+
+      <h3>Planen Sie die Zeit nach zehn Jahren ein</h3>
+      <p>Der niedrige Zins gilt nur zehn Jahre. Danach bekommen Sie einen neuen Zins nach Marktlage. So entwickelt sich die Rate bei 170.000 €:</p>
+      <ul>
+        <li><strong>Jahr 1 bis 3:</strong> nur Zinsen, rund 60 € im Monat.</li>
+        <li><strong>Jahr 4 bis 10:</strong> rund 674 € im Monat, jetzt mit Tilgung.</li>
+        <li><strong>Ab Jahr 11:</strong> Es sind noch rund 117.600 € offen. Bei 4 % Zins steigt die Rate auf etwa 870 €.</li>
+      </ul>
+      <p>Das ist gut machbar, wenn Sie es vorher wissen. Legen Sie in den ersten drei Jahren einen Teil der gesparten Rate zurück. Sondertilgungen erlaubt die KfW hier nicht.</p>
+
+      <h2>Wie viel Kredit gibt es im Programm 300?</h2>
+      <table>
+        <thead>
+          <tr><th>Kinder unter 18</th><th>Klimafreundliches Wohngebäude</th><th>mit Nachhaltigkeitssiegel QNG</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1 oder 2</td><td>170.000 €</td><td>220.000 €</td></tr>
+          <tr><td>3 oder 4</td><td>200.000 €</td><td>250.000 €</td></tr>
+          <tr><td>5 und mehr</td><td>220.000 €</td><td>270.000 €</td></tr>
+        </tbody>
       </table>
-      
-      <p>Vereinfacht gesagt: Das WEF-Programm bietet den größeren Zinsvorteil, ist aber an Familie, Einkommen und einen hohen Energiestandard gebunden. Das Programm 124 ist offener – ohne Einkommensgrenze und ohne Energie-Auflage –, dafür sind die Konditionen marktnäher und der Vorteil gegenüber einer normalen Bankfinanzierung kleiner. Welches Programm für Sie infrage kommt, hängt davon ab, ob Sie die WEF-Voraussetzungen erfüllen.</p>
-      
-      <h2>Beispiel: So wirkt der Zinsvorteil</h2>
-      
-      <p>Wie stark ein zinsverbilligter Kredit entlastet, lässt sich an einem vereinfachten Beispiel zeigen. Angenommen, eine Familie finanziert einen Teilbetrag von 150.000 € über die KfW statt über die Hausbank. Der Zinsunterschied ist hier nur illustrativ angesetzt, weil die tatsächlichen KfW-Konditionen vom Stand 2026 abweichen können und je nach Bank variieren.</p>
-      
-      <table role="table" className="karten-handy">
-      <thead role="rowgroup">
-      <tr role="row">
-      <th role="columnheader">Finanzierungsbaustein</th>
-      <th role="columnheader">Betrag</th>
-      <th role="columnheader">Sollzins (illustrativ)</th>
-      <th role="columnheader">Jährliche Zinslast im ersten Jahr</th>
-      </tr>
-      </thead>
-      <tbody role="rowgroup">
-      <tr role="row">
-      <td role="cell">Bankdarlehen ohne Förderung</td>
-      <td role="cell" data-label="Betrag">150.000 €</td>
-      <td role="cell" data-label="Beispielzins">3,5 %</td>
-      <td role="cell" data-label="Zinsen im 1. Jahr">5.250 €</td>
-      </tr>
-      <tr role="row">
-      <td role="cell">KfW-Förderkredit (zinsverbilligt)</td>
-      <td role="cell" data-label="Betrag">150.000 €</td>
-      <td role="cell" data-label="Beispielzins">2,5 %</td>
-      <td role="cell" data-label="Zinsen im 1. Jahr">3.750 €</td>
-      </tr>
-      </tbody>
+      <p>Den Rest finanzieren Sie mit einem normalen Bankkredit und <a href="/blog/eigenkapital-immobilienkauf">Eigenkapital</a>. Ob ein Kauf auch ohne eigenes Geld geht, steht unter <a href="/blog/hauskauf-ohne-eigenkapital">Hauskauf ohne Eigenkapital</a>.</p>
+
+      <h2>Bis zu welchem Einkommen werden Sie gefördert?</h2>
+      <p>Die Grenze liegt bei 90.000 € mit einem Kind. Für jedes weitere Kind kommen 10.000 € dazu.</p>
+      <table>
+        <thead>
+          <tr><th>Kinder unter 18</th><th>Höchstens zu versteuern im Jahr</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>90.000 €</td></tr>
+          <tr><td>2</td><td>100.000 €</td></tr>
+          <tr><td>3</td><td>110.000 €</td></tr>
+          <tr><td>4</td><td>120.000 €</td></tr>
+        </tbody>
       </table>
-      
-      <p>Im ersten Jahr ergibt sich in diesem Beispiel ein Zinsunterschied von 1.500 €. Über eine lange Zinsbindung summiert sich ein solcher Vorteil zu einem fünfstelligen Betrag, auch wenn die Zinslast mit fortschreitender Tilgung sinkt. Das zeigt die Grundlogik: Schon ein Zinsunterschied von einem Prozentpunkt auf einem Teil der Finanzierung macht über die Jahre einen spürbaren Unterschied. Die konkreten Werte hängen jedoch von den tatsächlichen KfW-Konditionen und Ihrer Gesamtfinanzierung ab.</p>
-      
-      <h2>Antrag: Reihenfolge und Stolperfallen</h2>
-      
-      <p>Der wichtigste Punkt beim KfW-Antrag wird häufig übersehen: Sie müssen die Förderung beantragen, bevor Sie den Kaufvertrag unterschreiben oder mit dem Bau beginnen. Wer den Kaufvertrag bereits geschlossen hat, geht in der Regel leer aus. Planen Sie die Förderung also von Anfang an in Ihren Ablauf ein.</p>
-      
-      <p>Der Antrag läuft nicht direkt über die KfW, sondern über Ihre Hausbank oder einen Finanzierungsvermittler. Diese reichen den Antrag bei der KfW ein und binden den Förderkredit in Ihre Gesamtfinanzierung ein. Achten Sie auf folgende Punkte:</p>
-      
+      <p>Es zählt das <strong>zu versteuernde Einkommen</strong> des Haushalts, nicht das Brutto. Diese Zahl steht im Steuerbescheid und liegt oft deutlich niedriger. Die KfW nimmt den Durchschnitt aus dem vorletzten und dem vorvorletzten Jahr. Stellen Sie den Antrag 2027, zählen also die Bescheide für 2025 und 2024.</p>
+      <p>Rechnen Sie das nach: War ein Elternteil in einem der beiden Jahre in Elternzeit, sinkt der Schnitt. Als Nachweis akzeptiert die KfW nur den Einkommensteuerbescheid. Fehlt Ihnen einer, geben Sie die Steuererklärung für dieses Jahr zuerst ab.</p>
+
+      <h2>Diese Bedingungen müssen Sie erfüllen</h2>
+      <ul>
+        <li><strong>Kind im Haushalt:</strong> Am Tag des Antrags lebt mindestens ein Kind unter 18 bei Ihnen. Wird es genau an diesem Tag 18, zählt es noch. Ein Kind, das erst später geboren wird, zählt nicht mit.</li>
+        <li><strong>Getrennte Eltern:</strong> Wechselt ein Kind zwischen zwei Haushalten, dürfen beide Eltern es angeben. Es muss nur in beiden gemeldet sein, ob mit Haupt- oder Nebenwohnsitz.</li>
+        <li><strong>Selbst wohnen:</strong> Sie ziehen ein und besitzen mindestens die Hälfte der Immobilie.</li>
+        <li><strong>Kein anderes Wohneigentum in Deutschland:</strong> Auch eine vermietete Wohnung oder ein kleiner Anteil daran schließt die Förderung aus. Verkaufen Sie gerade, geht der Antrag frühestens einen Tag nach dem Notartermin für den Verkauf.</li>
+        <li><strong>Kein Baukindergeld bezogen.</strong></li>
+        <li><strong>Sparsames Haus:</strong> Effizienzhaus 40, niedrige Treibhausgase über den ganzen Lebenszyklus, keine Heizung mit Öl, Gas oder Biomasse.</li>
+      </ul>
+      <p>Den Hausstandard prüfen nicht Sie, sondern ein Energieeffizienz-Experte. Er stellt die „Bestätigung zum Antrag“ aus, ohne die es keinen Kredit gibt. Beim Kauf vom Bauträger lassen Sie sich die Effizienzhaus-Stufe im Kaufvertrag zusichern. Die KfW stellt dafür auf der <a href="https://www.kfw.de/300" target="_blank" rel="noopener noreferrer">Programmseite</a> eine Musterformulierung bereit.</p>
+
+      <h2>Der Antrag: Auf die Reihenfolge kommt es an</h2>
+      <p>Wichtiger als alles andere ist der Zeitpunkt: Der Antrag muss vor dem Kaufvertrag gestellt sein. Nachträglich geht es nicht.</p>
       <ol>
-      <li><strong>Antrag vor Vertragsschluss:</strong> Klären Sie die Förderung, bevor irgendetwas rechtlich bindend unterschrieben wird.</li>
-      <li><strong>Energienachweis frühzeitig:</strong> Für das WEF-Programm benötigen Sie den Nachweis des Effizienzhaus-40-Standards; für die höhere Förderstufe zusätzlich das QNG-Siegel. Binden Sie die zuständige Fachplanung rechtzeitig ein.</li>
-      <li><strong>Einkommensnachweis prüfen:</strong> Halten Sie die Steuerbescheide des zweiten und dritten Jahres vor der Antragstellung bereit – aus deren Durchschnitt wird das maßgebliche Einkommen berechnet.</li>
-      <li><strong>Gesamtfinanzierung durchrechnen:</strong> Der KfW-Kredit deckt nur einen Teil ab. Prüfen Sie, ob die Kombination aus Förderkredit, Bankdarlehen und Eigenkapital tragfähig ist.</li>
+        <li>Steuerbescheide heraussuchen und den Schnitt ausrechnen.</li>
+        <li>Energieeffizienz-Experten beauftragen und die „Bestätigung zum Antrag“ holen.</li>
+        <li>Mit Bank oder Vermittler sprechen. Die KfW selbst nimmt keine Anträge von Ihnen an.</li>
+        <li>Antrag stellen lassen.</li>
+        <li>Erst dann den Kaufvertrag oder die Bauverträge unterschreiben.</li>
       </ol>
-      
-      <p>Wenn Sie ohnehin energetisch hochwertig bauen oder sanieren, lohnt zusätzlich ein Blick auf weitere Programme. Welche Zuschüsse und Kredite es für energetische Maßnahmen gibt, fasst unser Beitrag <a href="/blog/energetische-sanierung-foerderung-2026">Energetische Sanierung: Förderung 2026</a> zusammen.</p>
-      
-      <h2>Fazit: Für die richtige Zielgruppe ein starker Hebel</h2>
-      
-      <p>Das KfW-Programm „Wohneigentum für Familien“ ist kein Programm für jeden, aber für die passende Zielgruppe ein wirksamer Hebel. Wer mindestens ein minderjähriges Kind hat, die Einkommensgrenze von 90.000 € (plus 10.000 € je weiterem Kind) einhält und einen energieeffizienten Neubau oder Ersterwerb plant, kann mit dem zinsverbilligten Kredit die Finanzierungskosten spürbar senken. Erfüllen Sie die Voraussetzungen nicht, bleibt das Programm 124 als marktnähere Alternative ohne Einkommens- und Energie-Auflage.</p>
-      
-      <p>Entscheidend ist, die Förderung früh in die Planung einzubeziehen, den aktuellen Stand der Konditionen auf kfw.de zu prüfen und die Gesamtfinanzierung realistisch durchzurechnen. Ob ein konkretes Angebot überhaupt zu Ihrer Finanzierung passt, lässt sich vorab strukturiert klären: <strong>ImmoPrüf</strong> erstellt aus dem Link zum Exposé eine strukturierte Ersteinschätzung mit Preisbewertung, Kaufnebenkosten, Standort, Risiken und verschiedenen Finanzierungs-Szenarien – so erkennen Sie schon vor der Besichtigung, ob Kaufpreis, Monatsrate und Ihre Förderoptionen zusammenpassen.</p>
+      <p>Drängt der Verkäufer, gibt es einen Ausweg: Sie dürfen den Kaufvertrag vorher schließen, wenn er eine aufschiebende Bedingung enthält, also erst mit der Zusage der KfW wirksam wird. Eine Musterformulierung steht auf der Seite der KfW, geben Sie sie dem Notar. Die Klausel muss von Anfang an im Vertrag stehen, nachträglich einfügen geht nicht. Und den Kaufpreis zahlen Sie erst nach dem Antrag.</p>
+      <p>Rufen Sie das Geld zügig ab. Ab dem 13. Monat nach der Zusage kostet der nicht abgerufene Teil 0,15 % im Monat.</p>
+
+      <h2>Kein Neubau in Sicht? Diese Alternativen gibt es</h2>
+      <ul>
+        <li><strong>Altbau mit schlechter Energieklasse:</strong> Programm 308 bringt je nach Kinderzahl 140.000 bis 180.000 € zum selben Zins. Dafür müssen Sie innerhalb von viereinhalb Jahren sanieren.</li>
+        <li><strong>Sanieren ohne Kinder:</strong> Zuschüsse und Kredite finden Sie unter <a href="/blog/energetische-sanierung-foerderung-2026">Energetische Sanierung: Förderung</a>.</li>
+        <li><strong>Noch unentschieden:</strong> <a href="/blog/altbau-oder-neubau-kaufen">Altbau oder Neubau</a> stellt die Kosten gegenüber.</li>
+      </ul>
+      <p>Programm 124 bringt derzeit kaum einen Vorteil. Mit 4,30 % ist es oft teurer als ein guter Bankkredit mit 10 Jahren Bindung, der im Dezember 2026 ab etwa 3,9 % zu haben ist. Vergleichen Sie, bevor Sie es mitnehmen.</p>
+
+      <h2>Fazit</h2>
+      <p>Für Familien im Neubau ist der KfW-Kredit 300 der günstigste Baustein der ganzen Finanzierung. Prüfen Sie zuerst Ihr zu versteuerndes Einkommen, dann den Hausstandard, und unterschreiben Sie nichts vor dem Antrag. Wie sich der Kredit in die Gesamtfinanzierung einfügt, zeigt der <a href="/blog/baufinanzierung-leitfaden">Leitfaden Baufinanzierung</a>.</p>
+      <p>Welche Energieklasse Ihr Wunschhaus hat und was eine Sanierung kosten würde, zeigt ImmoPrüf anhand des Exposés: <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab 19 €.</p>
     </>
   )
 }

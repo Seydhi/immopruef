@@ -102,6 +102,7 @@ const RECHNER_FEST: Record<string, string[]> = {
   'keine-rueckmeldung-makler': ['/budgetrechner'],
   'immobilienanfragen-bearbeiten': ['/budgetrechner'],
   'bieterverfahren-immobilie': ['/budgetrechner', '/grunderwerbsteuer-rechner'],
+  'zwangsversteigerung-immobilie-kaufen': ['/grunderwerbsteuer-rechner', '/budgetrechner'],
   'hauskauf-ablauf-leitfaden': ['/budgetrechner', '/grunderwerbsteuer-rechner'],
   'hauskauf-checkliste-2026': ['/budgetrechner', '/grunderwerbsteuer-rechner'],
   'fehler-immobilienkauf': ['/grunderwerbsteuer-rechner', '/budgetrechner'],
@@ -242,7 +243,7 @@ export default function BlogLayout({ meta, children }: BlogLayoutProps) {
 
       <header className="mb-8">
         <h1 className="font-display text-3xl sm:text-4xl font-semibold text-ink leading-tight mb-3">
-          {meta.title}
+          {zahlMitEinheit(meta.title)}
         </h1>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-light">
           <time dateTime={isoDate.slice(0, 10)}>{meta.date}</time>
@@ -407,7 +408,7 @@ export default function BlogLayout({ meta, children }: BlogLayoutProps) {
                     ))}
                   </div>
                   <h3 className="font-display text-[13px] font-semibold text-ink group-hover:text-green leading-snug mb-1.5">
-                    {p.title}
+                    {zahlMitEinheit(p.title)}
                   </h3>
                   <div className="text-[10px] text-ink-light mt-auto">{p.readTime} Lesezeit</div>
                 </div>

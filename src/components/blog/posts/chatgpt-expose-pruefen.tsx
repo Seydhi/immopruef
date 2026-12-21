@@ -1,58 +1,76 @@
 export default function ChatgptExposePruefen() {
   return (
     <>
-      <p>Die Idee liegt nahe: Exposé-Text in ChatGPT kopieren, „Bewerte dieses Immobilienangebot“ tippen — und in Sekunden eine Einschätzung bekommen, kostenlos. Tatsächlich kann ein Sprachmodell beim Exposé-Lesen helfen, und wer die Grenzen kennt, holt einen echten Nutzen heraus. Wer sie nicht kennt, riskiert das Gegenteil: eine überzeugend formulierte Einschätzung, die auf erfundenen Marktwerten und Rechenfehlern basiert — und eine sechsstellige Entscheidung, die darauf aufbaut.</p>
-      <p>Dieser Praxis-Guide zeigt, wofür sich ChatGPT und ähnliche KI-Assistenten bei der Exposé-Prüfung wirklich eignen, wo sie systematisch scheitern, mit welchen Prompts Sie das Beste herausholen — und wann ein spezialisiertes Werkzeug oder ein Mensch übernehmen sollte. Die grundsätzliche Einordnung, was KI-Bewertungen 2026 leisten, vertieft <a href="/blog/ki-immobilienbewertung-2026-grenzen">KI-Immobilienbewertung: Möglichkeiten und Grenzen</a>.</p>
+      <p>Ja, ChatGPT kann ein Exposé lesen und Ihnen in einer Minute sagen, was darin fehlt. Laden Sie das PDF hoch und nutzen Sie den Prompt von oben. Für Preis, Finanzierung und Lage brauchen Sie aber eine zweite Quelle.</p>
+      <p>Hier lesen Sie, welche Aufgaben ein Chatbot gut löst, wie Sie seine Rechnungen in einer Minute testen und wo Sie die wichtigsten Angaben selbst nachschlagen.</p>
 
-      <h2>Was ChatGPT beim Exposé gut kann</h2>
-      <p>Sprachmodelle sind stark, wenn es um Text geht — und ein Exposé ist zunächst Text. Vier Aufgaben erledigen sie zuverlässig genug, um Ihnen Zeit zu sparen:</p>
+      <h2>In fünf Schritten zum Ergebnis</h2>
+      <ol>
+        <li><strong>Exposé besorgen:</strong> am besten als PDF. In der kostenlosen Version sind laut <a href="https://help.openai.com/de-de/articles/8555545-uploading-files-audio-and-videos-to-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI</a> höchstens drei Uploads am Tag möglich.</li>
+        <li><strong>Persönliches entfernen:</strong> Ihr Name, Ihr Gehalt und die Adresse des Verkäufers gehören nicht in den Chat. Unter Einstellungen und Datenkontrollen schalten Sie ab, dass Ihre Chats zum Training dienen (<a href="https://help.openai.com/de-de/articles/7730893-datenkontrollen-faq" target="_blank" rel="noopener noreferrer">Anleitung</a>).</li>
+        <li><strong>Prompt einfügen:</strong> Der Baukasten oben schreibt ihn passend für Wohnung oder Haus.</li>
+        <li><strong>Nach Quellen fragen:</strong> „Woher stammt diese Zahl? Nenne mir den Link.“</li>
+        <li><strong>Drei Zahlen nachprüfen:</strong> Preis, Nebenkosten und Monatsrate. Wie das geht, steht unten.</li>
+      </ol>
+
+      <h2>Was der Chatbot gut kann und was nicht</h2>
+      <table role="table" className="karten-handy">
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader">Aufgabe</th><th role="columnheader">Eignung</th><th role="columnheader">Warum</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell">Eckdaten herausziehen</td><td role="cell" data-label="Eignung"><strong>gut</strong></td><td role="cell" data-label="Warum">Alles steht im Text</td></tr>
+          <tr role="row"><td role="cell">Fehlende Angaben auflisten</td><td role="cell" data-label="Eignung"><strong>gut</strong></td><td role="cell" data-label="Warum">Vergleich mit einer festen Liste</td></tr>
+          <tr role="row"><td role="cell">Maklersprache übersetzen</td><td role="cell" data-label="Eignung"><strong>gut</strong></td><td role="cell" data-label="Warum">Arbeit mit Sprache</td></tr>
+          <tr role="row"><td role="cell">Fragen für die Besichtigung</td><td role="cell" data-label="Eignung"><strong>gut</strong></td><td role="cell" data-label="Warum">Sie kürzen nur noch</td></tr>
+          <tr role="row"><td role="cell">Nebenkosten und Rate</td><td role="cell" data-label="Eignung">nachrechnen</td><td role="cell" data-label="Warum">Falsche Steuersätze und Rechenwege fallen kaum auf</td></tr>
+          <tr role="row"><td role="cell">Ist der Preis fair?</td><td role="cell" data-label="Eignung">nur mit Quelle</td><td role="cell" data-label="Warum">Vergleichspreise können alt oder erfunden sein</td></tr>
+          <tr role="row"><td role="cell">Hochwasser, Lärm, Bauplanung</td><td role="cell" data-label="Eignung">selbst prüfen</td><td role="cell" data-label="Warum">Es zählt die genaue Adresse</td></tr>
+        </tbody>
+      </table>
+      <p>Chatbots suchen inzwischen auch im Internet. Das hilft, löst das Problem aber nicht ganz. OpenAI schreibt selbst, dass Suchergebnisse und Quellenangaben unvollständig, veraltet oder falsch sein können, und rät, die Quelle zu öffnen (<a href="https://help.openai.com/en/articles/9237897-chatgpt-search" target="_blank" rel="noopener noreferrer">OpenAI-Hilfe</a>, englisch).</p>
+
+      <h2>Der Ein-Minuten-Test: Rechnet Ihr Chatbot richtig?</h2>
+      <p>Stellen Sie ihm zwei Aufgaben, deren Lösung Sie kennen. Liegt er daneben, verlassen Sie sich auch bei Ihrem Objekt nicht auf seine Zahlen.</p>
+      <h3>Aufgabe 1: Kredit</h3>
+      <blockquote>Darlehen 300.000 €, Sollzins 3,9 %, anfängliche Tilgung 2 %, monatliche Zahlung. Wie hoch sind Monatsrate und Restschuld nach zehn Jahren?</blockquote>
+      <p><strong>Richtig sind 1.475 € und rund 226.760 €.</strong> Kommt 240.000 € heraus, wurde einfach zehnmal 2 % abgezogen. Das ist falsch, weil der Tilgungsanteil jeden Monat wächst.</p>
+      <h3>Aufgabe 2: Kaufnebenkosten</h3>
+      <blockquote>Kaufpreis 350.000 € in Nordrhein-Westfalen, Makler 3,57 %, Notar und Grundbuch 2 %. Wie hoch sind die Kaufnebenkosten?</blockquote>
+      <p><strong>Richtig sind 42.245 €.</strong> Darin stecken 22.750 € Grunderwerbsteuer (6,5 %), 12.495 € Makler und 7.000 € für Notar und Grundbuch. Wer einen anderen Steuersatz nennt, arbeitet mit alten Daten. Alle Sätze stehen unter <a href="/blog/grunderwerbsteuer-2026-bundeslaender">Grunderwerbsteuer nach Bundesland</a>.</p>
+
+      <h2>Hier prüfen Sie die Antwort nach</h2>
+      <table role="table" className="karten-handy">
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader">Angabe</th><th role="columnheader">Verlässliche Quelle</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell">Preis pro Quadratmeter</td><td role="cell" data-label="Quelle">Grundstücksmarktbericht des Gutachterausschusses, aktuelle Angebote in derselben Straße oder im Viertel</td></tr>
+          <tr role="row"><td role="cell">Bodenwert</td><td role="cell" data-label="Quelle">BORIS, siehe <a href="/blog/bodenrichtwert-verstehen-abfragen">Bodenrichtwert abfragen</a></td></tr>
+          <tr role="row"><td role="cell">Nebenkosten</td><td role="cell" data-label="Quelle"><a href="/grunderwerbsteuer-rechner">Kaufnebenkosten-Rechner</a></td></tr>
+          <tr role="row"><td role="cell">Rate und Restschuld</td><td role="cell" data-label="Quelle"><a href="/tilgungsrechner">Tilgungsrechner</a></td></tr>
+          <tr role="row"><td role="cell">Hochwasser</td><td role="cell" data-label="Quelle">Karten der Länder, siehe <a href="/blog/hochwasser-risiko-immobilie-pruefen">Hochwasserrisiko prüfen</a></td></tr>
+          <tr role="row"><td role="cell">Lasten im Grundbuch</td><td role="cell" data-label="Quelle">Grundbuchauszug vom Verkäufer oder Notar</td></tr>
+        </tbody>
+      </table>
+
+      <h2>ImmoScout24 in ChatGPT: Was die App kann</h2>
+      <p>Seit Ende Januar 2026 gibt es ImmoScout24 als App in ChatGPT. Sie beschreiben Ihre Wünsche in eigenen Worten, etwa „Altbau mit Dielen in Leipzig bis 300.000 €“, und bekommen passende Inserate (<a href="https://www.immobilienscout24.de/unternehmen/news-medien/news/default-title/deutschlands-fuehrende-immobilienplattform-kommt-zu-chatgpt/" target="_blank" rel="noopener noreferrer">ImmoScout24</a>). Für die Suche ist das praktisch. Eine Prüfung des einzelnen Angebots ist es nicht: Die Ergebnisse stammen aus den Anzeigen der Verkäufer.</p>
+
+      <h2>Drei Fehler, die Sie vermeiden sollten</h2>
       <ul>
-      <li><strong>Struktur in den Text bringen:</strong> Eckdaten extrahieren, fehlende Pflichtangaben auflisten, das Exposé in eine Prüf-Tabelle verwandeln. Das funktioniert gut, weil alle nötigen Informationen im eingegebenen Text stehen.</li>
-      <li><strong>Maklersprache übersetzen:</strong> Formulierungen wie „Liebhaberobjekt“, „gut erhalten“ oder „verkehrsgünstig“ einordnen und auf Lücken hinweisen. Das ist Sprachanalyse — die Kerndisziplin dieser Modelle.</li>
-      <li><strong>Fragen generieren:</strong> Aus den Lücken des Exposés eine individuelle Fragenliste für Makler und Besichtigung erstellen. Sehr nützlich als Vorbereitung.</li>
-      <li><strong>Begriffe erklären:</strong> Was ist eine Auflassungsvormerkung, was bedeutet Erbbaurecht, was ist ein Bedarfsausweis — als Nachschlagewerk mit Rückfrage-Möglichkeit ist ein Sprachmodell schneller als jede Suche.</li>
+        <li><strong>„Bewerte dieses Haus“ fragen:</strong> Sie bekommen eine höfliche Zusammenfassung der Werbung. Fragen Sie nach Lücken, Widersprüchen und Risiken.</li>
+        <li><strong>Sichere Sprache für Wissen halten:</strong> Eine geschätzte Zahl klingt genauso überzeugend wie eine belegte. Verlangen Sie, dass Schätzungen gekennzeichnet werden.</li>
+        <li><strong>Die Besichtigung ersetzen:</strong> Feuchte Keller und laute Nachbarn stehen in keinem Exposé. Was Sie vor Ort prüfen, zeigt <a href="/blog/besichtigung-vorbereitung">Besichtigung vorbereiten</a>.</li>
       </ul>
 
-      <h2>Wo ChatGPT systematisch scheitert</h2>
-      <p>Die Probleme beginnen dort, wo die Antwort Wissen erfordert, das nicht im Exposé steht — oder verlässliche Mathematik. Vier Schwächen sind dokumentiert und wiederholen sich in der Praxis:</p>
+      <h2>Worin sich ImmoPrüf unterscheidet</h2>
+      <p>Auch wir arbeiten mit künstlicher Intelligenz und sagen das offen. Der Unterschied liegt in den Schritten danach: Nebenkosten, Rate und Rendite rechnet ein festes Programm aus, nicht das Sprachmodell. Marktpreise werden im Internet recherchiert und mit Quelle angegeben. Und was geschätzt ist, ist als Schätzung gekennzeichnet. Wo auch wir an Grenzen stoßen, steht unter <a href="/blog/ki-immobilienbewertung-2026-grenzen">KI-Immobilienbewertung: Möglichkeiten und Grenzen</a>.</p>
+      <p>Wer keinen Prompt schreiben will, fängt mit dem <a href="/kostenloser-expose-check">kostenlosen Exposé-Check</a> an. Er rechnet mit festen Formeln und ohne Anmeldung.</p>
 
-      <h3>1. Erfundene Marktwerte</h3>
-      <p>Fragen Sie ein Sprachmodell nach dem Quadratmeterpreis eines Stadtteils, bekommen Sie eine Zahl — flüssig formuliert, plausibel klingend, aber häufig veraltet oder schlicht erfunden. Das Modell hat keinen Zugriff auf aktuelle Marktdaten, es sei denn, es recherchiert aktiv im Web (was Standard-Chats oft nicht oder nur oberflächlich tun). Eine Preisbewertung auf dieser Basis ist wertlos, denn die Vergleichszahl ist der Kern der Einordnung.</p>
-
-      <h3>2. Rechenfehler bei Finanzmathematik</h3>
-      <p>Annuitätenraten, Restschulden, Nebenkosten-Summen: Sprachmodelle rechnen nicht, sie sagen Text voraus — und produzieren dabei regelmäßig Zahlen, die auf den ersten Blick stimmen und auf den zweiten nicht. Bei einer Finanzierungsentscheidung über 30 Jahre sind schon kleine Fehler in Rate oder Restschuld teuer. Jede Zahl aus einem Chat müsste einzeln nachgerechnet werden — womit der Zeitvorteil dahin ist.</p>
-
-      <h3>3. Kein Blick von außen</h3>
-      <p>Das Modell kennt nur, was Sie einfügen — und das Exposé stammt vom Verkäufer. Lärmkarten, Hochwasserzonen, Bodenrichtwerte, Bevölkerungstrends, die Preishistorie des Inserats: All das bleibt außen vor, wenn es nicht aktiv und quellengestützt recherchiert wird. Die Einschätzung reproduziert dann im Zweifel die Verkaufsargumente des Exposés, nur in neutralerem Ton.</p>
-
-      <h3>4. Keine Kennzeichnung von Schätzungen</h3>
-      <p>Das größte Risiko ist nicht, dass die KI etwas nicht weiß — sondern dass sie es nicht sagt. Erfundene Werte, grobe Schätzungen und belegte Fakten stehen im selben souveränen Ton nebeneinander. Sie können nicht unterscheiden, welche Zahl belastbar ist und welche geraten. Genau diese fehlende Kennzeichnung macht rohe Chat-Antworten für Kaufentscheidungen gefährlich.</p>
-
-      <h2>Die richtigen Prompts: So holen Sie das Maximum heraus</h2>
-      <p>Wenn Sie ChatGPT fürs Exposé nutzen, dann für die Textarbeit — mit Prompts, die die Schwächen umgehen. Drei erprobte Vorlagen:</p>
-      <p><strong>Prompt 1 — Lücken-Check:</strong> „Hier ist der Text eines Immobilien-Exposés. Erstelle eine Tabelle mit allen genannten Eckdaten (Preis, Fläche, Baujahr, Energieangaben, Hausgeld, Provision). Liste danach auf, welche für eine Kaufentscheidung wichtigen Angaben FEHLEN. Erfinde keine Werte und triff keine Annahmen über fehlende Angaben.“</p>
-      <p><strong>Prompt 2 — Formulierungs-Analyse:</strong> „Analysiere die Sprache dieses Exposés: Welche Formulierungen sind konkrete, überprüfbare Fakten und welche sind Werbesprache ohne Substanz? Erstelle zwei Listen.“</p>
-      <p><strong>Prompt 3 — Fragenkatalog:</strong> „Erstelle auf Basis dieses Exposés 15 konkrete Fragen für die Besichtigung, sortiert nach Themen (Zustand, Kosten, Recht, Lage). Begründe bei jeder Frage in einem Satz, warum sie wichtig ist.“</p>
-      <p>Der gemeinsame Nenner: Alle drei Prompts arbeiten nur mit dem eingegebenen Text und verbieten dem Modell explizit das Erfinden. Sobald Sie nach Marktpreisen, Renditen oder Finanzierungsraten fragen, verlassen Sie den sicheren Bereich.</p>
-
-      <h2>Der Unterschied zur spezialisierten Analyse</h2>
-      <p>Eine strukturierte Ersteinschätzung wie die von ImmoPrüf setzt genau an den vier Schwachstellen an — nicht, weil das Sprachmodell dahinter schlauer wäre, sondern weil die Architektur anders ist:</p>
-      <table>
-      <thead>
-      <tr><th>Problem im Chat</th><th>Lösung in der spezialisierten Analyse</th></tr>
-      </thead>
-      <tbody>
-      <tr><td>Erfundene Marktwerte</td><td>Aktive Web-Recherche mit Quellenangabe zu jedem Marktwert (Bodenrichtwert, Mietspiegel, Vergleichspreise)</td></tr>
-      <tr><td>Rechenfehler</td><td>Finanzmathematik (Raten, Restschulden, Nebenkosten) wird deterministisch im Code nachgerechnet, nicht vom Modell geschätzt</td></tr>
-      <tr><td>Kein Blick von außen</td><td>Standort-, Risiko- und Preisdaten werden unabhängig vom Exposé erhoben und gegen die Verkäuferangaben gehalten</td></tr>
-      <tr><td>Ungekennzeichnete Schätzungen</td><td>Jeder Wert, der nicht aus dem Exposé stammt, trägt sichtbar das Label „regionaler Schätzwert“</td></tr>
-      </tbody>
-      </table>
-      <p>Der ehrliche Rest gilt für beide: Weder ein Chat noch eine spezialisierte Ersteinschätzung ersetzt die Besichtigung, das Gutachten bei Auffälligkeiten oder die rechtliche Prüfung durch den Notar. Wo diese Grenzen genau verlaufen, zeigt der Vergleich in <a href="/blog/kostenlose-immobilienbewertung-serioes">Kostenlose Immobilienbewertungen: seriös oder Datenfalle?</a>.</p>
-
-      <h2>Fazit: Werkzeug ja, Entscheidungsgrundlage nein</h2>
-      <p>ChatGPT ist beim Exposé ein nützlicher Textassistent: Lücken finden, Sprache entlarven, Fragen vorbereiten. Als Bewertungsinstrument scheitert es an erfundenen Marktwerten, unzuverlässiger Mathematik und fehlender Kennzeichnung von Schätzungen. Nutzen Sie es für das, was es kann — und holen Sie sich für Preisbewertung, Kosten und Risiken eine Quelle, die ihre Zahlen belegt und nachrechnet.</p>
-      <p>Genau dafür ist <strong>ImmoPrüf</strong> gebaut: Aus dem Exposé-Link oder PDF entsteht eine strukturierte Ersteinschätzung mit web-recherchierten, quellen-verlinkten Marktdaten, deterministisch nachgerechneten Finanzen und klar gekennzeichneten Schätzwerten — ab 19 €. <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a> und mit belastbaren Zahlen statt Chat-Vermutungen entscheiden.</p>
+      <h2>Fazit</h2>
+      <p>Für den ersten Blick ist ChatGPT ein guter Helfer: Eckdaten, Lücken, Fragen. Bei Preis, Kosten und Lage prüfen Sie nach. Was kostenlose Bewertungen im Netz taugen, lesen Sie unter <a href="/blog/kostenlose-immobilienbewertung-serioes">Kostenlose Immobilienbewertung</a>.</p>
+      <p>Soll jemand die Prüfung für Sie übernehmen? ImmoPrüf wertet das Exposé aus und liefert Preis, Gesamtkosten, Risiken und Fragen in einem Bericht: <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab 19 €.</p>
     </>
   )
 }

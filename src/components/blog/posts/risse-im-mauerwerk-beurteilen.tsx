@@ -1,64 +1,94 @@
 export default function RisseImMauerwerkBeurteilen() {
   return (
     <>
-      <p>Kaum eine Beobachtung verunsichert Kaufinteressenten bei der Besichtigung so sehr wie ein Riss in der Wand. Sofort steht die Frage im Raum: Ist das nur ein kosmetischer Schönheitsfehler im Putz – oder kündigt sich hier ein teurer Schaden an der Tragstruktur an? Die ehrliche Antwort lautet: Beides ist möglich. Ein Großteil der Risse, die man in Wohngebäuden sieht, ist harmlos. Aber ein kleiner, wichtiger Anteil ist ein Warnsignal, das man nicht übersehen darf.</p>
-      <p>Dieser Ratgeber zeigt Ihnen, wie Sie als Laie die typischen Merkmale unterscheiden, wie Sie mit einfachen Mitteln herausfinden, ob ein Riss noch „arbeitet“, welche Ursachen dahinterstecken können und ab wann ein Statiker oder Bausachverständiger ins Spiel gehört. Vorweg der wichtigste Grundsatz: Aus dem Erscheinungsbild allein lässt sich die Standsicherheit nie mit letzter Sicherheit beurteilen. Die folgenden Hinweise helfen Ihnen, das Risiko einzuschätzen und zu entscheiden, wann Sie genauer hinschauen müssen.</p>
-      
-      <h2>Harmlose Risse oder statisches Risiko – woran man es erkennt</h2>
-      <p>Die meisten sichtbaren Risse sitzen ausschließlich im Putz oder in der Tapete und reichen nicht ins tragende Mauerwerk. Solche oberflächlichen Putz-, Schwind- oder Setzrisse entstehen, weil sich Materialien beim Trocknen, bei Temperaturwechseln oder im normalen Alterungsprozess geringfügig bewegen. Sie sind in aller Regel ungefährlich – auch wenn sie optisch stören.</p>
-      <p>Kritischer wird es, wenn ein Riss bestimmte Merkmale aufweist. Ein durchgehender Riss, der durch das Mauerwerk und nicht nur durch den Putz verläuft, deutet auf Bewegung in der Konstruktion hin. Besonders aufmerksam sollten Sie bei <strong>diagonal oder treppenförmig</strong> verlaufenden Rissen sein, die schräg über Fenster- und Türöffnungen oder von Gebäudeecken weglaufen – sie folgen oft den Fugen im Mauerwerk und sind ein typisches Zeichen für Setzungen. Auch <strong>klaffende</strong> Risse, die sich zu einem Ende hin deutlich verbreitern, und Risse, die innen und außen an derselben Stelle sichtbar sind, gehören in diese Kategorie.</p>
-      
-      <h3>Die Rissbreite als grobe Orientierung</h3>
-      <p>Die Breite eines Risses ist ein erster, grober Anhaltspunkt – mehr aber auch nicht. Als Faustregel gilt in der Praxis: Feine Haarrisse bis etwa 0,2 mm sind meist unkritisch und überwiegend kosmetischer Natur. Ab einer Breite von rund 0,2 bis 0,5 mm lohnt sich genaueres Hinsehen, und deutlich breitere Risse ab etwa 2 bis 3 mm – vor allem in tragenden Wänden – sollten fachlich beurteilt werden. Diese Werte sind Orientierungsgrößen, keine festen Grenzen: Ein schmaler, aber treppenförmiger Riss über einem Fenster kann gefährlicher sein als ein breiter, ruhender Putzriss.</p>
-      
+      <p>Die meisten Risse im Haus stören nur optisch. Drei Fragen zeigen, ob einer davon Ihr Geld kostet: Wie breit ist er? Wie verläuft er? Und wird er größer?</p>
+      <p>Bis etwa 5 mm Breite geht es nach einer oft genutzten Einteilung der britischen Bauforschung meist um das Aussehen. Darüber leidet das Haus: Es zieht, Türen klemmen, Regen dringt ein. Und wächst ein Riss, gehört er unabhängig von der Breite in fachliche Hände.</p>
+
+      <h2>Rissbreite: Was welche Größe bedeutet</h2>
       <table role="table" className="karten-handy">
-      <thead role="rowgroup">
-      <tr role="row"><th role="columnheader">Merkmal</th><th role="columnheader">Eher harmlos</th><th role="columnheader">Genauer prüfen lassen</th></tr>
-      </thead>
-      <tbody role="rowgroup">
-      <tr role="row"><td role="cell">Lage</td><td role="cell" data-label="Eher harmlos">Nur in Putz, Tapete oder Anstrich</td><td role="cell" data-label="Prüfen lassen">Durchgehend durchs Mauerwerk, innen &amp; außen</td></tr>
-      <tr role="row"><td role="cell">Verlauf</td><td role="cell" data-label="Eher harmlos">Fein, netzartig, senkrecht oder unregelmäßig</td><td role="cell" data-label="Prüfen lassen">Diagonal oder treppenförmig über Öffnungen</td></tr>
-      <tr role="row"><td role="cell">Breite (Orientierung)</td><td role="cell" data-label="Eher harmlos">Haarrisse bis ca. 0,2 mm</td><td role="cell" data-label="Prüfen lassen">Ab ca. 0,2–0,5 mm, klaffend oder breiter werdend</td></tr>
-      <tr role="row"><td role="cell">Verhalten</td><td role="cell" data-label="Eher harmlos">Unverändert über lange Zeit (ruhend)</td><td role="cell" data-label="Prüfen lassen">Wird breiter oder kehrt nach Reparatur zurück (aktiv)</td></tr>
-      <tr role="row"><td role="cell">Begleiterscheinungen</td><td role="cell" data-label="Eher harmlos">Keine</td><td role="cell" data-label="Prüfen lassen">Klemmende Türen/Fenster, schiefe Böden</td></tr>
-      </tbody>
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader">Breite</th><th role="columnheader">Was sie bedeutet</th><th role="columnheader">Was zu tun ist</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><strong>unter 0,1 mm</strong></td><td role="cell" data-label="Bedeutung">Haarriss, meist nur im Putz</td><td role="cell" data-label="Zu tun">nichts</td></tr>
+          <tr role="row"><td role="cell"><strong>bis 1 mm</strong></td><td role="cell" data-label="Bedeutung">feiner Riss, meist nur innen</td><td role="cell" data-label="Zu tun">beim Streichen schließen</td></tr>
+          <tr role="row"><td role="cell"><strong>bis 5 mm</strong></td><td role="cell" data-label="Bedeutung">füllbar, Türen und Fenster können leicht klemmen</td><td role="cell" data-label="Zu tun">Ursache klären, dann schließen</td></tr>
+          <tr role="row"><td role="cell"><strong>5 bis 15 mm</strong></td><td role="cell" data-label="Bedeutung">Fassade wird undicht, Leitungen können leiden</td><td role="cell" data-label="Zu tun">Sachverständigen holen</td></tr>
+          <tr role="row"><td role="cell"><strong>15 bis 25 mm</strong></td><td role="cell" data-label="Bedeutung">Rahmen verziehen sich, Wände neigen oder wölben sich</td><td role="cell" data-label="Zu tun">Wandteile müssen erneuert werden</td></tr>
+          <tr role="row"><td role="cell"><strong>über 25 mm</strong></td><td role="cell" data-label="Bedeutung">das Haus kann seine Standfestigkeit verlieren</td><td role="cell" data-label="Zu tun">sofort Statiker, Wand abstützen</td></tr>
+        </tbody>
       </table>
-      
-      <h2>Aktiv oder ruhend? So beobachten Sie einen Riss</h2>
-      <p>Eine der wichtigsten Fragen ist, ob ein Riss noch in Bewegung ist (aktiv) oder sich nicht mehr verändert (ruhend). Denn nur ein ruhender Riss lässt sich dauerhaft sinnvoll verschließen – einen aktiven Riss zuzuspachteln, ohne die Ursache zu beheben, bringt nichts, weil er bald wieder aufreißt.</p>
-      <p>Um das herauszufinden, nutzt die Praxis zwei einfache Hilfsmittel. Die klassische <strong>Gipsmarke</strong> ist ein kleiner Gips- oder Mörtelstreifen, der quer über den Riss aufgebracht wird. Bewegt sich der Riss weiter, reißt die spröde Gipsmarke – sichtbar mit bloßem Auge. Der modernere <strong>Rissmonitor</strong> ist eine zweiteilige Kunststoffplatte mit Fadenkreuz und Millimeterraster: Verschieben sich die beiden Teile gegeneinander, lässt sich die Bewegung in Richtung und Größe ablesen und über Wochen dokumentieren.</p>
-      <p>Wichtig ist die Beobachtungsdauer. Weil sich Mauerwerk bei Wärme und Kälte ausdehnt und zusammenzieht, sollte ein Riss möglichst über die Jahreszeiten hinweg beobachtet werden – Fachleute empfehlen häufig einen Zeitraum von rund sechs Monaten, damit warme und kalte Perioden einfließen. Notieren Sie Datum, gemessene Breite und am besten ein Foto mit Maßstab. Diese Dokumentation ist später für jeden Sachverständigen Gold wert und gehört in die Unterlagen, die Sie ohnehin sammeln, um den Zustand einer Immobilie richtig einzuschätzen.</p>
-      
-      <h2>Typische Ursachen von Rissen im Mauerwerk</h2>
-      <p>Risse sind immer ein Symptom, nicht die eigentliche Krankheit. Wer die Ursache versteht, kann das Risiko besser einordnen. Die häufigsten Auslöser:</p>
+      <p>Die Einteilung stammt aus einer Untersuchung von 130 Häusern mit Setzungen (<a href="https://bregroup.com/insights/assessing-cracks-in-houses/" target="_blank" rel="noopener noreferrer">BRE Digest 251</a>, Kurzfassung bei <a href="https://www.designingbuildings.co.uk/wiki/Cracks" target="_blank" rel="noopener noreferrer">Designing Buildings</a>). Eine amtliche deutsche Tabelle dieser Art für Wohnhäuser haben wir nicht gefunden. Nehmen Sie die Werte als Orientierung: Mehrere Risse nebeneinander wiegen schwerer als ein einzelner.</p>
+
+      <h2>So messen Sie ohne Werkzeug</h2>
+      <p>Bei der Besichtigung hat niemand ein Rissmaß dabei. Zwei Dinge aus der Tasche genügen:</p>
       <ul>
-      <li><strong>Baugrundsetzungen:</strong> Senkt sich der Untergrund unter dem Fundament ungleichmäßig – etwa weil der Boden nicht tragfähig genug ist oder der Grundwasserstand schwankt –, entstehen Zugkräfte im Mauerwerk. Setzungsrisse zählen zu den ernstesten Ursachen und zeigen sich klassisch als schräge, treppenförmige Risse.</li>
-      <li><strong>Fehlende oder unzureichende Ringanker:</strong> Ein Ringanker fasst das Mauerwerk auf Deckenebene wie ein Gürtel zusammen und nimmt Zugkräfte auf. Fehlt er oder ist er zu schwach ausgeführt, können sich Wände auseinanderbewegen und am Übergang Wand/Decke reißen.</li>
-      <li><strong>Erschütterungen:</strong> Schwerlastverkehr in Hausnähe, Bauarbeiten oder Abrissarbeiten auf dem Nachbargrundstück übertragen sich über den Baugrund auf das Gebäude und können Risse auslösen oder vergrößern.</li>
-      <li><strong>Eindringendes Wasser:</strong> Feuchtigkeit, die ins Mauerwerk gelangt, treibt Frostschäden voran, lässt Materialien quellen und schwächt den Verbund. Risse und Feuchteschäden treten deshalb oft gemeinsam auf – mehr dazu im Ratgeber zu <a href="/blog/schimmel-feuchtigkeit-hauskauf">Schimmel und Feuchtigkeit beim Hauskauf</a>.</li>
-      <li><strong>Wärmedehnung:</strong> Bauteile dehnen sich bei Wärme aus und ziehen sich bei Kälte zusammen. Wurden bei der Planung zu wenige oder falsch platzierte Dehnungsfugen vorgesehen, entstehen Spannungsrisse – häufig an langen, ungeteilten Wandflächen oder an Materialübergängen.</li>
+        <li><strong>Bankkarte, rund 0,8 mm dick:</strong> Passt sie nicht hinein, ist der Riss fein.</li>
+        <li><strong>1-Euro-Münze, 2,33 mm dick:</strong> Passt sie hinein, fragen Sie nach der Ursache.</li>
+        <li><strong>Zwei 1-Euro-Münzen aufeinander, 4,7 mm:</strong> Passen beide hinein, sind Sie an der Grenze zum ernsten Schaden.</li>
       </ul>
-      <p>Oft wirken mehrere Faktoren zusammen, und gerade diese Kombination macht die Beurteilung für Laien schwierig. Ein einzelner feiner Riss an einer Innenwand ist meist unkritisch; mehrere gleichgerichtete, breiter werdende Risse an tragenden Außenwänden sind ein anderes Kaliber.</p>
-      
-      <h2>Wann ein Statiker oder Bausachverständiger nötig ist</h2>
-      <p>Es gibt klare Anlässe, bei denen Sie nicht weiter abwarten, sondern fachlichen Rat einholen sollten. Ziehen Sie eine Fachperson hinzu, wenn einer oder mehrere der folgenden Punkte zutreffen:</p>
+      <p>Drücken Sie nichts mit Gewalt hinein. Fotografieren Sie den Riss mit der Münze daneben, dann haben Sie später einen Vergleich.</p>
+
+      <h2>Was der Verlauf über die Ursache verrät</h2>
+      <table role="table" className="karten-handy">
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader">So sieht er aus</th><th role="columnheader">Möglicher Grund</th><th role="columnheader">Einschätzung</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell">Feines Netz im Putz</td><td role="cell" data-label="Grund">Putz ist beim Trocknen geschrumpft</td><td role="cell" data-label="Einschätzung">meist harmlos</td></tr>
+          <tr role="row"><td role="cell">Treppenförmig entlang der Fugen</td><td role="cell" data-label="Grund">Teile des Hauses bewegen sich, oft der Untergrund</td><td role="cell" data-label="Einschätzung">prüfen lassen</td></tr>
+          <tr role="row"><td role="cell">Oben oder unten deutlich breiter</td><td role="cell" data-label="Grund">Das Fundament hat sich bewegt</td><td role="cell" data-label="Einschätzung">prüfen lassen</td></tr>
+          <tr role="row"><td role="cell">Senkrecht, mitten durch die Steine</td><td role="cell" data-label="Grund">Große Spannungen in der Wand, etwa durch Schwinden oder Kälte</td><td role="cell" data-label="Einschätzung">prüfen lassen</td></tr>
+          <tr role="row"><td role="cell">Waagerecht in der Wand</td><td role="cell" data-label="Grund">Die Wand kann überlastet sein</td><td role="cell" data-label="Einschätzung">schnell prüfen lassen</td></tr>
+        </tbody>
+      </table>
+      <p>Quellen: <a href="https://www.designingbuildings.co.uk/wiki/Cracks" target="_blank" rel="noopener noreferrer">Designing Buildings</a> und <a href="https://www.baunetzwissen.de/mauerwerk/fachwissen/bauschaeden--maengel/risse-im-mauerwerk-162906" target="_blank" rel="noopener noreferrer">Baunetz Wissen</a>. Eine Form kann mehrere Ursachen haben. Der Verlauf sagt Ihnen deshalb, ob Sie nachfragen müssen, nicht, was genau kaputt ist.</p>
+
+      <h3>Warum sich der Untergrund bewegt</h3>
+      <p>Setzt sich ein Haus gleichmäßig, passiert in der Regel nichts. Gefährlich wird es, wenn eine Ecke stärker absackt. Typische Auslöser sind nach dem <a href="https://www.forum-verlag.com/fachwissen/bau-und-gebaeudemanagement/setzungsrisse/" target="_blank" rel="noopener noreferrer">Forum Verlag</a>:</p>
       <ul>
-      <li>Der Riss verläuft <strong>diagonal oder treppenförmig</strong> über Fenster- oder Türöffnungen oder von Gebäudeecken aus.</li>
-      <li>Er geht <strong>durch das Mauerwerk</strong> und ist innen wie außen an derselben Stelle sichtbar.</li>
-      <li>Er ist <strong>klaffend</strong> oder wird zu einem Ende hin spürbar breiter.</li>
-      <li>Die Beobachtung mit Gipsmarke oder Rissmonitor zeigt, dass der Riss <strong>aktiv</strong> ist und sich weiter bewegt.</li>
-      <li>Es kommen weitere Auffälligkeiten hinzu: klemmende Türen und Fenster, schiefe Böden, Risse an mehreren Stellen.</li>
+        <li>lange Trockenheit und große Bäume, die Lehmboden austrocknen,</li>
+        <li>eine Baugrube nebenan, für die das Grundwasser abgesenkt wurde,</li>
+        <li>früherer Bergbau oder ein Tunnel.</li>
       </ul>
-      <p>Die Zuständigkeit unterscheidet sich je nach Fragestellung. Ein <strong>Bausachverständiger</strong> bzw. Baugutachter dokumentiert den Schaden, ordnet die Ursache ein und gibt eine erste Einschätzung. Geht es konkret um die <strong>Standsicherheit</strong> tragender Bauteile, ist ein <strong>Statiker</strong> (Tragwerksplaner) gefragt, der die Tragfähigkeit rechnerisch beurteilt. In vielen Fällen arbeiten beide zusammen – der Gutachter erkennt das Problem, der Statiker bewertet die Konsequenzen für die Konstruktion.</p>
-      
-      <h3>Was ein Gutachten grob kostet</h3>
-      <p>Die Kosten hängen stark vom Umfang ab. Als grobe Orientierung (Stand 2026, regional unterschiedlich): Reine Stundenhonorare für Statiker und Sachverständige liegen häufig in einer Größenordnung von etwa 80 bis 150 € pro Stunde. Ein schriftliches Rissgutachten bewegt sich erfahrungsgemäß ungefähr zwischen 500 und 1.500 € – eine knappe Einschätzung „nach Aktenlage“ kann günstiger sein, während aufwendige Untersuchungen mit Baugrunderkundung deutlich darüber liegen können. In Ballungsräumen liegen die Sätze tendenziell höher. Diese Spannen sind keine festen Preise, sondern dienen nur der Einordnung – ein verbindliches Angebot bekommen Sie nur direkt von der beauftragten Fachperson.</p>
-      <p>Gemessen an der Investition in eine Immobilie und am Risiko, einen verdeckten statischen Schaden zu übersehen, ist ein solches Gutachten in Verdachtsfällen gut angelegtes Geld. Eine ausführliche Übersicht finden Sie im Ratgeber zu den <a href="/blog/bausachverstaendiger-hauskauf-kosten">Kosten eines Bausachverständigen beim Hauskauf</a>.</p>
-      
-      <h2>Risse beim Hauskauf richtig einordnen</h2>
-      <p>Beim Kauf sollten Sie Risse weder dramatisieren noch ignorieren. Sie sind nur ein Baustein der Bewertung – den größeren Zusammenhang zeigt der Leitfaden dazu, <a href="/blog/immobilie-zustand-pruefen-leitfaden">wie Sie Bausubstanz &amp; Zustand vor dem Kauf prüfen</a>. Gehen Sie systematisch vor: Fotografieren Sie auffällige Risse mit Maßstab, notieren Sie Lage und Verlauf, und fragen Sie den Verkäufer, seit wann die Risse bestehen und ob bereits etwas saniert wurde. Frisch überspachtelte Stellen an typischen Problemzonen können ein Hinweis darauf sein, dass ein aktiver Riss kosmetisch kaschiert wurde. Lassen Sie sich Unterlagen zu früheren Sanierungen oder Gutachten zeigen.</p>
-      <p>Im Kaufvertrag ist außerdem relevant, ob ein bekannter Mangel arglistig verschwiegen wurde – dokumentierte Auffälligkeiten und gezielte Fragen helfen Ihnen hier. Wenn statisch relevante Risse im Raum stehen, sollten Sie die Begutachtung vor dem Notartermin einplanen, denn das Ergebnis kann den Wert und die nötigen Rücklagen erheblich beeinflussen.</p>
-      <p>Schon vor der ersten Besichtigung lohnt es sich, das Exposé strukturiert auszuwerten. Mit <strong>ImmoPrüf</strong> erstellen Sie aus einem Exposé-Link eine strukturierte Ersteinschätzung, die Ihnen hilft, gezielt die richtigen Fragen mitzunehmen und Punkte wie sichtbare Risse, Feuchtespuren und Sanierungsbedarf systematisch im Blick zu behalten – die Beurteilung der Standsicherheit selbst bleibt aber immer Sache einer qualifizierten Fachperson vor Ort.</p>
+      <p>Risse gibt es auch oft zwischen Altbau und Anbau, weil sich beide Teile unterschiedlich setzen.</p>
+      <p>Fragen Sie danach, wenn Sie einen treppenförmigen Riss sehen. In Bergbaugebieten gibt die Bergbehörde des Landes Auskunft.</p>
+
+      <h2>Wird der Riss größer? So finden Sie es heraus</h2>
+      <p>Das ist die wichtigste Frage, und eine einzelne Besichtigung beantwortet sie nicht. Suchen Sie nach Spuren:</p>
+      <ul>
+        <li><strong>Frisch gespachtelt und wieder gerissen:</strong> Der Riss arbeitet noch.</li>
+        <li><strong>Staubige, dunkle Kanten:</strong> Er ist vermutlich alt. Helle, saubere Kanten sprechen für einen neuen Riss.</li>
+        <li><strong>Frische Farbe an nur einer Wand:</strong> Fragen Sie, warum gerade dort gestrichen wurde.</li>
+        <li><strong>Alte Fotos:</strong> Bilder aus früheren Inseraten oder vom Verkäufer zeigen, ob er schon da war.</li>
+      </ul>
+      <p>Sicher weiß man es erst nach Monaten. Fachleute setzen dafür eine Gipsmarke, die bei Bewegung reißt, oder einen Rissmonitor mit Millimeterskala. Beobachtet wird über warme und kalte Zeiten, weil sich Mauerwerk mit der Temperatur bewegt. Vielleicht hat der Verkäufer das schon gemacht. Fragen Sie nach dem Protokoll.</p>
+
+      <h2>Wann Sie einen Fachmann brauchen</h2>
+      <p>Holen Sie vor dem Notartermin einen Bausachverständigen, wenn mindestens einer dieser Punkte zutrifft:</p>
+      <ul>
+        <li>Der Riss ist breiter als 5 mm.</li>
+        <li>Er ist innen und außen an derselben Stelle zu sehen.</li>
+        <li>Er verläuft treppenförmig, waagerecht oder wird zu einem Ende hin breiter.</li>
+        <li>Er ist nach einer Reparatur wieder aufgegangen.</li>
+        <li>In der Nähe klemmen Türen und Fenster, oder der Boden ist schief.</li>
+      </ul>
+      <p>Der Sachverständige findet die Ursache. Geht es darum, ob das Haus sicher steht, rechnet ein Tragwerksplaner nach. Als Anhaltspunkt für den Preis: Vor Gericht bekommen Sachverständige für Bauschäden 114 € je Stunde (<a href="https://www.gesetze-im-internet.de/jveg/anlage_1.html" target="_blank" rel="noopener noreferrer">JVEG, Anlage 1</a>). Privat vereinbaren Sie den Preis frei. Was eine Begleitung zur Besichtigung kostet, steht unter <a href="/blog/bausachverstaendiger-hauskauf-kosten">Bausachverständiger beim Hauskauf</a>.</p>
+
+      <h2>Risse beim Hauskauf: So gehen Sie vor</h2>
+      <ol>
+        <li><strong>Rundgang außen:</strong> Hausecken, Fensterstürze, Übergang zum Anbau und Sockel.</li>
+        <li><strong>Rundgang innen:</strong> dieselben Stellen von der anderen Seite, dazu Keller und Dachboden.</li>
+        <li><strong>Messen und fotografieren:</strong> mit Münze, Ort und Datum.</li>
+        <li><strong>Schriftlich fragen:</strong> Seit wann gibt es den Riss? Was wurde gemacht? Gibt es Gutachten oder Rechnungen?</li>
+        <li><strong>Erst klären, dann unterschreiben:</strong> Lassen Sie sich nicht mit „Das ist bei allen Altbauten so“ vertrösten.</li>
+      </ol>
+      <p>Die schriftliche Frage hat einen zweiten Nutzen. Gebrauchte Häuser werden fast immer ohne Gewährleistung verkauft. Verschweigt der Verkäufer aber einen Schaden, den er kennt, kann er sich darauf nicht berufen (<a href="https://www.gesetze-im-internet.de/bgb/__444.html" target="_blank" rel="noopener noreferrer">§ 444 BGB</a>). Dafür müssen Sie beweisen können, dass er Bescheid wusste.</p>
+      <p>Risse und Feuchtigkeit treten oft zusammen auf. Worauf Sie dabei achten, lesen Sie unter <a href="/blog/schimmel-feuchtigkeit-hauskauf">Schimmel und Feuchtigkeit</a>. Den kompletten Rundgang beschreibt der Leitfaden <a href="/blog/immobilie-zustand-pruefen-leitfaden">Zustand vor dem Kauf prüfen</a>.</p>
+
+      <h2>Fazit</h2>
+      <p>Messen Sie den Riss, sehen Sie sich den Verlauf an und fragen Sie, ob er wächst. Unter 5 mm und unverändert ist er meist ein Thema für den Maler. Alles andere klären Sie, bevor Sie zum Notar gehen, denn eine Reparatur am Fundament kann den Preisvorteil schnell auffressen.</p>
+      <p>Schon das Exposé gibt Hinweise auf Baujahr, Anbauten und Sanierungen. ImmoPrüf wertet es aus und nennt Ihnen die Risiken und Fragen für die Besichtigung: <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab 19 €.</p>
     </>
   )
 }

@@ -3,6 +3,16 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/blog/homeoffice-immobilienkauf",
+      "destination": "/blog/grundriss-richtig-lesen",
+      "permanent": true
+    },
+    {
+      "source": "/blog/wohnqualitaet-bewerten",
+      "destination": "/blog/grundriss-richtig-lesen",
+      "permanent": true
+    },
+    {
       "source": "/blog/expose-verstehen",
       "destination": "/blog/warnsignale-expose",
       "permanent": true

@@ -17,8 +17,8 @@ export default function GrundrissRichtigLesen() {
           <tr role="row"><th role="columnheader">Symbol</th><th role="columnheader">Bedeutung</th><th role="columnheader">Worauf achten</th></tr>
         </thead>
         <tbody role="rowgroup">
-          <tr role="row"><td role="cell">Durchgezogene dicke Linie</td><td role="cell" data-label="Bedeutung">Tragende Wand</td><td role="cell" data-label="Worauf achten">Nicht entfernbar. Begrenzt Umbaumöglichkeiten.</td></tr>
-          <tr role="row"><td role="cell">Dünne Linie</td><td role="cell" data-label="Bedeutung">Nicht tragende Wand</td><td role="cell" data-label="Worauf achten">Kann entfernt werden für offeneren Grundriss.</td></tr>
+          <tr role="row"><td role="cell">Durchgezogene dicke Linie</td><td role="cell" data-label="Bedeutung">Meist eine tragende Wand</td><td role="cell" data-label="Worauf achten">Umbau nur mit Statiker. Sicherheit gibt erst der Bauplan.</td></tr>
+          <tr role="row"><td role="cell">Dünne Linie</td><td role="cell" data-label="Bedeutung">Meist nicht tragend</td><td role="cell" data-label="Worauf achten">Lässt sich oft entfernen. Vorher prüfen lassen.</td></tr>
           <tr role="row"><td role="cell">Bogen mit Linie</td><td role="cell" data-label="Bedeutung">Tür (Öffnungsrichtung)</td><td role="cell" data-label="Worauf achten">Schlägt die Tür in den Raum? Nimmt sie Stellfläche weg?</td></tr>
           <tr role="row"><td role="cell">Gestrichelte Linie</td><td role="cell" data-label="Bedeutung">Dachschräge oder Sturz</td><td role="cell" data-label="Worauf achten">Reduzierte Raumhöhe. Eingeschränkte Nutzbarkeit.</td></tr>
           <tr role="row"><td role="cell">Rechteck an der Wand</td><td role="cell" data-label="Bedeutung">Fenster</td><td role="cell" data-label="Worauf achten">Größe und Anzahl zeigen Belichtung und Belüftung.</td></tr>
@@ -27,7 +27,7 @@ export default function GrundrissRichtigLesen() {
         </tbody>
       </table>
       <p>
-        <strong>Kein Grundriss im Exposé?</strong> Das ist ein echtes Warnsignal. Fordern Sie ihn an. Ein fehlender Grundriss bedeutet fast immer, dass die Raumaufteilung problematisch ist — sonst würde der Makler ihn zeigen.
+        <strong>Kein Grundriss im Exposé?</strong> Fordern Sie ihn vor der Besichtigung an. Manchmal gibt es schlicht keine Zeichnung, manchmal soll ein ungünstiger Schnitt nicht auffallen. Bekommen Sie keinen, messen Sie vor Ort selbst und achten besonders auf Durchgangszimmer und lange Flure.
       </p>
 
       <h2>Die 8 Prüfpunkte für jeden Grundriss</h2>
@@ -61,7 +61,10 @@ export default function GrundrissRichtigLesen() {
 
       <h3>3. Belichtung: Wo kommen Licht und Luft her?</h3>
       <p>
-        Jeder Wohnraum braucht mindestens ein Fenster. Im Grundriss sehen Sie sofort:
+        Jeder Wohnraum braucht ein Fenster, und es darf nicht zu klein sein. In Bayern muss die Fensteröffnung mindestens ein Achtel der Grundfläche haben (<a href="https://www.gesetze-bayern.de/Content/Document/BayBO-45" target="_blank" rel="noopener noreferrer">Art. 45 BayBO</a>), in Baden-Württemberg ein Zehntel (<a href="https://dejure.org/gesetze/LBO/34.html" target="_blank" rel="noopener noreferrer">§ 34 LBO</a>). Für ein Zimmer mit 16 m² sind das 2 oder 1,6 m² Fenster. Ein Kellerraum mit schmalem Lichtschacht schafft das oft nicht. Lassen Sie sich dann zeigen, dass er als Wohnraum genehmigt ist.
+      </p>
+      <p>
+        Im Grundriss sehen Sie außerdem:
       </p>
       <ul>
         <li><strong>Fensteranzahl und -größe:</strong> Größere Fenster = mehr Licht. Bodentiefe Fenster erkennen Sie an Symbolen oder Maßangaben.</li>
@@ -139,7 +142,7 @@ export default function GrundrissRichtigLesen() {
         <li>Wo werden Fahrräder, Kinderwagen, Koffer aufbewahrt?</li>
       </ul>
       <p>
-        Fehlender Stauraum ist einer der häufigsten Gründe für Unzufriedenheit nach dem Einzug — und einer der am leichtesten im Grundriss erkennbaren Mängel.
+        Fehlender Stauraum fällt oft erst nach dem Einzug auf. Im Grundriss erkennen Sie ihn vorher.
       </p>
 
       <h2>Räume richtig nutzen: Passt der Grundriss zu Ihrem Alltag?</h2>
@@ -161,7 +164,19 @@ export default function GrundrissRichtigLesen() {
 
       <h3>Homeoffice: Gibt es einen ruhigen Arbeitsplatz?</h3>
       <p>
-        Am besten ist ein eigenes Zimmer mit Tür. Fehlt es, suchen Sie nach einer Nische oder einem Erker, den Sie mit Regalen abtrennen können. Arbeiten zwei Personen zu Hause, brauchen Sie zwei getrennte Plätze. Für tägliche Arbeit ist der Schreibtisch aus der Möbeltabelle knapp. Planen Sie 160 × 80 cm ein und rund 120 × 120 cm freie Fläche für den Bürostuhl. Weitere Kriterien wie Internet und Elektrik stehen unter <a href="/blog/homeoffice-immobilienkauf">Homeoffice beim Hauskauf</a>.
+        Am besten ist ein eigenes Zimmer mit Tür. Fehlt es, suchen Sie nach einer Nische oder einem Erker, den Sie mit Regalen abtrennen können. Arbeiten zwei Personen zu Hause, brauchen Sie zwei getrennte Plätze. Für tägliche Arbeit ist der Schreibtisch aus der Möbeltabelle knapp. Planen Sie 160 × 80 cm ein und rund 120 × 120 cm freie Fläche für den Bürostuhl.
+      </p>
+      <p>
+        Vier Dinge zeigt der Grundriss nicht. Klären Sie sie vor dem Kauf:
+      </p>
+      <ul>
+        <li><strong>Licht:</strong> Der Schreibtisch steht am besten so, dass das Fenster an der Seite liegt. Dann blendet die Sonne nicht, und der Bildschirm spiegelt nicht.</li>
+        <li><strong>Lärm:</strong> Besichtigen Sie an einem Werktag am Vormittag, also zu Ihrer Arbeitszeit. Öffnen Sie im künftigen Arbeitszimmer das Fenster und hören Sie eine Minute zu. Mehr dazu unter <a href="/blog/lagebewertung-hauskauf">Lagebewertung beim Hauskauf</a>.</li>
+        <li><strong>Internet:</strong> Fragen Sie den Verkäufer, welchen Anschluss er nutzt. Was an der Adresse möglich ist, zeigt der <a href="https://gigabitgrundbuch.bund.de/GIGA/DE/Breitbandatlas/Vollbild/start.html" target="_blank" rel="noopener noreferrer">Breitbandatlas</a> der Bundesnetzagentur, den Handyempfang ihr <a href="https://gigabitgrundbuch.bund.de/GIGA/DE/MobilfunkMonitoring/start.html" target="_blank" rel="noopener noreferrer">Mobilfunk-Monitoring</a>.</li>
+        <li><strong>Strom:</strong> Zählen Sie die Steckdosen an der Wand, an der gearbeitet wird, und suchen Sie nach einem Netzwerkanschluss. In älteren Häusern lohnt sich dabei ein Blick auf die <a href="/blog/elektroinstallation-altbau-pruefen">Elektrik</a>.</li>
+      </ul>
+      <p>
+        <strong>Steuern:</strong> Für jeden Tag, den Sie überwiegend zu Hause arbeiten und nicht ins Büro fahren, setzen Sie 6 € ab, höchstens 1.260 € im Jahr (<a href="https://www.gesetze-im-internet.de/estg/__4.html" target="_blank" rel="noopener noreferrer">§ 4 Absatz 5 EStG</a>). Ein eigenes Zimmer brauchen Sie dafür nicht. Selbstständige fragen vor dem Kauf ihren Steuerberater: Ein Arbeitszimmer im eigenen Haus kann zum Betriebsvermögen gehören. Für Räume bis 30 m² gibt es eine Ausnahme (<a href="https://www.gesetze-im-internet.de/estdv_1955/__8.html" target="_blank" rel="noopener noreferrer">§ 8 EStDV</a>).
       </p>
 
       <h3>Flexibilität: Passt der Grundriss auch in zehn Jahren?</h3>
@@ -186,7 +201,7 @@ export default function GrundrissRichtigLesen() {
           <tr><td>Foto zeigt riesigen Raum, Grundriss zeigt 12 m²</td><td>Weitwinkel-Fotografie. Der Raum ist kleiner als er wirkt.</td></tr>
           <tr><td>Grundriss zeigt Fenster, Foto zeigt keines</td><td>Fenster ist möglicherweise verbaut oder liegt zum Lichthof.</td></tr>
           <tr><td>Grundriss zeigt Durchgangszimmer, Fotos zeigen es nicht</td><td>Fotograf hat geschickt fotografiert. Problem bleibt.</td></tr>
-          <tr><td>Grundriss fehlt, Fotos zeigen nur Schokoladenseiten</td><td>Grundriss ist wahrscheinlich problematisch.</td></tr>
+          <tr><td>Grundriss fehlt, Fotos zeigen nur einzelne Räume</td><td>Nachfragen. Lassen Sie sich zeigen, was auf keinem Bild zu sehen ist.</td></tr>
           <tr><td>Grundriss zeigt offene Küche, Foto zeigt geschlossene</td><td>Entweder wurde umgebaut oder der Grundriss ist veraltet.</td></tr>
         </tbody>
       </table>
@@ -203,10 +218,10 @@ export default function GrundrissRichtigLesen() {
 
       <h3>Nachkriegsbau (1950–1975)</h3>
       <ul>
-        <li>Sehr kleine Räume (Schlafzimmer 9–10 m²)</li>
-        <li>Winzige Bäder (3–4 m²)</li>
-        <li>Niedrige Deckenhöhe (2,40 m)</li>
-        <li>Enge Flure, kaum Stauraum</li>
+        <li>Kleine Zimmer, vor allem für Kinder</li>
+        <li>Kleine Bäder, oft ohne Platz für Dusche und Wanne</li>
+        <li>Niedrigere Decken als im Altbau</li>
+        <li>Enge Flure, wenig Stauraum</li>
       </ul>
 
       <h3>1980er–1990er</h3>
@@ -274,7 +289,7 @@ export default function GrundrissRichtigLesen() {
         Fotos zeigen wie eine Immobilie aussieht. Der Grundriss zeigt wie sie funktioniert. Ein charmantes Altbau-Foto kann einen unpraktischen Grundriss mit Durchgangszimmern und 25 % Flurfläche verbergen. Umgekehrt kann ein nüchtern wirkender Neubau-Grundriss einen perfekt durchdachten Wohnalltag ermöglichen. Nehmen Sie sich 5 Minuten für den Grundriss — es lohnt sich.
       </p>
       <p>
-        <strong>ImmoPrüf</strong> extrahiert die Exposé-Daten zu Wohnfläche, Zimmeranzahl und Objekttyp und setzt sie in Beziehung zu Kaufpreis und Marktvergleich. So erkennen Sie ob die angegebene Fläche zum Preis passt — und ob die Angaben zur Wohnflächenberechnung plausibel sind.
+        Ob die Fläche zum Preis passt, zeigt ImmoPrüf: Wir lesen Wohnfläche, Zimmerzahl und Objekttyp aus dem Exposé, vergleichen den Preis mit dem Markt und nennen die offenen Fragen für die Besichtigung. <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab 19 €.
       </p>
     </>
   )

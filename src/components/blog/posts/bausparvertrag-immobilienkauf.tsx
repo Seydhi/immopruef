@@ -1,140 +1,90 @@
 export default function BausparvertragImmobilienkauf() {
   return (
     <>
-      <p>Der Bausparvertrag gehört zu den ältesten Bausteinen der Immobilienfinanzierung in Deutschland. Viele Käufer haben einen solchen Vertrag bereits in jungen Jahren abgeschlossen oder überlegen, ob er ein sinnvoller Baustein für den geplanten Kauf ist. Die zentrale Frage lautet: Lohnt sich Bausparen für meinen Immobilienkauf wirklich?</p>
-      <p>Die Antwort hängt stark davon ab, ob Sie sofort kaufen oder erst in einigen Jahren bauen oder modernisieren wollen. Für einen unmittelbaren Kauf ist meist eine andere Finanzierungsform passender, während der Bausparvertrag seine Stärke vor allem in der langfristigen Zinsabsicherung ausspielt.</p>
-      <p>Dieser Artikel erklärt, wie ein Bausparvertrag funktioniert, welche Vorteile und Nachteile er hat, welche staatliche Förderung möglich ist und in welchen Situationen er sich für Käufer tatsächlich rechnet. Den größeren Zusammenhang zeigt <a href="/blog/baufinanzierung-leitfaden">der große Baufinanzierungs-Leitfaden</a>.</p>
-      
-      <h2>Wie funktioniert ein Bausparvertrag?</h2>
-      <p>Ein Bausparvertrag durchläuft zwei Phasen. In der ersten Phase, der Sparphase, zahlen Sie regelmäßig in den Vertrag ein und bauen so ein Guthaben auf. Erst wenn Sie ein vereinbartes Mindestguthaben erreicht haben, oft rund 40 bis 50 % der vereinbarten Bausparsumme, kann der Vertrag zugeteilt werden.</p>
-      <p>In der zweiten Phase, der Darlehensphase, steht Ihnen dann das angesparte Guthaben zur Verfügung, und Sie können das zinsgünstige Bauspardarlehen in Anspruch nehmen. Die Bausparsumme setzt sich also aus zwei Teilen zusammen: dem selbst angesparten Guthaben und dem Bauspardarlehen, das die Bausparkasse Ihnen zur Verfügung stellt.</p>
-      <p>Bausparen ist dabei zweckgebunden: Es ist nur für wohnwirtschaftliche Zwecke vorgesehen, also etwa für Kauf, Bau oder Modernisierung von selbst genutztem oder vermietetem Wohnraum. Eine freie Verwendung des Bauspardarlehens für beliebige Zwecke ist nicht vorgesehen.</p>
-      
-      <h2>Der entscheidende Vorteil: Zinssicherheit</h2>
-      <p>Der wichtigste Pluspunkt eines Bausparvertrags ist die Zinssicherheit. Der Darlehenszins für die spätere Darlehensphase wird bereits bei Vertragsabschluss festgelegt. Sie wissen also schon heute, zu welchem Zins Sie das Bauspardarlehen Jahre später aufnehmen können.</p>
-      <p>Das ist vor allem dann attraktiv, wenn Sie in einigen Jahren bauen oder modernisieren wollen und steigende Zinsen erwarten. Steigt das Zinsniveau bis zum Zuteilungszeitpunkt tatsächlich an, profitieren Sie vom günstigeren, lange im Voraus vereinbarten Bausparzins. Sinken die Zinsen dagegen, ist der einmal festgelegte Zins kein Vorteil mehr, und der Vertrag kann sich im Nachhinein als teurer herausstellen.</p>
-      <p>Bausparen ist damit in erster Linie ein Instrument zur Zinsabsicherung. Wer großen Wert auf Planbarkeit legt und das Risiko steigender Zinsen für einen späteren Bauabschnitt absichern möchte, findet hier einen kalkulierbaren Baustein. Wie wichtig eine planbare Rate für die gesamte Finanzierung ist, lesen Sie unter <a href="/blog/annuitaetendarlehen-erklaert">Annuitätendarlehen erklärt</a>.</p>
-      
-      <h2>Welche staatliche Förderung ist möglich?</h2>
-      <p>Bausparen kann unter bestimmten Voraussetzungen staatlich gefördert werden. Drei Förderwege sind dabei relevant, jeweils mit eigenen Bedingungen:</p>
-      <ul>
-      <li><strong>Wohnungsbauprämie:</strong> Eine staatliche Prämie auf Ihre Bausparbeiträge, die innerhalb bestimmter Einkommensgrenzen gewährt wird. Wer diese Grenzen überschreitet, hat keinen Anspruch.</li>
-      <li><strong>Arbeitnehmersparzulage:</strong> Sie kann auf vermögenswirksame Leistungen gewährt werden, die Ihr Arbeitgeber in einen Bausparvertrag einzahlt. Auch hier gelten Voraussetzungen, je nach persönlicher Situation.</li>
-      <li><strong>Wohn-Riester-Förderung:</strong> Bei einem Riester-geförderten Bausparvertrag fließen Zulagen und mögliche Steuervorteile in den Vertrag, sofern Sie ihn für selbst genutztes Wohneigentum verwenden.</li>
-      </ul>
-      <p>Diese Förderungen können die Rendite der Sparphase verbessern und das Bausparen attraktiver machen, als es die reinen Guthabenzinsen vermuten lassen. Ob Sie förderberechtigt sind, hängt typischerweise von Einkommen, Familienstand und der genauen Vertragsgestaltung ab. Prüfen Sie die aktuellen Bedingungen daher vor Vertragsabschluss sorgfältig, Stand 2026.</p>
-      <p>Neben der Bausparförderung gibt es weitere staatliche Programme, die zu Ihrer Finanzierung passen können. Familien sollten zusätzlich prüfen, ob sie die Voraussetzungen für zinsverbilligte Kredite erfüllen, wie sie der Beitrag <a href="/blog/kfw-wohneigentum-familien-2026">KfW Wohneigentum für Familien 2026</a> beschreibt. Solche Förderbausteine lassen sich je nach Situation mit einem Bausparvertrag oder einem klassischen Darlehen kombinieren.</p>
-      
-      <h2>Die Nachteile im Überblick</h2>
-      <p>So planbar ein Bausparvertrag ist, so deutlich sind auch seine Schwächen. Diese sollten Sie kennen, bevor Sie ihn als Finanzierungsbaustein einplanen:</p>
-      <ul>
-      <li><strong>Niedrige Guthabenzinsen:</strong> In der Sparphase werden die Guthabenzinsen sehr niedrig verzinst. Ihr angespartes Geld arbeitet also kaum für Sie.</li>
-      <li><strong>Gebühren:</strong> Es fallen Abschluss- und Kontogebühren an. Üblich ist eine Abschlussgebühr von rund 1 % der Bausparsumme, dazu kommen je nach Anbieter laufende Kontogebühren.</li>
-      <li><strong>Lange Vorlaufzeit:</strong> Bis zur Zuteilung vergeht oft eine lange Zeit, weil Sie zuerst das Mindestguthaben ansparen müssen. Das macht den Vertrag für einen sofortigen Kauf ungeeignet.</li>
-      </ul>
-      <p>Gerade die Kombination aus niedrigen Guthabenzinsen und einer Abschlussgebühr von typischerweise rund 1 % der Bausparsumme bedeutet, dass die Sparphase für sich genommen wenig rentabel ist. Der eigentliche Wert des Vertrags liegt nicht in der Verzinsung des Guthabens, sondern in der späteren Zinssicherheit des Darlehens.</p>
-      
-      <h2>Beispielrechnung: Was kostet ein Bausparvertrag?</h2>
-      <p>Eine konkrete Rechnung macht die Größenordnungen greifbar. Angenommen, Sie schließen einen Bausparvertrag über eine Bausparsumme von 50.000 € ab. Die folgende Tabelle zeigt beispielhaft die typischen Eckwerte. Die genauen Werte hängen je nach Anbieter und Tarif ab.</p>
-      <table>
-      <thead>
-      <tr>
-      <th>Position</th>
-      <th>Annahme</th>
-      <th>Betrag</th>
-      </tr>
-      </thead>
-      <tbody>
-      <tr>
-      <td>Bausparsumme</td>
-      <td>vereinbart</td>
-      <td>50.000 €</td>
-      </tr>
-      <tr>
-      <td>Abschlussgebühr</td>
-      <td>rund 1 % der Bausparsumme</td>
-      <td>500 €</td>
-      </tr>
-      <tr>
-      <td>Mindestguthaben bis Zuteilung</td>
-      <td>rund 40 bis 50 % der Bausparsumme</td>
-      <td>20.000 bis 25.000 €</td>
-      </tr>
-      <tr>
-      <td>Bauspardarlehen nach Zuteilung</td>
-      <td>Bausparsumme abzüglich Guthaben</td>
-      <td>25.000 bis 30.000 €</td>
-      </tr>
-      </tbody>
+      <p>Wer in den nächsten ein bis drei Jahren kaufen will, braucht keinen neuen Bausparvertrag. Bis er Ihnen ein Darlehen gibt, vergehen meist sechs bis acht Jahre. Interessant wird er für ein Vorhaben, das weiter weg liegt, etwa ein neues Dach oder eine neue Heizung.</p>
+      <p>Auch dann gewinnt er nur, wenn die Bauzinsen steigen. Um wie viel, lässt sich ausrechnen: Bringt Tagesgeld im Schnitt 2 %, muss der Bauzins in acht Jahren über rund 5 % liegen. Im Dezember 2026 sind es etwa 4 %.</p>
+
+      <h2>Ab welchem Bauzins sich Bausparen lohnt</h2>
+      <p>Verglichen werden zwei Wege mit genau denselben Raten. Weg eins: acht Jahre bausparen, danach das Bauspardarlehen nehmen. Weg zwei: dasselbe Geld auf ein Tagesgeldkonto legen und später einen Bankkredit aufnehmen. Die Tabelle zeigt, wie hoch der Bauzins dann sein muss, damit beide gleich viel kosten.</p>
+      <table role="table" className="karten-handy">
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader">Annahme</th><th role="columnheader">Bausparen lohnt sich ab einem Bauzins von</th><th role="columnheader">mit Wohnungsbauprämie (Paar)</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell">Tagesgeld 1,0 %</td><td role="cell" data-label="Lohnt sich ab Bauzins">3,8 %</td><td role="cell" data-label="mit Prämie (Paar)">3,2 %</td></tr>
+          <tr role="row"><td role="cell">Tagesgeld 1,5 %</td><td role="cell" data-label="Lohnt sich ab Bauzins">4,4 %</td><td role="cell" data-label="mit Prämie (Paar)">3,8 %</td></tr>
+          <tr role="row"><td role="cell">Tagesgeld 2,0 %</td><td role="cell" data-label="Lohnt sich ab Bauzins">5,0 %</td><td role="cell" data-label="mit Prämie (Paar)">4,4 %</td></tr>
+          <tr role="row"><td role="cell">Tagesgeld 2,5 %</td><td role="cell" data-label="Lohnt sich ab Bauzins">5,7 %</td><td role="cell" data-label="mit Prämie (Paar)">5,1 %</td></tr>
+        </tbody>
       </table>
-      <p>In diesem Beispiel zahlen Sie also bereits zu Beginn rund 500 € Abschlussgebühr und sparen anschließend über Jahre 20.000 bis 25.000 € an, bevor der Vertrag zugeteilt wird und Ihnen das zinsgünstige Bauspardarlehen offensteht. Erst dann steht Ihnen die volle Bausparsumme für den wohnwirtschaftlichen Zweck zur Verfügung.</p>
-      <p>Entscheidend für die Bewertung ist nicht der Sollzins des Bauspardarlehens allein, sondern der Effektivzins über die gesamte Laufzeit einschließlich aller Gebühren. Rechnen Sie deshalb immer Effektivzins und Gebühren über die komplette Vertragsdauer durch, statt nur auf den niedrigen Nominalzins des Darlehens zu schauen.</p>
-      
-      <h2>Bausparvertrag oder Annuitätendarlehen?</h2>
-      <p>Für viele Käufer stellt sich die Frage, ob ein Bausparvertrag oder ein klassisches Annuitätendarlehen die bessere Wahl ist. Beide Instrumente verfolgen unterschiedliche Logiken, weshalb sich ein direkter Vergleich lohnt.</p>
-      <table>
-      <thead>
-      <tr>
-      <th>Merkmal</th>
-      <th>Bausparvertrag</th>
-      <th>Annuitätendarlehen</th>
-      </tr>
-      </thead>
-      <tbody>
-      <tr>
-      <td>Geeignet für</td>
-      <td>späteren Kauf oder Modernisierung</td>
-      <td>sofortigen Kauf</td>
-      </tr>
-      <tr>
-      <td>Zinssicherheit</td>
-      <td>sehr hoch, Zins bei Abschluss fixiert</td>
-      <td>fix während der Zinsbindung</td>
-      </tr>
-      <tr>
-      <td>Vorlaufzeit</td>
-      <td>lang, erst Sparphase nötig</td>
-      <td>keine, Auszahlung direkt</td>
-      </tr>
-      <tr>
-      <td>Guthabenverzinsung</td>
-      <td>sehr niedrig in der Sparphase</td>
-      <td>entfällt</td>
-      </tr>
-      <tr>
-      <td>Förderung möglich</td>
-      <td>ja, je nach Voraussetzungen</td>
-      <td>nur über separate Programme</td>
-      </tr>
-      </tbody>
-      </table>
-      <p>Für einen sofortigen Kauf ist ein Annuitätendarlehen meist die passendere Lösung, weil das Geld direkt zur Verfügung steht und keine jahrelange Sparphase nötig ist. Der Bausparvertrag spielt seine Stärke dagegen aus, wenn der Finanzierungsbedarf erst in einigen Jahren entsteht. Wie lange Sie sich den aktuellen Zins über ein Annuitätendarlehen sichern, behandelt der Beitrag <a href="/blog/zinsbindung-10-oder-15-jahre">Zinsbindung 10 oder 15 Jahre</a>.</p>
-      
-      <h2>Für wen lohnt sich ein Bausparvertrag?</h2>
-      <p>Ob sich Bausparen lohnt, hängt von Ihrem Zeithorizont und Ihrer Risikoeinstellung ab. Gut geeignet ist ein Bausparvertrag in folgenden Situationen:</p>
+      <p>Grundlage ist ein echter Tarif, den <a href="https://www.finanztip.de/bausparvertrag/" target="_blank" rel="noopener noreferrer">Finanztip</a> durchgerechnet hat: 100.000 € Bausparsumme, 501 € im Monat über acht Jahre, 1.600 € Abschlussgebühr, danach 53.139 € Darlehen zu 2,4 % effektiv. Finanztip kommt bei 1,5 % Tagesgeld auf eine Schwelle von 4,35 %. Die übrigen Zeilen haben wir mit demselben Modell ergänzt.</p>
+      <p>Zum Einordnen: Über 5 % lag der durchschnittliche Bauzins seit 2003 nur in 23 von 286 Monaten, zuletzt 2008. Das zeigt die <a href="https://statistiken.bundesbank.de/statistiken-de/zeitreihen/BBIM1/M.DE.B.A2C.O.R.A.2250.EUR.N" target="_blank" rel="noopener noreferrer">Statistik der Bundesbank</a>. Ein Bausparvertrag ist deshalb vor allem eine Versicherung gegen stark steigende Zinsen.</p>
+
+      <h2>Was ein Bausparvertrag kostet</h2>
       <ul>
-      <li>Sie planen den Kauf oder Bau erst in einigen Jahren und wollen sich heute schon einen Zins sichern.</li>
-      <li>Sie erwarten steigende Zinsen und legen großen Wert auf Planbarkeit.</li>
-      <li>Sie wollen eine Modernisierung Ihres Wohneigentums langfristig vorbereiten und finanzieren.</li>
-      <li>Sie können staatliche Förderung wie Wohnungsbauprämie, Arbeitnehmersparzulage oder Wohn-Riester nutzen.</li>
+        <li><strong>Abschlussgebühr:</strong> 1 bis 1,6 % der Bausparsumme. Bei 50.000 € sind das 500 bis 800 €, fällig gleich zu Beginn.</li>
+        <li><strong>Kontogebühr:</strong> bei vielen Kassen bis zu 24 € im Jahr.</li>
+        <li><strong>Entgangene Zinsen:</strong> Auf Ihr Guthaben gibt es im Schnitt nur 0,15 % (<a href="https://www.test.de/Bausparvertrag-5757018-0/" target="_blank" rel="noopener noreferrer">Stiftung Warentest</a>). Im Beispiel oben stehen nach acht Jahren 46.861 € auf dem Konto, obwohl 48.096 € eingezahlt wurden.</li>
       </ul>
-      <p>Weniger sinnvoll ist der Vertrag, wenn Sie sofort kaufen möchten, denn dann hilft das angesparte Guthaben noch nicht weiter, und die lange Vorlaufzeit bis zur Zuteilung wird zum Hindernis. Auch wer ohnehin über genügend Eigenkapital verfügt, profitiert vom Sparcharakter eines Bausparvertrags kaum. Welche Rolle Eigenkapital für Ihre Finanzierung spielt, lesen Sie unter <a href="/blog/eigenkapital-immobilienkauf">Eigenkapital beim Immobilienkauf</a>.</p>
-      <p>Insgesamt eignet sich der Bausparvertrag am besten als ein planbarer Finanzierungsbaustein und als Instrument zur Zinsabsicherung für einen späteren Kauf oder eine Modernisierung. Für die kurzfristige Vollfinanzierung eines konkreten Objekts ist er dagegen selten die erste Wahl.</p>
-      
-      <h2>Worauf Sie vor dem Abschluss achten sollten</h2>
-      <p>Bevor Sie einen Bausparvertrag abschließen, sollten Sie einige Punkte nüchtern prüfen, damit der Vertrag zu Ihrer tatsächlichen Planung passt:</p>
+      <p>Wählen Sie die Bausparsumme deshalb nicht zu hoch. Die Gebühr richtet sich nach der vereinbarten Summe, auch wenn Sie später nur einen Teil brauchen.</p>
+
+      <h2>So läuft er ab</h2>
       <ol>
-      <li><strong>Zeithorizont klären:</strong> Wann genau benötigen Sie das Geld? Passt die zu erwartende Zuteilung zu diesem Zeitpunkt?</li>
-      <li><strong>Effektivzins durchrechnen:</strong> Vergleichen Sie nicht den Nominalzins, sondern den Effektivzins über die gesamte Laufzeit einschließlich aller Gebühren.</li>
-      <li><strong>Förderfähigkeit prüfen:</strong> Klären Sie, ob Sie die Voraussetzungen für Wohnungsbauprämie, Arbeitnehmersparzulage oder Wohn-Riester erfüllen.</li>
-      <li><strong>Bausparsumme passend wählen:</strong> Eine zu hohe Bausparsumme treibt die Abschlussgebühr nach oben, eine zu niedrige deckt den späteren Bedarf nicht.</li>
+        <li><strong>Sparen:</strong> Sie zahlen ein, bis 30 bis 50 % der Bausparsumme erreicht sind.</li>
+        <li><strong>Zuteilung:</strong> Die Bausparkasse stellt das Darlehen bereit. Einen festen Termin darf sie Ihnen vorher nicht zusagen (<a href="https://www.gesetze-im-internet.de/bausparkg/__4.html" target="_blank" rel="noopener noreferrer">§ 4 Bausparkassengesetz</a>).</li>
+        <li><strong>Darlehen:</strong> Sie bekommen Ihr Guthaben und den Rest als Kredit. Der Zins steht seit dem Abschluss fest.</li>
       </ol>
-      <p>Wer diese Punkte vorab klärt, vermeidet die häufigsten Enttäuschungen: einen Vertrag, der zu spät zugeteilt wird, eine Bausparsumme, die nicht zum tatsächlichen Bedarf passt, oder Gebühren, die den Zinsvorteil aufzehren.</p>
-      
-      <h2>Fazit: Baustein für später, nicht für sofort</h2>
-      <p>Ein Bausparvertrag ist kein Allheilmittel, aber für die passende Situation ein durchdachter Baustein. Seine Stärke liegt in der Zinssicherheit und der Planbarkeit für einen Kauf oder eine Modernisierung, die erst in einigen Jahren ansteht. Wer sofort kaufen will, fährt mit einem Annuitätendarlehen in der Regel besser, weil das Geld direkt verfügbar ist und keine jahrelange Sparphase nötig wird.</p>
-      <p>Wichtig bleibt, dass Sie Effektivzins und Gebühren über die gesamte Laufzeit durchrechnen und mögliche Förderungen einbeziehen. Nur so erkennen Sie, ob sich der Vertrag für Sie tatsächlich lohnt.</p>
-      <p>Bevor Sie über die passende Finanzierung nachdenken, sollte das Objekt selbst stimmen. Mit <strong>ImmoPrüf</strong> erhalten Sie aus dem Link zum Exposé eine strukturierte Ersteinschätzung: Preisbewertung, Kaufnebenkosten, Standort, mögliche Risiken und passende Finanzierungs-Szenarien auf einen Blick. So gehen Sie mit klaren Zahlen in die Entscheidung, ob ein Bausparvertrag oder eine andere Finanzierungsform zu Ihrem Kauf passt.</p>
+      <p>Die Rate für das Darlehen ist oft hoch, weil es schnell zurückgezahlt werden muss. Im Beispiel sind es 630 € im Monat für gut siebeneinhalb Jahre. Rechnen Sie diese Rate in Ihren Haushalt ein, sie kommt zum Bankkredit dazu.</p>
+
+      <h2>Welche Förderung Sie 2027 bekommen</h2>
+      <table role="table" className="karten-handy">
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader">Förderung</th><th role="columnheader">Höchstens</th><th role="columnheader">Bis zu welchem Einkommen</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell">Wohnungsbauprämie</td><td role="cell" data-label="Höchstens">70 € im Jahr, Paare 140 €</td><td role="cell" data-label="Einkommen bis">35.000 €, Paare 70.000 €</td></tr>
+          <tr role="row"><td role="cell">Arbeitnehmersparzulage</td><td role="cell" data-label="Höchstens">rund 42 € im Jahr</td><td role="cell" data-label="Einkommen bis">40.000 €, Paare 80.000 €</td></tr>
+          <tr role="row"><td role="cell">Eigenheimrente (neu ab 2027)</td><td role="cell" data-label="Höchstens">540 € im Jahr, dazu bis 300 € je Kind</td><td role="cell" data-label="Einkommen bis">keine Grenze</td></tr>
+        </tbody>
+      </table>
+      <p>Gemeint ist immer das zu versteuernde Einkommen aus dem Steuerbescheid, nicht das Brutto. Die Regeln stehen im <a href="https://www.gesetze-im-internet.de/wopg/__3.html" target="_blank" rel="noopener noreferrer">Wohnungsbau-Prämiengesetz</a> und im <a href="https://www.gesetze-im-internet.de/vermbg_2/__13.html" target="_blank" rel="noopener noreferrer">Vermögensbildungsgesetz</a>.</p>
+      <p>Für die volle Wohnungsbauprämie zahlen Sie 700 € im Jahr ein, als Paar 1.400 €. Der Staat gibt 10 % dazu. Ausgezahlt wird sie in der Regel nur, wenn das Geld in eine Immobilie fließt. Eine Ausnahme gilt, wenn Sie den Vertrag vor Ihrem 25. Geburtstag abschließen: Dann dürfen Sie das Geld nach sieben Jahren einmal frei verwenden (<a href="https://www.gesetze-im-internet.de/wopg/__2.html" target="_blank" rel="noopener noreferrer">§ 2</a>). Den Antrag für 2026 können Sie noch bis Ende 2028 stellen.</p>
+
+      <h3>Eigenheimrente: Der neue große Baustein</h3>
+      <p>Ab dem 1. Januar 2027 ersetzt ein neues Fördersystem die Riester-Rente (<a href="https://www.bundesfinanzministerium.de/Content/DE/FAQ/reform-der-privaten-altersvorsorge.htm" target="_blank" rel="noopener noreferrer">Bundesfinanzministerium</a>). Der Staat zahlt 50 Cent je Euro für die ersten 360 € im Jahr und 25 Cent für weitere 1.440 €. Für jedes Kind kommt ein Euro je eingezahltem Euro dazu, höchstens 300 €.</p>
+      <ul>
+        <li><strong>100 € im Monat, ein Kind:</strong> 690 € Zulage im Jahr.</li>
+        <li><strong>150 € im Monat, ohne Kind:</strong> 540 €.</li>
+        <li><strong>150 € im Monat, zwei Kinder:</strong> 1.140 €.</li>
+      </ul>
+      <p>Das Geld dürfen Sie für den Kauf der eigenen vier Wände ansparen und entnehmen oder direkt in die Tilgung stecken. Auch Selbstständige bekommen es. Im Alter wird der geförderte Betrag versteuert. Rechnen Sie Ihren Fall oben im Zulagen-Rechner durch.</p>
+      <p><strong>Sie haben schon Wohn-Riester?</strong> Bestehende Verträge laufen nach den alten Regeln weiter. Ein Wechsel ist möglich, aber endgültig. Neue Riester-Verträge gibt es nur noch bis zum 31. Dezember 2026.</p>
+
+      <h2>Sie haben bereits einen alten Vertrag? Prüfen Sie ihn jetzt</h2>
+      <p>Hier dreht sich die Rechnung um. Ihr Darlehenszins steht seit dem Abschluss fest. Bauspardarlehen kosten nach Angaben des Bausparkassen-Verbands häufig 1,4 bis 2 % effektiv (<a href="https://www.biallo.de/bauen/news/bausparer-rufen-vermehrt-darlehen-ab/" target="_blank" rel="noopener noreferrer">Biallo</a>), ein Bankkredit rund 4 %. Bei 30.000 € sind das anfangs etwa 600 bis 800 € weniger Zinsen im Jahr.</p>
+      <p>Fragen Sie die Bausparkasse nach drei Zahlen: Wann wird der Vertrag zugeteilt, wie hoch ist der effektive Jahreszins und welche Monatsrate wird fällig? Mit weniger Bankkredit rutschen Sie außerdem leichter unter 80 oder 60 % des Immobilienwerts und bekommen dort einen besseren Zins.</p>
+
+      <h2>Wann er passt und wann nicht</h2>
+      <p><strong>Ein neuer Vertrag passt eher, wenn</strong></p>
+      <ul>
+        <li>Sie in sechs bis zwölf Jahren modernisieren wollen,</li>
+        <li>Sie dafür weniger als 50.000 € Kredit brauchen. Banken verlangen für kleine Summen oft Aufschläge, Bausparkassen nicht,</li>
+        <li>Sie die Wohnungsbauprämie bekommen,</li>
+        <li>Sie Sondertilgungen in beliebiger Höhe wollen. Die sind beim Bauspardarlehen immer erlaubt.</li>
+      </ul>
+      <p><strong>Er passt nicht, wenn</strong></p>
+      <ul>
+        <li>Sie bald kaufen. Dann zählt <a href="/blog/eigenkapital-immobilienkauf">Eigenkapital</a>, das sofort verfügbar ist,</li>
+        <li>Sie noch gar nicht wissen, ob Sie je bauen oder kaufen,</li>
+        <li>man Ihnen eine hohe Summe empfiehlt, die Sie nicht begründen können.</li>
+      </ul>
+
+      <h2>Vorsicht bei der Sofortfinanzierung</h2>
+      <p>Bausparkassen bieten auch Kredite für den sofortigen Kauf an: Sie zahlen zunächst nur Zinsen und sparen nebenher den Bausparvertrag an, der den Kredit später ablöst. Das wirkt sicher, ist aber schwer zu vergleichen. Lassen Sie sich den <strong>Gesamteffektivzins</strong> über die ganze Laufzeit nennen und halten Sie ihn neben ein normales <a href="/blog/annuitaetendarlehen-erklaert">Annuitätendarlehen</a> mit langer <a href="/blog/zinsbindung-10-oder-15-jahre">Zinsbindung</a>. Ist er höher, lassen Sie es.</p>
+
+      <h2>Fazit</h2>
+      <p>Ein neuer Bausparvertrag lohnt sich nur, wenn die Bauzinsen deutlich steigen oder die Prämie den Ausschlag gibt. Ein alter Vertrag mit niedrigem Darlehenszins ist dagegen heute viel wert. Familien sollten vorher prüfen, ob sie einen <a href="/blog/kfw-wohneigentum-familien-2026">KfW-Kredit für Familien</a> bekommen, der ist noch viel günstiger. Den gesamten Weg zum Kredit zeigt der <a href="/blog/baufinanzierung-leitfaden">Leitfaden Baufinanzierung</a>.</p>
+      <p>Haben Sie schon ein Objekt im Blick? ImmoPrüf wertet das Exposé aus und zeigt Preis, Nebenkosten, Sanierungsbedarf und Finanzierung in einem Bericht: <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab 19 €.</p>
     </>
   )
 }

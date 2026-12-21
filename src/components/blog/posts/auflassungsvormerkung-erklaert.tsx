@@ -1,90 +1,75 @@
 export default function AuflassungsvormerkungErklaert() {
   return (
     <>
-      <p>Zwischen der Unterschrift unter dem Kaufvertrag und der Eintragung als Eigentümer im Grundbuch vergehen beim Immobilienkauf oft mehrere Wochen. In dieser Phase haben Sie den Kaufvertrag bereits geschlossen, sind aber rechtlich noch nicht Eigentümer. Genau hier setzt die Auflassungsvormerkung an: Sie sichert Ihren Anspruch auf die Immobilie ab, bis die Übertragung endgültig vollzogen ist.</p>
-      <p>Für Käufer ist das eine der wichtigsten Schutzvorkehrungen im gesamten Kaufprozess. Ohne sie wären Sie dem Risiko ausgesetzt, dass der Verkäufer dieselbe Immobilie ein zweites Mal verkauft, sie zusätzlich belastet oder in eine Insolvenz gerät, bevor Sie eingetragen sind.</p>
-      <p>Dieser Artikel erklärt, was die Auflassung und die Auflassungsvormerkung genau sind, wie sie zusammenhängen, an welcher Stelle im Ablauf sie greifen und worauf Sie als Käufer achten sollten, damit Sie Ihr Geld erst dann zahlen, wenn Sie wirklich abgesichert sind.</p>
-      
-      <h2>Auflassung und Eintragung: zwei getrennte Schritte</h2>
-      <p>Im deutschen Recht ist der Eigentumsübergang an einem Grundstück bewusst zweistufig aufgebaut. Der erste Schritt ist die <strong>Auflassung</strong> nach § 925 BGB. Darunter versteht man die notariell erklärte Einigung zwischen Käufer und Verkäufer darüber, dass das Eigentum übergehen soll. Beide Parteien erklären vor dem Notar übereinstimmend, dass die Immobilie den Eigentümer wechselt.</p>
-      <p>Entscheidend ist: Mit der Auflassung allein sind Sie noch nicht Eigentümer. Eigentümer werden Sie erst mit dem zweiten Schritt, der <strong>Eintragung im Grundbuch</strong>. Erst wenn das Grundbuchamt Sie in Abteilung I als neuen Eigentümer einträgt, ist der Übergang rechtlich vollzogen. Wie die Abteilungen des Grundbuchs aufgebaut sind, erläutert der Beitrag dazu, wie Sie ein <a href="/blog/grundbuch-lesen">Grundbuch lesen</a>.</p>
-      <p>Zwischen diesen beiden Schritten liegt eine zeitliche Lücke. Die Auflassung wird beim Notartermin erklärt, die Eintragung erfolgt erst Wochen später. Diese Lücke ist die eigentliche Schwachstelle, die abgesichert werden muss.</p>
-      
-      <h2>Was die Auflassungsvormerkung leistet</h2>
-      <p>Die <strong>Auflassungsvormerkung</strong> nach § 883 BGB überbrückt genau diese Lücke. Sie wird kurz nach der Beurkundung des Kaufvertrags in Abteilung II des Grundbuchs eingetragen und sichert Ihren Anspruch auf die spätere Eigentumsübertragung ab. Vereinfacht gesagt reserviert sie die Immobilie für Sie, bis Sie endgültig eingetragen sind.</p>
-      <p>Konkret bewirkt die Vormerkung drei Dinge zu Ihrem Schutz:</p>
-      <ul>
-      <li><strong>Kein Zweitverkauf:</strong> Der Verkäufer kann das Grundstück nicht mehr wirksam an einen Dritten verkaufen. Ein solcher Zweitverkauf wäre Ihnen gegenüber unwirksam.</li>
-      <li><strong>Keine zusätzliche Belastung:</strong> Der Verkäufer kann die Immobilie nicht mehr zusätzlich belasten, etwa mit einer weiteren Grundschuld, die Ihren Anspruch beeinträchtigen würde.</li>
-      <li><strong>Schutz bei Insolvenz:</strong> Gerät der Verkäufer nach der Eintragung der Vormerkung in die Insolvenz, ist Ihr Anspruch auf die Immobilie geschützt und fällt nicht einfach in die Insolvenzmasse.</li>
-      </ul>
-      <p>Damit verwandelt die Vormerkung einen rein schuldrechtlichen Anspruch aus dem Kaufvertrag in eine Position, die im Grundbuch gesichert ist. Sie stehen also deutlich besser da als jemand, der lediglich einen unterschriebenen Vertrag in der Hand hält.</p>
-      
-      <h2>Der typische Ablauf Schritt für Schritt</h2>
-      <p>Damit klar wird, an welcher Stelle die Vormerkung greift, hilft ein Blick auf den üblichen Ablauf eines Immobilienkaufs. Die einzelnen Schritte bauen aufeinander auf:</p>
-      <ol>
-      <li>Notarvertrag und Auflassung werden beim Notartermin beurkundet.</li>
-      <li>Die Auflassungsvormerkung wird in Abteilung II des Grundbuchs eingetragen.</li>
-      <li>Der Notar verschickt die Fälligkeitsmitteilung, sobald Lastenfreistellung, Vorkaufsrechtsverzicht und Vormerkung vorliegen.</li>
-      <li>Sie zahlen den Kaufpreis.</li>
-      <li>Danach erfolgt die Eigentumsumschreibung, also Ihre Eintragung als neuer Eigentümer in Abteilung I.</li>
-      </ol>
-      <p>Die Reihenfolge ist kein Zufall. Die Vormerkung kommt früh, noch vor der Zahlung, weil sie Sie gerade für die kritische Zeit der Zahlung absichern soll. Die <strong>Fälligkeitsmitteilung</strong> des Notars ist dabei das zentrale Signal: Erst wenn der Notar bestätigt, dass die Voraussetzungen erfüllt sind, wird der Kaufpreis fällig. Welche Termine im Kaufprozess sonst noch eine Rolle spielen, fasst der Überblick zu den <a href="/blog/fristen-immobilienkauf">Fristen beim Immobilienkauf</a> zusammen.</p>
-      
-      <h2>Die wichtigste Regel: erst zahlen, wenn die Vormerkung steht</h2>
-      <p>Für Sie als Käufer lässt sich der Schutz durch die Vormerkung auf eine einfache Regel verdichten: <strong>Zahlen Sie den Kaufpreis erst, nachdem die Vormerkung eingetragen ist und die Fälligkeitsvoraussetzungen vorliegen.</strong> Die Vormerkung überbrückt die Zeit bis zur endgültigen Umschreibung sicher, aber nur, wenn sie tatsächlich schon im Grundbuch steht, bevor das Geld fließt.</p>
-      <p>Würden Sie den Kaufpreis vor der Eintragung der Vormerkung überweisen, hätten Sie das Geld bereits aus der Hand gegeben, ohne abgesichert zu sein. In genau diesem Moment wären Sie dem Risiko eines Zweitverkaufs oder einer Insolvenz schutzlos ausgeliefert. Die Fälligkeitsmitteilung des Notars sorgt im Regelfall dafür, dass diese Reihenfolge eingehalten wird. Verlassen Sie sich nicht auf mündliche Zusagen, sondern auf die schriftliche Mitteilung des Notars.</p>
-      <p>Folgende Voraussetzungen müssen typischerweise erfüllt sein, bevor die Zahlung ansteht:</p>
+      <p>Die Auflassungsvormerkung reserviert die Immobilie für Sie im Grundbuch. Sie schließt die Lücke zwischen dem Notartermin und dem Tag, an dem Sie als Eigentümer eingetragen werden. Der Verkäufer kann die Immobilie danach nicht mehr zu Ihrem Nachteil verkaufen oder belasten.</p>
+      <p>Bei 350.000 € Kaufpreis kostet das 367,50 €. Dieser Artikel zeigt, was Sie dafür bekommen, wovor die Vormerkung nicht schützt und wann Sie den Kaufpreis überweisen dürfen.</p>
+
+      <h2>Kosten der Auflassungsvormerkung</h2>
+      <p>Das Grundbuchamt nimmt für die Eintragung eine halbe Gebühr, für die Löschung später 25 €. Beides steht im Gesetz (<a href="https://www.gesetze-im-internet.de/gnotkg/anlage_1.html" target="_blank" rel="noopener noreferrer">GNotKG, Nr. 14150 und 14152</a>), Umsatzsteuer kommt nicht dazu.</p>
       <table>
-      <thead>
-      <tr>
-      <th>Voraussetzung</th>
-      <th>Bedeutung für Sie</th>
-      </tr>
-      </thead>
-      <tbody>
-      <tr>
-      <td>Eingetragene Auflassungsvormerkung</td>
-      <td>Ihr Anspruch auf die Immobilie ist im Grundbuch gesichert</td>
-      </tr>
-      <tr>
-      <td>Lastenfreistellung</td>
-      <td>Alte Grundschulden des Verkäufers werden gelöscht oder abgelöst</td>
-      </tr>
-      <tr>
-      <td>Vorkaufsrechtsverzicht</td>
-      <td>Die Gemeinde verzichtet auf ein etwaiges gesetzliches Vorkaufsrecht</td>
-      </tr>
-      <tr>
-      <td>Fälligkeitsmitteilung des Notars</td>
-      <td>Schriftliches Signal, dass der Kaufpreis jetzt zu zahlen ist</td>
-      </tr>
-      </tbody>
+        <thead>
+          <tr><th>Kaufpreis</th><th>Eintragung</th><th>mit Löschung</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>200.000 €</td><td>217,50 €</td><td>242,50 €</td></tr>
+          <tr><td>300.000 €</td><td>317,50 €</td><td>342,50 €</td></tr>
+          <tr><td>400.000 €</td><td>392,50 €</td><td>417,50 €</td></tr>
+          <tr><td>500.000 €</td><td>467,50 €</td><td>492,50 €</td></tr>
+          <tr><td>600.000 €</td><td>547,50 €</td><td>572,50 €</td></tr>
+        </tbody>
       </table>
-      
-      <h2>Ein Rechenbeispiel zur Einordnung</h2>
-      <p>Wie greift dieser Schutz in der Praxis? Stellen Sie sich vor, Sie kaufen eine Wohnung zum Kaufpreis von 400.000 €. Sie haben den Vertrag beim Notar unterschrieben, die Auflassung ist erklärt. Bis zu Ihrer Eintragung als Eigentümer vergehen typischerweise einige Wochen.</p>
-      <p>Ohne Vormerkung hätten Sie in dieser Zeit ein erhebliches Problem, sobald Sie die 400.000 € überwiesen haben: Verkauft der Verkäufer dieselbe Wohnung parallel an einen Dritten oder belastet er sie neu, stünden Sie schlimmstenfalls ohne Immobilie und ohne Geld da. Mit eingetragener Vormerkung dagegen ist Ihr Anspruch geschützt. Ein Zweitverkauf wäre Ihnen gegenüber unwirksam, und auch eine Insolvenz des Verkäufers in dieser Phase könnte Ihnen die Wohnung nicht mehr nehmen.</p>
-      <p>Die Vormerkung kostet Sie dabei keinen separaten Betrag, der zusätzlich obendrauf käme. Ihre Kosten sind Teil der Notar- und Grundbuchkosten und damit bereits in den üblichen rund 1,5 bis 2 % des Kaufpreises enthalten. Wie sich diese Nebenkosten im Detail zusammensetzen, erläutert der Beitrag zu den <a href="/blog/notarkosten-grundbuchkosten-immobilienkauf">Notar- und Grundbuchkosten beim Immobilienkauf</a>.</p>
-      
-      <h2>Was die Vormerkung nicht leistet</h2>
-      <p>So wichtig die Auflassungsvormerkung ist, sie ersetzt keine sorgfältige Prüfung der Immobilie. Sie sichert Ihren Anspruch auf die Übertragung, sagt aber nichts darüber aus, ob der vereinbarte Kaufpreis angemessen ist, welche Lasten in Abteilung II bereits eingetragen sind oder ob Ihre Finanzierung trägt.</p>
-      <p>Auch ersetzt die Vormerkung nicht die Prüfung des Grundbuchs vor dem Kauf. Bestehende Wohnrechte, Wegerechte oder alte Grundschulden müssen Sie unabhängig davon im Auszug kontrollieren. Die Vormerkung schützt Ihren Anspruch ab dem Zeitpunkt ihrer Eintragung, nicht rückwirkend gegen Lasten, die schon vorher im Grundbuch standen. Eine vollständige Übersicht der Schritte vor dem Kauf bietet die <a href="/blog/hauskauf-checkliste-2026">Hauskauf-Checkliste 2026</a>.</p>
-      
-      <h2>Worauf Sie als Käufer konkret achten sollten</h2>
-      <p>Aus dem Zusammenspiel von Auflassung, Vormerkung und Zahlung ergeben sich einige praktische Punkte, die Sie im Blick behalten sollten:</p>
+      <p>In der Regel zahlt der Käufer, denn die Vormerkung schützt ihn. Der Betrag ist Teil der Grundbuchkosten und in der üblichen Faustregel von rund 2 % für Notar und Grundbuch schon enthalten. Alle Posten finden Sie unter <a href="/blog/notarkosten-grundbuchkosten-immobilienkauf">Notar- und Grundbuchkosten</a>.</p>
+
+      <h2>Warum es diese Lücke überhaupt gibt</h2>
+      <p>Mit der Unterschrift beim Notar sind Sie noch nicht Eigentümer. Dafür braucht es zwei Schritte:</p>
+      <ol>
+        <li><strong>Die Auflassung:</strong> Käufer und Verkäufer erklären vor dem Notar, dass das Eigentum übergehen soll (<a href="https://www.gesetze-im-internet.de/bgb/__925.html" target="_blank" rel="noopener noreferrer">§ 925 BGB</a>).</li>
+        <li><strong>Die Eintragung:</strong> Das Grundbuchamt trägt Sie als neuen Eigentümer ein.</li>
+      </ol>
+      <p>Dazwischen liegen Wochen, oft Monate. So lange steht der Verkäufer noch als Eigentümer im Grundbuch. Ohne Vormerkung könnte er die Immobilie ein zweites Mal verkaufen, und seine Gläubiger könnten darauf zugreifen.</p>
+
+      <h2>Wovor die Vormerkung schützt</h2>
+      <p>Was nach der Vormerkung eingetragen wird, ist Ihnen gegenüber unwirksam, soweit es Ihren Kauf vereiteln oder beeinträchtigen würde (<a href="https://www.gesetze-im-internet.de/bgb/__883.html" target="_blank" rel="noopener noreferrer">§ 883 BGB</a>). Das hat drei praktische Folgen:</p>
       <ul>
-      <li>Überweisen Sie den Kaufpreis grundsätzlich erst, wenn die Vormerkung eingetragen ist und Ihnen die Fälligkeitsmitteilung des Notars vorliegt.</li>
-      <li>Lesen Sie die Fälligkeitsmitteilung genau und gleichen Sie ab, ob die genannten Voraussetzungen wirklich erfüllt sind.</li>
-      <li>Klären Sie, dass alte Grundschulden des Verkäufers im Zuge des Kaufs gelöscht oder abgelöst werden.</li>
-      <li>Behalten Sie im Blick, dass Sie erst mit der Eintragung in Abteilung I tatsächlich Eigentümer werden, nicht schon mit der Unterschrift.</li>
-      <li>Fragen Sie bei Unklarheiten beim Notar nach. Er ist zur Neutralität verpflichtet und erklärt Ihnen den Ablauf.</li>
+        <li><strong>Zweiter Verkauf:</strong> Selbst wenn jemand anderes als Eigentümer eingetragen wird, muss er Ihrer Eintragung zustimmen (<a href="https://www.gesetze-im-internet.de/bgb/__888.html" target="_blank" rel="noopener noreferrer">§ 888 BGB</a>).</li>
+        <li><strong>Neue Schulden:</strong> Eine später eingetragene Grundschuld oder Pfändung müssen Sie nicht übernehmen. Sie können ihre Löschung verlangen.</li>
+        <li><strong>Insolvenz des Verkäufers:</strong> Sie können weiter verlangen, dass Ihnen die Immobilie übertragen wird. Der Insolvenzverwalter kann den Kauf nicht einfach ablehnen (<a href="https://www.gesetze-im-internet.de/inso/__106.html" target="_blank" rel="noopener noreferrer">§ 106 InsO</a>).</li>
       </ul>
-      <p>Wer diese Punkte beachtet, nutzt den Schutz, den das deutsche Recht für Käufer vorsieht, vollständig aus. Die Auflassungsvormerkung ist kein bürokratisches Beiwerk, sondern Ihre Absicherung in der heiklen Phase zwischen Vertrag und Eintragung.</p>
-      
-      <h2>Fazit: Ihr Sicherheitsnetz bis zur Eintragung</h2>
-      <p>Die Auflassung nach § 925 BGB ist die notarielle Einigung über den Eigentumsübergang, Eigentümer werden Sie aber erst mit der Eintragung im Grundbuch. Die Auflassungsvormerkung nach § 883 BGB schließt die Lücke dazwischen: Sie verhindert Zweitverkauf und zusätzliche Belastung und schützt Sie sogar bei einer Insolvenz des Verkäufers. Die wichtigste Regel lautet, den Kaufpreis erst nach Eintragung der Vormerkung und Vorliegen der Fälligkeitsvoraussetzungen zu zahlen. Die Kosten dafür sind in den üblichen Notar- und Grundbuchkosten bereits enthalten. Den größeren Zusammenhang zeigt <a href="/blog/hauskauf-ablauf-leitfaden">der komplette Hauskauf-Ablauf von der Suche bis zur Übergabe</a>.</p>
-      <p>Bevor Sie in diesen rechtlich gut abgesicherten Ablauf einsteigen, sollten Sie wissen, ob das Angebot überhaupt zu Ihnen passt. Genau dabei hilft <strong>ImmoPrüf</strong>: Aus dem Exposé-Link erstellt das Tool eine strukturierte Ersteinschätzung mit Preisbewertung, Kaufnebenkosten, Standortanalyse, Risikohinweisen und Finanzierungs-Szenarien. So gehen Sie mit einem klaren Bild in den Notartermin und wissen, worauf es bei Vormerkung und Zahlung ankommt.</p>
+
+      <h2>Wovor sie nicht schützt</h2>
+      <ul>
+        <li><strong>Ältere Einträge:</strong> Was schon vorher im Grundbuch stand, bleibt bestehen, etwa die Grundschuld der Bank des Verkäufers. Darum kümmert sich der Notar getrennt, das heißt Lastenfreistellung.</li>
+        <li><strong>Vorkaufsrecht der Gemeinde:</strong> Bei Häusern und Grundstücken muss die Gemeinde bestätigen, dass sie nicht selbst kauft. Bei Eigentumswohnungen gibt es dieses Recht nicht.</li>
+        <li><strong>Unwirksamer Kaufvertrag:</strong> Die Vormerkung sichert nur einen gültigen Anspruch. Steht ein niedrigerer Preis im Vertrag als vereinbart, ist er nichtig, und die Vormerkung hilft Ihnen nicht. Lassen Sie sich nie auf eine Zahlung „nebenbei“ ein.</li>
+        <li><strong>Mängel am Haus:</strong> Für den Zustand der Immobilie sagt die Vormerkung nichts aus.</li>
+      </ul>
+
+      <h2>Ablauf: Wann Sie den Kaufpreis zahlen</h2>
+      <ol>
+        <li>Kaufvertrag und Auflassung werden beurkundet.</li>
+        <li>Der Notar beantragt die Vormerkung beim Grundbuchamt.</li>
+        <li>Das Grundbuchamt trägt sie in Abteilung II ein.</li>
+        <li>Der Notar besorgt die Löschungsunterlagen für alte Schulden und, falls nötig, die Erklärung der Gemeinde.</li>
+        <li>Erst dann schickt er Ihnen die Fälligkeitsmitteilung. <strong>Vorher zahlen Sie nichts.</strong></li>
+        <li>Nach Zahlung und Grunderwerbsteuer werden Sie als Eigentümer eingetragen. Die Vormerkung wird gelöscht.</li>
+      </ol>
+      <p>Vom Notartermin bis zur Fälligkeit vergehen nach Angaben von <a href="https://www.drklein.de/dauer-notartermin-kaufpreiszahlung-faq.html" target="_blank" rel="noopener noreferrer">Dr. Klein</a> in der Regel drei bis fünf Wochen. Wie schnell die Vormerkung selbst eingetragen wird, hängt vom Grundbuchamt ab. Eine gesetzliche Frist gibt es nicht. Alle Termine im Überblick zeigt <a href="/blog/fristen-immobilienkauf">Fristen beim Immobilienkauf</a>.</p>
+
+      <h2>So steht sie im Grundbuch</h2>
+      <p>Sie finden den Eintrag in Abteilung II, Lasten und Beschränkungen. Oft heißt er dort Eigentumsübertragungsvormerkung. Ein Beispiel:</p>
+      <blockquote>Eigentumsübertragungsvormerkung für Max Mustermann, geboren am 1. Januar 1985; gemäß Bewilligung vom 12. Januar 2027 (Urkunde Nr. 45/2027, Notarin Beispiel, Leipzig); eingetragen am 26. Januar 2027.</blockquote>
+      <p>Prüfen Sie Namen, Geburtsdatum und Grundstück. Kaufen Sie zu zweit, müssen beide mit ihrem Anteil genannt sein. Was die übrigen Abteilungen bedeuten, erklärt <a href="/blog/grundbuch-lesen">Grundbuch lesen</a>.</p>
+
+      <h2>Wenn schon eine fremde Vormerkung eingetragen ist</h2>
+      <p>Sehen Sie beim Kauf im Grundbuch eine Vormerkung für jemand anderen, hat der Verkäufer die Immobilie schon einmal verkauft oder versprochen. Kaufen Sie erst, wenn sie gelöscht ist oder der Notar die Löschungsbewilligung in Händen hält. Sonst geht der andere Käufer Ihnen vor. Auch eine Rückauflassungsvormerkung kommt vor, etwa für die Eltern nach einer Schenkung. Sie muss ebenfalls gelöscht werden.</p>
+      <p>Platzt Ihr eigener Kauf, müssen Sie der Löschung zustimmen. Oft enthält der Vertrag dafür schon eine Vollmacht für den Notar. Lesen Sie, unter welchen Bedingungen sie gilt: Haben Sie bereits gezahlt, sollte erst gelöscht werden dürfen, wenn Ihr Geld zurück ist.</p>
+
+      <h2>Kann ich auf die Vormerkung verzichten?</h2>
+      <p>Erlaubt ist es, ratsam fast nie. Einige Hundert Euro stehen dem Risiko gegenüber, den ganzen Kaufpreis zu verlieren. Ein Notaranderkonto ist kein einfacher Ersatz: Es ist nur bei besonderem Bedarf erlaubt (<a href="https://www.gesetze-im-internet.de/beurkg/__57.html" target="_blank" rel="noopener noreferrer">§ 57 BeurkG</a>) und kostet mehr. Beim Kauf vom Bauträger gehört die Vormerkung in der Regel zu den Pflichten, bevor er die erste Rate verlangen darf. Mehr dazu unter <a href="/blog/neubau-bautraeger-vertrag-mabv">Neubau vom Bauträger</a>.</p>
+
+      <h2>Fazit</h2>
+      <p>Die Auflassungsvormerkung ist der günstigste Schutz im ganzen Kauf. Zahlen Sie erst, wenn sie eingetragen ist und die Fälligkeitsmitteilung vorliegt. Den gesamten Weg vom Angebot bis zum Schlüssel zeigt <a href="/blog/hauskauf-ablauf-leitfaden">Hauskauf: Ablauf Schritt für Schritt</a>, zum Abhaken gibt es die <a href="/blog/hauskauf-checkliste-2026">Checkliste für den Hauskauf</a>.</p>
+      <p>Ob Preis und Zustand stimmen, klären Sie besser vor dem Notartermin. ImmoPrüf wertet Ihr Exposé aus und nennt Risiken, Gesamtkosten und offene Fragen: <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab 19 €.</p>
     </>
   )
 }

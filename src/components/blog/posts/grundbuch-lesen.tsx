@@ -103,11 +103,11 @@ export default function GrundbuchLesen() {
       
       <h2>Vom Auszug zum Eigentum: der zeitliche Ablauf</h2>
       <p>Wichtig zu wissen: Der Grundbuchauszug zeigt den Stand vor dem Kauf. Zum Eigentümer werden Sie erst, wenn Sie in Abteilung I eingetragen sind. Diese Eintragung ist es, die Sie rechtlich zum Eigentümer macht.</p>
-      <p>Die Umschreibung erfolgt nicht sofort nach der Unterschrift, sondern erst, wenn der Kaufpreis gezahlt ist und das Finanzamt die Unbedenklichkeitsbescheinigung erteilt hat. Diese Bescheinigung bestätigt, dass die Grunderwerbsteuer beglichen ist. Erst danach trägt das Grundbuchamt Sie als neuen Eigentümer ein. Zwischen Beurkundung und endgültiger Eintragung können daher typischerweise einige Wochen liegen, je nach Bearbeitungsdauer von Finanzamt und Grundbuchamt.</p>
+      <p>Die Umschreibung erfolgt nicht sofort nach der Unterschrift, sondern erst, wenn der Kaufpreis gezahlt ist und das Finanzamt die Unbedenklichkeitsbescheinigung erteilt hat. Diese Bescheinigung bestätigt, dass die Grunderwerbsteuer beglichen ist. Erst danach trägt das Grundbuchamt Sie als neuen Eigentümer ein. Zwischen dem Notartermin und der Eintragung liegen deshalb mehrere Wochen, oft auch Monate. In dieser Zeit schützt Sie die <a href="/blog/auflassungsvormerkung-erklaert">Auflassungsvormerkung</a>.</p>
       
       <h2>Fazit: Ein Dokument, das Sie nicht überspringen sollten</h2>
       <p>Der Grundbuchauszug ist eines der aussagekräftigsten Dokumente beim Immobilienkauf. Abteilung I klärt das Eigentum, Abteilung II die Lasten und Beschränkungen, Abteilung III die Grundpfandrechte der Banken. Wer diese drei Ebenen versteht, erkennt frühzeitig, ob ein Angebot solide ist oder ob versteckte Rechte den Wert drücken. Verlangen Sie immer einen aktuellen, vollständigen Auszug und prüfen Sie vor allem Abteilung II sowie die Löschung alter Grundschulden in Abteilung III.</p>
-      <p>Damit Sie ein Angebot nicht nur rechtlich, sondern auch wirtschaftlich einordnen können, hilft <strong>ImmoPrüf</strong>: Aus dem Exposé-Link erstellt das Tool eine strukturierte Ersteinschätzung mit Preisbewertung, Kaufnebenkosten, Standortanalyse, Risikohinweisen und Finanzierungs-Szenarien. So gehen Sie mit einem klaren Bild in die Grundbuchprüfung und in das Gespräch mit dem Verkäufer.</p>
+      <p>Den Grundbuchauszug prüft ImmoPrüf nicht, das ist Sache des Notars. Den Preis, die Nebenkosten und die Risiken aus dem Inserat ordnen wir für Sie ein: Sie können das <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab 19 €.</p>
     </>
   )
 }
