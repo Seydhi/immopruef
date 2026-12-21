@@ -113,7 +113,7 @@ export default function ImmobilieBewertenLeitfaden() {
       </tr>
       <tr>
       <td>Kaufberatung durch Sachverständige vor Ort</td>
-      <td>400 bis 1.500 €</td>
+      <td>300 bis 800 €</td>
       <td>Vor dem Kauf: Mängel erkennen, Argumente für die Preisverhandlung sammeln</td>
       </tr>
       <tr>

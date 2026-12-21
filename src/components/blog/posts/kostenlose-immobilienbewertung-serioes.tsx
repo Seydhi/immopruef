@@ -1,112 +1,88 @@
 export default function KostenloseImmobilienbewertungSerioes() {
   return (
     <>
-      <p>Eine Immobilie online in zwei Minuten kostenlos bewerten lassen – fast jedes große Portal und viele Makler werben damit. Sie geben ein paar Eckdaten zu Lage, Wohnfläche und Baujahr ein und bekommen kurz darauf eine Zahl oder eine Preisspanne. Klingt praktisch, vor allem wenn Sie als Käufer wissen wollen, ob der geforderte Angebotspreis realistisch ist. Doch viele dieser Angebote sind gar nicht für Käufer gemacht. Sie sind das Schaufenster eines Geschäftsmodells, das auf etwas anderes zielt: Ihre Kontaktdaten.</p>
-      
-      <p>Das ist nicht per se unseriös, und eine kostenlose Schätzung kann durchaus nützlich sein. Aber es lohnt sich, vor dem Klick zu verstehen, wer dahintersteht, was mit Ihren Daten passiert und warum die Interessenlage bei den meisten Gratis-Tools auf der Verkäuferseite liegt. Dieser Beitrag erklärt sachlich, wie diese Bewertungen funktionieren, wann sie helfen, worauf Sie achten sollten – und worin der Unterschied zu einer rein käuferseitigen Ersteinschätzung besteht.</p>
-      
-      <h2>Wie kostenlose Online-Bewertungen funktionieren</h2>
-      
-      <p>Anbieter wie ImmoScout24, Homeday, McMakler, CHECK24 oder immoverkauf24 stellen ein Formular bereit, in das Sie Objektdaten eintragen: Adresse oder Postleitzahl, Objektart, Wohn- und Grundstücksfläche, Baujahr, Zustand, Ausstattung. Aus diesen Angaben und Marktdaten der Umgebung errechnet ein Algorithmus eine Schätzung. Bis hierher ist alles automatisiert und tatsächlich gratis.</p>
-      
-      <p>Der entscheidende Schritt kommt am Ende. Bevor Sie das Ergebnis sehen oder per E-Mail erhalten, werden in der Regel <strong>Name, Telefonnummer und E-Mail-Adresse</strong> abgefragt. Häufig gibt es zusätzlich eine Frage wie „Möchten Sie die Immobilie verkaufen?“. Wer hier zustimmt – oder ein vorausgewähltes Häkchen übersieht –, erteilt damit oft die Einwilligung, telefonisch und per E-Mail kontaktiert zu werden. Bei manchen Tools wird die Preisspanne online gar nicht angezeigt; stattdessen heißt es, ein Berater oder Makler melde sich für die „genaue“ Bewertung.</p>
-      
-      <p>Wichtig zur Einordnung: Diese Anbieter unterscheiden sich. Einige zeigen sofort eine transparente Spanne, andere koppeln das Ergebnis an einen Rückruf. Manche sind reine Vermittler, die Ihre Daten an Partnermakler weitergeben, andere – etwa Homeday oder McMakler – sind selbst Maklerunternehmen und nutzen das Tool, um Verkaufsmandate zu gewinnen. Pauschal „unseriös“ ist keiner davon. Aber das gemeinsame wirtschaftliche Ziel ist meist dasselbe.</p>
-      
-      <h2>Warum die meisten Tools verkäuferseitig sind</h2>
-      
-      <p>Eine kostenlose Bewertung kostet den Anbieter Geld – für Technik, Marktdaten und Personal. Refinanziert wird sie über das, was danach passiert. Das Geschäft liegt im <strong>Lead</strong>: Wer seine Immobilie bewerten lässt, gilt als möglicher Verkäufer. Solche Kontakte sind für Makler wertvoll, weil daraus ein Verkaufsauftrag mit Provision entstehen kann. Plattformen, die selbst nicht vermitteln, verkaufen die Kontakte an Partnermakler weiter; Maklerunternehmen behalten sie für die eigene Akquise.</p>
-      
-      <p>Auch die Verbraucherzentrale warnt davor. In ihrem <a href="https://shop.verbraucherzentrale.de/media/d3/e7/7a/1751007945/Wie_viel_ist_meine_Immobilie_wert.pdf" target="_blank" rel="noopener noreferrer">E-Book zum Immobilienwert</a> rät sie Eigentümern, von Online-Wertermittlungen besser die Finger zu lassen. Hinter kostenlosen Angeboten stecke meist Werbung, und Adresse und Kontaktdaten ließen sich an Makler verkaufen. Rechnen Sie nach dem Ausfüllen also mit Anrufen und E-Mails. Wie viele es werden, hängt vom Anbieter und von Ihrer Einwilligung ab.</p>
-      
-      <p>Für Sie als <strong>Käufer</strong> ergibt sich ein struktureller Haken: Diese Tools sind darauf ausgelegt, einen Eigentümer zum Verkauf zu bewegen. Ihre Frage lautet aber das Gegenteil – ist der verlangte Preis fair? Ein verkäuferseitig optimiertes Ergebnis ist tendenziell nicht darauf ausgerichtet, einen Angebotspreis nach unten zu hinterfragen.</p>
-      
-      <p>Hinzu kommt ein praktischer Punkt: Wenn Sie als Kaufinteressent die Adresse eines fremden Objekts in ein Verkäufer-Tool eingeben, bewerten Sie streng genommen die Immobilie eines anderen – und hinterlassen dabei trotzdem Ihre eigenen Kontaktdaten. Das kann dazu führen, dass Sie selbst als potenzieller Verkäufer eingestuft werden, obwohl Sie gerade kaufen wollen. Für Ihre eigentliche Frage bringt das wenig, erzeugt aber genau jene Folgekontakte, die viele Nutzer als störend empfinden.</p>
-      
-      <h2>Was die Schätzung wirklich aussagt – und was nicht</h2>
-      
-      <p>Ein automatisch errechneter Wert ist eine grobe Orientierung, kein belastbares Gutachten. Der Algorithmus kennt nur die Daten, die eingegeben wurden, plus Durchschnittswerte der Lage. Er sieht nicht den konkreten Sanierungsstau, die hellhörige Wand zum Nachbarn, die Ausrichtung der Terrasse oder einen frisch erneuerten Dachstuhl. Zwei objektiv sehr unterschiedliche Wohnungen können dieselbe Schätzung bekommen.</p>
-      
-      <p>Als Käufer sollten Sie eine solche Zahl daher nie isoliert nehmen. Sie ersetzt weder die Prüfung von Unterlagen noch eine fundierte Einschätzung des Angebotspreises. Wie Sie systematisch beurteilen, ob ein Preis angemessen ist, lesen Sie in unserem Leitfaden <a href="/blog/angebotspreis-fair">So prüfen Sie, ob der Angebotspreis fair ist</a>. Eine ausführliche Einordnung speziell aus Käufersicht finden Sie unter <a href="/blog/immobilie-bewerten-leitfaden">Immobilienbewertung aus Käufersicht</a>.</p>
-      
-      <h2>Verkäuferseitige Gratis-Tools und käuferseitige Einschätzung im Vergleich</h2>
-      
+      <p>Für eine kostenlose Immobilienbewertung brauchen Sie weder Makler noch Telefonnummer. In Hessen und Nordrhein-Westfalen stellen die amtlichen Gutachterausschüsse Preisrechner kostenlos ins Netz. Sie rechnen mit echten Kaufverträgen, nicht mit Angebotspreisen. Berlin hat eine ähnliche Abfrage. Niedersachsen und Hamburg verlangen 20 bis 31 € je Wert.</p>
+      <p>Bei den Gratis-Rechnern von Portalen und Maklern zahlen Sie dagegen oft mit Ihren Kontaktdaten. Hier finden Sie alle amtlichen Rechner, ein Beispiel zum Nachrechnen und die Grenzen beider Wege.</p>
+
+      <h2>Diese amtlichen Preisrechner gibt es</h2>
+      <p>Von jedem Kaufvertrag über eine Immobilie bekommt der Gutachterausschuss eine Abschrift (<a href="https://www.gesetze-im-internet.de/bbaug/__195.html" target="_blank" rel="noopener noreferrer">§ 195 BauGB</a>). Einige Länder machen daraus einen Preisrechner für alle. Im Dezember 2026 haben wir diese Angebote gefunden:</p>
       <table role="table" className="karten-handy">
-      <thead role="rowgroup">
-      <tr role="row">
-      <th role="columnheader">Merkmal</th>
-      <th role="columnheader">Klassisches Gratis-Tool (Portal/Makler)</th>
-      <th role="columnheader">Käuferseitige Ersteinschätzung</th>
-      </tr>
-      </thead>
-      <tbody role="rowgroup">
-      <tr role="row">
-      <td role="cell">Primäres Ziel</td>
-      <td role="cell" data-label="Gratis-Tool">Verkaufs-Lead gewinnen</td>
-      <td role="cell" data-label="Käuferseitig">Kaufentscheidung des Nutzers unterstützen</td>
-      </tr>
-      <tr role="row">
-      <td role="cell">Kontaktdaten Pflicht</td>
-      <td role="cell" data-label="Gratis-Tool">Meist ja (Name, Telefon, E-Mail)</td>
-      <td role="cell" data-label="Käuferseitig">Idealerweise nicht erforderlich</td>
-      </tr>
-      <tr role="row">
-      <td role="cell">Folgekontakt</td>
-      <td role="cell" data-label="Gratis-Tool">Anrufe/E-Mails von Maklern möglich</td>
-      <td role="cell" data-label="Käuferseitig">Keine Makler-Anrufe</td>
-      </tr>
-      <tr role="row">
-      <td role="cell">Interessenlage</td>
-      <td role="cell" data-label="Gratis-Tool">Verkäuferorientiert</td>
-      <td role="cell" data-label="Käuferseitig">Käuferorientiert</td>
-      </tr>
-      <tr role="row">
-      <td role="cell">Datenweitergabe</td>
-      <td role="cell" data-label="Gratis-Tool">Teils an Partnermakler</td>
-      <td role="cell" data-label="Käuferseitig">Keine Weitergabe als Verkaufs-Lead</td>
-      </tr>
-      <tr role="row">
-      <td role="cell">Typischer Nutzen für Käufer</td>
-      <td role="cell" data-label="Gratis-Tool">Grobe Marktorientierung</td>
-      <td role="cell" data-label="Käuferseitig">Prüfung des konkreten Angebotspreises</td>
-      </tr>
-      </tbody>
-      </table>
-      
-      <h2>Wann eine kostenlose Bewertung trotzdem nützlich ist</h2>
-      
-      <p>Trotz aller Einschränkungen kann ein Gratis-Tool sinnvoll sein – wenn Sie wissen, wofür. Es liefert eine erste, schnelle Hausnummer für das Preisniveau einer Lage und kann ein Gefühl dafür geben, ob ein Angebot grob im Rahmen liegt oder deutlich darüber. Für eine unverbindliche Plausibilitätsprüfung am Anfang Ihrer Suche reicht das oft.</p>
-      
-      <p>Nützlich ist es außerdem, wenn Sie mehrere Tools nebeneinander nutzen und die Ergebnisse vergleichen. Weichen die Spannen stark voneinander ab, ist das ein Signal, dass die Datenlage dünn ist und Sie genauer hinschauen sollten. Als Verkäufer wiederum kann ein anschließendes Maklergespräch ausdrücklich erwünscht sein – dann ist der Lead-Mechanismus kein Nachteil, sondern der eigentliche Zweck.</p>
-      
-      <p>Für die Käufersituation gilt: Nehmen Sie den Wert als groben Anker, nicht als Verhandlungsgrundlage. Eine Schätzung von einem Verkäufer-Tool sagt nichts darüber aus, ob der konkrete Angebotspreis Verhandlungsspielraum lässt, wie lange das Objekt schon am Markt ist oder ob bekannte Mängel im Preis eingerechnet sind. Diese Faktoren entscheiden am Ende, ob ein Kauf wirtschaftlich vernünftig ist – und keiner davon steckt in einer automatischen Sofort-Bewertung.</p>
-      
-      <h2>Worauf Sie vor dem Ausfüllen achten sollten</h2>
-      
-      <p>Wenn Sie sich für ein kostenloses Tool entscheiden, schützen ein paar Punkte vor unerwünschten Folgen:</p>
-      
+              <thead role="rowgroup">
+                <tr role="row"><th role="columnheader">Land</th><th role="columnheader">Angebot</th><th role="columnheader">Kosten</th><th role="columnheader">Gilt für</th></tr>
+              </thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell">Berlin</td><td role="cell" data-label="Angebot"><a href="https://www.berlin.de/gutachterausschuss/marktinformationen/immobilienpreis-info/" target="_blank" rel="noopener noreferrer">Immobilienpreis-Info</a></td><td role="cell" data-label="Kosten">keine Kosten genannt</td><td role="cell" data-label="Gilt für">Einfamilienhäuser, Eigentumswohnungen, Baugrundstücke</td></tr>
+                <tr role="row"><td role="cell">Brandenburg</td><td role="cell" data-label="Angebot">kein Rechner, aber <a href="https://gutachterausschuss.brandenburg.de/sixcms/media.php/9/VF_2025_OGA.pdf" target="_blank" rel="noopener noreferrer">Vergleichsfaktoren</a> zum Selbstrechnen</td><td role="cell" data-label="Kosten">kostenlos</td><td role="cell" data-label="Gilt für">Ein- und Zweifamilienhäuser, Reihenhäuser, Doppelhaushälften</td></tr>
+                <tr role="row"><td role="cell">Hamburg</td><td role="cell" data-label="Angebot"><a href="https://www.hamburg.de/politik-und-verwaltung/behoerden/behoerde-fuer-stadtentwicklung-und-wohnen/aemter-und-landesbetrieb/landesbetrieb-geoinformation-und-vermessung/produkte-und-dienstleistungen/infos-ueber-grundstuecke/gutachterausschuss-fuer-grundstueckswerte/auskunft-wertermittlungsdaten-244520" target="_blank" rel="noopener noreferrer">IDA.HH</a></td><td role="cell" data-label="Kosten">30,94 € je Wert</td><td role="cell" data-label="Gilt für">Ein- und Zweifamilienhäuser, Eigentumswohnungen, Mehrfamilienhäuser</td></tr>
+                <tr role="row"><td role="cell">Hessen</td><td role="cell" data-label="Angebot"><a href="https://hvbg.hessen.de/immobilienwertermittlung/immobilien-preis-kalkulator" target="_blank" rel="noopener noreferrer">Immobilien-Preis-Kalkulator</a></td><td role="cell" data-label="Kosten">kostenlos</td><td role="cell" data-label="Gilt für">Häuser ab Baujahr 1950 und gebrauchte Eigentumswohnungen. Ausgenommen: Offenbach sowie Wohnungen in Frankfurt und Wiesbaden</td></tr>
+                <tr role="row"><td role="cell">Niedersachsen</td><td role="cell" data-label="Angebot"><a href="https://immobilienmarkt.niedersachsen.de/immobilienpreiskalkulator" target="_blank" rel="noopener noreferrer">Immobilien-Preis-Kalkulator</a></td><td role="cell" data-label="Kosten">20 € je Abfrage</td><td role="cell" data-label="Gilt für">Häuser und Eigentumswohnungen im ganzen Land</td></tr>
+                <tr role="row"><td role="cell">Nordrhein-Westfalen</td><td role="cell" data-label="Angebot">Immobilien-Preis-Kalkulator in <a href="https://www.boris.nrw.de/" target="_blank" rel="noopener noreferrer">BORIS-NRW</a></td><td role="cell" data-label="Kosten">kostenlos</td><td role="cell" data-label="Gilt für">Häuser und Wohnungen, soweit die Gemeinde Immobilienrichtwerte veröffentlicht</td></tr>
+              </tbody>
+            </table>
+      <p>In den anderen Ländern haben wir keinen amtlichen Preisrechner gefunden. Dort helfen drei Quellen: der <a href="/bodenrichtwerte">Bodenrichtwert</a> für das Grundstück, der Marktbericht des örtlichen Gutachterausschusses und die <a href="/hauspreise-landkreise">Hauspreise nach Landkreis</a>, die auf Kaufverträgen aus ganz Deutschland beruhen.</p>
+      <p>Für Nordrhein-Westfalen haben wir die amtlichen Durchschnittspreise aller Städte und Gemeinden aufbereitet: <a href="/immobilienpreise-nrw">Immobilienpreise in NRW</a>.</p>
+
+      <h2>So läuft eine Abfrage ab</h2>
+      <p>In Hessen geben Sie Adresse, Baujahr, Wohnfläche und Grundstücksgröße ein. Der Rechner nennt das mittlere Preisniveau für ein solches Haus und legt einen Auszug aus der Bodenrichtwertkarte dazu. Das Ergebnis laden Sie als PDF herunter. Eine Anmeldung ist nicht nötig, verlangt wird nur eine E-Mail-Adresse. Grundlage sind rund 15.000 Kaufverträge aus den letzten drei Jahren (<a href="https://hvbg.hessen.de/immobilienwertermittlung/immobilien-preis-kalkulator" target="_blank" rel="noopener noreferrer">Land Hessen</a>).</p>
+      <p>In Niedersachsen prüft das System zuerst, ob es für Ihr Objekt genug Daten gibt. Erst wenn ein Ergebnis möglich ist, entscheiden Sie, ob Sie dafür bezahlen.</p>
+
+      <h2>Was der Rechner nicht weiß</h2>
+      <p>Niemand hat das Haus gesehen. Der Rechner unterstellt ein übliches Gebäude in durchschnittlichem Zustand. Modernisierungen, Schäden, Denkmalschutz und Rechte Dritter fließen nicht ein, so steht es im <a href="https://www.gag.niedersachsen.de/download/49848/Flyer_IPK.pdf" target="_blank" rel="noopener noreferrer">Merkblatt aus Niedersachsen</a>. Das Ergebnis ist ein Preisniveau, kein Gutachten.</p>
+      <p>Wie groß die Unschärfe ist, zeigt Brandenburg offen: Das Rechenmodell für Häuser im Berliner Umland beruht auf 776 Verkäufen und erklärt 61 % der Preisunterschiede. Der Rest hängt an Dingen, die in keiner Tabelle stehen.</p>
+
+      <h2>Selbst rechnen: ein amtliches Beispiel</h2>
+      <p>Mit den Vergleichsfaktoren aus Brandenburg rechnen Sie in vier Schritten. Das Beispiel stammt vom Gutachterausschuss selbst: ein frei stehendes Haus in Werder mit 110 m² Wohnfläche, Baujahr 1990, 600 m² Grundstück, ohne Keller. Der Bodenrichtwert liegt bei 450 €/m².</p>
+      <table role="table" className="karten-handy">
+              <thead role="rowgroup">
+                <tr role="row"><th role="columnheader">Schritt</th><th role="columnheader">Faktor</th><th role="columnheader">Zwischenstand</th></tr>
+              </thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell">Wohnfläche × Gebäudefaktor</td><td role="cell" data-label="Faktor">110 m² × 5.149 €</td><td role="cell" data-label="Zwischenstand">566.390 €</td></tr>
+                <tr role="row"><td role="cell">Baujahr 1990</td><td role="cell" data-label="Faktor">× 0,99</td><td role="cell" data-label="Zwischenstand">560.726 €</td></tr>
+                <tr role="row"><td role="cell">Grundstück mit 600 m²</td><td role="cell" data-label="Faktor">× 0,91</td><td role="cell" data-label="Zwischenstand">510.261 €</td></tr>
+                <tr role="row"><td role="cell">ohne Keller</td><td role="cell" data-label="Faktor">× 0,97</td><td role="cell" data-label="Zwischenstand"><strong>494.953 €</strong></td></tr>
+              </tbody>
+            </table>
+      <p>Der Wert des Grundstücks steckt schon im Gebäudefaktor. Rechnen Sie es nicht noch einmal dazu. Alle Tabellen stehen im <a href="https://gutachterausschuss.brandenburg.de/sixcms/media.php/9/VF_2025_OGA.pdf" target="_blank" rel="noopener noreferrer">PDF des Oberen Gutachterausschusses</a>.</p>
+
+      <h2>Gratis-Bewertung bei Portalen und Maklern</h2>
+      <p>Auch hier rechnet ein Programm aus Lage, Größe und Baujahr eine Preisspanne aus. Der Unterschied kommt am Ende: Oft sehen Sie das Ergebnis erst, wenn Name, Telefonnummer und E-Mail-Adresse eingetragen sind. Die Verbraucherzentrale rät in ihrem <a href="https://shop.verbraucherzentrale.de/media/d3/e7/7a/1751007945/Wie_viel_ist_meine_Immobilie_wert.pdf" target="_blank" rel="noopener noreferrer">E-Book zum Immobilienwert</a> von solchen Online-Bewertungen ab. Dahinter stecke meist Werbung, und Kontaktdaten ließen sich an Makler verkaufen.</p>
+      <p>Wer verkaufen will, für den kann ein Anruf vom Makler genau das Richtige sein. Alle anderen achten auf vier Punkte:</p>
       <ul>
-      <li><strong>Pflichtfelder prüfen:</strong> Brauchen Sie für das reine Ergebnis wirklich Telefonnummer und vollständige Adresse? Manche Tools liefern eine Spanne auch ohne diese Angaben.</li>
-      <li><strong>Häkchen lesen:</strong> Schauen Sie genau, ob Sie einer telefonischen Kontaktaufnahme oder einer Datenweitergabe an Partner zustimmen. Vorausgewählte Kästchen lassen sich oft abwählen.</li>
-      <li><strong>AGB und Datenschutzhinweise überfliegen:</strong> Dort steht, ob und an wen Daten weitergegeben werden und worauf sich Ihre Einwilligung bezieht.</li>
-      <li><strong>Datensparsamkeit:</strong> Geben Sie nur das Nötigste ein. Je weniger eindeutige Kontaktdaten, desto geringer das Spam-Risiko.</li>
-      <li><strong>Widerruf kennen:</strong> Eine erteilte Einwilligung zur Kontaktaufnahme können Sie jederzeit mit Wirkung für die Zukunft widerrufen – notieren Sie sich, wem Sie sie gegeben haben.</li>
-      <li><strong>Erwartung justieren:</strong> Behandeln Sie das Ergebnis als grobe Orientierung, nicht als verbindlichen Marktwert.</li>
+      <li><strong>Telefonnummer weglassen.</strong> Ist sie Pflicht, nehmen Sie einen anderen Rechner.</li>
+      <li><strong>Häkchen lesen.</strong> Werbeanrufe sind nur erlaubt, wenn Sie vorher ausdrücklich zugestimmt haben (<a href="https://www.gesetze-im-internet.de/uwg_2004/__7.html" target="_blank" rel="noopener noreferrer">§ 7 UWG</a>).</li>
+      <li><strong>Empfänger suchen.</strong> In den Datenschutzhinweisen steht, an wen Ihre Angaben gehen.</li>
+      <li><strong>Zustimmung widerrufen.</strong> Das geht jederzeit, zum Beispiel per E-Mail (<a href="https://dejure.org/gesetze/DSGVO/7.html" target="_blank" rel="noopener noreferrer">Art. 7 DSGVO</a>). Es gilt aber nur für die Zukunft.</li>
       </ul>
-      
-      <h2>Der Unterschied zu einer käuferseitigen Ersteinschätzung</h2>
-      
-      <p>Eine käuferseitige Bewertung beantwortet eine andere Frage. Nicht „Was könnte ich für mein Objekt bekommen?“, sondern „Ist der Preis, den ich zahlen soll, angemessen?“. Damit verschiebt sich die ganze Logik: Es gibt keinen Anreiz, einen Wert hochzurechnen, und es gibt keinen Lead, der weiterverkauft werden müsste.</p>
-      
-      <p>Der praktische Effekt für Sie: keine Pflicht zur Herausgabe von Telefonnummer und Adresse als Verkaufskontakt, keine anschließenden Makleranrufe, keine Weitergabe Ihrer Daten an Vermittler. Die Einschätzung dient ausschließlich Ihrer Kaufentscheidung. Das macht eine Gratis-Schätzung nicht wertlos – aber es erklärt, warum eine käuferseitige Einordnung für die Frage nach einem fairen Kaufpreis oft passender ist.</p>
-      
-      <p>Wichtig bleibt dabei, die Kosten gesamthaft zu sehen. Zum Kaufpreis kommen Nebenkosten, und je nach Konstellation eine Maklerprovision, deren Verteilung Sie kennen sollten – mehr dazu unter <a href="/blog/maklerprovision-immobilienkauf">Maklerprovision beim Immobilienkauf</a>. Wer dahintersteht und mit welchem Anspruch wir arbeiten, lesen Sie auf unserer Seite <a href="/ueber-uns">Über uns</a>.</p>
-      
+
+      <h2>So prüfen Käufer damit den Angebotspreis</h2>
+      <ol>
+      <li><strong>Wert abfragen:</strong> mit den Daten aus dem Exposé. Gibt es für Ihr Land keinen Rechner, nehmen Sie die Preise im Landkreis.</li>
+      <li><strong>Zustand abziehen:</strong> Der Rechner geht von einem durchschnittlichen Haus aus. Steht ein Heizungstausch an, sind das 15.000 bis 30.000 €, ein neues Dach kostet noch einmal so viel. Mehr dazu unter <a href="/blog/sanierungskosten-tabelle-2026">Sanierungskosten</a>.</li>
+      <li><strong>Vergleichen:</strong> Der Rechner nennt 380.000 €, die Heizung ist fällig, verlangt werden 420.000 €. Dann liegen Sie 55.000 bis 70.000 € auseinander. Das ist kein Beweis, aber eine gute Frage an den Verkäufer.</li>
+      <li><strong>Verhandeln:</strong> Wie Sie den Abschlag begründen, steht unter <a href="/blog/kaufpreis-verhandeln-immobilie">Kaufpreis verhandeln</a>.</li>
+      </ol>
+      <p>Nehmen Sie Angebotspreise aus Portalen nur als Hinweis. Sie zeigen, was Verkäufer möchten, nicht was Käufer zahlen.</p>
+
+      <h2>Wann nur ein Gutachten hilft</h2>
+      <p>Vor Gericht und beim Finanzamt reicht kein Rechner, ebenso wenig bei Streit um ein Erbe oder nach einer Scheidung. Dann brauchen Sie ein Verkehrswertgutachten. Meist kostet es 2.000 bis 5.000 €. Was die amtlichen Gutachterausschüsse nehmen, zeigt Hessen seit Oktober 2026 für bebaute Grundstücke (<a href="https://www.wiesbaden.de/medien/downloads/leben-wohnen/planen-bauen-wohnen/Gebuehren-gemaess-VwKostO-MWVW_19_10_2026.pdf" target="_blank" rel="noopener noreferrer">Gebührenliste</a>). Zu jedem Betrag kommt noch die Mehrwertsteuer:</p>
+      <table role="table" className="karten-handy">
+              <thead role="rowgroup">
+                <tr role="row"><th role="columnheader">Wert der Immobilie</th><th role="columnheader">Gebühr ohne Mehrwertsteuer</th></tr>
+              </thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell">bis 200.000 €</td><td role="cell" data-label="Gebühr ohne Mehrwertsteuer">2.000 €</td></tr>
+                <tr role="row"><td role="cell">bis 300.000 €</td><td role="cell" data-label="Gebühr ohne Mehrwertsteuer">2.300 €</td></tr>
+                <tr role="row"><td role="cell">bis 400.000 €</td><td role="cell" data-label="Gebühr ohne Mehrwertsteuer">2.600 €</td></tr>
+                <tr role="row"><td role="cell">bis 500.000 €</td><td role="cell" data-label="Gebühr ohne Mehrwertsteuer">2.900 €</td></tr>
+                <tr role="row"><td role="cell">bis 750.000 €</td><td role="cell" data-label="Gebühr ohne Mehrwertsteuer">3.100 €</td></tr>
+              </tbody>
+            </table>
+      <p>Für die Kaufentscheidung brauchen Sie das selten. Wichtiger ist dort der Blick auf die Bausubstanz, siehe <a href="/blog/bausachverstaendiger-hauskauf-kosten">Bausachverständiger beim Hauskauf</a>. Alle Wege im Vergleich finden Sie unter <a href="/blog/immobilienbewertung-vergleich">Gratis, KI oder Gutachter</a>.</p>
+
       <h2>Fazit</h2>
-      
-      <p>Kostenlose Online-Immobilienbewertungen sind weder Betrug noch ein neutraler Service. Sie sind ein überwiegend verkäuferseitiges Werkzeug zur Lead-Gewinnung: Gegen Ihre Kontaktdaten erhalten Sie eine grobe Schätzung, und im Gegenzug rechnen die Anbieter mit einem möglichen Verkaufs- oder Finanzierungskontakt. Für eine erste Orientierung kann das reichen, solange Sie wissen, welche Daten Sie preisgeben und worauf Sie sich einlassen. Für die Frage, ob ein konkreter Angebotspreis fair ist, brauchen Sie jedoch eine Perspektive, die ausschließlich Ihren Interessen als Käufer folgt.</p>
-      
-      <p>Genau dafür ist ImmoPrüf gedacht: eine käuferseitige Ersteinschätzung, die Ihre Kaufentscheidung unterstützt – ohne Ihre Daten als Makler-Lead zu verkaufen und ohne anschließende Verkaufsanrufe. Sie behalten die Kontrolle über Ihre Daten und bekommen eine Einordnung, die nicht davon lebt, Ihnen anschließend etwas zu vermitteln.</p>
+      <p>Fangen Sie beim Gutachterausschuss an. Seine Rechner nutzen echte Kaufpreise, wollen keine Telefonnummer und kosten nichts oder wenig. Ziehen Sie dann ab, was am Haus zu tun ist.</p>
+      <p>Sie haben schon ein konkretes Angebot? ImmoPrüf liest das Exposé, vergleicht den Preis mit Quellen aus dem Internet und rechnet Nebenkosten, Sanierung und Monatsrate aus: <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab 19 €. Ihre Daten gehen an keinen Makler.</p>
     </>
   )
 }

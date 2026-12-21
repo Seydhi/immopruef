@@ -3,6 +3,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/blog/ki-immobilienbewertung-2026-grenzen",
+      "destination": "/blog/immobilienbewertung-vergleich",
+      "permanent": true
+    },
+    {
       "source": "/blog/homeoffice-immobilienkauf",
       "destination": "/blog/grundriss-richtig-lesen",
       "permanent": true

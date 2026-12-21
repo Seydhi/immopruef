@@ -65,7 +65,7 @@ export default function ChatgptExposePruefen() {
       </ul>
 
       <h2>Worin sich ImmoPrüf unterscheidet</h2>
-      <p>Auch wir arbeiten mit künstlicher Intelligenz und sagen das offen. Der Unterschied liegt in den Schritten danach: Nebenkosten, Rate und Rendite rechnet ein festes Programm aus, nicht das Sprachmodell. Marktpreise werden im Internet recherchiert und mit Quelle angegeben. Und was geschätzt ist, ist als Schätzung gekennzeichnet. Wo auch wir an Grenzen stoßen, steht unter <a href="/blog/ki-immobilienbewertung-2026-grenzen">KI-Immobilienbewertung: Möglichkeiten und Grenzen</a>.</p>
+      <p>Auch wir arbeiten mit künstlicher Intelligenz und sagen das offen. Der Unterschied liegt in den Schritten danach: Nebenkosten, Rate und Rendite rechnet ein festes Programm aus, nicht das Sprachmodell. Marktpreise werden im Internet recherchiert und mit Quelle angegeben. Und was geschätzt ist, ist als Schätzung gekennzeichnet. Wo auch wir an Grenzen stoßen, steht unter <a href="/blog/immobilienbewertung-vergleich">Gratis, KI oder Gutachter</a>.</p>
       <p>Wer keinen Prompt schreiben will, fängt mit dem <a href="/kostenloser-expose-check">kostenlosen Exposé-Check</a> an. Er rechnet mit festen Formeln und ohne Anmeldung.</p>
 
       <h2>Fazit</h2>
