@@ -54,10 +54,14 @@ export default function ImmobilienVergleichen() {
 
       <h3>3. Monatliche Gesamtbelastung</h3>
       <p>
-        Was zählt, ist nicht der Kaufpreis, sondern was Sie monatlich zahlen. Die Formel:
+        Was zählt, ist nicht der Kaufpreis, sondern was Sie monatlich zahlen. Für Haus und Wohnung rechnen Sie unterschiedlich:
       </p>
+      <ul>
+        <li><strong>Haus:</strong> Kreditrate + Nebenkosten + Heizkosten + Instandhaltungsrücklage</li>
+        <li><strong>Wohnung:</strong> Kreditrate + Hausgeld + Grundsteuer + Strom</li>
+      </ul>
       <p>
-        <strong>Kreditrate + Hausgeld/Nebenkosten + Heizkosten + Instandhaltung = Monatliche Belastung</strong>
+        Im Hausgeld stecken Rücklage und Verwaltung, bei einer Zentralheizung meist auch Heizung und Wasser. Rechnen Sie diese Posten nicht doppelt. Was genau enthalten ist, steht im Wirtschaftsplan der Gemeinschaft.
       </p>
       <p>
         Diese Zahl macht Immobilien mit unterschiedlichen Kaufpreisen, Energieklassen und Nebenkosten direkt vergleichbar. Eine teurere Wohnung mit niedrigem Hausgeld und guter Energieeffizienz kann monatlich günstiger sein als eine billigere mit hohen laufenden Kosten.
@@ -191,7 +195,7 @@ export default function ImmobilienVergleichen() {
 
       <h3>Fehler 3: Laufende Kosten vergessen</h3>
       <p>
-        Die Kreditrate ist nur ein Teil der monatlichen Belastung. Eine Wohnung mit 150 € niedrigerer Kreditrate, aber 200 € höherem Hausgeld und 80 € höheren Heizkosten ist unter dem Strich 130 € teurer pro Monat — oder 1.560 € pro Jahr.
+        Die Kreditrate ist nur ein Teil der monatlichen Belastung. Eine Wohnung mit 150 € niedrigerer Kreditrate, aber 280 € höherem Hausgeld ist unter dem Strich 130 € teurer pro Monat — oder 1.560 € pro Jahr.
       </p>
 
       <h3>Fehler 4: Emotionale Gewichtung</h3>

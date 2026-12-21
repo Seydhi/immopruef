@@ -5,8 +5,24 @@
   <id>https://immopruef.de/blog</id>
   <link rel="alternate" type="text/html" href="https://immopruef.de/blog"/>
   <link rel="self" type="application/atom+xml" href="https://immopruef.de/feed.xml"/>
-  <updated>2026-12-14T08:00:00+01:00</updated>
+  <updated>2026-12-21T08:00:00+01:00</updated>
   <author><name>ImmoPrüf-Redaktion</name><uri>https://immopruef.de/ueber-uns</uri></author>
+  <entry>
+    <title>Exposé lesen: 5 Schlüsselzahlen jedes Inserats</title>
+    <id>https://immopruef.de/blog/exposes-richtig-lesen</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/exposes-richtig-lesen"/>
+    <published>2026-04-11T08:00:00+01:00</published>
+    <updated>2026-12-21T08:00:00+01:00</updated>
+    <summary>Quadratmeterpreis, Baujahr, Energieklasse, Hausgeld, Provision: die 5 wichtigsten Zahlen jedes Exposés — und was Erstkäufer daran regelmäßig falsch einschätzen.</summary>
+  </entry>
+  <entry>
+    <title>Immobilien vergleichen: 8 harte Kennzahlen</title>
+    <id>https://immopruef.de/blog/immobilien-vergleichen</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/immobilien-vergleichen"/>
+    <published>2026-04-11T08:00:00+01:00</published>
+    <updated>2026-12-21T08:00:00+01:00</updated>
+    <summary>Kaufpreis, €/m², Energieklasse, Hausgeld, Lage-Score: diese 8 Kennzahlen machen Objekte wirklich vergleichbar — und diese Vergleichsfehler kosten Geld.</summary>
+  </entry>
   <entry>
     <title>Maklersprache: 50 Exposé-Floskeln im Klartext</title>
     <id>https://immopruef.de/blog/maklersprache-glossar</id>
@@ -240,14 +256,6 @@
     <summary>Vergleichswert, Sachwert, Ertragswert: 3 Methoden zur Preiseinordnung, 8 Faktoren des fairen Preises und ein Praxisbeispiel mit kompletter Berechnung.</summary>
   </entry>
   <entry>
-    <title>Exposé lesen: 5 Schlüsselzahlen jedes Inserats</title>
-    <id>https://immopruef.de/blog/exposes-richtig-lesen</id>
-    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/exposes-richtig-lesen"/>
-    <published>2026-04-11T08:00:00+01:00</published>
-    <updated>2026-12-14T08:00:00+01:00</updated>
-    <summary>Quadratmeterpreis, Baujahr, Energieklasse, Hausgeld, Provision: die 5 wichtigsten Zahlen jedes Exposés — und was Erstkäufer daran regelmäßig falsch einschätzen.</summary>
-  </entry>
-  <entry>
     <title>Sanierungsbedarf erkennen: 6 Warnsignale im Exposé</title>
     <id>https://immopruef.de/blog/sanierungsbedarf-erkennen</id>
     <link rel="alternate" type="text/html" href="https://immopruef.de/blog/sanierungsbedarf-erkennen"/>
@@ -398,13 +406,5 @@
     <published>2026-04-11T08:00:00+01:00</published>
     <updated>2026-12-13T08:00:00+01:00</updated>
     <summary>WoFlV oder DIN 277? Dachschrägen zählen nur zur Hälfte, Balkone zu 25 % — warum 90 m² im Exposé selten 90 m² nutzbare Fläche bedeuten. Mit Rechenbeispiel.</summary>
-  </entry>
-  <entry>
-    <title>Grundriss lesen: Verkehrsflächen &amp; Möblierbarkeit</title>
-    <id>https://immopruef.de/blog/grundriss-richtig-lesen</id>
-    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/grundriss-richtig-lesen"/>
-    <published>2026-04-11T08:00:00+01:00</published>
-    <updated>2026-12-13T08:00:00+01:00</updated>
-    <summary>8 Prüfpunkte für jeden Grundriss: Verkehrsflächen, Durchgangszimmer, Möbelmaße, Raumproportionen und tragende Wände — inklusive Checkliste zum Mitnehmen.</summary>
   </entry>
 </feed>

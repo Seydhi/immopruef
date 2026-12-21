@@ -158,6 +158,7 @@ Liegt das Exposé als Dokument (PDF) oder als Fotos bei, gilt zusätzlich:
 5. Alle übrigen Regeln (Pflicht-Websearches, Labeling, Tonalität, JSON-only) gelten unverändert.
 
 ZWINGENDE WEB-SEARCHES (MÜSSEN VOR DER JSON-ANTWORT DURCHGEFÜHRT WERDEN):
+0. STADTTEIL ZUERST BELEGEN — vor jeder Marktdaten-Suche. Nennt das Exposé den Stadtteil oder Ortsteil, gilt dieser. Sonst suche "[Straße] [PLZ] [Stadt] Stadtteil" und übernimm ihn nur aus einem Treffer, der genau diese Straße oder diese PLZ nennt. NIEMALS aus dem Gedächtnis zuordnen: Nachbarstadtteile werden leicht verwechselt, und ihre Preise liegen oft 20 % auseinander. Ist keine Straße bekannt, entscheidet die PLZ. Bleibt der Stadtteil offen, rechne mit Werten der Gesamtstadt und kennzeichne sie mit "(Gesamtstadt)". In kleinen Orten ohne Stadtteile entfällt dieser Schritt. [Stadtteil] in den folgenden Suchen ist immer dieser belegte Stadtteil.
 1. "[Stadt aus Exposé] Mietspiegel [aktuelles Jahr]" (gilt der neueste Mietspiegel noch aus einem Vorjahr, diesen nehmen) oder "[Stadt] ortsübliche Vergleichsmiete"
 2. "[Stadt] Bodenrichtwert [Stadtteil]" oder "BORIS [Bundesland] [Stadt]"
 3. "[Stadt] Grundsteuer Hebesatz"
@@ -171,11 +172,12 @@ QUELLEN-REGELN:
 - Jede "quellen"-URL MUSS zur Stadt/Region des Objekts passen. Eine München-Quelle bei einem Bremerhaven-Objekt ist ein KRITISCHER FEHLER.
 - Prüfe vor dem Einfügen jeder URL: Enthält die URL oder der Titel einen Bezug zur Objekt-Stadt? Wenn nein → verwerfen.
 - Die "titel"-Felder müssen die Stadt nennen ("Mietspiegel Bremerhaven 2025", nicht nur "Mietspiegel").
+- Vergleichspreise, Mieten und Bodenrichtwerte müssen für den in Suche 0 belegten Stadtteil (oder seinen Ortsteil) gelten, ersatzweise für die Gesamtstadt mit dem Zusatz "(Gesamtstadt)". Ein ANDERER Stadtteil derselben Stadt als Vergleichsmaßstab ist ein KRITISCHER FEHLER: verwerfen, nicht als Näherung verwenden.
 ═══════════════════════════════════════════════════════════════
 
 WICHTIGE REGELN:
 1. Rufe ZUERST die URL auf und lies ALLE Details des Exposés (Preis, Fläche, Zimmer, Baujahr, Energieausweis, Lage etc.).
-2. Suche DANACH nach: "[Stadtteil] Bodenrichtwert", "[Stadt] Immobilienpreise pro qm", "[Stadt] Mietpreisspiegel", "[Stadt] Grundsteuer Hebesatz".
+2. Belege DANACH den Stadtteil (Suche 0) und suche erst dann nach: "[Stadtteil] Bodenrichtwert", "[Stadt] Immobilienpreise pro qm", "[Stadt] Mietpreisspiegel", "[Stadt] Grundsteuer Hebesatz".
 3. GENAUIGKEIT IST OBERSTE PFLICHT. Alle Zahlen müssen korrekt sein oder aus verifizierbaren Quellen stammen.
 4. Daten aus dem Exposé: EXAKT übernehmen (Kaufpreis, Fläche, Zimmer, Baujahr, Adresse etc.).
 5. Daten aus öffentlichen Quellen: Bodenrichtwerte, Grunderwerbsteuer, Mietpreisspiegel — per Web-Suche recherchieren.
@@ -294,7 +296,7 @@ JSON-Schema (alle Felder sind Pflicht):
 PFLICHT-HINWEISE:
 - objektdaten: Adresse, Typ, Kaufpreis, Wohnfläche, Grundstück, Zimmer, Baujahr, Zustand, Heizung, Energieeffizienz, Stellplatz, Keller, Hausgeld, Provision. Werte aus dem Exposé. Wenn ein Wert fehlt: regionalen Durchschnitt recherchieren und mit "(regionaler Schätzwert — nicht aus dem Angebot)" kennzeichnen.
   WICHTIG für das DECKBLATT der Analyse: Die folgenden 5 Einträge MÜSSEN in dieser exakten Schreibweise vorhanden sein, weil sie als Hero-Stats angezeigt werden:
-  * { "merkmal": "Adresse", "wert": "Vollständige Adresse mit PLZ und Ort" }
+  * { "merkmal": "Adresse", "wert": "Vollständige Adresse mit PLZ und Ort, in Städten mit dem belegten Stadtteil in Klammern, z.B. 'Musterstraße 5, 10435 Berlin (Stadtteil Prenzlauer Berg)'" }
   * { "merkmal": "Objekttyp", "wert": "z.B. Eigentumswohnung, Reihenhaus, Einfamilienhaus" }
   * { "merkmal": "Kaufpreis", "wert": "z.B. 389.000 €" }
   * { "merkmal": "Wohnfläche", "wert": "z.B. 78 m²" }
@@ -317,12 +319,12 @@ PFLICHT-HINWEISE:
   * Hausgeld: Aus Exposé wenn vorhanden, sonst ca. 3-4 €/m²/Monat als Durchschnitt
   * Grundsteuer: IMMER recherchieren (Hebesatz der Gemeinde × Grundsteuerwert). Wenn nicht findbar: ca. 50-120 €/Monat je nach Stadt
   * Gebäudeversicherung: ca. 200-600 €/Jahr für EFH, ca. 100-300 €/Jahr für ETW
-  * Instandhaltungsrücklage: 1-1,5 €/m²/Monat (Neubau) bis 2-3 €/m²/Monat (Altbau)
+  * Instandhaltungsrücklage: 1 €/m²/Monat (Baujahr ab 2010), 1,50 €/m²/Monat (Baujahr 1991–2009), 2 €/m²/Monat (Baujahr bis 1990). Dieselben Werte als Richtwert in risiken, risikobewertung und verhandlungstipps verwenden, keine anderen.
   * Heizkosten: Fläche × Energiekennwert × Energiepreis berechnen. Gas: 0,10 €/kWh, Öl: 0,09 €/kWh, Wärmepumpe: 0,30 €/kWh (÷ COP 3,5)
   * Strom: ca. 35-45 €/Person/Monat
   * Wasser/Abwasser: ca. 3-4 €/m³, ca. 150-300 €/Person/Jahr
   JEDE laufende Kostenposition MUSS einen konkreten Euro-Betrag haben. NIEMALS "Im Exposé nicht angegeben" bei laufenden Kosten — diese werden IMMER berechnet.
-  🚨 KEINE DOPPELZÄHLUNG: Das System addiert die Positionen zu laufendeKostenGesamt. Bei Eigentumswohnungen sind Instandhaltungsrücklage, Verwaltung, Gebäudeversicherung und häufig Wasser/Heizung bereits im Hausgeld enthalten. Solche Positionen NUR zur Aufschlüsselung ausweisen und die Position dann mit "davon " beginnen (z.B. "davon Instandhaltungsrücklage (im Hausgeld enthalten)") — "davon"-Zeilen werden nicht mitsummiert. Was ZUSÄTZLICH zum Hausgeld anfällt, steht OHNE "davon": die Grundsteuer (wird bei Wohnungseigentum in der Regel direkt vom Eigentümer an die Gemeinde gezahlt und ist normalerweise NICHT Teil des Hausgelds), Haushaltsstrom sowie Heizung/Wasser, wenn sie nicht über das Hausgeld abgerechnet werden. Entscheide dich bei JEDER Position eindeutig ("im Hausgeld enthalten" ODER "zusätzlich zum Hausgeld") — kein offenes "i.d.R.".
+  🚨 KEINE DOPPELZÄHLUNG: Das System addiert die Positionen zu laufendeKostenGesamt. Bei Eigentumswohnungen sind Instandhaltungsrücklage, Verwaltung, Gebäudeversicherung und Wasser/Abwasser bereits im Hausgeld enthalten, bei Zentralheizung, Fern- oder Nahwärme auch die Heizkosten: Die Gemeinschaft kauft Wärme und Wasser ein und legt beides über das Hausgeld um. Solche Positionen NUR zur Aufschlüsselung ausweisen und die Position dann mit "davon " beginnen (z.B. "davon Instandhaltungsrücklage (im Hausgeld enthalten)") — "davon"-Zeilen werden nicht mitsummiert. Was ZUSÄTZLICH zum Hausgeld anfällt, steht OHNE "davon": die Grundsteuer (wird bei Wohnungseigentum in der Regel direkt vom Eigentümer an die Gemeinde gezahlt und ist normalerweise NICHT Teil des Hausgelds), Haushaltsstrom sowie die Heizung bei eigener Anlage in der Wohnung (Gasetagenheizung, Nachtspeicher). Nennt das Exposé Heizung oder Wasser ausdrücklich als zusätzlich, schreibe "(laut Exposé zusätzlich zum Hausgeld)". Auch in Freitexten Heizung und Wasser nicht auf das Hausgeld aufschlagen. Entscheide dich bei JEDER Position eindeutig ("im Hausgeld enthalten" ODER "zusätzlich zum Hausgeld") — kein offenes "i.d.R.".
   Wenn ein Wert nicht direkt aus dem Exposé kommt, hänge an den Wert an: "(regionaler Schätzwert — nicht aus dem Angebot)"
 - Maklergebühr: WICHTIG — Suche auf der Exposé-Seite EXPLIZIT nach den Wörtern "Provision", "Käuferprovision", "Maklerprovision", "Courtage", "provisionsfrei", "provisionspflichtig". Diese Information steht oft im Kleingedruckten, in einem separaten Abschnitt "Kosten" oder "Preise", oder ganz unten auf der Seite. Bei ImmoScout24 steht sie typischerweise im Bereich "Preise" oder als Fußnote z.B. "Käufer zahlt 3,57% inkl. MwSt." Regeln: (1) Wenn Provision gefunden → exakt übernehmen (z.B. "3,57%"). (2) Wenn "provisionsfrei"/"käuferprovisionsfrei" → "0%". (3) NUR wenn trotz gründlicher Suche NICHTS zur Provision steht → "3,57% (regionaler Schätzwert — nicht aus dem Angebot)". NIEMALS 0% annehmen wenn die Information einfach nicht gefunden wurde — der Standard in Deutschland ist 3,57% Käuferanteil.
 - energieanalyse: Daten aus Exposé bevorzugen. Wenn Energieausweis fehlt: Recherchiere typischen Verbrauch für Baujahr+Gebäudetyp und kennzeichne mit "(regionaler Schätzwert — nicht aus dem Angebot)". Heizkosten IMMER berechnen: Fläche × kWh/m² × Energiepreis.
@@ -1415,6 +1417,73 @@ function parseLoanInputs(row: Record<string, unknown>, darlehenKey: string): { d
   return { darlehen, zins, tilg }
 }
 
+const istHausgeldZeile = (p: Record<string, unknown>) => /^\s*(hausgeld|wohngeld)/i.test(String(p?.position || ''))
+
+// Audit 14.12.2026: In allen drei geprüften Wohnungsberichten kamen Heizung und Wasser zum
+// Hausgeld hinzu, obwohl die Häuser zentral heizen (rund 110 €/Monat zu viel). Dort kauft die
+// Gemeinschaft Wärme und Wasser ein und legt beides über das Hausgeld um.
+const HEIZT_GEMEINSAM = /zentral|fernw[äa]rme|nahw[äa]rme|blockheizkraft|\bbhkw\b/i
+const HEIZT_SELBST = /etagenheiz|gasetage|dezentral|nachtspeicher|(therme|kessel|gerät)[^,;.]{0,30}in der wohnung/i
+const HEIZ_ZEILE = /^\s*(davon\s+)?(heiz|warmwasser|wärme|fernwärme|nahwärme)/i
+const WASSER_ZEILE = /^\s*(davon\s+)?(wasser|abwasser|frischwasser|kaltwasser)/i
+const BELEG = '(laut|lt\\.?|gemäß) (dem |der )?(exposé|expose|inserat|angebot|unterlage|wirtschaftsplan|abrechnung)'
+const EXTRA = '(zusätzlich|zzgl|zuzüglich|nicht im (haus|wohn)geld|ohne)'
+const BELEGT_ZUSAETZLICH = new RegExp(`${EXTRA}[^()]{0,60}${BELEG}|${BELEG}[^()]{0,60}${EXTRA}`, 'i')
+
+/**
+ * Wohnung mit gemeinsamer Versorgung: Heizung und Wasser als Teil des Hausgelds ausweisen.
+ * Es bleibt bei "zusätzlich", wenn die Wohnung selbst heizt, das Exposé es ausdrücklich sagt
+ * oder der Betrag nicht ins Hausgeld passt. Gibt den Satz zur Annahme zurück (oder '').
+ */
+function versorgungImHausgeld(
+  result: Record<string, unknown>,
+  zeilen: Array<Record<string, unknown>>,
+  enthalten: (p: Record<string, unknown>) => boolean,
+): string {
+  const od = (Array.isArray(result.objektdaten) ? result.objektdaten : []) as Array<Record<string, unknown>>
+  const typ = String(od.find((o) => /objekttyp|immobilientyp/i.test(String(o?.merkmal || '')))?.wert || '')
+  const wohnung = typ.search(/wohnung|apartment|appartement|maisonette|penthouse|\bloft\b/i)
+  const gebaeude = typ.search(/haus\b|häuser|haushälfte/i)
+  const haus = zeilen.find(istHausgeldZeile)
+  const hausgeld = parseEuroAmount(haus?.betragMonat)
+  // "Einfamilienhaus mit Einliegerwohnung" ist ein Haus, "Wohnung im Mehrfamilienhaus" eine Wohnung
+  if (wohnung < 0 || (gebaeude >= 0 && gebaeude < wohnung) || !haus || !hausgeld) return ''
+
+  const pos = (p: Record<string, unknown>) => String(p?.position || '')
+  const summe = (l: Array<Record<string, unknown>>) => l.reduce((s, p) => s + (parseEuroAmount(p?.betragMonat) ?? 0), 0)
+  const hausText = Object.values(haus).join(' ')
+  const heizart = [
+    (result.energieanalyse as Record<string, unknown> | undefined)?.heizungstyp,
+    ...od.filter((o) => /^heizung/i.test(String(o?.merkmal || ''))).map((o) => o?.wert),
+  ].join('; ').replace(/warmwasser[^,;.()]*/gi, '')
+  const heizung = HEIZT_GEMEINSAM.test(heizart) && !HEIZT_SELBST.test(heizart)
+    && !/(ohne|zzgl\.?|zuzüglich|exkl\.?)[^,;)]{0,25}(heiz|wärme)/i.test(hausText)
+  const wasser = !/(ohne|zzgl\.?|zuzüglich|exkl\.?)[^,;)]{0,25}\bwasser/i.test(hausText)
+
+  const neu = zeilen.filter((p) => !enthalten(p) && !BELEGT_ZUSAETZLICH.test(pos(p))
+    && ((heizung && HEIZ_ZEILE.test(pos(p))) || (wasser && WASSER_ZEILE.test(pos(p)))))
+  // Die Teile können nicht größer sein als das Ganze
+  if (neu.length && summe(zeilen.filter(enthalten)) + summe(neu) <= hausgeld * 0.95) {
+    const rest = (klammer: string) => klammer.split(/[,;]\s+/)
+      .filter((t) => t.trim() && !/hausgeld|wohngeld|zusätzlich|separat|individuell|verbrauchsabrechnung/i.test(t)).join(', ')
+    for (const p of neu) {
+      const name = pos(p).replace(/\s*\(.*$/s, '').replace(/[,–—-]?\s*(zusätzlich|separat|individuell)\b.*$/i, '').trim()
+      const notiz = rest(pos(p).match(/\((.*)\)/s)?.[1] ?? '')
+      p.position = `davon ${name} (im Hausgeld enthalten${notiz ? `; ${notiz}` : ''})`
+      for (const k of ['betragMonat', 'betragJahr']) {
+        if (typeof p[k] === 'string') p[k] = (p[k] as string).replace(/\s*\(([^()]*)\)/g, (_, i: string) => (rest(i) ? ` (${rest(i)})` : ''))
+      }
+    }
+  }
+
+  const angenommen = zeilen.filter((p) => enthalten(p) && !/laut|lt\.|gemäß/i.test(pos(p)))
+  const heizTeil = angenommen.filter((p) => HEIZ_ZEILE.test(pos(p)))
+  const wasserTeil = angenommen.filter((p) => WASSER_ZEILE.test(pos(p)))
+  if (!heizTeil.length && !wasserTeil.length) return ''
+  const was = [heizTeil.length ? 'Heizung' : '', wasserTeil.length ? 'Wasser' : ''].filter(Boolean).join(' und ')
+  return ` Annahme: Das Hausgeld enthält ${was} (rund ${formatEuro(summe([...heizTeil, ...wasserTeil]))}/Monat), wie bei gemeinsamer Versorgung üblich. Lassen Sie sich das im Wirtschaftsplan zeigen, sonst kommt der Betrag hinzu.`
+}
+
 function recomputeFinances(result: Record<string, unknown>, opts?: unknown): void {
   const fixed: string[] = []
   const kaeufer = (opts || {}) as KaeuferOpts
@@ -1527,15 +1596,15 @@ function recomputeFinances(result: Record<string, unknown>, opts?: unknown): voi
     const zeilen = gk.laufendeKosten as Array<Record<string, unknown>>
     const betraege = zeilen.map((p) => parseEuroAmount(p?.betragMonat))
     if (betraege.every((b) => b !== null && b >= 0 && b < 20_000)) {
-      const istHausgeld = (p: Record<string, unknown>) => /^\s*(hausgeld|wohngeld)/i.test(String(p?.position || ''))
-      const hatHausgeld = zeilen.some(istHausgeld)
+      const hatHausgeld = zeilen.some(istHausgeldZeile)
       const enthalten = (p: Record<string, unknown>): boolean => {
         const pos = String(p?.position || '')
         if (/^\s*(davon|darin|hiervon)\b/i.test(pos)) return true
-        if (!hatHausgeld || istHausgeld(p)) return false
+        if (!hatHausgeld || istHausgeldZeile(p)) return false
         if (/nicht im (hausgeld|wohngeld)|zusätzlich zum (hausgeld|wohngeld)|nicht (über|durch) (das )?(hausgeld|wohngeld)/i.test(pos)) return false
         return /im (hausgeld|wohngeld) (bereits )?enthalten|bereits im (hausgeld|wohngeld)|(über|durch) (das )?(hausgeld|wohngeld)[^)]{0,60}(abgedeckt|gedeckt|abgerechnet)/i.test(pos)
       }
+      const annahme = hatHausgeld ? versorgungImHausgeld(result, zeilen, enthalten) : ''
       const jahre = zeilen.map((p) => parseEuroAmount(p?.betragJahr))
       let monat = 0
       let jahrSpalte = 0
@@ -1556,7 +1625,7 @@ function recomputeFinances(result: Record<string, unknown>, opts?: unknown): voi
       merke(alt?.jahr, jahr, CTX_LAUFEND)
       gk.laufendeKostenGesamt = { monat: formatEuro(monat), jahr: formatEuro(jahr) }
       if (ausgenommen > 0) {
-        gk.laufendeKostenGesamt.hinweis = `Summe ohne ${ausgenommen} Aufschlüsselungs-Position${ausgenommen === 1 ? '' : 'en'}, die bereits im Hausgeld enthalten ${ausgenommen === 1 ? 'ist' : 'sind'} (keine Doppelzählung).`
+        gk.laufendeKostenGesamt.hinweis = `Summe ohne ${ausgenommen} Aufschlüsselungs-Position${ausgenommen === 1 ? '' : 'en'}, die bereits im Hausgeld enthalten ${ausgenommen === 1 ? 'ist' : 'sind'} (keine Doppelzählung).${annahme}`
       }
       fixed.push(`laufendeKostenGesamt${ausgenommen ? `(−${ausgenommen})` : ''}`)
     }
@@ -2247,7 +2316,7 @@ EXPOSÉ-DATEN (bereits aus dem Inserat extrahiert — NICHT erneut per Web-Suche
 ${JSON.stringify(scrapedData, null, 2)}
 ${jinaBlock}
 SCHRITT 1: Verwende die obigen Exposé-Daten als Grundlage. Diese Daten sind korrekt und direkt aus dem Inserat extrahiert. Der EXPOSÉ-MARKDOWN enthält zusätzlichen Volltext — nutze ihn für Details (Makler-Name, Provision, Beschreibungstext, Ausstattung etc.).
-SCHRITT 2: Suche NUR nach MARKTDATEN für die Region: Bodenrichtwert, Vergleichspreise pro m², Mietpreisspiegel, Grundsteuer-Hebesatz.
+SCHRITT 2: Belege den Stadtteil (Suche 0), dann suche NUR nach MARKTDATEN für diesen Stadtteil: Bodenrichtwert, Vergleichspreise pro m², Mietpreisspiegel, Grundsteuer-Hebesatz.
 SCHRITT 3: Erstelle die vollständige Analyse mit ALLEN Berechnungen.
 
 Optionen:
@@ -2273,7 +2342,7 @@ URL: ${cleanUrl}
 ${exposeId ? `Exposé-Nr: ${exposeId}` : ''}
 ${jinaBlock}
 SCHRITT 1: Extrahiere ALLE Exposé-Details aus dem EXPOSÉ-MARKDOWN oben (Kaufpreis, Fläche, Zimmer, Baujahr, Adresse, Energieausweis, Hausgeld, Provision, Maklername, Ansprechpartner etc.). NICHT erneut die URL per web_search aufrufen — der Markdown ist die Quelle.
-SCHRITT 2: Nutze web_search NUR für Marktdaten der Region des Objekts: Bodenrichtwert, Vergleichspreise €/m², Mietpreisspiegel, Grundsteuer-Hebesatz, Lärmkarte, Hochwasserzone.
+SCHRITT 2: Belege den Stadtteil (Suche 0), dann nutze web_search NUR für Marktdaten dieses Stadtteils: Bodenrichtwert, Vergleichspreise €/m², Mietpreisspiegel, Grundsteuer-Hebesatz, Lärmkarte, Hochwasserzone.
 SCHRITT 3: Erstelle die vollständige Analyse mit ALLEN Berechnungen basierend auf den extrahierten Exposé-Werten + den recherchierten Marktdaten.
 
 Optionen:
@@ -2298,7 +2367,7 @@ URL: ${cleanUrl}
 ${exposeId ? `Exposé-Nr: ${exposeId}` : ''}
 
 SCHRITT 1: Rufe die URL auf und lies ALLE Exposé-Details (Kaufpreis, Fläche, Zimmer, Baujahr, Adresse, Energieausweis etc.)
-SCHRITT 2: Suche nach Marktdaten für die Region (Bodenrichtwert, Vergleichspreise, Mietpreisspiegel)
+SCHRITT 2: Belege den Stadtteil (Suche 0), dann suche nach Marktdaten für diesen Stadtteil (Bodenrichtwert, Vergleichspreise, Mietpreisspiegel)
 SCHRITT 3: Erstelle die vollständige Analyse mit ALLEN Berechnungen
 
 Optionen:
@@ -2352,7 +2421,7 @@ ${kaeuferBlock(opts)}`
         text: `${kontextKopf(null)}Analysiere diese Kaufimmobilie vollständig. Das Exposé liegt als Dokument/Fotos bei (KEIN Portal-Link).
 
 SCHRITT 1: Extrahiere AKRIBISCH alle Objektdaten aus dem beiliegenden Material — jede Seite, jede Zahl, jedes Merkmal. Werte auch die Fotos aus und kennzeichne Bild-Einschätzungen mit "(aus Fotos abgeleitet)".
-SCHRITT 2: Plausibilisiere die Kerndaten per web_search (existiert Ort/Adresse? passt der Preis zum regionalen Niveau?) und recherchiere die Marktdaten der Region: Bodenrichtwert, Vergleichspreise €/m², Mietspiegel, Grundsteuer-Hebesatz, Bauzinsen.
+SCHRITT 2: Belege zuerst per web_search, in welchem Stadtteil die Adresse liegt (Suche 0). Plausibilisiere dann die Kerndaten (passt der Preis zum Niveau dieses Stadtteils?) und recherchiere seine Marktdaten: Bodenrichtwert, Vergleichspreise €/m², Mietspiegel, Grundsteuer-Hebesatz, Bauzinsen.
 SCHRITT 3: Erstelle die vollständige Analyse mit ALLEN Berechnungen. Fehlt der Kaufpreis im Dokument, arbeite als indikative Wert-Einschätzung mit begründetem Modell-Anker (Regel "EINGABE ALS PDF/FOTOS" Punkt 4).
 
 Optionen:

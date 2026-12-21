@@ -405,7 +405,7 @@ function WertermittlungSlot({ data }: { data: NonNullable<PremiumReportType['wer
               <tr role="row" className="bg-cream text-ink-light">
                 <th role="columnheader" className="px-3 py-2 text-left font-medium tracking-wider uppercase text-[10px]">Vergleichsobjekt</th>
                 <th role="columnheader" className="px-3 py-2 text-left font-medium tracking-wider uppercase text-[10px]">Vergleichspreis</th>
-                <th role="columnheader" className="px-3 py-2 text-left font-medium tracking-wider uppercase text-[10px]">Fläche (€/m²)</th>
+                <th role="columnheader" className="px-3 py-2 text-left font-medium tracking-wider uppercase text-[10px]">Preis je m²</th>
                 <th role="columnheader" className="px-3 py-2 text-right font-medium tracking-wider uppercase text-[10px]">Abweichung</th>
               </tr>
             </thead>
@@ -414,7 +414,7 @@ function WertermittlungSlot({ data }: { data: NonNullable<PremiumReportType['wer
                 <tr role="row" key={i} className={`border-t border-ink/8 ${i % 2 === 1 ? 'bg-cream/30' : ''}`}>
                   <td role="cell" className="px-3 py-2 text-ink-mid"><MitAbzeichen text={obj.adresse} /></td>
                   <td role="cell" data-label="Vergleichspreis" className="px-3 py-2 font-medium"><div className="min-w-0 flex-1"><WertMitNotiz text={obj.preis} klein="text-[11.5px] font-normal text-ink-light" /></div></td>
-                  <td role="cell" data-label="Fläche (€/m²)" className="px-3 py-2 text-ink-mid"><div className="min-w-0 flex-1"><WertMitNotiz text={obj.qm} /></div></td>
+                  <td role="cell" data-label="Preis je m²" className="px-3 py-2 text-ink-mid"><div className="min-w-0 flex-1"><WertMitNotiz text={obj.qm} /></div></td>
                   <td role="cell" data-label="Abweichung" className="px-3 py-2 text-right">
                     <span className={`text-xs font-medium ${obj.abweichung.startsWith('-') ? 'text-emerald-700' : 'text-amber-700'}`}>{obj.abweichung}</span>
                   </td>

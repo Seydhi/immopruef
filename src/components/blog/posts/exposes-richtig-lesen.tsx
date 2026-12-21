@@ -40,7 +40,7 @@ export default function ExposesRichtigLesen() {
 
       <h2>Die 5 wichtigsten Zahlen für Einsteiger</h2>
       <p>
-        Als Einsteiger müssen Sie nicht jede Kennzahl im Detail verstehen. Konzentrieren Sie sich auf diese fünf — sie geben Ihnen 80 % der Entscheidungsgrundlage.
+        Als Einsteiger müssen Sie nicht jede Kennzahl im Detail verstehen. Konzentrieren Sie sich auf diese fünf, sie reichen für die erste Einschätzung.
       </p>
 
       <h3>1. Kaufpreis und Quadratmeterpreis</h3>
@@ -144,7 +144,7 @@ export default function ExposesRichtigLesen() {
 
       <h3>Die laufenden Kosten</h3>
       <p>
-        Kreditrate, Hausgeld, Heizkosten, Grundsteuer, Versicherung, Instandhaltung — zusammen können das 400–1.000 € monatlich zusätzlich zur Kreditrate sein. Viele Einsteiger kalkulieren nur die Kreditrate und sind überrascht, wie hoch die Gesamtbelastung ausfällt.
+        Hausgeld oder Nebenkosten, Heizkosten, Grundsteuer, Versicherung und Instandhaltung: Zusammen sind das oft 400–1.200 € im Monat, zusätzlich zur Kreditrate. Was dazugehört, zeigt die Übersicht der <a href="/blog/nebenkosten-laufende-kosten">laufenden Kosten für Wohnung und Haus</a>. Viele Einsteiger kalkulieren nur die Kreditrate und sind überrascht, wie hoch die Gesamtbelastung ausfällt.
       </p>
 
       <h2>Eine erste Einschätzung in 5 Schritten</h2>

@@ -43,7 +43,7 @@ export const MOCK_ANALYSIS_RESULT: AnalysisResult = {
       { position: 'Haushaltsstrom', betragMonat: '55 €', betragJahr: '660 €' },
       { position: 'Hausratversicherung', betragMonat: '10 €', betragJahr: '120 €' },
     ],
-    laufendeKostenGesamt: { monat: '410 €', jahr: '4.920 €', hinweis: 'Summe ohne 3 Aufschlüsselungs-Positionen, die bereits im Hausgeld enthalten sind (keine Doppelzählung).' },
+    laufendeKostenGesamt: { monat: '410 €', jahr: '4.920 €', hinweis: 'Summe ohne 3 Aufschlüsselungs-Positionen, die bereits im Hausgeld enthalten sind (keine Doppelzählung). Annahme: Das Hausgeld enthält Heizung (rund 83 €/Monat), wie bei gemeinsamer Versorgung üblich. Lassen Sie sich das im Wirtschaftsplan zeigen, sonst kommt der Betrag hinzu.' },
   },
   energieanalyse: {
     effizienzklasse: 'D',

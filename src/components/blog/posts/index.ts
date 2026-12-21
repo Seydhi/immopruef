@@ -2073,7 +2073,7 @@ export const BLOG_POSTS: BlogMeta[] = [
     title: 'Exposé lesen: 5 Schlüsselzahlen jedes Inserats',
     description: 'Quadratmeterpreis, Baujahr, Energieklasse, Hausgeld, Provision: die 5 wichtigsten Zahlen jedes Exposés — und was Erstkäufer daran regelmäßig falsch einschätzen.',
     date: '11. April 2026',
-    updated: '14. Dezember 2026',
+    updated: '21. Dezember 2026',
     kurzantwort: 'Die fünf wichtigsten Zahlen im Exposé sind Kaufpreis und Quadratmeterpreis, Baujahr, Energieeffizienzklasse, Hausgeld und Provision. Der Quadratmeterpreis ergibt sich aus Kaufpreis geteilt durch Wohnfläche und sollte mit ähnlichen Angeboten in der gleichen Stadt verglichen werden. Das Hausgeld liegt im Durchschnitt bei 3,00 bis 4,50 €/m² pro Monat.',
     quellen: [
       { label: 'ImmoScout24 WohnBarometer, 3. Quartal 2026 (Angebotspreise)', url: 'https://www.immobilienscout24.de/unternehmen/news-medien/news/default-title/kaufmarkt-bleibt-preisstabil-hoehere-zinsen-daempfen-nachfrage/' },
@@ -2086,7 +2086,7 @@ export const BLOG_POSTS: BlogMeta[] = [
     tags: ['Kaufratgeber'],
     image: '/blog-img/265642.jpg',
     faq: [
-      { question: 'Welche Zahlen im Exposé sind für Einsteiger am wichtigsten?', answer: 'Fünf Kennzahlen liefern rund 80 Prozent der Entscheidungsgrundlage: der Quadratmeterpreis (Kaufpreis geteilt durch Wohnfläche), das Baujahr, die Energieeffizienzklasse, bei Eigentumswohnungen das Hausgeld und die Maklerprovision. Wer diese fünf einordnen kann, erkennt die meisten überteuerten oder problematischen Angebote schon am Schreibtisch.' },
+      { question: 'Welche Zahlen im Exposé sind für Einsteiger am wichtigsten?', answer: 'Für die erste Einschätzung reichen fünf Kennzahlen: der Quadratmeterpreis (Kaufpreis geteilt durch Wohnfläche), das Baujahr, die Energieeffizienzklasse, bei Eigentumswohnungen das Hausgeld und die Maklerprovision. Wer diese fünf einordnen kann, erkennt die meisten überteuerten oder problematischen Angebote schon am Schreibtisch.' },
       { question: 'Was ist ein normaler Quadratmeterpreis in Deutschland?', answer: 'Im dritten Quartal 2026 wurden Bestandswohnungen im Bundesschnitt für 2.653 €/m² angeboten, Bestandshäuser für 2.955 €/m² (ImmoScout24 WohnBarometer). Diese Werte streuen regional extrem: In München kostet eine Bestandswohnung im Schnitt 8.309 €/m², in Leipzig 3.074 €/m². Vergleichen Sie deshalb immer mit ähnlichen Angeboten in derselben Stadt, nie mit dem Bundesschnitt.' },
       { question: 'Was sagt das Baujahr über eine Immobilie aus?', answer: 'Es verrät Baustandards und anstehende Sanierungen: vor 1960 ist massiver Sanierungsbedarf samt Schadstoffrisiko wahrscheinlich, bei 1960 bis 1979 sind Heizung und Fenster meist am Ende (Energieklasse E bis H typisch), bei 1980 bis 1999 steht der Heizungstausch in 5 bis 10 Jahren an, ab 2016 gilt aktueller Standard. Entscheidend ist immer die Sanierungshistorie.' },
       { question: 'Wie viel Hausgeld ist bei einer Eigentumswohnung normal?', answer: 'Durchschnittlich 3,00 bis 4,50 €/m² pro Monat für Betriebskosten, Verwaltung und Instandhaltungsrücklage. Wichtig: Das Hausgeld kommt zur Kreditrate hinzu. Ein ungewöhnlich niedriges Hausgeld ist kein Vorteil, sondern oft ein Zeichen unterfinanzierter Rücklagen — dann drohen Sonderumlagen von 10.000 bis 20.000 €.' },
@@ -2098,7 +2098,7 @@ export const BLOG_POSTS: BlogMeta[] = [
     title: 'Immobilien vergleichen: 8 harte Kennzahlen',
     description: 'Kaufpreis, €/m², Energieklasse, Hausgeld, Lage-Score: diese 8 Kennzahlen machen Objekte wirklich vergleichbar — und diese Vergleichsfehler kosten Geld.',
     date: '11. April 2026',
-    updated: '13. Dezember 2026',
+    updated: '21. Dezember 2026',
     kurzantwort: 'Immobilien vergleichen Sie objektiv anhand von acht Kennzahlen: Quadratmeterpreis, Gesamtinvestition pro Quadratmeter, monatliche Gesamtbelastung, Energiekennwert, Baujahr plus letzte Sanierung, Standort-Score, Hausgeld pro Quadratmeter und Kaufpreis-Miete-Verhältnis. Der Kaufpreis allein ist nicht vergleichbar. Beim Kaufpreis-Miete-Verhältnis gilt ein Wert unter 20 als günstig, über 30 als sehr teuer.',
     quellen: [
       { label: 'Wohnflächenverordnung (WoFlV)', url: 'https://www.gesetze-im-internet.de/woflv/' },
@@ -2110,7 +2110,7 @@ export const BLOG_POSTS: BlogMeta[] = [
     faq: [
       { question: 'Warum ist der Kaufpreis allein nicht vergleichbar?', answer: 'Weil er weder Zustand noch Folgekosten abbildet: Eine Wohnung für 280.000 € mit 45.000 € Sanierungsbedarf und schlechter Energieklasse ist nicht günstiger als eine für 340.000 € in gutem Zustand. Für echte Vergleichbarkeit brauchen Sie gleiche Bezugsgrößen, gleichen Zeithorizont und alle Kosten.' },
       { question: 'Was ist die Gesamtinvestition pro Quadratmeter?', answer: 'Kaufpreis plus Kaufnebenkosten plus geschätzte Sanierung, geteilt durch die Wohnfläche. Im Beispiel liegen zwei Wohnungen nach dem Kaufpreis 557 €/m² auseinander, nach der Gesamtinvestition nur noch 85 €/m² (4.454 gegenüber 4.539 €/m²). Die vermeintlich günstigere ist fast gleich teuer, aber in schlechterem Zustand.' },
-      { question: 'Welche Kennzahl macht Objekte im Alltag vergleichbar?', answer: 'Die monatliche Gesamtbelastung: Kreditrate plus Hausgeld beziehungsweise Nebenkosten plus Heizkosten plus Instandhaltung. Eine teurere Wohnung mit niedrigem Hausgeld und guter Energieeffizienz kann monatlich günstiger sein als eine billigere mit hohen laufenden Kosten.' },
+      { question: 'Welche Kennzahl macht Objekte im Alltag vergleichbar?', answer: 'Die monatliche Gesamtbelastung. Beim Haus sind das Kreditrate, Nebenkosten, Heizkosten und Instandhaltungsrücklage, bei der Wohnung Kreditrate, Hausgeld, Grundsteuer und Strom. Im Hausgeld stecken Rücklage und bei einer Zentralheizung meist auch die Heizkosten schon drin. Eine teurere Wohnung mit niedrigem Hausgeld und guter Energieeffizienz kann monatlich günstiger sein als eine billigere mit hohen laufenden Kosten.' },
       { question: 'Kann ich Energiekennwerte direkt vergleichen?', answer: 'Ja — aber nur beim selben Ausweistyp (beide Verbrauchs- oder beide Bedarfsausweise). Rechnen Sie den Kennwert in Euro um: Wohnfläche mal kWh/m²a mal Energiepreis ergibt die jährlichen Heizkosten. So sehen Sie den Euro-Unterschied statt nur der Buchstabenklasse.' },
       { question: 'Worauf muss ich bei der Wohnfläche im Vergleich achten?', answer: 'Nur Flächen nach Wohnflächenverordnung vergleichen, nicht nach DIN 277 — der Unterschied beträgt 10 bis 15 Prozent. Prüfen Sie, ob Balkone korrekt zu 25 Prozent angerechnet wurden; Kellerräume und Garagen zählen gar nicht zur Wohnfläche.' },
     ],
