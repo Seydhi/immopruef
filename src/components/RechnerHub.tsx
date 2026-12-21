@@ -17,7 +17,6 @@ const TOOLS: Tool[] = [
   { href: '/hauspreise-landkreise', name: 'Hauspreise nach Landkreis', desc: 'Was Käufer in Ihrem Landkreis je m² bezahlt haben. Mit Karte und Vergleich für Ihr Angebot.' },
   { href: '/immobilienpreise-nrw', name: 'Immobilienpreise in NRW', desc: 'Amtliche Kaufpreise für alle 396 Städte und Gemeinden, nach Hausart und Baujahr.' },
   { href: '/bodenrichtwerte', name: 'Bodenrichtwerte aller Bundesländer', desc: 'Offizielle BORIS-Portale der 16 Länder und Rechner für Boden- und Gebäudeanteil am Kaufpreis.' },
-  { href: '/kaufnebenkosten-index', name: 'Kaufnebenkosten je Bundesland', desc: 'Vergleich der Kaufnebenkosten aller 16 Bundesländer — wo Käufer am meisten zahlen.' },
 ]
 
 // Frage → Rechner: dieselbe Zuordnung, nach der Käufer (und KI-Assistenten) suchen.
@@ -30,7 +29,7 @@ const FRAGEN: { frage: string; href: string; tool: string; ergebnis: string }[] 
   { frage: 'Lohnt sich die Wohnung als Kapitalanlage?', href: '/mietrendite-rechner', tool: 'Mietrendite-Rechner', ergebnis: 'Brutto- und Nettomietrendite sowie Kaufpreisfaktor' },
   { frage: 'Wie viel sollte ich für Reparaturen zurücklegen?', href: '/instandhaltungsruecklage-rechner', tool: 'Instandhaltungsrücklage-Rechner', ergebnis: 'Monatliche Rücklage nach Faustregel und Peterscher Formel' },
   { frage: 'Stimmt die Wohnfläche im Exposé?', href: '/wohnflaechen-rechner', tool: 'Wohnflächenrechner', ergebnis: 'Anrechenbare Fläche nach WoFlV und der echte Quadratmeterpreis' },
-  { frage: 'In welchem Bundesland sind die Nebenkosten am höchsten?', href: '/kaufnebenkosten-index', tool: 'Kaufnebenkosten je Bundesland', ergebnis: 'Vergleich aller 16 Bundesländer in einer Tabelle' },
+  { frage: 'In welchem Bundesland sind die Nebenkosten am höchsten?', href: '/blog/grunderwerbsteuer-2026-bundeslaender', tool: 'Grunderwerbsteuer nach Bundesland', ergebnis: 'Steuer und Nebenkosten in allen 16 Bundesländern, für Ihren Kaufpreis berechnet' },
   { frage: 'Ist das Haus zu teuer für die Gegend?', href: '/hauspreise-landkreise', tool: 'Hauspreise nach Landkreis', ergebnis: 'Was Käufer im Landkreis je m² bezahlt haben und wie Ihr Angebot dazu steht' },
   { frage: 'Was kosten Häuser und Wohnungen in meiner Stadt in NRW?', href: '/immobilienpreise-nrw', tool: 'Immobilienpreise in NRW', ergebnis: 'Amtliche Kaufpreise für jeden Ort, nach Hausart und Baujahr' },
   { frage: 'Wie viel vom Preis zahle ich für das Grundstück?', href: '/bodenrichtwerte', tool: 'Bodenrichtwerte', ergebnis: 'Bodenwert und Gebäudeanteil am Kaufpreis' },
@@ -39,7 +38,7 @@ const FRAGEN: { frage: string; href: string; tool: string; ergebnis: string }[] 
 const faqs: FaqItem[] = [
   {
     question: 'Sind die Immobilien-Rechner von ImmoPrüf kostenlos?',
-    answer: 'Ja. Alle neun Rechner sind kostenlos und ohne Anmeldung nutzbar. Die Berechnung läuft direkt im Browser, das Ergebnis erscheint sofort.',
+    answer: 'Ja. Alle Rechner sind kostenlos und ohne Anmeldung nutzbar. Die Berechnung läuft direkt im Browser, das Ergebnis erscheint sofort.',
   },
   {
     question: 'Mit welchem Rechner sollte ich beim Immobilienkauf anfangen?',
@@ -91,10 +90,9 @@ export default function RechnerHub() {
           Immobilien-Rechner: alle Tools auf einen Blick
         </h1>
         <p className="text-ink-mid text-sm leading-relaxed">
-          ImmoPrüf bietet neun kostenlose Rechner für den Immobilienkauf in Deutschland: Budget, Kaufnebenkosten
-          und Grunderwerbsteuer, Notarkosten, Tilgung, Mieten oder Kaufen, Mietrendite, Instandhaltungsrücklage,
-          Wohnfläche und einen Bundesländer-Vergleich. Alle sind ohne Anmeldung nutzbar und rechnen sofort im
-          Browser. Dazu kommen amtliche Preisdaten: Hauspreise nach Landkreis, Immobilienpreise in NRW und die
+          ImmoPrüf bietet acht kostenlose Rechner für den Immobilienkauf in Deutschland: Budget, Kaufnebenkosten
+          und Grunderwerbsteuer, Notarkosten, Tilgung, Mieten oder Kaufen, Mietrendite, Instandhaltungsrücklage
+          und Wohnfläche. Alle sind ohne Anmeldung nutzbar und rechnen sofort im Browser. Dazu kommen amtliche Preisdaten: Hauspreise nach Landkreis, Immobilienpreise in NRW und die
           Bodenrichtwerte aller Bundesländer.
         </p>
       </header>

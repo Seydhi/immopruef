@@ -47,6 +47,7 @@ function vorbelegung() {
     art: art === 'haus' || art === 'wohnung' ? (art as Art) : undefined,
     preis: zahl('preis', 1000, 50_000_000),
     flaeche: zahl('flaeche', 5, 5000),
+    land: GREST.find((g) => g.land === p.get('land'))?.land,
   }
 }
 
@@ -55,7 +56,7 @@ export default function SofortCheck() {
   const [art, setArt] = useState<Art>(start.art ?? 'wohnung')
   const [preis, setPreis] = useState(start.preis ?? 350000)
   const [flaeche, setFlaeche] = useState(start.flaeche ?? 85)
-  const [land, setLand] = useState('Nordrhein-Westfalen')
+  const [land, setLand] = useState(start.land ?? 'Nordrhein-Westfalen')
   const [makler, setMakler] = useState(true)
   const [ekProzent, setEkProzent] = useState(20)
   const [zins, setZins] = useState(4)

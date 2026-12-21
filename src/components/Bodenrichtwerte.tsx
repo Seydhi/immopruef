@@ -139,8 +139,8 @@ export default function Bodenrichtwerte() {
             <a href="/blog/quadratmeterpreis-bewerten" className="text-green hover:text-green-mid underline">Quadratmeterpreis</a>{' '}
             aussagekräftiger. Wie Zonen, Stichtage und Geschossflächenzahl zusammenhängen, erklärt der Ratgeber{' '}
             <a href="/blog/bodenrichtwert-verstehen-abfragen" className="text-green hover:text-green-mid underline">Bodenrichtwert verstehen</a>.
-            Die Kaufnebenkosten je Land stehen im{' '}
-            <a href="/kaufnebenkosten-index" className="text-green hover:text-green-mid underline">Bundesländer-Vergleich</a>.
+            Wie viel Steuer beim Kauf in jedem Land anfällt, zeigt der{' '}
+            <a href="/blog/grunderwerbsteuer-2026-bundeslaender" className="text-green hover:text-green-mid underline">Vergleich der Grunderwerbsteuer</a>.
           </p>
         </div>
       </section>

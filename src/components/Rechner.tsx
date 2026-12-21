@@ -284,21 +284,17 @@ export default function Rechner() {
           <a href="https://www.gesetze-im-internet.de/gg/art_105.html" target="_blank" rel="noopener noreferrer" className="text-green hover:text-green-mid underline">Art. 105 Abs. 2a GG</a>
           ). Notar- und Grundbuchgebühren richten sich bundesweit nach dem{' '}
           <a href="https://www.gesetze-im-internet.de/gnotkg/" target="_blank" rel="noopener noreferrer" className="text-green hover:text-green-mid underline">GNotKG</a>
-          . Den Ländervergleich mit Maklerprovision finden Sie im{' '}
-          <a href="/kaufnebenkosten-index" className="text-green hover:text-green-mid underline">Kaufnebenkosten-Vergleich je Bundesland</a>.
+          . Seit wann die Sätze gelten, was 2027 geplant ist und wer keine Steuer zahlt, lesen Sie unter{' '}
+          <a href="/blog/grunderwerbsteuer-2026-bundeslaender" className="text-green hover:text-green-mid underline">Grunderwerbsteuer nach Bundesland</a>.
         </p>
       </section>
 
       {/* Querverweise + CTA */}
       <div className="mt-6 text-sm text-ink-mid leading-relaxed">
         <p>
-          Mehr zum größten Posten lesen Sie im Ratgeber{' '}
-          <a href="/blog/grunderwerbsteuer-2026-bundeslaender" className="text-green hover:text-green-mid underline">
-            Grunderwerbsteuer 2026 nach Bundesland
-          </a>{' '}
-          und im Überblick zu den{' '}
+          Was hinter den einzelnen Posten steckt, erklärt der Ratgeber zu den{' '}
           <a href="/blog/kaufnebenkosten-immobilienkauf" className="text-green hover:text-green-mid underline">
-            gesamten Kaufnebenkosten
+            Kaufnebenkosten
           </a>
           . Wie viel Eigenkapital Sie dafür einplanen sollten, zeigt{' '}
           <a href="/blog/eigenkapital-immobilienkauf" className="text-green hover:text-green-mid underline">
