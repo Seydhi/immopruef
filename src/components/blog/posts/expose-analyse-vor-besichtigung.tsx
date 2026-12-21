@@ -8,12 +8,12 @@ export default function ExposeAnalyseVorBesichtigung() {
         In diesem Ratgeber zeigen wir, wie Sie Exposés systematisch analysieren, unpassende Angebote vor der Besichtigung aussortieren und mit konkreten Fragen in den Ortstermin gehen. Die ergänzende Vorprüfung am Schreibtisch behandelt <a href="/blog/immobilien-check-vor-kauf">Immobilien-Check vor dem Kauf</a>, die systematische Exposé-Auswertung <a href="/blog/warnsignale-expose">Warnsignale im Exposé</a>.
       </p>
 
-      <h2>Warum die meisten Käufer zu viel besichtigen</h2>
+      <h2>Warum sich die Vorauswahl lohnt</h2>
       <p>
-        Studien zeigen: Durchschnittlich besichtigen Käufer 8–12 Immobilien bevor sie kaufen. Davon sind mindestens die Hälfte Objekte, die sie bei gründlicher Exposé-Analyse bereits hätten ausschließen können — weil der Preis nicht passt, die Energieklasse zu schlecht ist oder die Lage nicht hält was der Makler verspricht.
+        Eine Besichtigung kostet mit Anfahrt und Nachbereitung schnell 2–3 Stunden. Bei zehn Terminen sind das 20–30 Stunden. Vieles davon können Sie sich sparen: Ob der Preis zu Ihrem Budget passt, wie gut die Energieklasse ist und ob das Haus an einer lauten Straße liegt, sehen Sie schon am Schreibtisch.
       </p>
       <p>
-        Eine strukturierte Voranalyse dauert 15–20 Minuten pro Exposé. Verglichen mit der Zeit für Anfahrt, Besichtigung und Nachbereitung (oft 2–3 Stunden) ist das eine kleine Investition mit großem Ertrag.
+        Eine vollständige Voranalyse dauert gut 20 Minuten pro Exposé. Viele Angebote scheiden aber schon nach den ersten zwei Minuten aus.
       </p>
 
       <h2>Das 3-Stufen-Filtersystem</h2>
@@ -26,7 +26,7 @@ export default function ExposeAnalyseVorBesichtigung() {
         In den ersten zwei Minuten prüfen Sie, ob das Objekt Ihre absoluten Mindestanforderungen erfüllt. Wenn nicht, sparen Sie sich die weitere Analyse:
       </p>
       <ul>
-        <li><strong>Kaufpreis:</strong> Liegt er innerhalb Ihres Budgets inklusive Kaufnebenkosten? Rechnen Sie mindestens 8–12 % auf den Kaufpreis drauf.</li>
+        <li><strong>Kaufpreis:</strong> Liegt er innerhalb Ihres Budgets inklusive <a href="/blog/kaufnebenkosten-immobilienkauf">Kaufnebenkosten</a>? Je nach Bundesland kommen 5,5–8,5 % dazu, mit Makler 9–12 %.</li>
         <li><strong>Lage:</strong> Stimmt der Stadtteil oder die Gemeinde? Ist der Arbeitsweg akzeptabel?</li>
         <li><strong>Größe:</strong> Passt die Wohnfläche und Zimmeranzahl zu Ihrem Bedarf? Bedenken Sie: Ein Zimmer mehr ist nett, 20 m² weniger als nötig ist ein Problem.</li>
         <li><strong>Objekttyp:</strong> Wollen Sie eine ETW oder ein Haus? Erdgeschoss oder obere Etage?</li>
@@ -42,24 +42,31 @@ export default function ExposeAnalyseVorBesichtigung() {
 
       <h4>Quadratmeterpreis berechnen und einordnen</h4>
       <p>
-        Kaufpreis geteilt durch Wohnfläche. Vergleichen Sie mit 2–3 ähnlichen Angeboten in der gleichen Lage. Liegt der Preis mehr als 15 % über vergleichbaren Objekten, brauchen Sie einen guten Grund (Neubau, frisch saniert, Besonderes Grundstück) — sonst ist er zu hoch.
+        Kaufpreis geteilt durch Wohnfläche. Vergleichen Sie mit 2–3 ähnlichen Angeboten in der gleichen Lage. Liegt der Preis mehr als 15 % über vergleichbaren Objekten, braucht es einen guten Grund, zum Beispiel Neubau, eine frische Sanierung oder ein besonderes Grundstück. Sonst ist er zu hoch.
       </p>
 
       <h4>Baujahr und Zustand abgleichen</h4>
       <p>
-        Passt der Kaufpreis zum Baujahr? Ein unsanierter Altbau von 1970 sollte deutlich unter dem Preis eines sanierten Objekts oder Neubaus liegen. Wenn nicht, ist Sanierungsbedarf nicht eingepreist — das wird Ihr Problem nach dem Kauf.
+        Passt der Kaufpreis zum Baujahr? Ein unsaniertes Haus von 1970 sollte deutlich weniger kosten als ein saniertes in derselben Lage. Ist das nicht so, steckt der Sanierungsbedarf nicht im Preis. Dann zahlen Sie ihn nach dem Kauf.
+      </p>
+      <p>
+        Einen Anhaltspunkt gibt die Energieklasse. immowelt hat Verkaufsanzeigen aus dem Jahr 2025 ausgewertet. So stark weicht der Angebotspreis von einer sonst vergleichbaren Immobilie der Klasse D ab:
       </p>
       <table>
         <thead>
-          <tr><th>Baujahr</th><th>Preisabschlag gegenüber Neubau</th></tr>
+          <tr><th>Energieklasse</th><th>Häuser</th><th>Wohnungen</th></tr>
         </thead>
         <tbody>
-          <tr><td>Vor 1960 (unsaniert)</td><td>30–50 % günstiger erwartbar</td></tr>
-          <tr><td>1960–1979 (unsaniert)</td><td>20–35 % günstiger erwartbar</td></tr>
-          <tr><td>1980–1999 (unsaniert)</td><td>10–25 % günstiger erwartbar</td></tr>
-          <tr><td>Sanierter Altbau</td><td>Individuell — abhängig vom Sanierungsumfang</td></tr>
+          <tr><td><strong>B</strong></td><td>+4 %</td><td>+8 %</td></tr>
+          <tr><td><strong>D</strong></td><td>Vergleichswert</td><td>Vergleichswert</td></tr>
+          <tr><td><strong>F</strong></td><td>−7 %</td><td>−2 %</td></tr>
+          <tr><td><strong>G</strong></td><td>−10 %</td><td>−6 %</td></tr>
+          <tr><td><strong>H</strong></td><td>−17 %</td><td>−9 %</td></tr>
         </tbody>
       </table>
+      <p>
+        Quelle: <a href="https://www.immowelt.de/ueberuns/presse/pressemitteilungenkontakt/immoweltde/2026/gute-energiebilanz-zahlt-sich-aus-bis-zu-20-prozent-preisaufschlag-fuer-effiziente-immobilien/" target="_blank" rel="noopener noreferrer">immowelt</a>, 19. März 2026. Die Werte für alle Klassen stehen im Ratgeber zum <a href="/blog/energieausweis-expose">Energieausweis im Exposé</a>.
+      </p>
 
       <h4>Energieeffizienz bewerten</h4>
       <p>
@@ -74,19 +81,19 @@ export default function ExposeAnalyseVorBesichtigung() {
 
       <h4>Hausgeld prüfen (bei ETW)</h4>
       <p>
-        Teilen Sie das Hausgeld durch die Wohnfläche. Liegt es unter 2,50 €/m², ist die Rücklage wahrscheinlich zu niedrig. Über 5,00 €/m² ist überdurchschnittlich hoch — fragen Sie warum (Aufzug, Tiefgarage, Concierge können den Preis erklären).
+        Teilen Sie das Hausgeld durch die Wohnfläche. Normal sind 3,00–4,50 €/m² im Monat. Unter 2,50 €/m² ist die Rücklage oft zu niedrig. Über 4,50 €/m² ist das Hausgeld erhöht, über 6,00 €/m² hoch. Fragen Sie dann nach dem Grund, zum Beispiel Aufzug, Tiefgarage oder Hausmeister. Der Rechner im Ratgeber <a href="/blog/hausgeld-pro-qm">Hausgeld pro m²</a> zeigt Ihnen sofort, wo Ihr Wert liegt.
       </p>
 
       <h3>Stufe 3: Die 10-Minuten-Recherche (Kontext)</h3>
       <p>
-        Das Objekt ist preislich und von den Kennzahlen her interessant. Jetzt prüfen Sie den Kontext — Dinge die nicht im Exposé stehen:
+        Das Objekt ist preislich und von den Kennzahlen her interessant. Jetzt prüfen Sie den Kontext, also alles, was nicht im Exposé steht:
       </p>
 
       <h4>Lage verifizieren</h4>
       <ul>
         <li><strong>Google Maps:</strong> Fußweg zur nächsten Haltestelle, zum Supermarkt, zur Schule messen</li>
         <li><strong>Street View:</strong> Wie sieht die Straße aus? Hauptverkehrsstraße oder ruhige Nebenstraße?</li>
-        <li><strong>Lärmkarte:</strong> "[Stadt] Lärmkarte" googeln — Dezibel-Werte für die Adresse</li>
+        <li><strong>Lärmkarte:</strong> Nach „[Stadt] Lärmkarte“ suchen und die Dezibel-Werte für die Adresse ablesen</li>
       </ul>
 
       <h4>Risiken abklopfen</h4>
@@ -103,7 +110,7 @@ export default function ExposeAnalyseVorBesichtigung() {
         <li>Wurde der Preis seit der ersten Veröffentlichung gesenkt? (Schwache Nachfrage)</li>
       </ul>
 
-      <h2>Warnsignale die gegen eine Besichtigung sprechen</h2>
+      <h2>Warnsignale, die gegen eine Besichtigung sprechen</h2>
       <p>
         Bei folgenden Konstellationen können Sie sich den Ortstermin in der Regel sparen:
       </p>
@@ -116,7 +123,7 @@ export default function ExposeAnalyseVorBesichtigung() {
         <li><strong>Lage-Check ergibt: Hauptstraße, Bahnlinie, Industriegebiet nebenan.</strong> Wenn Lärm ein Ausschlusskriterium ist, sparen Sie sich die Fahrt.</li>
       </ul>
 
-      <h2>Signale die für eine Besichtigung sprechen</h2>
+      <h2>Signale, die für eine Besichtigung sprechen</h2>
       <p>
         Bei diesen Konstellationen lohnt sich der Aufwand:
       </p>
@@ -125,12 +132,12 @@ export default function ExposeAnalyseVorBesichtigung() {
         <li><strong>Dokumentierte Sanierung mit Jahreszahlen.</strong> Der Verkäufer ist transparent.</li>
         <li><strong>Grundriss passt + Lage-Check positiv.</strong> Die nicht veränderbaren Faktoren stimmen.</li>
         <li><strong>Verkäufer liefert auf Nachfrage sofort Unterlagen.</strong> Zeichen von Seriosität.</li>
-        <li><strong>Frisch auf dem Markt + realistischer Preis.</strong> Handeln Sie schnell — gute Objekte gehen in 2–4 Wochen weg.</li>
+        <li><strong>Frisch auf dem Markt + realistischer Preis.</strong> Handeln Sie zügig, denn gute Angebote sind oft schnell vergeben.</li>
       </ul>
 
       <h2>Die Voranalyse dokumentieren</h2>
       <p>
-        Erstellen Sie für jedes Objekt das den 3-Stufen-Filter übersteht eine kurze Zusammenfassung. Das hilft beim Vergleich und bei der Besichtigung:
+        Schreiben Sie zu jedem Objekt, das den 3-Stufen-Filter übersteht, eine kurze Zusammenfassung. Das hilft beim Vergleich und bei der Besichtigung:
       </p>
       <table>
         <thead>
@@ -168,7 +175,7 @@ export default function ExposeAnalyseVorBesichtigung() {
         </tbody>
       </table>
       <p>
-        Dieser Trichter-Ansatz spart Ihnen im Vergleich zu wahllosem Besichtigen dutzende Stunden — und führt zu besseren Entscheidungen.
+        Die gesamte Vorauswahl kostet Sie so rund 2,5–3,5 Stunden. Das ist etwa so viel wie ein einziger Besichtigungstermin.
       </p>
 
       <h2>Fazit: Erst analysieren, dann besichtigen</h2>

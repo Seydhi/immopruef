@@ -2052,18 +2052,20 @@ export const BLOG_POSTS: BlogMeta[] = [
   {
     slug: 'expose-analyse-vor-besichtigung',
     title: 'Exposé analysieren: 3-Stufen-Filter für Käufer',
-    description: 'Das 3-Stufen-Filtersystem: Grundcheck (5 Min), Kennzahlen-Check (10 Min), Kontext-Recherche (15 Min) — so vermeiden Sie teure Fehlbesichtigungen.',
+    description: 'In drei Stufen zur Vorauswahl: 2 Minuten Grundcheck, 10 Minuten Kennzahlen, 10 Minuten Recherche. So besichtigen Sie nur Immobilien, die wirklich passen.',
     date: '11. April 2026',
+    updated: '21. Dezember 2026',
     kurzantwort: 'Ein Exposé lässt sich vor der Besichtigung in drei Stufen filtern: ein 2-Minuten-Check der Ausschlusskriterien, eine 10-Minuten-Analyse der Kennzahlen und eine 10-Minuten-Recherche zu Lage, Risiken und Markt. Als Faustregel prüfen Sie 20 bis 30 Exposés im 2-Minuten-Check, analysieren die besten 8 bis 10 und besichtigen 3 bis 4.',
     quellen: [
+      { label: 'immowelt (Preiseinfluss der Energieeffizienzklasse)', url: 'https://www.immowelt.de/ueberuns/presse/pressemitteilungenkontakt/immoweltde/2026/gute-energiebilanz-zahlt-sich-aus-bis-zu-20-prozent-preisaufschlag-fuer-effiziente-immobilien/' },
       { label: 'BORIS-D (Bodenrichtwerte der Bundesländer)', url: 'https://www.bodenrichtwerte-boris.de/' },
     ],
     readTime: '7 Min',
     tags: ['Checkliste', 'Kaufratgeber'],
     image: '/blog-img/8369248.jpg',
     faq: [
-      { question: 'Wie lange dauert eine gute Exposé-Voranalyse?', answer: 'Etwa 15 bis 20 Minuten pro Exposé, sinnvoll gegliedert in drei Stufen: ein 2-Minuten-Grundcheck der Ausschlusskriterien, eine 10-Minuten-Kennzahlenanalyse (Quadratmeterpreis, Baujahr, Energie, Hausgeld) und eine 10-Minuten-Kontextrecherche zu Lage und Risiken. Verglichen mit 2 bis 3 Stunden pro Besichtigung ist das eine kleine Investition.' },
-      { question: 'Wie viele Immobilien sollte man besichtigen, bevor man kauft?', answer: 'Käufer besichtigen im Schnitt 8 bis 12 Objekte — mindestens die Hälfte davon ließe sich durch gründliche Exposé-Analyse vorab aussortieren. Als Trichter-Faustregel: 20 bis 30 Exposés grob prüfen, die besten 8 bis 10 anhand der Kennzahlen analysieren, bei 4 bis 5 den Kontext recherchieren und nur 3 bis 4 tatsächlich besichtigen.' },
+      { question: 'Wie lange dauert eine gute Exposé-Voranalyse?', answer: 'Gut 20 Minuten pro Exposé: 2 Minuten für die Ausschlusskriterien, 10 Minuten für die Kennzahlen (Quadratmeterpreis, Baujahr, Energie, Hausgeld) und 10 Minuten für Lage und Risiken. Viele Angebote scheiden schon nach den ersten zwei Minuten aus. Eine Besichtigung kostet dagegen mit Anfahrt und Nachbereitung oft 2 bis 3 Stunden.' },
+      { question: 'Wie viele Immobilien sollte man besichtigen, bevor man kauft?', answer: 'Eine feste Zahl gibt es nicht. Entscheidend ist die Vorauswahl. Als Faustregel: 20 bis 30 Exposés grob prüfen, die besten 8 bis 10 anhand der Kennzahlen analysieren, bei 4 bis 5 Lage und Risiken recherchieren und 3 bis 4 tatsächlich besichtigen. Die Vorauswahl dauert zusammen rund 2,5 bis 3,5 Stunden, also etwa so lange wie ein einziger Termin vor Ort.' },
       { question: 'Wie berechne ich die Heizkosten aus dem Energieausweis?', answer: 'Wohnfläche mal Energiekennwert (kWh/m²a) mal rund 0,10 € je kWh bei Gas. Beispiel: Eine 90-m²-Wohnung mit Klasse E (145 kWh/m²a) kostet etwa 1.305 € Heizkosten pro Jahr, mit Klasse B (60 kWh/m²a) nur rund 540 € — eine Differenz von über 15.000 € in 20 Jahren.' },
       { question: 'Wann lohnt sich eine Besichtigung nicht?', answer: 'Typische Ausschluss-Konstellationen: Preis auf Neubauniveau bei unsaniertem Altbau, Energieklasse F bis H ohne entsprechenden Preisabschlag, ausschließlich Außenfotos, fehlende Energiewerte ohne Antwort auf Nachfrage, Inserat seit über sechs Monaten online ohne Preisanpassung oder ein Lage-Check, der Hauptstraße, Bahnlinie oder Industrie direkt nebenan zeigt.' },
       { question: 'Was verrät die Online-Standdauer eines Inserats?', answer: 'Unter vier Wochen ist normal. Steht ein Objekt über drei Monate online, ist es tendenziell überteuert oder hat Probleme; über sechs Monate ohne Preisanpassung ist ein deutliches Warnsignal. Preissenkungen seit Erstveröffentlichung zeigen schwache Nachfrage — und liefern Ihnen Verhandlungsargumente.' },

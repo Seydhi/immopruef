@@ -89,10 +89,10 @@
  ],
  "zweite-besichtigung-checkliste": [
   "besichtigung-vorbereitung",
-  "grundriss-richtig-lesen",
   "bausachverstaendiger-hauskauf-kosten",
+  "grundriss-richtig-lesen",
   "elektroinstallation-altbau-pruefen",
-  "immobilien-check-vor-kauf",
+  "immobilie-zustand-pruefen-leitfaden",
   "rauchen-dampfen-wohnqualitaet"
  ],
  "preissenkung-portal-deuten": [
@@ -116,8 +116,8 @@
   "ki-immobilienbewertung-2026-grenzen",
   "immobilie-bewerten-leitfaden",
   "kostenlose-immobilienbewertung-serioes",
-  "was-im-expose-fehlt",
-  "expose-analyse-vor-besichtigung"
+  "expose-analyse-vor-besichtigung",
+  "maklersprache-glossar"
  ],
  "verkehrswert-kaufpreis-unterschied": [
   "angebotspreis-fair",
@@ -219,8 +219,8 @@
   "heizungsgesetz-reform-2026-kaeufer",
   "altbau-oder-neubau-kaufen",
   "energetische-sanierung-foerderung-2026",
-  "energieausweis-2027-was-sich-aendert",
   "jung-kauft-alt-kfw-308-2026",
+  "energieausweis-2027-was-sich-aendert",
   "heizungsarten-vergleich-kosten"
  ],
  "photovoltaik-immobilie-bewerten": [
@@ -277,7 +277,7 @@
   "immobilienbewertung-vergleich",
   "risse-im-mauerwerk-beurteilen",
   "dach-pruefen-hauskauf",
-  "elektroinstallation-altbau-pruefen"
+  "zweite-besichtigung-checkliste"
  ],
  "uebergabeprotokoll-hauskauf": [
   "hauskauf-ablauf-leitfaden",
@@ -529,8 +529,8 @@
  ],
  "grundbuch-lesen": [
   "baulasten-grunddienstbarkeiten",
-  "auflassungsvormerkung-erklaert",
   "wohnrecht-niessbrauch-immobilie-kaufen",
+  "auflassungsvormerkung-erklaert",
   "grundschuld-vs-hypothek",
   "vorkaufsrecht-gemeinde-milieuschutz",
   "haus-geerbt-verkaufen-vermieten"
@@ -605,14 +605,14 @@
   "immobilie-bewerten-leitfaden",
   "angebotspreis-fair",
   "haus-ueberteuert-erkennen",
-  "hausgeld-pro-qm"
+  "immobilien-vergleichen"
  ],
  "altbau-oder-neubau-kaufen": [
   "energetische-sanierung-foerderung-2026",
   "neubau-bautraeger-vertrag-mabv",
   "geg-sanierungspflichten-altbau-kauf",
   "energieausweis-expose",
-  "zustand-folgekosten",
+  "kfw-wohneigentum-familien-2026",
   "sanierungskosten-tabelle-2026"
  ],
  "innenausbau-bewerten": [
@@ -685,14 +685,14 @@
   "wohnqualitaet-bewerten",
   "homeoffice-immobilienkauf",
   "einfamilienhaus-kaufen-expose",
-  "wohnflaeche-richtig-einordnen"
+  "expose-analyse-vor-besichtigung"
  ],
  "nebenkosten-laufende-kosten": [
   "kaufnebenkosten-immobilienkauf",
   "hausgeld-pro-qm",
   "hausgeld-ruecklagen-sonderumlage",
   "exposes-richtig-lesen",
-  "immobilien-vergleichen",
+  "zustand-folgekosten",
   "wie-viel-haus-kann-ich-mir-leisten"
  ],
  "bilder-im-expose-bewerten": [
@@ -701,7 +701,7 @@
   "warnsignale-expose",
   "sanierungsbedarf-erkennen",
   "rauchen-dampfen-wohnqualitaet",
-  "einfamilienhaus-kaufen-expose"
+  "fliesen-qualitaetsmerkmal-immobilie"
  ],
  "hausgeld-ruecklagen-sonderumlage": [
   "hausgeld-pro-qm",
@@ -755,9 +755,9 @@
   "unterlagen-vor-immobilienkauf",
   "einfamilienhaus-kaufen-expose",
   "zweite-besichtigung-checkliste",
-  "warnsignale-expose",
   "immobilien-check-vor-kauf",
-  "was-im-expose-fehlt"
+  "was-im-expose-fehlt",
+  "immobilie-zustand-pruefen-leitfaden"
  ],
  "zustand-folgekosten": [
   "hausgeld-ruecklagen-sonderumlage",
@@ -794,10 +794,10 @@
  "expose-analyse-vor-besichtigung": [
   "immobilien-check-vor-kauf",
   "fehler-immobilienkauf",
+  "immobilien-vergleichen",
   "haus-ueberteuert-erkennen",
   "quadratmeterpreis-bewerten",
-  "lagebewertung-hauskauf",
-  "immobilien-vergleichen"
+  "lagebewertung-hauskauf"
  ],
  "was-im-expose-fehlt": [
   "warnsignale-expose",
@@ -810,7 +810,7 @@
  "exposes-richtig-lesen": [
   "quadratmeterpreis-bewerten",
   "nebenkosten-laufende-kosten",
-  "immobilien-vergleichen",
+  "warnsignale-expose",
   "fehler-immobilienkauf",
   "was-im-expose-fehlt",
   "hausgeld-ruecklagen-sonderumlage"
@@ -821,23 +821,23 @@
   "exposes-richtig-lesen",
   "nebenkosten-laufende-kosten",
   "hausgeld-pro-qm",
-  "angebotspreis-fair"
+  "wohnflaeche-richtig-einordnen"
  ],
  "sanierungsbedarf-erkennen": [
   "baujahr-und-modernisierung",
   "sanierungskosten-tabelle-2026",
   "zustand-folgekosten",
   "asbest-im-haus-erkennen",
-  "maklersprache-glossar",
-  "einfamilienhaus-kaufen-expose"
+  "einfamilienhaus-kaufen-expose",
+  "immobilie-zustand-pruefen-leitfaden"
  ],
  "lagebewertung-hauskauf": [
   "immobilien-check-vor-kauf",
   "immobilienkauf-mit-familie",
   "homeoffice-immobilienkauf",
   "fehler-immobilienkauf",
-  "quadratmeterpreis-bewerten",
-  "expose-analyse-vor-besichtigung"
+  "expose-analyse-vor-besichtigung",
+  "quadratmeterpreis-bewerten"
  ],
  "kaufnebenkosten-immobilienkauf": [
   "nebenkosten-laufende-kosten",
@@ -861,7 +861,7 @@
   "eigentumswohnung-kaufen-expose",
   "besichtigung-vorbereitung",
   "maklersprache-glossar",
-  "exposes-richtig-lesen"
+  "einfamilienhaus-kaufen-expose"
  ],
  "quadratmeterpreis-bewerten": [
   "angebotspreis-fair",

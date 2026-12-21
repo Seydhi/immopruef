@@ -5,7 +5,7 @@ export default function ZweiteBesichtigungCheckliste() {
       <p>Dieser Ratgeber zeigt, warum die zweite Besichtigung so wichtig ist, worauf Sie diesmal gezielt achten und welche Checkliste Sie mitnehmen sollten. Die grundsätzliche Vorbereitung und den Fragenkatalog liefert <a href="/blog/besichtigung-vorbereitung">Besichtigung vorbereiten: 30+ Fragen für Käufer</a>; die strukturierte Vorprüfung am Schreibtisch behandelt <a href="/blog/immobilien-check-vor-kauf">Immobilien-Check vor dem Kauf</a>.</p>
 
       <h2>Warum überhaupt ein zweiter Termin?</h2>
-      <p>Bei der Erstbesichtigung übernimmt oft die Emotion: Sie stellen sich vor, wie Sie hier leben, und übersehen dabei systematisch Details. Studien zur Entscheidungsforschung zeigen, dass eine schöne Küche oder ein heller Raum den Gesamteindruck überstrahlen — der sogenannte Halo-Effekt. Der zweite Termin ist der bewusste Gegenpol: nüchtern, prüfend, mit Notizen aus dem ersten Besuch.</p>
+      <p>Bei der Erstbesichtigung übernimmt oft die Emotion: Sie stellen sich vor, wie Sie hier leben, und übersehen dabei systematisch Details. Eine schöne Küche oder ein heller Raum kann den Gesamteindruck überstrahlen. Fachleute nennen das den Halo-Effekt. Der zweite Termin ist der bewusste Gegenpol: nüchtern, prüfend, mit Notizen aus dem ersten Besuch.</p>
       <p>Drei Gründe machen ihn unverzichtbar:</p>
       <ul>
       <li><strong>Andere Tageszeit, anderes Bild:</strong> Wer zuerst sonntags um 11 Uhr da war, kommt beim zweiten Mal werktags im Berufsverkehr oder abends. Erst dann zeigt sich die wahre Lärm- und Verkehrslage.</li>
