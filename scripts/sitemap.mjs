@@ -4,8 +4,9 @@
 //   Seiten   → scripts/lastmod.json (npm run lastmod, siehe dort)
 //   Blog-Übersichten → neuester Artikel
 // changefreq und priority fehlen bewusst, Google ignoriert beide.
-// Der Feed (Atom) nennt die zuletzt geänderten Artikel. Google und Bing lesen ihn als
-// zweite Sitemap und entdecken darüber Änderungen schneller.
+// Der Feed (Atom) nennt alle Artikel, die zuletzt geänderten zuerst. Google und Bing lesen ihn
+// als zweite Sitemap. Über den Hub (WebSub) erfährt Google sofort von Änderungen, den Anstoß
+// gibt `npm run indexnow` nach dem Deploy.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { ARTIKEL, ROOT, BASE, germanToIso } from './artikel.mjs'
@@ -32,7 +33,7 @@ writeFileSync(
 
 const xml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const zeit = (iso) => `${iso}T08:00:00+01:00`
-const eintraege = artikel.slice().sort((x, y) => y.lastmod.localeCompare(x.lastmod)).slice(0, 50)
+const eintraege = artikel.slice().sort((x, y) => y.lastmod.localeCompare(x.lastmod))
 writeFileSync(
   resolve(ROOT, 'public/feed.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>
@@ -42,6 +43,7 @@ writeFileSync(
   <id>${BASE}/blog</id>
   <link rel="alternate" type="text/html" href="${BASE}/blog"/>
   <link rel="self" type="application/atom+xml" href="${BASE}/feed.xml"/>
+  <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
   <updated>${zeit(neuester)}</updated>
   <author><name>ImmoPrüf-Redaktion</name><uri>${BASE}/ueber-uns</uri></author>
 ${eintraege

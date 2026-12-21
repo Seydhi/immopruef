@@ -1,5 +1,7 @@
 #!/usr/bin/env node
-// IndexNow: meldet Bing & Co. NUR neue, geänderte und entfernte URLs.
+// Meldet Änderungen an die Suchmaschinen:
+// - IndexNow (Bing & Co.): NUR neue, geänderte und entfernte URLs
+// - WebSub (Google): stößt den Hub aus feed.xml an, der den Feed daraufhin sofort neu abholt
 // (Früher wurde nach jedem Deploy die komplette Sitemap gemeldet, auch ohne Änderung.)
 //
 // Nutzung NACH Deploy + Alias:
@@ -52,5 +54,15 @@ if (urlList.length === 0) {
     process.exitCode = 1
   } else if (!pfade.length) {
     writeFileSync(STATE, JSON.stringify(live, null, 1) + '\n')
+  }
+  // 204 = angenommen. Google empfiehlt WebSub für Feeds in der Doku „Sitemap einreichen“.
+  const hub = await fetch('https://pubsubhubbub.appspot.com/', {
+    method: 'POST',
+    body: new URLSearchParams({ 'hub.mode': 'publish', 'hub.url': `https://${HOST}/feed.xml` }),
+  })
+  console.log(`WebSub: Feed bei Googles Hub gemeldet → HTTP ${hub.status} ${hub.statusText}`)
+  if (hub.status !== 204) {
+    console.error(await hub.text())
+    process.exitCode = 1
   }
 }
