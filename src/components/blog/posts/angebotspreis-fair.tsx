@@ -1,182 +1,119 @@
+export { default as Rechner } from '../ArtikelCheckPreis'
+
 export default function AngebotspreisFair() {
   return (
     <>
-      <p>
-        389.000 € für eine 3-Zimmer-Wohnung in Berlin-Friedrichshain. Ist das fair? Zu viel? Ein Schnäppchen? Die meisten Käufer können den Angebotspreis einer Immobilie nicht einschätzen — sie vergleichen bestenfalls mit zwei, drei anderen Inseraten und entscheiden nach Gefühl. Doch der Angebotspreis ist verhandelbar, und wer ihn fundiert einordnen kann, verhandelt aus einer stärkeren Position.
-      </p>
-      <p>
-        Dieser Ratgeber zeigt, welche Faktoren den fairen Preis einer Immobilie bestimmen, mit welchen Methoden Sie den Angebotspreis prüfen und wann Sie genauer hinschauen sollten. Eine reine €/m²-Einordnung liefert <a href="/blog/quadratmeterpreis-bewerten">Quadratmeterpreis bewerten</a>. Wie Sie den ermittelten Spielraum anschließend durchsetzen, zeigt <a href="/blog/kaufpreis-verhandeln-immobilie">Kaufpreis verhandeln: Strategie und übliche Nachlässe</a>. Den größeren Zusammenhang zeigt <a href="/blog/immobilie-bewerten-leitfaden">wie Sie ein Immobilienangebot richtig bewerten</a>.
-      </p>
+      <p>Ein Haus ist überteuert, wenn es deutlich mehr kostet als vergleichbare Häuser in der Gegend und weder die Lage noch der Zustand das erklären. Das können Sie in vier Schritten selbst prüfen: Preis je Quadratmeter mit echten Kaufpreisen vergleichen, das Baujahr beachten, Sanierungen dazurechnen und die Gegenprobe mit Grundstück und Miete machen.</p>
+      <p>Weiter unten steht ein komplettes Beispiel mit amtlichen Zahlen. Das Haus darin wirkt zuerst nur etwas teuer. Am Ende ist es deutlich zu teuer.</p>
 
-      <h2>Warum der Angebotspreis selten der faire Preis ist</h2>
-      <p>
-        Der Angebotspreis ist eine Forderung — kein Marktwert. Verkäufer und Makler setzen den Preis strategisch: Manchmal bewusst hoch, um Verhandlungsspielraum zu haben. Manchmal bewusst niedrig, um mehrere Interessenten gegeneinander zu bieten lassen (Bieterverfahren). Und manchmal ist der Preis schlicht falsch, weil der Verkäufer den Markt nicht kennt.
-      </p>
-      <p>
-        Wie groß der Abstand ist, zeigt eine Auswertung von ImmoScout24 und Sprengnetter: Eigentumswohnungen wurden Anfang 2026 im Schnitt für <a href="https://www.scout24.com/fileadmin/user_upload/IS24_20260213_Verhandlungsspielraum.pdf" target="_blank" rel="noopener noreferrer">5,8 % weniger beurkundet, als im Inserat stand</a>. In Köln waren es 9,2 %, in Leipzig 0 %. Verhandeln ist also üblich, der Spielraum hängt aber stark vom Ort ab. Und Sie brauchen Argumente.
-      </p>
-
-      <h2>Die 3 Methoden zur Preiseinordnung</h2>
-
-      <h3>Methode 1: Quadratmeterpreis-Vergleich</h3>
-      <p>
-        Die einfachste Methode: Teilen Sie den Kaufpreis durch die Wohnfläche und vergleichen Sie mit ähnlichen Angeboten in der gleichen Lage. Aber Vorsicht vor den typischen Fehlern:
-      </p>
+      <h2>Schritt 1: Mit bezahlten Preisen vergleichen</h2>
+      <p>Teilen Sie den Angebotspreis durch die Wohnfläche. Ein Haus mit 140 m² für 420.000 € kostet 3.000 €/m². Diese Zahl brauchen Sie für den Vergleich.</p>
+      <p>Andere Inserate helfen dabei nur begrenzt. Dort steht, was Verkäufer verlangen, und nicht, was Käufer bezahlt haben. Eigentumswohnungen wurden Anfang 2026 im Schnitt für <a href="https://www.scout24.com/fileadmin/user_upload/IS24_20260213_Verhandlungsspielraum.pdf" target="_blank" rel="noopener noreferrer">5,8 % weniger verkauft, als im Inserat stand</a>. In Köln waren es 9,2 %, in Leipzig 0 %.</p>
+      <p>Die bezahlten Preise kennen die Gutachterausschüsse. Sie bekommen jeden Kaufvertrag in Kopie (<a href="https://www.gesetze-im-internet.de/bbaug/__195.html" target="_blank" rel="noopener noreferrer">§ 195 BauGB</a>). Hier finden Sie Zahlen daraus, alles ohne Anmeldung:</p>
       <ul>
-        <li><strong>Vergleichen Sie Gleiches:</strong> Eine sanierte Altbauwohnung im 3. OG mit Balkon ist nicht vergleichbar mit einer unsanierten Erdgeschosswohnung ohne Außenbereich</li>
-        <li><strong>Gleiche Flächenberechnung:</strong> Ist die Fläche nach WoFlV oder DIN 277 angegeben? Der Unterschied kann 10–15 % betragen</li>
-        <li><strong>Gleiche Mikrolage:</strong> Zwei Wohnungen im selben Stadtteil können 20–30 % Preisunterschied haben, je nach Straße</li>
+        <li><strong>Ganz Deutschland:</strong> <a href="/hauspreise-landkreise">Hauspreise nach Landkreis</a>. Sie geben Preis und Fläche ein und sehen, wie das Angebot im Vergleich steht.</li>
+        <li><strong>Nordrhein-Westfalen:</strong> <a href="/immobilienpreise-nrw">Immobilienpreise für alle 396 Städte und Gemeinden</a>, nach Hausart und Baujahr.</li>
+        <li><strong>Andere Länder:</strong> Hessen und Niedersachsen haben eigene Preisrechner. Was sie kosten, steht in <a href="/blog/kostenlose-immobilienbewertung-serioes">Kostenlose Immobilienbewertung</a>.</li>
       </ul>
-      <p>
-        Orientierungswerte aus dem dritten Quartal 2026: Bestandswohnungen wurden im Bundesschnitt für 2.653 €/m² angeboten, Bestandshäuser für 2.955 €/m² (<a href="https://www.immobilienscout24.de/unternehmen/news-medien/news/default-title/kaufmarkt-bleibt-preisstabil-hoehere-zinsen-daempfen-nachfrage/" target="_blank" rel="noopener noreferrer">WohnBarometer von ImmoScout24</a>). Regional liegen Welten dazwischen: Eine Bestandswohnung kostet in Leipzig im Schnitt 3.074 €/m², in Berlin 4.879 €/m² und in München 8.309 €/m². Die Werte für acht Großstädte stehen in <a href="/blog/quadratmeterpreis-bewerten">Quadratmeterpreis bewerten</a>.
-      </p>
+      <p>Für Wohnungen in acht Großstädten haben wir Angebotspreise und den üblichen Abstand zum Kaufpreis gesammelt: <a href="/blog/quadratmeterpreis-bewerten">Quadratmeterpreis bewerten</a>.</p>
+      <p>Unsere Faustregel: Liegt der Preis mehr als 15 % über dem Vergleichswert, lassen Sie sich den Grund zeigen.</p>
+      <p>Prüfen Sie auch die Wohnfläche. Ist sie zu groß angegeben, sieht der Preis je Quadratmeter niedriger aus, als er ist. Mit dem <a href="/wohnflaechen-rechner">Wohnflächenrechner</a> können Sie die Angabe nachrechnen.</p>
 
-      <h3>Methode 2: Bodenrichtwert als Anker</h3>
-      <p>
-        Der Bodenrichtwert (BRW) wird von den Gutachterausschüssen veröffentlicht und zeigt, was der nackte Boden pro Quadratmeter wert ist — ohne Gebäude. Sie finden ihn über das BORIS-Portal Ihres Bundeslandes.
-      </p>
-      <p>
-        Rechenbeispiel für eine grobe Einordnung:
-      </p>
-      <table>
-        <thead>
-          <tr><th>Position</th><th>Berechnung</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Grundstück 400 m² × BRW 300 €/m²</td><td>= 120.000 € Bodenwert</td></tr>
-          <tr><td>Gebäude: 130 m² × 1.800 €/m² (angenommene Herstellungskosten)</td><td>= 234.000 € Gebäudewert</td></tr>
-          <tr><td>Abzgl. Alterswertminderung 30 % (Baujahr 1990, modernisiert)</td><td>= −70.200 €</td></tr>
-          <tr><td><strong>Geschätzter Sachwert</strong></td><td><strong>= ca. 284.000 €</strong></td></tr>
-        </tbody>
-      </table>
-      <p>
-        Liegt der Angebotspreis deutlich über diesem Sachwert, muss es einen Grund geben: Top-Lage, besondere Ausstattung, frische Sanierung. Liegt er darunter, kann das ein Hinweis auf Probleme sein — oder ein echtes Schnäppchen.
-      </p>
-
-      <h3>Methode 3: Kaufpreis-Miete-Verhältnis</h3>
-      <p>
-        Diese Kennzahl setzt den Kaufpreis ins Verhältnis zur erzielbaren Jahresmiete:
-      </p>
-      <p>
-        <strong>Kaufpreis ÷ (Monatsmiete × 12) = Vervielfältiger</strong>
-      </p>
-      <table>
-        <thead>
-          <tr><th>Vervielfältiger</th><th>Einordnung</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Unter 20</td><td>Günstig — Kaufen ist finanziell attraktiv</td></tr>
-          <tr><td>20–25</td><td>Fair — marktüblich in vielen Städten</td></tr>
-          <tr><td>25–30</td><td>Teuer — nur bei starker Lage und Wertsteigerung sinnvoll</td></tr>
-          <tr><td>Über 30</td><td>Sehr teuer — Mieten ist finanziell oft besser</td></tr>
-        </tbody>
-      </table>
-      <p>
-        Beispiel: Wohnung kostet 350.000 €, vergleichbare Miete wäre 1.100 €/Monat. Vervielfältiger: 350.000 ÷ 13.200 = 26,5. Das ist teuer, aber in einer wachsenden Großstadt nicht unüblich. In einer schrumpfenden Kleinstadt wäre dieser Wert ein Warnsignal.
-      </p>
-
-      <h2>Die 8 Faktoren die den fairen Preis bestimmen</h2>
-
-      <h3>1. Lage</h3>
-      <p>
-        Der stärkste Preisfaktor. Zwei gleiche Wohnungen können je nach Stadtteil im Preis weit auseinanderliegen. Prüfen Sie: ÖPNV-Anbindung, Infrastruktur, Lärmbelastung, Schulen, Entwicklungsperspektive.
-      </p>
-
-      <h3>2. Baujahr und Bausubstanz</h3>
-      <p>
-        Ein Neubau rechtfertigt einen höheren Preis als ein unsanierter Altbau — aber nur wenn der Preisunterschied den Sanierungsbedarf widerspiegelt. Faustregel: Pro 10 Jahre Alter ohne Sanierung sollte der Preis ca. 5–10 % unter Neubauniveau liegen.
-      </p>
-
-      <h3>3. Energieeffizienz</h3>
-      <p>
-        Wohnungen der Klasse A werden laut <a href="https://www.immowelt.de/ueberuns/presse/pressemitteilungenkontakt/immoweltde/2026/gute-energiebilanz-zahlt-sich-aus-bis-zu-20-prozent-preisaufschlag-fuer-effiziente-immobilien/" target="_blank" rel="noopener noreferrer">immowelt</a> im Schnitt 15 % teurer angeboten als vergleichbare Wohnungen der Klasse D. Niedrigere Heizkosten und geringerer Sanierungsbedarf rechtfertigen das. Umgekehrt sind Häuser der Klasse H im Schnitt 17 % günstiger, Wohnungen 9 %. Fehlt dieser Abschlag, ist der Preis zu hoch.
-      </p>
-
-      <h3>4. Zustand und Ausstattung</h3>
-      <p>
-        Fußbodenheizung, hochwertige Einbauküche, bodengleiche Dusche, Smart-Home — all das rechtfertigt einen Aufschlag. Aber seien Sie realistisch: Eine 15.000-€-Küche hat nach 10 Jahren vielleicht noch 2.000 € Restwert. Lassen Sie sich nicht von Ausstattung blenden die schnell an Wert verliert.
-      </p>
-
-      <h3>5. Grundstück (bei Häusern)</h3>
-      <p>
-        Die Grundstücksgröße beeinflusst den Preis erheblich — aber nur wenn der Bodenrichtwert hoch ist. 800 m² Grundstück in München sind Millionen wert. 800 m² in einer schrumpfenden Gemeinde in Sachsen-Anhalt vielleicht 20.000 €. Rechnen Sie: Grundstücksfläche × Bodenrichtwert = Bodenwert.
-      </p>
-
-      <h3>6. Modernisierungsbedarf</h3>
-      <p>
-        Was in den nächsten 5–10 Jahren saniert werden muss, muss vom Kaufpreis abgezogen werden — mental und in der Verhandlung. Typische Kosten:
-      </p>
-      <ul>
-        <li>Heizungstausch: 15.000–30.000 €</li>
-        <li>Dach: 15.000–30.000 €</li>
-        <li>Fenster komplett: 10.000–25.000 €</li>
-        <li>Bäder: 10.000–25.000 € pro Bad</li>
-        <li>Elektrik: 8.000–15.000 €</li>
-      </ul>
-
-      <h3>7. Regionale Marktdynamik</h3>
-      <p>
-        In einem Verkäufermarkt (wenig Angebot, viel Nachfrage) sind Aufschläge von 5–10 % auf den fairen Wert üblich. In einem Käufermarkt (viel Angebot, wenig Nachfrage) können Sie mit 5–15 % Nachlass rechnen. Indikatoren:
-      </p>
-      <ul>
-        <li>Wie lange stehen Objekte online? Unter 4 Wochen = Verkäufermarkt.</li>
-        <li>Werden Preise gesenkt? Häufige Preissenkungen = Käufermarkt.</li>
-        <li>Gibt es Bieterverfahren? = Starker Verkäufermarkt.</li>
-      </ul>
-
-      <h3>8. Kaufnebenkosten</h3>
-      <p>
-        Der faire Kaufpreis muss die Nebenkosten berücksichtigen. Zu den 350.000 € Kaufpreis kommen je nach Bundesland 20.000–42.000 € Nebenkosten hinzu. Die tatsächliche Investition liegt also bei 370.000–392.000 €. Vergleichen Sie immer die Gesamtinvestition, nicht nur den Kaufpreis.
-      </p>
-
-      <h2>Praxisbeispiel: Preiseinordnung in 10 Minuten</h2>
-      <p>
-        Exposé: Eigentumswohnung, Berlin-Neukölln, 75 m², Baujahr 1972, Energieklasse E, Kaufpreis 375.000 €.
-      </p>
+      <h2>Schritt 2: Häuser aus derselben Zeit nehmen</h2>
+      <p>Der Durchschnitt eines Ortes mischt alte und neue Häuser. Für ein Haus von 1965 ist er deshalb meist zu hoch. Wie groß der Unterschied ist, zeigen die Verkäufe freistehender Häuser in Nordrhein-Westfalen im Jahr 2025:</p>
       <table role="table" className="karten-handy">
         <thead role="rowgroup">
-          <tr role="row"><th role="columnheader">Prüfpunkt</th><th role="columnheader">Ergebnis</th><th role="columnheader">Bewertung</th></tr>
+          <tr role="row"><th role="columnheader">Baujahr</th><th role="columnheader">Bezahlt je m²</th><th role="columnheader">Abstand zu den neuesten Häusern</th></tr>
         </thead>
         <tbody role="rowgroup">
-          <tr role="row"><td role="cell">Quadratmeterpreis</td><td role="cell" data-label="Ergebnis">5.000 €/m²</td><td role="cell" data-label="Bewertung">Etwas über dem Berliner Schnitt für Bestandswohnungen (4.879 €)</td></tr>
-          <tr role="row"><td role="cell">Bodenrichtwert</td><td role="cell" data-label="Ergebnis">im BORIS-Portal abfragen</td><td role="cell" data-label="Bewertung">Zeigt, ob das Viertel zu den teureren gehört</td></tr>
-          <tr role="row"><td role="cell">Energieklasse E</td><td role="cell" data-label="Ergebnis">145 kWh/m²a</td><td role="cell" data-label="Bewertung">Sanierungsbedarf geschätzt 30.000–50.000 €</td></tr>
-          <tr role="row"><td role="cell">Baujahr 1972, keine Sanierung genannt</td><td role="cell" data-label="Ergebnis">54 Jahre alt</td><td role="cell" data-label="Bewertung">Heizung, Fenster, Elektrik wahrscheinlich am Ende</td></tr>
-          <tr role="row"><td role="cell">Vergleichsmiete</td><td role="cell" data-label="Ergebnis">ca. 11 €/m² kalt (Annahme)</td><td role="cell" data-label="Bewertung">Vervielfältiger: 375.000 ÷ 9.900 = 37,9 → sehr teuer</td></tr>
-          <tr role="row"><td role="cell">Kaufnebenkosten (Berlin, rund 8 % ohne Makler)</td><td role="cell" data-label="Ergebnis">ca. 30.000 €</td><td role="cell" data-label="Bewertung">Gesamtinvestition: 405.000 € + Sanierung</td></tr>
+          <tr role="row"><td role="cell">2010 bis 2018</td><td role="cell" data-label="Bezahlt">3.639 €</td><td role="cell" data-label="Abstand">Vergleichswert</td></tr>
+          <tr role="row"><td role="cell">1995 bis 2009</td><td role="cell" data-label="Bezahlt">3.027 €</td><td role="cell" data-label="Abstand">17 % weniger</td></tr>
+          <tr role="row"><td role="cell">1975 bis 1994</td><td role="cell" data-label="Bezahlt">2.573 €</td><td role="cell" data-label="Abstand">29 % weniger</td></tr>
+          <tr role="row"><td role="cell">1950 bis 1974</td><td role="cell" data-label="Bezahlt">2.344 €</td><td role="cell" data-label="Abstand">36 % weniger</td></tr>
+          <tr role="row"><td role="cell">1920 bis 1949</td><td role="cell" data-label="Bezahlt">2.067 €</td><td role="cell" data-label="Abstand">43 % weniger</td></tr>
+          <tr role="row"><td role="cell">bis 1919</td><td role="cell" data-label="Bezahlt">1.706 €</td><td role="cell" data-label="Abstand">53 % weniger</td></tr>
         </tbody>
       </table>
-      <p>
-        <strong>Fazit:</strong> Der Angebotspreis ist für ein unsaniertes Objekt mit Energieklasse E zu hoch. Zum Berliner Durchschnitt wären 75 m² rund 366.000 € wert. Ziehen Sie davon 30.000 bis 50.000 € Sanierungsbedarf ab, landen Sie bei einem fairen Preis von rund 316.000 bis 336.000 €. Ihr rechnerischer Spielraum beträgt also 39.000 bis 59.000 € oder 10 bis 16 %. Das ist deutlich mehr als die 5,5 %, um die Käufer in Berlin im Schnitt herunterhandeln. Sie brauchen deshalb Belege, zum Beispiel Kostenvoranschläge. Und wenn der Verkäufer nicht mitgeht, ist es die falsche Wohnung.
-      </p>
+      <p>Die Zahlen stammen von den <a href="https://www.opengeodata.nrw.de/produkte/infrastruktur_bauen_wohnen/boris/" target="_blank" rel="noopener noreferrer">Gutachterausschüssen in NRW</a>, die Abstände haben wir ausgerechnet. Ein Teil davon kann an der Lage liegen, denn alte und neue Häuser stehen nicht überall gleich verteilt.</p>
+      <p>Wird ein unsaniertes Haus von 1965 zum Preis eines viel jüngeren Hauses angeboten, fehlt dieser Abschlag. Das ist ein klares Zeichen für einen zu hohen Preis. Ist das Haus dagegen umfassend saniert, können Sie es mit jüngeren Häusern vergleichen. Lassen Sie sich die Rechnungen zeigen.</p>
 
-      <h2>Wann ein hoher Preis gerechtfertigt ist</h2>
+      <h2>Schritt 3: Sanierungen dazurechnen</h2>
+      <p>Was Sie in den nächsten Jahren erneuern müssen, zahlen Sie zusätzlich zum Kaufpreis. Das sind übliche Kosten für ein Einfamilienhaus:</p>
+      <table role="table" className="karten-handy">
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader">Arbeit</th><th role="columnheader">Kosten</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell">Heizung tauschen</td><td role="cell" data-label="Kosten">15.000 bis 30.000 €</td></tr>
+          <tr role="row"><td role="cell">Dach erneuern</td><td role="cell" data-label="Kosten">15.000 bis 30.000 €</td></tr>
+          <tr role="row"><td role="cell">Alle Fenster</td><td role="cell" data-label="Kosten">10.000 bis 25.000 €</td></tr>
+          <tr role="row"><td role="cell">Bad</td><td role="cell" data-label="Kosten">12.000 bis 20.000 €</td></tr>
+          <tr role="row"><td role="cell">Elektrik</td><td role="cell" data-label="Kosten">8.000 bis 15.000 €</td></tr>
+          <tr role="row"><td role="cell"><strong>Alles zusammen</strong></td><td role="cell" data-label="Kosten"><strong>60.000 bis 120.000 €</strong></td></tr>
+        </tbody>
+      </table>
+      <p>Weitere Posten stehen in der <a href="/blog/sanierungskosten-tabelle-2026">Tabelle der Sanierungskosten</a>. Rechnen Sie die Summe auf den Kaufpreis und teilen Sie noch einmal durch die Wohnfläche. Erst dann können Sie das Haus mit einem sanierten vergleichen.</p>
+      <p>Ziehen Sie die Kosten aber nicht doppelt ab. In den Preisen für Häuser aus derselben Zeit steckt schon der übliche Zustand für dieses Alter. Zusätzlich zählt nur, was schlechter ist als üblich, zum Beispiel ein undichtes Dach.</p>
+      <p>Auch die Energieklasse macht einen Unterschied. Laut <a href="https://www.immowelt.de/ueberuns/presse/pressemitteilungenkontakt/immoweltde/2026/gute-energiebilanz-zahlt-sich-aus-bis-zu-20-prozent-preisaufschlag-fuer-effiziente-immobilien/" target="_blank" rel="noopener noreferrer">immowelt</a> werden Häuser der Klasse F im Schnitt 7 % günstiger angeboten als Häuser der Klasse D, Häuser der Klasse H 17 %. Fehlt dieser Abschlag, haben Sie ein gutes Argument.</p>
+
+      <h2>Schritt 4: Gegenprobe mit Grundstück und Miete</h2>
+      <p><strong>Grundstück:</strong> Multiplizieren Sie die Grundstücksfläche mit dem Bodenrichtwert. 500 m² bei 300 €/m² sind 150.000 €. Was vom Kaufpreis übrig bleibt, zahlen Sie für das Haus selbst. Passt dieser Betrag zu Baujahr und Zustand? Den Wert für Ihre Straße finden Sie über die <a href="/bodenrichtwerte">amtlichen Portale der Bundesländer</a>.</p>
+      <p><strong>Miete:</strong> Teilen Sie den Preis durch die Kaltmiete, die das Haus in einem Jahr bringen würde. Das Ergebnis heißt <a href="/blog/kaufpreisfaktor-mietrendite">Kaufpreisfaktor</a>:</p>
       <ul>
-        <li>Neubau oder kernsaniert mit Energieklasse A/B</li>
-        <li>Wachsende Stadt mit steigender Bevölkerung und Kaufkraft</li>
-        <li>Exzellente Mikrolage (ÖPNV unter 5 Min., wenig Lärm, gute Infrastruktur)</li>
-        <li>Besonderes Grundstück (Süd-Ausrichtung, Grünblick, Eckgrundstück)</li>
-        <li>Keine absehbaren Sanierungskosten in den nächsten 15 Jahren</li>
-        <li>Geringes Hausgeld bei gut gefüllter Rücklage (ETW)</li>
+        <li>unter 20: günstig</li>
+        <li>20 bis 25: fair</li>
+        <li>25 bis 30: teuer</li>
+        <li>über 30: sehr teuer</li>
+      </ul>
+      <p>Wollen Sie selbst einziehen, ist der Faktor nur ein zusätzlicher Hinweis. Wollen Sie vermieten, ist er eine der wichtigsten Zahlen.</p>
+
+      <h2>Beispiel: ein Haus von 1965 in Gütersloh</h2>
+      <p>Angeboten wird ein freistehendes Haus mit 140 m² Wohnfläche für 420.000 €. Heizung, Dach und Elektrik sind alt. Das Angebot haben wir uns ausgedacht. Die Vergleichswerte sind echt, es sind die amtlich erfassten Verkäufe in Gütersloh aus dem Jahr 2025.</p>
+      <table role="table" className="karten-handy">
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader">Prüfung</th><th role="columnheader">Zahlen</th><th role="columnheader">Ergebnis</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell">Preis je Quadratmeter</td><td role="cell" data-label="Zahlen">420.000 € ÷ 140 m²</td><td role="cell" data-label="Ergebnis">3.000 €/m²</td></tr>
+          <tr role="row"><td role="cell">Alle Häuser in der Stadt</td><td role="cell" data-label="Zahlen">2.626 €/m² aus 73 Verkäufen</td><td role="cell" data-label="Ergebnis">Angebot liegt 14 % darüber</td></tr>
+          <tr role="row"><td role="cell">Häuser von 1950 bis 1974</td><td role="cell" data-label="Zahlen">2.330 €/m² aus 30 Verkäufen</td><td role="cell" data-label="Ergebnis"><strong>Angebot liegt 29 % darüber</strong></td></tr>
+          <tr role="row"><td role="cell">Üblicher Preis für dieses Alter</td><td role="cell" data-label="Zahlen">140 m² × 2.330 €</td><td role="cell" data-label="Ergebnis">326.200 €</td></tr>
+          <tr role="row"><td role="cell">Sanierung (Annahme)</td><td role="cell" data-label="Zahlen">Heizung 20.000 €, Dach 25.000 €, Elektrik 12.000 €</td><td role="cell" data-label="Ergebnis">57.000 €</td></tr>
+          <tr role="row"><td role="cell">Preis mit Sanierung</td><td role="cell" data-label="Zahlen">477.000 € ÷ 140 m²</td><td role="cell" data-label="Ergebnis">3.407 €/m²</td></tr>
+          <tr role="row"><td role="cell">Jüngere Häuser, 1975 bis 1994</td><td role="cell" data-label="Zahlen">2.740 €/m² aus 19 Verkäufen</td><td role="cell" data-label="Ergebnis">Mit Sanierung 24 % darüber</td></tr>
+        </tbody>
+      </table>
+      <p>Mit dem Durchschnitt der Stadt sieht der Preis noch vertretbar aus. Erst das Baujahr zeigt das Problem: Für ein Haus aus dieser Zeit verlangt der Verkäufer 93.800 € mehr als üblich. Und selbst nach der Sanierung hätten Sie mehr bezahlt als andere Käufer für ein jüngeres Haus.</p>
+      <p>Vielleicht gibt es dafür einen Grund, etwa ein besonders großes Grundstück. Dann sollte der Verkäufer ihn nennen und belegen können. Ein Durchschnitt ist kein Gutachten. Er zeigt Ihnen aber, worüber Sie sprechen müssen.</p>
+
+      <h2>Weitere Zeichen für einen zu hohen Preis</h2>
+      <ul>
+        <li><strong>Das Inserat ist schon lange online oder der Preis wurde gesenkt.</strong> Was das bedeutet, lesen Sie in <a href="/blog/preissenkung-portal-deuten">Preissenkung im Portal deuten</a>.</li>
+        <li><strong>„Provisionsfrei“ soll den Preis rechtfertigen.</strong> Der Verkäufer kann die Kosten auch in den Preis einrechnen. Vergleichen Sie deshalb immer die <a href="/blog/provisionsfrei-immobilie-bedeutung">Gesamtkosten</a>.</li>
+        <li><strong>Küche, Sauna oder Möbel sollen den Aufpreis erklären.</strong> Fragen Sie nach Alter und Rechnungen. Gebrauchte Einbauten sind weniger wert als neue.</li>
+        <li><strong>Der Verkäufer verweist auf teure Verkäufe in der Nachbarschaft.</strong> Fragen Sie nach Baujahr, Zustand und Grundstück dieser Häuser. Ohne diese Angaben sagt der Vergleich nichts.</li>
+        <li><strong>Sie sollen sich schnell entscheiden.</strong> Zeitdruck ersetzt keinen Vergleichswert.</li>
       </ul>
 
-      <h2>Wann Sie genauer hinschauen sollten</h2>
+      <h2>Wann ein hoher Preis in Ordnung ist</h2>
       <ul>
-        <li>Preis auf Neubauniveau trotz Baujahr vor 1990 ohne Sanierungsnachweis</li>
-        <li>Hoher Preis bei Energieklasse D oder schlechter</li>
-        <li>Preis deutlich über vergleichbaren Angeboten ohne erkennbaren Mehrwert</li>
-        <li>Vervielfältiger über 30 in einer Region ohne starke Wachstumsdynamik</li>
-        <li>Preis wurde seit Monaten nicht gesenkt trotz geringer Nachfrage</li>
-        <li>Keine Angaben zu Sanierung, Heizungsalter oder Rücklagenhöhe — der Preis lässt sich nicht verifizieren</li>
+        <li>Das Haus wurde umfassend saniert und es gibt Rechnungen dafür.</li>
+        <li>Das Grundstück ist viel größer als üblich oder lässt sich weiter bebauen.</li>
+        <li>Die Lage ist klar besser als der Durchschnitt des Ortes. Ein Hinweis darauf ist ein höherer Bodenrichtwert.</li>
+        <li>Sie bekommen mehr als das Haus, zum Beispiel eine vermietbare Einliegerwohnung.</li>
       </ul>
 
-      <h2>Fazit: Den Preis hinterfragen, nicht hinnehmen</h2>
-      <p>
-        Der Angebotspreis ist der Startpunkt einer Verhandlung, nicht das Ergebnis. Wer den Quadratmeterpreis vergleicht, den Bodenrichtwert kennt, die Energiekosten berechnet und den Sanierungsbedarf einschätzt, kann fundiert beurteilen ob der Preis plausibel ist. Das ist keine Raketenwissenschaft — aber es erfordert System statt Bauchgefühl.
-      </p>
-      <p>
-        <strong>ImmoPrüf</strong> macht diese Preiseinordnung automatisch: Quadratmeterpreis im Marktvergleich, Bodenrichtwert, Energiebewertung, geschätzter Sanierungsbedarf und Gesamtinvestition — alles berechnet auf Basis der Exposé-Daten. So erkennen Sie in Minuten, ob der Angebotspreis fair ist oder Verhandlungsspielraum besteht.
-      </p>
+      <h2>Und bei einer Eigentumswohnung?</h2>
+      <p>Die vier Schritte sind dieselben. Das Baujahr zählt auch hier: In Nordrhein-Westfalen kosteten gebrauchte Wohnungen von 1950 bis 1974 im Jahr 2025 im Schnitt 1.956 €/m², Wohnungen von 2010 bis 2018 dagegen 3.458 €/m². Statt der Sanierung des ganzen Hauses prüfen Sie das <a href="/blog/hausgeld-pro-qm">Hausgeld</a>, die Rücklage der Eigentümer und <a href="/blog/hausgeld-ruecklagen-sonderumlage">geplante Sonderumlagen</a>.</p>
+
+      <h2>Zu teuer? So geht es weiter</h2>
+      <ol>
+        <li>Schreiben Sie Ihre Zahlen auf: Vergleichswert, Baujahr und Sanierung. Kostenvoranschläge überzeugen mehr als Schätzungen.</li>
+        <li>Legen Sie Ihre Obergrenze fest. Dazu gehören auch die <a href="/grunderwerbsteuer-rechner">Kaufnebenkosten</a>, je nach Bundesland und Makler 5,5 bis 12 % des Preises.</li>
+        <li>Machen Sie ein Angebot mit Begründung. Wie das geht, zeigt <a href="/blog/kaufpreis-verhandeln-immobilie">Kaufpreis verhandeln</a>.</li>
+        <li>Bleibt der Verkäufer beim Preis, suchen Sie weiter. Ein zu hoher Preis macht oft auch die Finanzierung schwerer, denn die Bank rechnet mit <a href="/blog/verkehrswert-kaufpreis-unterschied">ihrem eigenen Wert</a>.</li>
+      </ol>
+      <p>Sie wollen das nicht selbst rechnen? Bei <strong>ImmoPrüf</strong> können Sie das <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>. Sie schicken den Link oder das PDF und bekommen ab 19 € eine Einschätzung zu Preis, Lage, Kosten und Risiken. Ein Gutachten ersetzt das nicht.</p>
     </>
   )
 }

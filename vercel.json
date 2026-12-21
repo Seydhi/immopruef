@@ -3,6 +3,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/blog/haus-ueberteuert-erkennen",
+      "destination": "/blog/angebotspreis-fair",
+      "permanent": true
+    },
+    {
       "source": "/blog/ki-immobilienbewertung-2026-grenzen",
       "destination": "/blog/immobilienbewertung-vergleich",
       "permanent": true

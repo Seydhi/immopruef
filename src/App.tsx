@@ -45,6 +45,8 @@ const FUSS: [string, string][] = [
   ['/blog', 'Blog'],
   ['/rechner', 'Rechner'],
   ['/kaufnebenkosten-index', 'Kaufnebenkosten je Bundesland'],
+  ['/hauspreise-landkreise', 'Hauspreise nach Landkreis'],
+  ['/immobilienpreise-nrw', 'Immobilienpreise NRW'],
   ['/ueber-uns', 'Über uns'],
   ['/ki-transparenz', 'KI-Transparenz'],
   ['/impressum', 'Impressum'],

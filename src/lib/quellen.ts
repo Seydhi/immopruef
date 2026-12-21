@@ -2,6 +2,9 @@
 // STAND_ISO nur anheben, wenn die Inhalte (Steuersätze, Gebühren, Formeln) tatsächlich geprüft wurden.
 export const STAND_ISO = '2026-12-13'
 export const STAND_TEXT = '13. Dezember 2026'
+/** Seiten, deren Zahlen an einem anderen Tag geprüft wurden, geben ihren eigenen Stand mit */
+export interface Stand { iso: string; text: string }
+export const STAND_PREISE: Stand = { iso: '2026-12-21', text: '21. Dezember 2026' }
 
 export interface Quelle { label: string; url: string }
 

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://immopruef.de/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://immopruef.de/expose-pruefen-lassen</loc>
@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://immopruef.de/kostenloser-expose-check</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://immopruef.de/beispiel-analyse</loc>
@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://immopruef.de/rechner</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://immopruef.de/grunderwerbsteuer-rechner</loc>
@@ -57,12 +57,20 @@
     <lastmod>2026-11-10</lastmod>
   </url>
   <url>
+    <loc>https://immopruef.de/immobilienpreise-nrw</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://immopruef.de/hauspreise-landkreise</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
     <loc>https://immopruef.de/kaufnebenkosten-index</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://immopruef.de/bodenrichtwerte</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://immopruef.de/ueber-uns</loc>
@@ -182,11 +190,7 @@
   </url>
   <url>
     <loc>https://immopruef.de/blog/verkehrswert-kaufpreis-unterschied</loc>
-    <lastmod>2026-12-14</lastmod>
-  </url>
-  <url>
-    <loc>https://immopruef.de/blog/haus-ueberteuert-erkennen</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://immopruef.de/blog/hauskauf-absagen-vor-notartermin</loc>
@@ -502,7 +506,7 @@
   </url>
   <url>
     <loc>https://immopruef.de/blog/angebotspreis-fair</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://immopruef.de/blog/expose-analyse-vor-besichtigung</loc>

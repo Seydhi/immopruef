@@ -14,6 +14,8 @@ const RECHNER: [string, string][] = [
   ['/wohnflaechen-rechner', 'Wohnflächenrechner'],
   ['/kaufnebenkosten-index', 'Kaufnebenkosten je Bundesland'],
   ['/bodenrichtwerte', 'Bodenrichtwerte aller Bundesländer'],
+  ['/hauspreise-landkreise', 'Hauspreise nach Landkreis'],
+  ['/immobilienpreise-nrw', 'Immobilienpreise in NRW'],
 ]
 
 const THEMEN: { titel: string; links: [string, string][] }[] = [
@@ -73,7 +75,7 @@ const THEMEN: { titel: string; links: [string, string][] }[] = [
     titel: 'Preis und Exposé',
     links: [
       ['immobilie-bewerten-leitfaden', 'Immobilie richtig bewerten'],
-      ['haus-ueberteuert-erkennen', 'Ist das Haus überteuert?'],
+      ['angebotspreis-fair', 'Ist das Haus überteuert?'],
       ['kaufpreis-verhandeln-immobilie', 'Kaufpreis verhandeln'],
       ['warnsignale-expose', 'Warnsignale im Exposé'],
       ['kaufpreisfaktor-mietrendite', 'Kaufpreisfaktor und Mietrendite'],

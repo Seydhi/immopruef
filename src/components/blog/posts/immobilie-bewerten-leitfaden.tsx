@@ -19,7 +19,7 @@ export default function ImmobilieBewertenLeitfaden() {
       
       <h2>Ist der Angebotspreis fair?</h2>
       
-      <p>Der Angebotspreis ist eine Forderung des Verkäufers, kein objektiver Wert. Ob er fair ist, lässt sich nur im Verhältnis zu vergleichbaren Objekten, zum Zustand und zur Lage beurteilen. Die zentrale Frage lautet nicht „Kann ich mir das leisten?“, sondern „Entspricht der Preis dem, was die Immobilie tatsächlich wert ist?“. Dafür brauchen Sie Vergleichsmaßstäbe: Was kosten ähnliche Objekte in derselben Lage, mit ähnlicher Größe und ähnlichem Zustand?</p>
+      <p>Der Angebotspreis ist eine Forderung des Verkäufers, kein objektiver Wert. Ob er fair ist, lässt sich nur im Verhältnis zu vergleichbaren Objekten, zum Zustand und zur Lage beurteilen. Die zentrale Frage lautet nicht „Kann ich mir das leisten?“, sondern „Entspricht der Preis dem, was die Immobilie tatsächlich wert ist?“. Dafür brauchen Sie Vergleichsmaßstäbe: Was kosten ähnliche Objekte in derselben Lage, mit ähnlicher Größe und ähnlichem Zustand? Bezahlte Preise finden Sie kostenlos unter <a href="/hauspreise-landkreise">Hauspreise nach Landkreis</a> und für alle Orte in <a href="/immobilienpreise-nrw">Nordrhein-Westfalen</a>.</p>
       
       <p>Hilfreich ist es, den geforderten Preis in seine Bestandteile zu zerlegen – Grundstück, Gebäude, Sanierungsbedarf – und jeden Teil separat zu hinterfragen. Auch die Vermarktungsdauer gibt einen Hinweis: Ein Objekt, das lange am Markt ist, lässt oft Verhandlungsspielraum vermuten. Wie Sie eine Preisprüfung methodisch aufbauen und welche Quellen belastbar sind, erklärt der Artikel <a href="/blog/angebotspreis-fair">Ist der Angebotspreis fair?</a> ausführlich.</p>
       

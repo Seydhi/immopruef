@@ -1,49 +1,74 @@
 export default function VerkehrswertKaufpreisUnterschied() {
   return (
     <>
-      <p>Verkehrswert, Angebotspreis, Kaufpreis, Beleihungswert — beim Immobilienkauf kursieren vier Begriffe, die alle „den Wert“ meinen und doch vier verschiedene Zahlen bezeichnen. Wer sie verwechselt, zieht falsche Schlüsse: Ein Angebotspreis ist kein Marktwert, ein Verkehrswert ist keine Preisgarantie, und die Bank rechnet intern mit einer fünften Zahl, die niedriger liegt als alles andere.</p>
-      <p>Dieser Artikel erklärt die vier Begriffe, ihr typisches Verhältnis zueinander und was das praktisch für Ihre Kaufentscheidung und Finanzierung bedeutet. Wie Profis den Wert methodisch ermitteln, vertieft <a href="/blog/immobilie-bewerten-leitfaden">Immobilienbewertung aus Käufersicht</a>; die Preiseinordnung in der Praxis zeigt <a href="/blog/angebotspreis-fair">Ist der Angebotspreis fair?</a>.</p>
+      <p>Der Verkehrswert ist der geschätzte Marktwert einer Immobilie. Ein Gutachter rechnet ihn für einen bestimmten Tag aus. Der Kaufpreis ist der Betrag, auf den sich Käufer und Verkäufer einigen und der im Kaufvertrag steht. Beide Zahlen können gleich sein, müssen es aber nicht.</p>
+      <p>Zwei weitere Zahlen werden oft damit verwechselt: der Angebotspreis im Exposé und der Beleihungswert der Bank. Hier lesen Sie, was die vier Werte bedeuten, was gilt, wenn sie auseinanderliegen, und welchen Sie als Käufer wirklich brauchen.</p>
 
-      <h2>Verkehrswert: der objektive Marktwert</h2>
-      <p>Der <strong>Verkehrswert</strong> (auch Marktwert) ist der Preis, der zum Bewertungsstichtag im gewöhnlichen Geschäftsverkehr zu erzielen wäre — ohne Rücksicht auf ungewöhnliche oder persönliche Verhältnisse. So definiert ihn § 194 BauGB. Vereinfacht: Was würde ein sachverständiger, nicht unter Druck stehender Käufer heute für dieses Objekt zahlen?</p>
-      <p>Ermittelt wird der Verkehrswert von Sachverständigen nach den drei normierten Verfahren der Immobilienwertermittlungsverordnung (ImmoWertV): Vergleichswert-, Sachwert- und Ertragswertverfahren. Er ist eine fachliche Feststellung mit Begründung — keine Meinung und kein Wunsch. Gerichte, Finanzämter und Banken arbeiten mit ihm; bei Zwangsversteigerungen ist er die zentrale Bezugsgröße für die Wertgrenzen.</p>
-
-      <h2>Angebotspreis: die Forderung des Verkäufers</h2>
-      <p>Der <strong>Angebotspreis</strong> ist die Zahl im Exposé — eine strategische Setzung des Verkäufers, kein ermittelter Wert. Er kann bewusst hoch angesetzt sein (Verhandlungspuffer), bewusst niedrig (um viele Interessenten anzulocken, teils fürs Bieterverfahren) oder schlicht falsch, weil der Verkäufer den Markt nicht kennt.</p>
-      <p>Wie weit Forderung und Ergebnis auseinanderliegen, zeigt eine Auswertung für Eigentumswohnungen: Anfang 2026 waren die beurkundeten Preise im Schnitt <a href="https://www.scout24.com/fileadmin/user_upload/IS24_20260213_Verhandlungsspielraum.pdf" target="_blank" rel="noopener noreferrer">5,8 Prozent niedriger als die Angebotspreise</a>. Der Angebotspreis ist damit der Startpunkt einer Verhandlung — wie Sie daraus einen realistischen Zielpreis machen, zeigt <a href="/blog/kaufpreis-verhandeln-immobilie">Kaufpreis verhandeln: Strategie und übliche Nachlässe</a>.</p>
-
-      <h2>Kaufpreis: das Verhandlungsergebnis</h2>
-      <p>Der <strong>Kaufpreis</strong> ist die Zahl, die am Ende im notariellen Kaufvertrag steht — das Ergebnis von Angebot, Nachfrage und Verhandlung. Er kann über oder unter dem Verkehrswert liegen: In überhitzten Märkten zahlen Käufer Aufschläge, bei Zeitdruck des Verkäufers (Erbschaft, Scheidung) oder Objektschwächen liegt er darunter.</p>
-      <p>Wichtig für die Einordnung: Die Kaufpreissammlungen der Gutachterausschüsse — die Basis der Bodenrichtwerte und Vergleichswerte — speisen sich aus genau diesen beurkundeten Kaufpreisen, nicht aus Angebotspreisen. Deshalb sind Portal-Preise als Vergleichsmaßstab systematisch zu hoch.</p>
-
-      <h2>Beleihungswert: die vorsichtige Zahl der Bank</h2>
-      <p>Der <strong>Beleihungswert</strong> ist der Wert, den die Bank ihrer Finanzierung zugrunde legt — bewusst konservativ ermittelt, weil er auch in schlechten Marktphasen über die gesamte Kreditlaufzeit halten soll. Er liegt in der Praxis meist rund 10 bis 20 Prozent unter dem Verkehrswert.</p>
-      <p>Praktische Folge: Die Bank finanziert nicht „den Kaufpreis“, sondern orientiert ihre Konditionen am Beleihungswert und am Beleihungsauslauf (Kreditsumme im Verhältnis zum Beleihungswert). Wer mehr zahlt, als die Bank ansetzt, muss die Differenz mit Eigenkapital decken — ein überteuerter Kauf verschlechtert also doppelt: höherer Preis und schlechtere Zinskondition.</p>
-
-      <h2>Die vier Begriffe im Überblick</h2>
+      <h2>Die vier Werte im Vergleich</h2>
       <table role="table" className="karten-handy">
-      <thead role="rowgroup">
-      <tr role="row"><th role="columnheader">Begriff</th><th role="columnheader">Wer legt ihn fest</th><th role="columnheader">Charakter</th><th role="columnheader">Typisches Verhältnis</th></tr>
-      </thead>
-      <tbody role="rowgroup">
-      <tr role="row"><td role="cell">Angebotspreis</td><td role="cell" data-label="Wer legt ihn fest">Verkäufer / Makler</td><td role="cell" data-label="Charakter">Forderung, strategisch gesetzt</td><td role="cell" data-label="Verhältnis">bei Wohnungen im Schnitt rund 6 % über dem späteren Kaufpreis</td></tr>
-      <tr role="row"><td role="cell">Verkehrswert (§ 194 BauGB)</td><td role="cell" data-label="Wer legt ihn fest">Sachverständiger (ImmoWertV)</td><td role="cell" data-label="Charakter">Objektiver Marktwert mit Begründung</td><td role="cell" data-label="Verhältnis">Referenzgröße</td></tr>
-      <tr role="row"><td role="cell">Kaufpreis</td><td role="cell" data-label="Wer legt ihn fest">Verhandlungsergebnis</td><td role="cell" data-label="Charakter">Beurkundete Realität</td><td role="cell" data-label="Verhältnis">um den Verkehrswert herum, je nach Markt</td></tr>
-      <tr role="row"><td role="cell">Beleihungswert</td><td role="cell" data-label="Wer legt ihn fest">Bank</td><td role="cell" data-label="Charakter">Konservativer Sicherheitswert</td><td role="cell" data-label="Verhältnis">meist ca. 10–20 % unter dem Verkehrswert</td></tr>
-      </tbody>
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader">Wert</th><th role="columnheader">Wer legt ihn fest?</th><th role="columnheader">Wofür ist er da?</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell">Angebotspreis</td><td role="cell" data-label="Wer">Verkäufer oder Makler</td><td role="cell" data-label="Wofür">Forderung im Inserat, Beginn der Verhandlung</td></tr>
+          <tr role="row"><td role="cell">Verkehrswert (Marktwert)</td><td role="cell" data-label="Wer">Gutachter oder Gutachterausschuss</td><td role="cell" data-label="Wofür">Neutraler Wert, zum Beispiel für Gericht, Erbe oder Scheidung</td></tr>
+          <tr role="row"><td role="cell">Kaufpreis</td><td role="cell" data-label="Wer">Käufer und Verkäufer gemeinsam</td><td role="cell" data-label="Wofür">Steht im Kaufvertrag. Danach richtet sich in der Regel auch die Grunderwerbsteuer</td></tr>
+          <tr role="row"><td role="cell">Beleihungswert</td><td role="cell" data-label="Wer">Bank</td><td role="cell" data-label="Wofür">Vorsichtiger Wert für den Kredit</td></tr>
+        </tbody>
       </table>
 
-      <h2>Was das für Käufer praktisch bedeutet</h2>
+      <h2>Was ist der Verkehrswert?</h2>
+      <p>Das Gesetz beschreibt ihn als den Preis, der an einem bestimmten Tag bei einem normalen Verkauf zu erzielen wäre (<a href="https://www.gesetze-im-internet.de/bbaug/__194.html" target="_blank" rel="noopener noreferrer">§ 194 BauGB</a>). Persönliche Umstände zählen nicht. Ob der Verkäufer dringend Geld braucht oder der Käufer sich verliebt hat, spielt also keine Rolle. Verkehrswert und Marktwert bedeuten dasselbe.</p>
+      <p>Gutachter nutzen dafür drei Verfahren und müssen ihre Wahl begründen (<a href="https://www.gesetze-im-internet.de/immowertv_2022/__6.html" target="_blank" rel="noopener noreferrer">§ 6 ImmoWertV</a>):</p>
       <ul>
-      <li><strong>Vergleichen Sie nie Angebotspreise mit Angebotspreisen allein.</strong> Sie vergleichen dann Forderungen mit Forderungen. Ziehen Sie amtliche Anker hinzu: den <a href="/blog/bodenrichtwert-verstehen-abfragen">Bodenrichtwert</a> für den Grundstücksanteil und — wo verfügbar — Grundstücksmarktberichte der Gutachterausschüsse mit echten Kaufpreisen.</li>
-      <li><strong>Ein Kaufpreis über dem Verkehrswert braucht einen Grund.</strong> Emotionale Aufschläge („unser Traumhaus“) sind legitim — aber sie sollten bewusst gezahlt werden, nicht aus Unkenntnis.</li>
-      <li><strong>Denken Sie die Bank mit.</strong> Liegt Ihr Kaufpreis deutlich über dem, was die Bank als Beleihungswert ansetzt, steigen Eigenkapitalbedarf und Zinssatz. Fragen Sie im Finanzierungsgespräch ruhig, wie die Bank das Objekt bewertet — die Antwort ist ein kostenloser Realitätscheck.</li>
-      <li><strong>Ein volles Verkehrswertgutachten (meist 2.000 bis 5.000 €) lohnt sich nicht für jede Vorauswahl</strong> — wohl aber bei ernsthaften Kandidaten mit Auffälligkeiten oder für die Verhandlung. Für die Vorauswahl reicht eine strukturierte Ersteinschätzung mit Marktvergleich.</li>
+        <li><strong>Vergleichswert:</strong> Was haben Käufer für ähnliche Immobilien bezahlt?</li>
+        <li><strong>Sachwert:</strong> Was würde das Gebäude heute kosten, abzüglich Alter, plus Grundstück?</li>
+        <li><strong>Ertragswert:</strong> Welchen Wert ergibt die Miete, die sich erzielen lässt?</li>
       </ul>
+      <p>Mehr zu den Verfahren lesen Sie in <a href="/blog/immobilie-bewerten-leitfaden">Immobilie richtig bewerten</a>.</p>
 
-      <h2>Fazit</h2>
-      <p>Vier Zahlen, vier Bedeutungen: Der Angebotspreis fordert, der Verkehrswert begründet, der Kaufpreis besiegelt, der Beleihungswert sichert die Bank ab. Wer die Begriffe auseinanderhält, erkennt sofort, warum ein Portal-Preis keine Bewertung ist — und warum sich die eigene Werteinschätzung vor jeder Verhandlung lohnt.</p>
-      <p><strong>ImmoPrüf</strong> liefert genau diese Einordnung in Minuten: Preisbewertung im Marktvergleich mit Quellenangaben, vollständige Kaufnebenkosten, Risiken und Finanzierungs-Szenarien — aus dem Exposé-Link oder PDF, ab 19 €. So wissen Sie vor der Besichtigung, ob Angebotspreis und realistischer Wert zusammenpassen.</p>
+      <h2>Kaufpreis über dem Verkehrswert: Was heißt das?</h2>
+      <p>Verboten ist das nicht. Sie dürfen mehr bezahlen, als ein Gutachter für angemessen hält. Zwei Folgen sollten Sie kennen:</p>
+      <ul>
+        <li><strong>Sie brauchen mehr Eigenkapital.</strong> Die Bank richtet sich nach ihrem eigenen Wert und nicht nach Ihrem Preis. Was darüber liegt, müssen Sie meist selbst bezahlen.</li>
+        <li><strong>Bei einem späteren Verkauf fehlt Geld.</strong> Der nächste Käufer zahlt den Marktpreis und nicht Ihren Aufschlag.</li>
+      </ul>
+      <p>Zahlen Sie einen Aufschlag also nur bewusst, zum Beispiel weil das Haus genau in der richtigen Straße steht. Ob ein Angebot über dem Markt liegt, können Sie in <a href="/blog/angebotspreis-fair">vier Schritten selbst prüfen</a>.</p>
+
+      <h2>Kaufpreis unter dem Verkehrswert: Vorteil mit einer Ausnahme</h2>
+      <p>Von einem Fremden günstig zu kaufen, ist kein Problem. Fragen Sie aber nach dem Grund. Dahinter kann eine teure Sanierung stecken, ein <a href="/blog/baulasten-grunddienstbarkeiten">Recht im Grundbuch</a> oder ein Verkauf unter Zeitdruck.</p>
+      <p>Anders ist es in der Familie. Verkaufen Eltern ihr Haus weit unter Wert an ein Kind, kann das Finanzamt den Unterschied als Schenkung werten (<a href="https://www.gesetze-im-internet.de/erbstg_1974/__7.html" target="_blank" rel="noopener noreferrer">§ 7 ErbStG</a>). Kinder haben einen Freibetrag von 400.000 € je Elternteil (<a href="https://www.gesetze-im-internet.de/erbstg_1974/__16.html" target="_blank" rel="noopener noreferrer">§ 16 ErbStG</a>). Frühere Schenkungen aus den letzten zehn Jahren zählen mit. Sprechen Sie vor so einem Vertrag mit einem Steuerberater.</p>
+
+      <h2>Angebotspreis: So viel verlangt der Verkäufer</h2>
+      <p>Der Angebotspreis ist kein ermittelter Wert. Mancher Verkäufer setzt ihn hoch an, damit er noch nachgeben kann. Mancher setzt ihn niedrig an, um viele Interessenten anzulocken.</p>
+      <p>Eigentumswohnungen wurden Anfang 2026 im Schnitt <a href="https://www.scout24.com/fileadmin/user_upload/IS24_20260213_Verhandlungsspielraum.pdf" target="_blank" rel="noopener noreferrer">5,8 % unter dem Angebotspreis verkauft</a>. Vergleichen Sie deshalb nicht nur Inserate miteinander. Bezahlte Preise finden Sie auf unserer Karte der <a href="/hauspreise-landkreise">Hauspreise nach Landkreis</a> und für jeden Ort in <a href="/immobilienpreise-nrw">Nordrhein-Westfalen</a>.</p>
+
+      <h2>Beleihungswert: So rechnet die Bank</h2>
+      <p>Die Bank fragt sich, was die Immobilie auch in schlechten Zeiten einbringt. Für Banken, die Pfandbriefe ausgeben, gibt es dafür feste Regeln: Ihr Wert darf nicht über dem Marktwert liegen (<a href="https://www.gesetze-im-internet.de/pfandbg/__16.html" target="_blank" rel="noopener noreferrer">§ 16 PfandBG</a>). Vergleichen sie mit anderen Verkäufen, müssen sie mindestens 10 % abziehen (<a href="https://www.gesetze-im-internet.de/belwertv/__19.html" target="_blank" rel="noopener noreferrer">§ 19 BelWertV</a>). Üblich ist laut <a href="https://www.immobilienscout24.de/wissen/kaufen/beleihungswert.html" target="_blank" rel="noopener noreferrer">ImmoScout24</a> ein Abschlag von 10 bis 20 %.</p>
+      <p>So wirkt sich das aus, wenn der Kaufpreis zu hoch ist. Das Beispiel rechnet mit 10 % Abschlag und einem Kredit von 320.000 €:</p>
+      <table role="table" className="karten-handy">
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader"></th><th role="columnheader">Fairer Preis</th><th role="columnheader">Zu hoher Preis</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell">Kaufpreis</td><td role="cell" data-label="Fairer Preis">400.000 €</td><td role="cell" data-label="Zu hoher Preis">440.000 €</td></tr>
+          <tr role="row"><td role="cell">Marktwert</td><td role="cell" data-label="Fairer Preis">400.000 €</td><td role="cell" data-label="Zu hoher Preis">400.000 €</td></tr>
+          <tr role="row"><td role="cell">Beleihungswert</td><td role="cell" data-label="Fairer Preis">360.000 €</td><td role="cell" data-label="Zu hoher Preis">360.000 €</td></tr>
+          <tr role="row"><td role="cell">Kredit</td><td role="cell" data-label="Fairer Preis">320.000 € (89 % des Beleihungswerts)</td><td role="cell" data-label="Zu hoher Preis">320.000 € (89 % des Beleihungswerts)</td></tr>
+          <tr role="row"><td role="cell"><strong>Eigenes Geld ohne Nebenkosten</strong></td><td role="cell" data-label="Fairer Preis"><strong>80.000 €</strong></td><td role="cell" data-label="Zu hoher Preis"><strong>120.000 €</strong></td></tr>
+        </tbody>
+      </table>
+      <p>Der Kredit bleibt gleich, denn die Bank rechnet mit demselben Haus. Den Aufschlag von 40.000 € zahlen Sie komplett selbst. Wollen Sie ihn finanzieren, steigt der Anteil am Beleihungswert auf 100 %, und der Zins wird meist höher. Fragen Sie im Bankgespräch, welchen Wert die Bank ansetzt. Das ist eine kostenlose zweite Meinung zum Preis.</p>
+
+      <h2>Brauchen Sie als Käufer ein Verkehrswertgutachten?</h2>
+      <p>Meistens nicht. Ein volles Gutachten kostet meist 2.000 bis 5.000 € und ist vor allem für Gericht, Erbe und Scheidung gedacht. Der Gutachterausschuss erstellt es außerdem nur für bestimmte Personen, zum Beispiel für Eigentümer (<a href="https://www.gesetze-im-internet.de/bbaug/__193.html" target="_blank" rel="noopener noreferrer">§ 193 BauGB</a>). Kaufinteressenten nennt das Gesetz nicht.</p>
+      <p>Für Ihre Entscheidung reicht in der Regel das hier:</p>
+      <ol>
+        <li>Preis je Quadratmeter mit bezahlten Preisen vergleichen.</li>
+        <li>Zustand vor Ort prüfen lassen. Ein <a href="/blog/bausachverstaendiger-hauskauf-kosten">Bausachverständiger</a> kostet für die Begleitung 300 bis 800 €.</li>
+        <li>Bei Eigentümern nachfragen, ob es schon ein Gutachten gibt. Achten Sie auf das Datum, denn der Wert gilt nur für den Stichtag.</li>
+      </ol>
+      <p><strong>ImmoPrüf</strong> hilft beim ersten Punkt. Sie können Ihr <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a> und bekommen ab 19 € eine Einschätzung zu Preis, Kosten und Risiken. Ein Verkehrswertgutachten ist das nicht.</p>
     </>
   )
 }

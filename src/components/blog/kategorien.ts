@@ -61,7 +61,12 @@ export const KATEGORIEN: Kategorie[] = [
       'Lage systematisch prüfen: Infrastruktur, Bodenrichtwert, Hochwasserrisiko und Mikrolage — die Ratgeber für die Standort-Seite der Kaufentscheidung.',
     intro:
       'Die Lage ist der einzige Faktor, den Sie nach dem Kauf nicht mehr ändern können. Diese Ratgeber zeigen, wie Sie Infrastruktur, Mikrolage und Risiken systematisch bewerten — mit Datenquellen statt Bauchgefühl.',
-    tools: [{ href: '/kaufnebenkosten-index', label: 'Kaufnebenkosten je Bundesland' }],
+    tools: [
+      { href: '/hauspreise-landkreise', label: 'Hauspreise nach Landkreis' },
+      { href: '/immobilienpreise-nrw', label: 'Immobilienpreise in NRW' },
+      { href: '/bodenrichtwerte', label: 'Bodenrichtwerte' },
+      { href: '/kaufnebenkosten-index', label: 'Kaufnebenkosten je Bundesland' },
+    ],
   },
   {
     slug: 'energie',

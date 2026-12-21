@@ -34,6 +34,8 @@ export const QUELLEN = {
   '/mietrendite-rechner': [C + 'MietrenditeRechner.tsx'],
   '/instandhaltungsruecklage-rechner': [C + 'InstandhaltungRechner.tsx'],
   '/wohnflaechen-rechner': [C + 'WohnflaechenRechner.tsx'],
+  '/immobilienpreise-nrw': [C + 'ImmobilienpreiseNrw.tsx', 'src/lib/nrw.ts', 'src/lib/nrw-preise.json'],
+  '/hauspreise-landkreise': [C + 'HauspreiseLandkreise.tsx', 'src/lib/landkreise.ts', 'src/lib/landkreise.json'],
   '/kaufnebenkosten-index': [C + 'KaufnebenkostenIndex.tsx', 'src/lib/regional.ts', 'src/lib/kaufnebenkosten.ts'],
   '/bodenrichtwerte': [C + 'Bodenrichtwerte.tsx', 'src/lib/bodenrichtwert.ts'],
   '/ueber-uns': [C + 'UeberUns.tsx'],

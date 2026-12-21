@@ -30,6 +30,8 @@ const FESTE: Record<string, Seite> = {
   '/instandhaltungsruecklage-rechner': seite(() => import('./components/InstandhaltungRechner')),
   '/wohnflaechen-rechner': seite(() => import('./components/WohnflaechenRechner')),
   '/kaufnebenkosten-index': seite(() => import('./components/KaufnebenkostenIndex')),
+  '/immobilienpreise-nrw': seite(() => import('./components/ImmobilienpreiseNrw')),
+  '/hauspreise-landkreise': seite(() => import('./components/HauspreiseLandkreise')),
   '/bodenrichtwerte': seite(() => import('./components/Bodenrichtwerte')),
   '/ueber-uns': seite(() => import('./components/UeberUns')),
   '/ki-transparenz': seite(() => import('./components/KiTransparenz')),
@@ -43,13 +45,14 @@ const FESTE: Record<string, Seite> = {
 
 // `meta` (Titel, Kurzantwort, Quellen, Fragen) hängt der Baustein „artikel-meta“ in
 // vite.config.ts an jede Artikeldatei; gepflegt wird alles in posts/index.ts.
-type ArtikelModul = { default: ComponentType; meta: BlogMeta }
+/** `Rechner` ist ein eigenes Werkzeug des Artikels. Es steht unter der Kurzantwort und lädt nur hier. */
+type ArtikelModul = { default: ComponentType; meta: BlogMeta; Rechner?: ComponentType }
 const ARTIKEL = import.meta.glob<ArtikelModul>('./components/blog/posts/*.tsx')
 
 const artikel = (holen: () => Promise<ArtikelModul>): Seite =>
   seite(async () => {
-    const [{ default: BlogLayout }, { default: Text, meta }] = await Promise.all([import('./components/blog/BlogLayout'), holen()])
-    return { default: () => createElement(BlogLayout, { meta, children: createElement(Text) }) }
+    const [{ default: BlogLayout }, { default: Text, meta, Rechner }] = await Promise.all([import('./components/blog/BlogLayout'), holen()])
+    return { default: () => createElement(BlogLayout, { meta, rechner: Rechner && createElement(Rechner), children: createElement(Text) }) }
   })
 
 const thema = (slug: string): Seite =>

@@ -14,7 +14,6 @@ interface AiImageProps {
   ai?: boolean
   className?: string
   wrapperClassName?: string
-  wrapperStyle?: React.CSSProperties
   srcSet?: string
   sizes?: string
   width?: number
@@ -26,7 +25,7 @@ interface AiImageProps {
 }
 
 export default function AiImage({
-  src, alt, ai = false, className, wrapperClassName, wrapperStyle,
+  src, alt, ai = false, className, wrapperClassName,
   srcSet, sizes, width, height, loading = 'lazy', fetchPriority, badgeSize = 'md',
 }: AiImageProps) {
   // Screenreader sollen die Kennzeichnung genauso erhalten wie sehende Nutzer.
@@ -35,7 +34,6 @@ export default function AiImage({
   return (
     <figure
       className={`relative m-0 ${wrapperClassName ?? ''}`}
-      style={wrapperStyle}
       data-ai-generated={ai ? 'true' : undefined}
     >
       <img

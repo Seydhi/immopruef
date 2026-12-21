@@ -1,4 +1,4 @@
-import { STAND_ISO } from '../lib/quellen'
+import { STAND_PREISE } from '../lib/quellen'
 import { useSEO, breadcrumbSchema, faqSchema } from '../lib/useSEO'
 import { FaqSection, type FaqItem } from './calcUi'
 
@@ -14,6 +14,8 @@ const TOOLS: Tool[] = [
   { href: '/mietrendite-rechner', name: 'Mietrendite- & Kaufpreisfaktor-Rechner', desc: 'Brutto- und Nettomietrendite, Kaufpreisfaktor und Quadratmeterpreis für die Kapitalanlage.' },
   { href: '/instandhaltungsruecklage-rechner', name: 'Instandhaltungsrücklage-Rechner', desc: 'Empfohlene Rücklage je Monat nach Faustregel und Peterscher Formel — mit Ampel.' },
   { href: '/wohnflaechen-rechner', name: 'Wohnflächenrechner (WoFlV)', desc: 'Anrechenbare Wohnfläche und echter Quadratmeterpreis — deckt zu großzügige Angaben auf.' },
+  { href: '/hauspreise-landkreise', name: 'Hauspreise nach Landkreis', desc: 'Was Käufer in Ihrem Landkreis je m² bezahlt haben. Mit Karte und Vergleich für Ihr Angebot.' },
+  { href: '/immobilienpreise-nrw', name: 'Immobilienpreise in NRW', desc: 'Amtliche Kaufpreise für alle 396 Städte und Gemeinden, nach Hausart und Baujahr.' },
   { href: '/bodenrichtwerte', name: 'Bodenrichtwerte aller Bundesländer', desc: 'Offizielle BORIS-Portale der 16 Länder und Rechner für Boden- und Gebäudeanteil am Kaufpreis.' },
   { href: '/kaufnebenkosten-index', name: 'Kaufnebenkosten je Bundesland', desc: 'Vergleich der Kaufnebenkosten aller 16 Bundesländer — wo Käufer am meisten zahlen.' },
 ]
@@ -29,6 +31,9 @@ const FRAGEN: { frage: string; href: string; tool: string; ergebnis: string }[] 
   { frage: 'Wie viel sollte ich für Reparaturen zurücklegen?', href: '/instandhaltungsruecklage-rechner', tool: 'Instandhaltungsrücklage-Rechner', ergebnis: 'Monatliche Rücklage nach Faustregel und Peterscher Formel' },
   { frage: 'Stimmt die Wohnfläche im Exposé?', href: '/wohnflaechen-rechner', tool: 'Wohnflächenrechner', ergebnis: 'Anrechenbare Fläche nach WoFlV und der echte Quadratmeterpreis' },
   { frage: 'In welchem Bundesland sind die Nebenkosten am höchsten?', href: '/kaufnebenkosten-index', tool: 'Kaufnebenkosten je Bundesland', ergebnis: 'Vergleich aller 16 Bundesländer in einer Tabelle' },
+  { frage: 'Ist das Haus zu teuer für die Gegend?', href: '/hauspreise-landkreise', tool: 'Hauspreise nach Landkreis', ergebnis: 'Was Käufer im Landkreis je m² bezahlt haben und wie Ihr Angebot dazu steht' },
+  { frage: 'Was kosten Häuser und Wohnungen in meiner Stadt in NRW?', href: '/immobilienpreise-nrw', tool: 'Immobilienpreise in NRW', ergebnis: 'Amtliche Kaufpreise für jeden Ort, nach Hausart und Baujahr' },
+  { frage: 'Wie viel vom Preis zahle ich für das Grundstück?', href: '/bodenrichtwerte', tool: 'Bodenrichtwerte', ergebnis: 'Bodenwert und Gebäudeanteil am Kaufpreis' },
 ]
 
 const faqs: FaqItem[] = [
@@ -57,7 +62,7 @@ export default function RechnerHub() {
       'Alle kostenlosen Immobilien-Rechner: Kaufnebenkosten, Budget, Tilgung, Notarkosten, Mietrendite, Rücklage und Wohnfläche — ohne Anmeldung nutzbar.',
     canonical: 'https://immopruef.de/rechner',
     type: 'website',
-    modifiedTime: STAND_ISO,
+    modifiedTime: STAND_PREISE.iso,
     author: true,
     jsonLd: [
       {
@@ -89,7 +94,8 @@ export default function RechnerHub() {
           ImmoPrüf bietet neun kostenlose Rechner für den Immobilienkauf in Deutschland: Budget, Kaufnebenkosten
           und Grunderwerbsteuer, Notarkosten, Tilgung, Mieten oder Kaufen, Mietrendite, Instandhaltungsrücklage,
           Wohnfläche und einen Bundesländer-Vergleich. Alle sind ohne Anmeldung nutzbar und rechnen sofort im
-          Browser.
+          Browser. Dazu kommen amtliche Preisdaten: Hauspreise nach Landkreis, Immobilienpreise in NRW und die
+          Bodenrichtwerte aller Bundesländer.
         </p>
       </header>
 

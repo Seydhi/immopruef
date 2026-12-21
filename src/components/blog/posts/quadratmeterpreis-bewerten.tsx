@@ -10,7 +10,7 @@ export default function QuadratmeterpreisBewerten() {
         Viele Käufer vergleichen den Quadratmeterpreis einer Immobilie mit dem regionalen Durchschnitt und ziehen daraus Schlüsse. Das Problem: Durchschnittswerte vermischen Neubauten mit Altbauten, Dachgeschosswohnungen mit Erdgeschoss, sanierte Objekte mit unsanierten. Ein Vergleich ohne Kontext ist wie ein Preisvergleich zwischen einem Neuwagen und einem Gebrauchtwagen — die Zahl allein sagt nichts über den Wert.
       </p>
       <p>
-        Wie wenig der Bundesschnitt hilft, zeigen die Angebotspreise im dritten Quartal 2026: Eine Bestandswohnung kostete im Schnitt 2.653 €/m², ein Bestandshaus 2.955 €/m². In München waren es für eine Bestandswohnung 8.309 €/m², in Leipzig 3.074 €/m². Wer den Gesamtpreis prüfen möchte, findet in <a href="/blog/angebotspreis-fair">Angebotspreis fair?</a> drei Methoden zur Preiseinordnung.
+        Wie wenig der Bundesschnitt hilft, zeigen die Angebotspreise im dritten Quartal 2026: Eine Bestandswohnung kostete im Schnitt 2.653 €/m², ein Bestandshaus 2.955 €/m². In München waren es für eine Bestandswohnung 8.309 €/m², in Leipzig 3.074 €/m². Was Käufer für Häuser wirklich bezahlt haben, zeigen unsere <a href="/hauspreise-landkreise">Hauspreise nach Landkreis</a>. Für <a href="/immobilienpreise-nrw">Nordrhein-Westfalen</a> gibt es die Preise auch für Wohnungen und für jeden Ort. Wie Sie den ganzen Angebotspreis prüfen, steht in <a href="/blog/angebotspreis-fair">Ist das Haus überteuert?</a>
       </p>
 
       <h2>Quadratmeterpreise in acht Großstädten: gefordert und bezahlt</h2>

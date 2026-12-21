@@ -129,6 +129,11 @@ export default function Bodenrichtwerte() {
             Gebäudeanteil übrig, sollte das Haus diesen Betrag durch Baujahr, Zustand und Ausstattung rechtfertigen.
           </p>
           <p>
+            Was Käufer für ganze Häuser bezahlt haben, zeigen unsere{' '}
+            <a href="/hauspreise-landkreise" className="text-green hover:text-green-mid underline">Hauspreise nach Landkreis</a>{' '}
+            und die <a href="/immobilienpreise-nrw" className="text-green hover:text-green-mid underline">Immobilienpreise in NRW</a>.
+          </p>
+          <p>
             Für Eigentumswohnungen ist der Wert nur begrenzt brauchbar, weil der Boden anteilig nach Miteigentum verteilt
             wird. Dort ist der Vergleich über den{' '}
             <a href="/blog/quadratmeterpreis-bewerten" className="text-green hover:text-green-mid underline">Quadratmeterpreis</a>{' '}

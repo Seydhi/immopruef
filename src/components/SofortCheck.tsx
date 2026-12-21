@@ -261,7 +261,9 @@ export default function SofortCheck() {
           </p>
           <p>
             <strong className="text-ink">Vor dem Preisgespräch:</strong> Vergleichen Sie den Quadratmeterpreis nur mit
-            Objekten ähnlicher Lage, Größe und Baujahr. Wie das geht, erklärt der Ratgeber{' '}
+            Objekten ähnlicher Lage, Größe und Baujahr. Was Käufer in Ihrer Gegend für Häuser bezahlt haben, zeigt unsere
+            Karte der <a href="/hauspreise-landkreise" className="text-green hover:text-green-mid underline">Hauspreise nach Landkreis</a>.
+            Für Wohnungen hilft der Ratgeber{' '}
             <a href="/blog/quadratmeterpreis-bewerten" className="text-green hover:text-green-mid underline">Quadratmeterpreis bewerten</a>.
           </p>
         </div>

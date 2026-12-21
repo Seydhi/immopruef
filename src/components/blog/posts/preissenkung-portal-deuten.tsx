@@ -2,7 +2,7 @@ export default function PreissenkungPortalDeuten() {
   return (
     <>
       <p>Ein Objekt, das Sie beobachten, wird plötzlich günstiger: Aus 420.000 € werden 399.000 €, wenige Wochen später 385.000 €. Für viele Käufer ist das ein Signal zum Zuschlagen — „jetzt ist es billig geworden“. Tatsächlich verrät eine Preissenkung im Immobilienportal deutlich mehr, als der neue Preis vermuten lässt. Sie ist ein Datenpunkt über den Markt, den Verkäufer und das Objekt — und sie ist eines Ihrer stärksten Verhandlungsargumente.</p>
-      <p>Dieser Ratgeber zeigt, was eine oder mehrere Preissenkungen bedeuten, wie Sie sie erkennen und wie Sie sie in der Verhandlung nutzen. Die grundsätzliche Preiseinordnung liefert <a href="/blog/angebotspreis-fair">Ist der Angebotspreis fair?</a>; ob ein Objekt trotz Senkung noch überteuert ist, klärt <a href="/blog/haus-ueberteuert-erkennen">Haus überteuert? 7 Kennzahlen</a>.</p>
+      <p>Dieser Ratgeber zeigt, was eine oder mehrere Preissenkungen bedeuten, wie Sie sie erkennen und wie Sie sie in der Verhandlung nutzen. Ob ein Haus trotz Senkung noch zu teuer ist, prüfen Sie in vier Schritten: <a href="/blog/angebotspreis-fair">Ist das Haus überteuert?</a></p>
 
       <h2>Was eine Preissenkung wirklich signalisiert</h2>
       <p>Der Kern ist einfach: Eine Preissenkung bedeutet, dass der ursprüngliche Preis vom Markt nicht akzeptiert wurde. Bei ausreichend Nachfrage senkt niemand den Preis — das Objekt wäre längst verkauft. Eine Senkung heißt also fast immer: zu wenige oder zu zögerliche Interessenten. Und das verschiebt die Verhandlungsmacht zu Ihnen.</p>

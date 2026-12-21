@@ -1,7 +1,7 @@
 // Gemeinsame UI-Bausteine für die Rechner-Seiten. Immer von hier importieren: Wird ein
 // Feld innerhalb einer Komponente definiert, verliert es nach jeder Ziffer den Fokus.
 import { useId, useState } from 'react'
-import { STAND_ISO, STAND_TEXT, type Quelle } from '../lib/quellen'
+import { STAND_ISO, STAND_TEXT, type Quelle, type Stand } from '../lib/quellen'
 import { zahlMitEinheit } from '../lib/text'
 
 /**
@@ -69,7 +69,7 @@ export interface FaqItem { question: string; answer: string }
  * gerenderte Text und das FAQPage-JSON-LD wortgleich sind. Immer ausgeklappt,
  * damit die Antworten im prerenderten HTML stehen und ohne Klick lesbar sind.
  */
-export function FaqSection({ items, title = 'Häufige Fragen', quellen }: { items: FaqItem[]; title?: string; quellen?: Quelle[] }) {
+export function FaqSection({ items, title = 'Häufige Fragen', quellen, stand }: { items: FaqItem[]; title?: string; quellen?: Quelle[]; stand?: Stand }) {
   if (items.length === 0) return null
   return (
     <>
@@ -84,7 +84,7 @@ export function FaqSection({ items, title = 'Häufige Fragen', quellen }: { item
         ))}
       </div>
     </section>
-    <StandQuellen quellen={quellen} />
+    <StandQuellen quellen={quellen} stand={stand} />
     </>
   )
 }
@@ -94,11 +94,11 @@ export function FaqSection({ items, title = 'Häufige Fragen', quellen }: { item
  * Primärquellen sind die Signale, an denen Suchmaschinen und KI-Assistenten
  * die Zitierfähigkeit einer Seite festmachen.
  */
-export function StandQuellen({ quellen }: { quellen?: Quelle[] }) {
+export function StandQuellen({ quellen, stand = { iso: STAND_ISO, text: STAND_TEXT } }: { quellen?: Quelle[]; stand?: Stand }) {
   return (
     <aside aria-label="Stand und Quellen" className="mt-6 border-t border-ink/10 pt-4 text-[12px] text-ink-mid leading-relaxed">
       <p>
-        Zuletzt geprüft: <time dateTime={STAND_ISO}>{STAND_TEXT}</time> · Verantwortlich:{' '}
+        Zuletzt geprüft: <time dateTime={stand.iso}>{stand.text}</time> · Verantwortlich:{' '}
         <a href="/ueber-uns" className="text-green hover:text-green-mid underline">Seydhan Cakmak</a>, ImmoPrüf
       </p>
       {quellen && quellen.length > 0 && (

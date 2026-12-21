@@ -60,6 +60,8 @@ export interface BlogMeta {
 
 interface BlogLayoutProps {
   meta: BlogMeta
+  /** eigenes Werkzeug des Artikels, steht unter der Kurzantwort */
+  rechner?: ReactNode
   children: ReactNode
 }
 
@@ -75,6 +77,8 @@ const RECHNER_SUGGEST: { href: string; label: string; desc: string; match: strin
   { href: '/mietrendite-rechner', label: 'Mietrendite-Rechner', desc: 'Brutto-/Nettomietrendite und Kaufpreisfaktor eines Angebots einordnen.', match: ['mietrendite', 'kapitalanlage', 'vermietung', 'kaufpreisfaktor', 'rendite', 'vermieten'] },
   { href: '/instandhaltungsruecklage-rechner', label: 'Instandhaltungsrücklagen-Rechner', desc: 'Angemessene Rücklage nach Baujahr, Fläche und Zustand kalkulieren.', match: ['ruecklage', 'instandhaltung', 'hausgeld', 'sanierungsstau', 'sanierung', 'modernisierung', 'sonderumlage'] },
   { href: '/wohnflaechen-rechner', label: 'Wohnflächen-Rechner', desc: 'Wohnfläche nach WoFlV korrekt anrechnen — Balkon, Dachschräge, Keller.', match: ['wohnflaeche', 'quadratmeterpreis', 'grundriss', 'flaeche'] },
+  { href: '/hauspreise-landkreise', label: 'Hauspreise nach Landkreis', desc: 'Was Käufer in Ihrem Landkreis je m² bezahlt haben, mit Vergleich für Ihr Angebot.', match: ['hauspreis', 'immobilienpreis', 'quadratmeterpreis'] },
+  { href: '/immobilienpreise-nrw', label: 'Immobilienpreise in NRW', desc: 'Amtliche Kaufpreise für alle 396 Städte und Gemeinden, nach Hausart und Baujahr.', match: [] },
   { href: '/bodenrichtwerte', label: 'Bodenrichtwerte abrufen und einordnen', desc: 'Direkt zum amtlichen Portal Ihres Bundeslands, mit Rechner für den Bodenwert.', match: ['bodenrichtwert'] },
   { href: '/kaufnebenkosten-index', label: 'Kaufnebenkosten aller Bundesländer', desc: 'Was der Kauf in jedem der 16 Länder zusätzlich kostet, für Ihren Kaufpreis gerechnet.', match: ['bundesland', 'bundeslaender'] },
 ]
@@ -96,15 +100,14 @@ const RECHNER_FEST: Record<string, string[]> = {
   'expose-analyse-vor-besichtigung': ['/grunderwerbsteuer-rechner', '/tilgungsrechner'],
   'chatgpt-expose-pruefen': ['/grunderwerbsteuer-rechner', '/tilgungsrechner'],
   'immobilien-vergleichen': ['/tilgungsrechner', '/mietrendite-rechner'],
-  'haus-ueberteuert-erkennen': ['/mietrendite-rechner', '/bodenrichtwerte'],
-  'angebotspreis-fair': ['/mietrendite-rechner', '/bodenrichtwerte'],
-  'preissenkung-portal-deuten': ['/mietrendite-rechner', '/bodenrichtwerte'],
-  'immobilie-bewerten-leitfaden': ['/mietrendite-rechner', '/bodenrichtwerte'],
-  'immobilienbewertung-vergleich': ['/mietrendite-rechner', '/bodenrichtwerte'],
-  'kostenlose-immobilienbewertung-serioes': ['/bodenrichtwerte', '/mietrendite-rechner'],
-  'lagebewertung-hauskauf': ['/bodenrichtwerte'],
+  'angebotspreis-fair': ['/hauspreise-landkreise', '/immobilienpreise-nrw'],
+  'preissenkung-portal-deuten': ['/hauspreise-landkreise', '/bodenrichtwerte'],
+  'immobilie-bewerten-leitfaden': ['/hauspreise-landkreise', '/bodenrichtwerte'],
+  'immobilienbewertung-vergleich': ['/hauspreise-landkreise', '/immobilienpreise-nrw'],
+  'kostenlose-immobilienbewertung-serioes': ['/hauspreise-landkreise', '/immobilienpreise-nrw'],
+  'lagebewertung-hauskauf': ['/hauspreise-landkreise', '/bodenrichtwerte'],
   'grundstueck-kaufen-worauf-achten': ['/bodenrichtwerte', '/grunderwerbsteuer-rechner'],
-  'einfamilienhaus-kaufen-expose': ['/bodenrichtwerte', '/grunderwerbsteuer-rechner'],
+  'einfamilienhaus-kaufen-expose': ['/hauspreise-landkreise', '/grunderwerbsteuer-rechner'],
   'eigentumswohnung-kaufen-expose': ['/instandhaltungsruecklage-rechner', '/wohnflaechen-rechner'],
   'teilungserklaerung-pruefen': ['/instandhaltungsruecklage-rechner', '/wohnflaechen-rechner'],
   'besichtigung-vorbereitung': ['/instandhaltungsruecklage-rechner', '/wohnflaechen-rechner'],
@@ -112,7 +115,8 @@ const RECHNER_FEST: Record<string, string[]> = {
   'was-im-expose-fehlt': ['/wohnflaechen-rechner', '/instandhaltungsruecklage-rechner'],
   'exposes-richtig-lesen': ['/wohnflaechen-rechner', '/grunderwerbsteuer-rechner'],
   'maklersprache-glossar': ['/wohnflaechen-rechner'],
-  'kaufpreis-verhandeln-immobilie': ['/wohnflaechen-rechner', '/mietrendite-rechner'],
+  'kaufpreis-verhandeln-immobilie': ['/hauspreise-landkreise', '/wohnflaechen-rechner'],
+  'verkehrswert-kaufpreis-unterschied': ['/hauspreise-landkreise', '/bodenrichtwerte'],
   'wohnung-kaufen-vermieten-kapitalanlage': ['/mietrendite-rechner', '/tilgungsrechner'],
   'nebenkosten-laufende-kosten': ['/instandhaltungsruecklage-rechner', '/budgetrechner'],
   'annuitaetendarlehen-erklaert': ['/tilgungsrechner', '/budgetrechner'],
@@ -160,7 +164,7 @@ function checkHinweis(meta: BlogMeta): { titel: string; text: string } {
   return { titel: 'Schon ein konkretes Angebot im Blick?', text: 'Der kostenlose Check zeigt in einer Minute Quadratmeterpreis, Gesamtkosten, Monatsrate und welche Angaben im Exposé fehlen. Ohne Anmeldung.' }
 }
 
-export default function BlogLayout({ meta, children }: BlogLayoutProps) {
+export default function BlogLayout({ meta, rechner, children }: BlogLayoutProps) {
   const related = findRelatedPosts(meta.slug)
   const hinweis = checkHinweis(meta)
   const url = `https://immopruef.de/blog/${meta.slug}`
@@ -280,7 +284,6 @@ export default function BlogLayout({ meta, children }: BlogLayoutProps) {
           loading="eager"
           fetchPriority="high"
           wrapperClassName="mb-8 rounded-xl overflow-hidden"
-          wrapperStyle={{ aspectRatio: '16 / 9' }}
         />
       )}
 
@@ -291,7 +294,7 @@ export default function BlogLayout({ meta, children }: BlogLayoutProps) {
         </section>
       )}
 
-      {ARTIKEL_MIT_RECHNER.has(meta.slug) ? (
+      {rechner ?? (ARTIKEL_MIT_RECHNER.has(meta.slug) ? (
         <ArtikelCheck slug={meta.slug} />
       ) : (
         <aside aria-label="Kostenloser Exposé-Check" className="mb-8 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 bg-white border border-ink/12 rounded-lg px-5 py-4">
@@ -307,7 +310,7 @@ export default function BlogLayout({ meta, children }: BlogLayoutProps) {
             Kostenlos prüfen
           </a>
         </aside>
-      )}
+      ))}
 
       <div className="prose-immo">
         {children}

@@ -2,7 +2,7 @@ export default function SanierungskostenTabelle2026() {
   return (
     <>
       <p>Was kostet ein neues Dach? Was eine komplette Badsanierung, was der Heizungstausch? Wer eine gebrauchte Immobilie kauft, braucht für diese Fragen belastbare Zahlen — denn der Sanierungsbedarf gehört rechnerisch zum Kaufpreis dazu. Diese Seite bündelt die üblichen Sanierungskosten 2026 als Tabelle: je Gewerk, mit Preis pro Einheit und einem Beispielwert für ein typisches Einfamilienhaus mit rund 140 m² Wohnfläche.</p>
-      <p>Alle Werte sind Orientierungsspannen für Deutschland (Stand 2026, inkl. Handwerkerleistung und Material). Regional und je nach Ausstattung sind Abweichungen von gut 30 % in beide Richtungen normal — in Ballungsräumen eher das obere Ende. Wie Sie den Bedarf eines konkreten Objekts erkennen, zeigt <a href="/blog/sanierungsbedarf-erkennen">Sanierungsbedarf erkennen</a>; was er für Angebotspreis und Verhandlung bedeutet, <a href="/blog/haus-ueberteuert-erkennen">Haus überteuert? 7 Kennzahlen</a>.</p>
+      <p>Alle Werte sind Orientierungsspannen für Deutschland (Stand 2026, inkl. Handwerkerleistung und Material). Regional und je nach Ausstattung sind Abweichungen von gut 30 % in beide Richtungen normal — in Ballungsräumen eher das obere Ende. Wie Sie den Bedarf eines konkreten Objekts erkennen, zeigt <a href="/blog/sanierungsbedarf-erkennen">Sanierungsbedarf erkennen</a>; was er für den Angebotspreis bedeutet, <a href="/blog/angebotspreis-fair">Ist das Haus überteuert?</a>.</p>
 
       <h2>Sanierungskosten 2026: die große Gewerke-Tabelle</h2>
       <table>

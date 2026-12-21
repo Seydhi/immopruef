@@ -1,0 +1,27 @@
+// Gemeinsames für die Preiskarten: Farben, Namenssuche und Kennungen für die Adresszeile.
+
+/** Sieben Stufen, je dunkler, desto teurer. Mit dem Farbprüfer auf Unterscheidbarkeit getestet (weißer Grund). */
+export const FARBEN = ['#92beaa', '#76a791', '#5a9078', '#417861', '#2e604c', '#204938', '#153025']
+
+export const zahl = (n: number) => n.toLocaleString('de-DE')
+export const jeQm = (n: number) => `${zahl(n)}\u00a0€/m²`
+
+const glatt = (s: string) => s.toLowerCase().replace(/ß/g, 'ss')
+const ascii = (s: string) => glatt(s).replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue')
+/** „Köln“, „koeln“ und „koln“ finden dieselbe Stadt */
+const formen = (s: string) => [ascii(s), glatt(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '')].map((x) => x.replace(/[^a-z0-9]+/g, ' ').trim())
+export const kennung = (name: string) => ascii(name).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
+/** Beste Treffer zuerst: gleicher Name, dann gleicher Anfang, dann Wortanfang mitten im Namen */
+export function sucheName<T>(text: string, liste: T[], name: (t: T) => string, gewicht: (t: T) => number, hoechstens = 8): T[] {
+  const q = formen(text)
+  if (!q[0]) return []
+  const rang = (t: T) => {
+    const f = formen(name(t))
+    if (f.some((x) => q.includes(x))) return 0
+    if (f.some((x) => q.some((y) => x.startsWith(y)))) return 1
+    return f.some((x) => q.some((y) => x.includes(` ${y}`))) ? 2 : 9
+  }
+  return liste.map((t) => ({ t, r: rang(t) })).filter((x) => x.r < 9)
+    .sort((a, b) => a.r - b.r || gewicht(b.t) - gewicht(a.t) || name(a.t).localeCompare(name(b.t), 'de')).slice(0, hoechstens).map((x) => x.t)
+}
