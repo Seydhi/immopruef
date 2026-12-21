@@ -15,6 +15,12 @@ if (!Array.isArray(ARTIKEL) || ARTIKEL.length < 50 || ARTIKEL.some((a) => !a.slu
   throw new Error('Artikelliste unvollständig gelesen')
 }
 
+// Themen aus kategorien.ts. Jeder Artikel braucht mindestens eines davon, das erste ist sein Hauptthema.
+export const THEMEN = [...readFileSync(resolve(ROOT, 'src/components/blog/kategorien.ts'), 'utf8').matchAll(/slug:\s*'([a-z-]+)',\s*tag:\s*'([^']+)'/g)]
+  .map(([, slug, tag]) => ({ slug, tag }))
+const ohneThema = ARTIKEL.filter((a) => !a.tags?.length || a.tags.some((t) => !THEMEN.some((k) => k.tag === t)))
+if (THEMEN.length < 6 || ohneThema.length) throw new Error('Unbekanntes oder fehlendes Thema: ' + ohneThema.map((a) => a.slug).join(', '))
+
 const MONATE = {
   januar: '01', februar: '02', märz: '03', april: '04', mai: '05', juni: '06',
   juli: '07', august: '08', september: '09', oktober: '10', november: '11', dezember: '12',

@@ -1,6 +1,6 @@
 import type { BlogMeta } from './BlogLayout'
 import { BLOG_POSTS } from './posts'
-import { KATEGORIEN } from './kategorien'
+import { KATEGORIEN, kategorieForTags } from './kategorien'
 import AiImage from './AiImage'
 import { useSEO, breadcrumbSchema } from '../../lib/useSEO'
 import { germanDateToIso, neuesteAenderung } from '../../lib/datum'
@@ -17,6 +17,9 @@ const TAG_ART: Record<string, { bg: string; fg: string; deco: string; pill: stri
   Recht: { bg: '#efeaf4', fg: '#4a3a5a', deco: '#d4c6e0', pill: '#4a3a5a14', pillFg: '#4a3a5a' },
   Zustand: { bg: '#f6e9e5', fg: '#8a4a3a', deco: '#e4bfb2', pill: '#8a4a3a14', pillFg: '#8a4a3a' },
   Checkliste: { bg: '#eef2e4', fg: '#4a5a2d', deco: '#cfdaae', pill: '#4a5a2d14', pillFg: '#4a5a2d' },
+  Besichtigung: { bg: '#e6eef6', fg: '#2f5478', deco: '#bcd0e4', pill: '#2f547814', pillFg: '#2f5478' },
+  Kaufpreis: { bg: '#f7ebdd', fg: '#85501a', deco: '#e6c8a2', pill: '#85501a14', pillFg: '#85501a' },
+  Kosten: { bg: '#f4e9ee', fg: '#7a3b56', deco: '#dfc0cd', pill: '#7a3b5614', pillFg: '#7a3b56' },
 }
 const DEFAULT_ART = TAG_ART.Kaufratgeber
 
@@ -81,8 +84,8 @@ function CoverArt({ post }: { post: BlogMeta }) {
   )
 }
 
-// Artikel-Karte — auch von den Kategorie-Hubs (BlogKategorie) genutzt.
-export function PostCard({ post, postIndex }: { post: BlogMeta; postIndex: number }) {
+// Artikel-Karte, auch auf den Themenseiten (BlogKategorie). titel = Überschriftenebene.
+export function PostCard({ post, postIndex, titel: Titel = 'h2' }: { post: BlogMeta; postIndex: number; titel?: 'h2' | 'h3' }) {
   return (
     <a
       href={`/blog/${post.slug}`}
@@ -126,12 +129,12 @@ export function PostCard({ post, postIndex }: { post: BlogMeta; postIndex: numbe
             )
           })}
         </div>
-        <h2 className="font-display text-[15px] font-semibold text-ink group-hover:text-green transition-colors mb-2 leading-snug">
+        <Titel className="font-display text-[15px] font-semibold text-ink group-hover:text-green transition-colors mb-2 leading-snug">
           {zahlMitEinheit(post.title)}
-        </h2>
+        </Titel>
         <p className="text-xs text-ink-mid leading-relaxed mb-3 flex-1">{zahlMitEinheit(post.description)}</p>
         <div className="flex items-center gap-2 text-[10px] text-ink-light mt-auto pt-2 border-t border-ink/8">
-          <time dateTime={germanDateToIso(post.date).slice(0, 10)}>{post.date}</time>
+          <time dateTime={germanDateToIso(post.updated ?? post.date).slice(0, 10)}>{post.updated ? `Stand ${post.updated}` : post.date}</time>
           <span className="text-ink/20">·</span>
           <span>{post.readTime}</span>
         </div>
@@ -143,8 +146,8 @@ export function PostCard({ post, postIndex }: { post: BlogMeta; postIndex: numbe
 export default function BlogIndex() {
   const postCount = BLOG_POSTS.length
   useSEO({
-    title: 'Blog: Ratgeber & Tipps zum Immobilienkauf',
-    description: `${postCount} Ratgeber rund um Exposé-Prüfung, Preisbewertung, Energieausweis, Standortanalyse und Finanzierung. Fundiertes Wissen für Käufer in Deutschland.`,
+    title: 'Ratgeber zum Immobilienkauf nach Themen',
+    description: `${postCount} Ratgeber für Käufer in zehn Themen: Exposé, Besichtigung, Zustand, Energie, Lage, Kaufpreis, Kosten, Finanzierung, Recht und Checklisten.`,
     canonical: 'https://immopruef.de/blog',
     type: 'website',
     modifiedTime: neuesteAenderung(BLOG_POSTS),
@@ -152,15 +155,15 @@ export default function BlogIndex() {
       {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
-        name: 'ImmoPrüf Blog — Ratgeber zum Immobilienkauf',
+        name: 'Ratgeber zum Immobilienkauf',
         url: 'https://immopruef.de/blog',
-        description: `Blog-Übersicht mit ${postCount} Ratgebern zum Immobilienkauf in Deutschland`,
+        description: `Übersicht mit ${postCount} Ratgebern zum Immobilienkauf in Deutschland, nach Themen sortiert`,
         inLanguage: 'de-DE',
         isPartOf: { '@type': 'WebSite', name: 'ImmoPrüf', url: 'https://immopruef.de' },
       },
       breadcrumbSchema([
         { name: 'Startseite', url: 'https://immopruef.de/' },
-        { name: 'Blog', url: 'https://immopruef.de/blog' },
+        { name: 'Ratgeber', url: 'https://immopruef.de/blog' },
       ]),
     ],
   })
@@ -168,11 +171,11 @@ export default function BlogIndex() {
   return (
     <div>
       <div className="mb-6 text-center">
-        <h1 className="font-display text-3xl font-semibold text-green mb-2">Blog</h1>
-        <p className="text-ink-mid text-sm">Ratgeber, Tipps und Wissen rund um den Immobilienkauf</p>
+        <h1 className="font-display text-3xl font-semibold text-green mb-2">Ratgeber für Immobilienkäufer</h1>
+        <p className="text-ink-mid text-sm">{postCount} Artikel, sortiert nach Themen in der Reihenfolge des Kaufs</p>
       </div>
 
-      {/* Themen-Hubs: crawlbare Kategorie-Einstiege */}
+      {/* Links zu den zehn Themenseiten */}
       <nav aria-label="Themen" className="mb-8 flex flex-wrap justify-center gap-2">
         {KATEGORIEN.map((k) => {
           const art = TAG_ART[k.tag] || DEFAULT_ART
@@ -190,11 +193,19 @@ export default function BlogIndex() {
         })}
       </nav>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {BLOG_POSTS.map((post: BlogMeta, postIndex: number) => (
-          <PostCard key={post.slug} post={post} postIndex={postIndex} />
-        ))}
-      </div>
+      {/* Je Thema ein Abschnitt. Jeder Artikel steht nur einmal hier, unter seinem Hauptthema. */}
+      {KATEGORIEN.map((k, abschnitt) => (
+        <section key={k.slug} aria-labelledby={`thema-${k.slug}`} className="mb-12">
+          <h2 id={`thema-${k.slug}`} className="font-display text-xl sm:text-2xl font-medium text-green mb-4 pb-2 border-b border-ink/10">
+            <a href={`/blog/thema/${k.slug}`} className="hover:underline underline-offset-4">{k.name}</a>
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {BLOG_POSTS.filter((p) => kategorieForTags(p.tags) === k).map((post, i) => (
+              <PostCard key={post.slug} post={post} postIndex={abschnitt === 0 ? i : 99} titel="h3" />
+            ))}
+          </div>
+        </section>
+      ))}
     </div>
   )
 }

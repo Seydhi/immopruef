@@ -1,4 +1,5 @@
 import { BLOG_POSTS } from '../blog/posts'
+import { germanDateToIso } from '../../lib/datum'
 import { zahlMitEinheit } from '../../lib/text'
 
 // Zeigt die 3 neuesten Artikel am Ende der Startseite, damit neue Seiten sofort
@@ -68,7 +69,7 @@ export default function BlogPreview() {
                 {zahlMitEinheit(p.description)}
               </p>
               <div className="flex items-center gap-2 text-[10px] text-ink-light mt-auto pt-2 border-t border-ink/8">
-                <time>{p.date}</time>
+                <time dateTime={germanDateToIso(p.updated ?? p.date).slice(0, 10)}>{p.updated ? `Stand ${p.updated}` : p.date}</time>
                 <span className="text-ink/20">·</span>
                 <span>{p.readTime} Lesezeit</span>
               </div>

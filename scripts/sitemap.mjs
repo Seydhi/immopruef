@@ -9,7 +9,7 @@
 // gibt `npm run indexnow` nach dem Deploy.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { ARTIKEL, ROOT, BASE, germanToIso, mitternacht as zeit } from './artikel.mjs'
+import { ARTIKEL, THEMEN, ROOT, BASE, germanToIso, mitternacht as zeit } from './artikel.mjs'
 
 const artikel = ARTIKEL.map((a) => ({ loc: `${BASE}/blog/${a.slug}`, lastmod: germanToIso(a.updated ?? a.date), a }))
 const neuester = artikel.map((x) => x.lastmod).sort().at(-1)
@@ -17,9 +17,8 @@ const neuester = artikel.map((x) => x.lastmod).sort().at(-1)
 const feste = Object.entries(JSON.parse(readFileSync(resolve(ROOT, 'scripts/lastmod.json'), 'utf8')))
   .map(([pfad, lastmod]) => ({ loc: `${BASE}${pfad}`, lastmod }))
 
-const themen = [...readFileSync(resolve(ROOT, 'src/components/blog/kategorien.ts'), 'utf8').matchAll(/slug:\s*'([a-z-]+)',\s*tag:\s*'([^']+)'/g)]
-  .map(([, slug, tag]) => ({ loc: `${BASE}/blog/thema/${slug}`, lastmod: artikel.filter((x) => x.a.tags.includes(tag)).map((x) => x.lastmod).sort().at(-1) }))
-if (themen.length < 6 || themen.some((t) => !t.lastmod)) throw new Error('Themenseiten unvollständig gelesen')
+const themen = THEMEN.map(({ slug, tag }) => ({ loc: `${BASE}/blog/thema/${slug}`, lastmod: artikel.filter((x) => x.a.tags.includes(tag)).map((x) => x.lastmod).sort().at(-1) }))
+if (themen.some((t) => !t.lastmod)) throw new Error('Thema ohne Artikel')
 
 const urls = [...feste, { loc: `${BASE}/blog`, lastmod: neuester }, ...themen, ...artikel]
 const doppelt = urls.map((u) => u.loc).filter((u, i, a) => a.indexOf(u) !== i)

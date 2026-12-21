@@ -3,9 +3,10 @@ import { KATEGORIEN, kategorieForSlug } from './kategorien'
 import { PostCard } from './BlogIndex'
 import { useSEO, breadcrumbSchema } from '../../lib/useSEO'
 import { neuesteAenderung } from '../../lib/datum'
+import { zahlMitEinheit } from '../../lib/text'
 
-// Kategorie-Hub (/blog/thema/<slug>): indexierbare Themen-Einstiegsseite.
-// Listet alle Artikel eines Tags, verlinkt passende Rechner und die anderen Hubs.
+// Themenseite (/blog/thema/<slug>): alle Artikel eines Themas, passende Rechner und die
+// anderen Themen. Zuerst die Artikel mit diesem Hauptthema, danach die mit Zweitthema.
 
 export default function BlogKategorie({ slug }: { slug: string }) {
   const kat = kategorieForSlug(slug)
@@ -23,7 +24,7 @@ export default function BlogKategorie({ slug }: { slug: string }) {
 }
 
 function KategorieSeite({ kat }: { kat: (typeof KATEGORIEN)[number] }) {
-  const posts = BLOG_POSTS.filter((p) => p.tags.includes(kat.tag))
+  const posts = BLOG_POSTS.filter((p) => p.tags.includes(kat.tag)).sort((a, b) => a.tags.indexOf(kat.tag) - b.tags.indexOf(kat.tag))
   const url = `https://immopruef.de/blog/thema/${kat.slug}`
   const andere = KATEGORIEN.filter((k) => k.slug !== kat.slug)
 
@@ -74,13 +75,13 @@ function KategorieSeite({ kat }: { kat: (typeof KATEGORIEN)[number] }) {
 
       <header className="mb-8">
         <h1 className="font-display text-3xl sm:text-4xl font-semibold text-ink leading-tight mb-3">{kat.titel}</h1>
-        <p className="text-ink-mid text-sm leading-relaxed max-w-[640px]">{kat.intro}</p>
+        <p className="text-ink-mid text-sm leading-relaxed max-w-[640px]">{zahlMitEinheit(kat.intro)}</p>
         <p className="text-[12px] text-ink-light mt-2">{posts.length} Ratgeber in diesem Thema</p>
       </header>
 
       {kat.tools.length > 0 && (
         <div className="mb-8 bg-green/5 border border-green/15 rounded-xl px-4 py-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px]">
-          <span className="font-medium text-green">Passende kostenlose Tools:</span>
+          <span className="font-medium text-green">Kostenlos dazu:</span>
           {kat.tools.map((t) => (
             <a key={t.href} href={t.href} className="text-green hover:text-green-mid underline">{t.label}</a>
           ))}
@@ -97,7 +98,7 @@ function KategorieSeite({ kat }: { kat: (typeof KATEGORIEN)[number] }) {
       <div className="mt-10 bg-green text-cream rounded-xl p-6 text-center">
         <h2 className="font-display text-xl font-medium mb-2">Konkretes Objekt im Blick?</h2>
         <p className="text-cream/70 text-sm mb-4">
-          ImmoPrüf prüft aus dem Exposé-Link oder PDF Preis, Kosten, Risiken und Standort — strukturiert statt Bauchgefühl.
+          ImmoPrüf prüft aus dem Exposé-Link oder PDF Preis, Kosten, Risiken und Standort.
         </p>
         <a href="/expose-pruefen-lassen" className="inline-block bg-cream text-green font-medium text-sm px-6 py-2.5 rounded-lg hover:bg-cream/90 transition-colors">
           Exposé prüfen lassen

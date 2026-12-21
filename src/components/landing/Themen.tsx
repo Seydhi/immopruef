@@ -17,9 +17,11 @@ const RECHNER: [string, string][] = [
   ['/immobilienpreise-nrw', 'Immobilienpreise in NRW'],
 ]
 
-const THEMEN: { titel: string; links: [string, string][] }[] = [
+// alle: Links zu den Themenseiten, die zur Karte gehören
+const THEMEN: { titel: string; alle: [string, string][]; links: [string, string][] }[] = [
   {
     titel: 'Unterlagen und Recht',
+    alle: [['recht', 'Alles zu Recht und Vertrag'], ['checklisten', 'Alle Checklisten']],
     links: [
       ['unterlagen-vor-immobilienkauf', 'Unterlagen beim Hauskauf'],
       ['grundbuch-lesen', 'Grundbuch richtig lesen'],
@@ -32,6 +34,7 @@ const THEMEN: { titel: string; links: [string, string][] }[] = [
   },
   {
     titel: 'Kosten und Steuern',
+    alle: [['kosten', 'Alles zu Kosten und Steuern']],
     links: [
       ['grunderwerbsteuer-2026-bundeslaender', 'Grunderwerbsteuer nach Bundesland'],
       ['grunderwerbsteuer-sparen-inventar', 'Grunderwerbsteuer sparen mit Inventar'],
@@ -43,6 +46,7 @@ const THEMEN: { titel: string; links: [string, string][] }[] = [
   },
   {
     titel: 'Besichtigung',
+    alle: [['besichtigung', 'Alles zur Besichtigung']],
     links: [
       ['besichtigung-vorbereitung', 'Checkliste für die Hausbesichtigung'],
       ['zweite-besichtigung-checkliste', 'Zweite Besichtigung'],
@@ -53,6 +57,7 @@ const THEMEN: { titel: string; links: [string, string][] }[] = [
   },
   {
     titel: 'Zustand und Sanierung',
+    alle: [['zustand', 'Alles zum Zustand'], ['energie', 'Alles zu Energie und Heizung']],
     links: [
       ['sanierungskosten-tabelle-2026', 'Sanierungskosten: Tabelle 2026'],
       ['baujahr-und-modernisierung', 'Baujahr und Modernisierung'],
@@ -63,6 +68,7 @@ const THEMEN: { titel: string; links: [string, string][] }[] = [
   },
   {
     titel: 'Finanzierung',
+    alle: [['finanzierung', 'Alles zur Finanzierung']],
     links: [
       ['baufinanzierung-leitfaden', 'Baufinanzierung: der Leitfaden'],
       ['wie-viel-haus-kann-ich-mir-leisten', 'Wie viel Haus kann ich mir leisten?'],
@@ -73,6 +79,7 @@ const THEMEN: { titel: string; links: [string, string][] }[] = [
   },
   {
     titel: 'Preis und Exposé',
+    alle: [['kaufpreis', 'Alles zum Kaufpreis'], ['expose', 'Alles zum Exposé'], ['standort', 'Alles zur Lage']],
     links: [
       ['angebotspreis-fair', 'Ist das Haus überteuert?'],
       ['verkehrswert-kaufpreis-unterschied', 'Verkehrswert und Kaufpreis'],
@@ -105,7 +112,7 @@ export default function Themen() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {THEMEN.map((t) => (
-          <div key={t.titel} className="bg-white border border-ink/10 rounded-xl p-5">
+          <div key={t.titel} className="bg-white border border-ink/10 rounded-xl p-5 flex flex-col">
             <h3 className="font-display text-base font-medium text-green mb-3">{t.titel}</h3>
             <ul className="space-y-2 text-sm">
               {t.links.map(([slug, label]) => (
@@ -114,6 +121,11 @@ export default function Themen() {
                 </li>
               ))}
             </ul>
+            <p className="mt-auto pt-4 flex flex-wrap gap-x-4 gap-y-2 text-[13px]">
+              {t.alle.map(([slug, label]) => (
+                <a key={slug} href={`/blog/thema/${slug}`} className="font-medium text-green hover:text-green-mid underline decoration-green/30 underline-offset-4">{label}</a>
+              ))}
+            </p>
           </div>
         ))}
       </div>

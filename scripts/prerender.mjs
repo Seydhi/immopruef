@@ -12,6 +12,7 @@ import { existsSync, createReadStream } from 'node:fs'
 import { join, dirname, extname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createServer } from 'node:http'
+import { THEMEN } from './artikel.mjs'
 
 // Lokal: volles puppeteer (mit eingebautem Chrome)
 // Auf Vercel: puppeteer-core + @sparticuz/chromium (serverless Chrome)
@@ -56,15 +57,12 @@ async function getBlogSlugs() {
   return slugs
 }
 
-// Muss mit KATEGORIEN in src/components/blog/kategorien.ts uebereinstimmen
-const THEMA_SLUGS = ['finanzierung', 'checklisten', 'zustand', 'standort', 'energie', 'besichtigung']
-
 async function getRoutes() {
   const blogSlugs = await getBlogSlugs()
   return [
     ...Object.keys(JSON.parse(await readFile(join(ROOT, 'scripts/lastmod.json'), 'utf-8'))), // feste Seiten
     '/blog',
-    ...THEMA_SLUGS.map(s => `/blog/thema/${s}`),
+    ...THEMEN.map(t => `/blog/thema/${t.slug}`),
     ...blogSlugs.map(s => `/blog/${s}`),
   ]
 }

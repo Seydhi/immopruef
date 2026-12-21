@@ -126,6 +126,21 @@ const RECHNER_FEST: Record<string, string[]> = {
   'nebenkosten-laufende-kosten': ['/instandhaltungsruecklage-rechner', '/budgetrechner'],
   'annuitaetendarlehen-erklaert': ['/tilgungsrechner', '/budgetrechner'],
   'grundbuch-lesen': ['/notarkosten-rechner'],
+  'hausgeld-pro-qm': ['/instandhaltungsruecklage-rechner', '/budgetrechner'],
+  'hausgeld-ruecklagen-sonderumlage': ['/instandhaltungsruecklage-rechner', '/budgetrechner'],
+  'zustand-folgekosten': ['/instandhaltungsruecklage-rechner', '/budgetrechner'],
+  'wohngebaeudeversicherung-hauskauf': ['/budgetrechner', '/instandhaltungsruecklage-rechner'],
+  'grundsteuer-reform-2025-2026': ['/bodenrichtwerte', '/budgetrechner'],
+  'erbbaurecht-erbpacht-kaufen': ['/bodenrichtwerte', '/budgetrechner'],
+  'erschliessungskosten-erschliessungsbeitrag': ['/bodenrichtwerte', '/grunderwerbsteuer-rechner'],
+  'reservierungsgebuehr-immobilie': ['/grunderwerbsteuer-rechner', '/budgetrechner'],
+  'haus-geerbt-verkaufen-vermieten': ['/hauspreise-landkreise', '/mietrendite-rechner'],
+  'grunderwerbsteuer-2026-bundeslaender': ['/grunderwerbsteuer-rechner', '/notarkosten-rechner'],
+  'grunderwerbsteuer-sparen-inventar': ['/grunderwerbsteuer-rechner', '/notarkosten-rechner'],
+  'maklerprovision-immobilienkauf': ['/grunderwerbsteuer-rechner', '/notarkosten-rechner'],
+  'maklerprovision-zweifamilienhaus-bgh': ['/grunderwerbsteuer-rechner', '/notarkosten-rechner'],
+  'provisionsfrei-immobilie-bedeutung': ['/grunderwerbsteuer-rechner', '/notarkosten-rechner'],
+  'notarkosten-grundbuchkosten-immobilienkauf': ['/notarkosten-rechner', '/grunderwerbsteuer-rechner'],
 }
 
 function normalize(s: string): string {
@@ -163,7 +178,7 @@ function checkHinweis(meta: BlogMeta): { titel: string; text: string } {
   if (/absagen|reservierung|notartermin|kaufvertrag|fristen/.test(s)) {
     return { titel: 'Noch unsicher, ob Sie kaufen sollen?', text: 'Der kostenlose Check zeigt in einer Minute Quadratmeterpreis, Gesamtkosten und Monatsrate, bevor Sie sich festlegen.' }
   }
-  if (meta.tags.includes('Finanzierung')) {
+  if (meta.tags.some((t) => t === 'Finanzierung' || t === 'Kosten')) {
     return { titel: 'Was kostet Ihr Wunschobjekt wirklich?', text: 'Der kostenlose Check rechnet Kaufnebenkosten, Gesamtkosten und Monatsrate in einer Minute aus. Ohne Anmeldung.' }
   }
   return { titel: 'Schon ein konkretes Angebot im Blick?', text: 'Der kostenlose Check zeigt in einer Minute Quadratmeterpreis, Gesamtkosten, Monatsrate und welche Angaben im Exposé fehlen. Ohne Anmeldung.' }

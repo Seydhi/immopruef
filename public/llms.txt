@@ -35,12 +35,16 @@ Aktualisiert: 21.12.2026
 
 ## Ratgeber-Themen (über 100 Artikel)
 - [Alle Ratgeber](https://immopruef.de/blog)
-- [Finanzierung](https://immopruef.de/blog/thema/finanzierung): Eigenkapital, Zins & Tilgung, KfW, Kaufnebenkosten.
-- [Checklisten](https://immopruef.de/blog/thema/checklisten): Schritt-für-Schritt-Listen für jede Kaufphase.
-- [Zustand & Sanierung](https://immopruef.de/blog/thema/zustand): Substanz einschätzen, Sanierungskosten kalkulieren.
-- [Standort & Lage](https://immopruef.de/blog/thema/standort): Infrastruktur, Bodenrichtwert, Mikrolage.
-- [Energie](https://immopruef.de/blog/thema/energie): Energieausweis, Heizung, Förderung.
-- [Besichtigung](https://immopruef.de/blog/thema/besichtigung): Vorbereitung, Fragenkataloge, zweiter Termin.
+- [Exposé](https://immopruef.de/blog/thema/expose): Angaben, Maklersprache, Warnsignale, Angebote vergleichen.
+- [Besichtigung](https://immopruef.de/blog/thema/besichtigung): Vorbereitung, 33 Fragen, zweiter Termin, Makler antwortet nicht.
+- [Zustand & Sanierung](https://immopruef.de/blog/thema/zustand): Schäden erkennen, Sanierungskosten je Bauteil.
+- [Energie & Heizung](https://immopruef.de/blog/thema/energie): Energieausweis, Sanierungspflichten, Heizungsarten, Förderung.
+- [Standort & Lage](https://immopruef.de/blog/thema/standort): Lärm, Hochwasser, Grundstück, Bodenrichtwert.
+- [Kaufpreis & Rendite](https://immopruef.de/blog/thema/kaufpreis): Angebotspreis prüfen, verhandeln, Wohnung vermieten.
+- [Kosten & Steuern](https://immopruef.de/blog/thema/kosten): Kaufnebenkosten, Grunderwerbsteuer, Hausgeld, Grundsteuer.
+- [Finanzierung](https://immopruef.de/blog/thema/finanzierung): Budget, Eigenkapital, Zins und Tilgung, KfW.
+- [Recht & Vertrag](https://immopruef.de/blog/thema/recht): Grundbuch, Kaufvertrag, Notartermin, Fristen, Teilungserklärung.
+- [Checklisten](https://immopruef.de/blog/thema/checklisten): Listen für jede Kaufphase, drei davon als PDF.
 
 ## Zentrale Referenz-Artikel
 - [Warnsignale im Exposé: Checkliste für Käufer](https://immopruef.de/blog/warnsignale-expose): welche Formulierungen und fehlenden Angaben Nachfragen verdienen.
