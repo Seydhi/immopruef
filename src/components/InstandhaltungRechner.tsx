@@ -2,6 +2,7 @@ import { STAND_ISO, QUELLEN } from '../lib/quellen'
 import { useState, useMemo } from 'react'
 import { useSEO, faqSchema, breadcrumbSchema } from '../lib/useSEO'
 import { eur } from '../lib/kaufnebenkosten'
+import { ruecklageSatz } from '../lib/artikelrechner'
 import { Field, Row, FaqSection, type FaqItem } from './calcUi'
 
 export default function InstandhaltungRechner() {
@@ -12,7 +13,7 @@ export default function InstandhaltungRechner() {
 
   const r = useMemo(() => {
     // Faustregel je nach Gebäudealter (€/m²/Monat)
-    const faktor = baujahr <= 1990 ? 2.0 : baujahr < 2010 ? 1.5 : 1.0
+    const faktor = ruecklageSatz(baujahr)
     const faustregelMonat = faktor * Math.max(0, wohnflaeche)
     // Petersche Formel: über ~80 Jahre fällt das 1,5-fache der Herstellungskosten an
     const petersJahr = (Math.max(0, baukostenQm) * 1.5 / 80) * Math.max(0, wohnflaeche)

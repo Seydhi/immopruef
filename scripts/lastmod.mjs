@@ -7,6 +7,9 @@
 // Google wertet lastmod nur, wenn es nachweislich stimmt.
 //
 //   npm run lastmod      → vor dem Commit ausführen, wenn eine feste Seite geändert wurde
+//
+// Reine Umbauten ohne sichtbare Änderung bekommen in der Commit-Nachricht eine Zeile, die mit
+// „Nur-Technik:" beginnt. Solche Commits zählen hier nicht als Änderung der Seite.
 import { execFileSync } from 'node:child_process'
 import { writeFileSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'
@@ -43,11 +46,11 @@ export const QUELLEN = {
 }
 
 const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).trim()
-const heute = new Date().toISOString().slice(0, 10)
+const heute = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' })
 const out = {}
 for (const [pfad, dateien] of Object.entries(QUELLEN)) {
   const offen = git('status', '--porcelain', '--', ...dateien)
-  const datum = offen ? heute : git('log', '-1', '--format=%cs', '--', ...dateien)
+  const datum = offen ? heute : git('log', '-1', '--format=%cs', '--invert-grep', '--grep=^Nur-Technik:', '--', ...dateien)
   if (!/^\d{4}-\d{2}-\d{2}$/.test(datum)) throw new Error(`Kein Datum für ${pfad}`)
   out[pfad] = datum
 }

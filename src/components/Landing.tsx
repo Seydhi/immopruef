@@ -71,7 +71,7 @@ export default function Landing() {
   const [consentError, setConsentError] = useState('')
   const [loading, setLoading] = useState(false)
   const [globalError, setGlobalError] = useState('')
-  // Zählt Klicks auf „Bestellen" mit unvollständigem Formular: springt dann zum ersten offenen Feld.
+  // Zählt Klicks auf „Bestellen“ mit unvollständigem Formular: springt dann zum ersten offenen Feld.
   const [versuche, setVersuche] = useState(0)
   useEffect(() => {
     if (!versuche) return
@@ -325,8 +325,8 @@ export default function Landing() {
           <div className="mt-4 bg-amber-50 border border-amber-200 rounded-lg px-4 py-3 text-[12.5px] text-amber-900 leading-relaxed">
             <span className="font-medium">Hinweis zu ImmoScout24:</span> Das Portal blockiert automatische Abrufe häufig; die Analyse muss das Exposé dann über die Web-Suche rekonstruieren und kann lückenhafter ausfallen.
             {urlCount === 1
-              ? <> Für das beste Ergebnis: Exposé im Browser als PDF speichern (Drucken → „Als PDF speichern") und oben über <span className="font-medium">Upload</span> einreichen.</>
-              : <> Für das beste Ergebnis bei einzelnen Objekten: Exposé als PDF speichern und als Einzel-Analyse über „Upload" einreichen.</>}
+              ? <> Für das beste Ergebnis: Exposé im Browser als PDF speichern (Drucken → „Als PDF speichern“) und oben über <span className="font-medium">Upload</span> einreichen.</>
+              : <> Für das beste Ergebnis bei einzelnen Objekten: Exposé als PDF speichern und als Einzel-Analyse über „Upload“ einreichen.</>}
           </div>
         )}
 
@@ -371,7 +371,7 @@ export default function Landing() {
                 </select>
               </label>
               <p className="sm:col-span-3 text-[11px] text-ink-light leading-snug">
-                Ohne Angaben rechnet die Analyse mit Standard-Eigenkapitalquoten (10/20/30 %) und einem Beispielhaushalt. Mit Angaben erhalten Sie ein viertes Szenario „Ihr Szenario" und einen Stresstest auf Basis Ihres Einkommens. Die Werte werden nur für diese Analyse verwendet.
+                Ohne Angaben rechnet die Analyse mit Standard-Eigenkapitalquoten (10/20/30 %) und einem Beispielhaushalt. Mit Angaben erhalten Sie ein viertes Szenario „Ihr Szenario“ und einen Stresstest auf Basis Ihres Einkommens. Die Werte werden nur für diese Analyse verwendet.
               </p>
             </div>
           )}

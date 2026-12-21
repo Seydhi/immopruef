@@ -714,7 +714,7 @@ function SubHeading({ children }: { children: React.ReactNode }) {
   return <div className="druck-kopf text-xs font-medium text-amber-800 tracking-wider uppercase mb-2 mt-3 first:mt-0">{children}</div>
 }
 
-/** Rendite: Prozentwert groß, „p.a. (vor Steuer)" klein darunter. */
+/** Rendite: Prozentwert groß, „p.a. (vor Steuer)“ klein darunter. */
 function RenditeWert({ text, fuss }: { text: string; fuss: string }) {
   const { wert, zusatz } = wertUndZusatz(text)
   return (

@@ -4,7 +4,7 @@ import { MOCK_PREMIUM_REPORT } from '../lib/mock-premium'
 import AnalysisResult from './AnalysisResult'
 
 // Beispiel-Analysen als eigene, indexierbare Seiten (statt nur Modal auf der
-// Startseite): SEO-Chance („Immobilienanalyse Beispiel") + teilbare URL für
+// Startseite): SEO-Chance („Immobilienanalyse Beispiel“) + teilbare URL für
 // zögernde Käufer. Inhalt = dieselben Mock-Daten wie die Landing-Vorschau,
 // klar als Muster gekennzeichnet.
 

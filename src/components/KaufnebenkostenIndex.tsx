@@ -126,7 +126,7 @@ export default function KaufnebenkostenIndex() {
           Voreingestellter Modell-Kaufpreis {eur(MODELL)}. Kaufnebenkosten = Grunderwerbsteuer (Landessatz, Stand 2026) + Notar
           (ca. {pct(NOTAR_SATZ)}) + Grundbuch (ca. {pct(GRUNDBUCH_SATZ)}) + Maklerprovision Käuferanteil ({pct(MAKLER_DEFAULT)}).
           Notar- und Grundbuchkosten sind bundeseinheitlich im GNotKG geregelt; die Grunderwerbsteuer legt jedes
-          Bundesland selbst fest. Werte gerundet. Daten frei nutzbar mit Quellenangabe „ImmoPrüf (immopruef.de)".
+          Bundesland selbst fest. Werte gerundet. Daten frei nutzbar mit Quellenangabe „ImmoPrüf (immopruef.de)“.
         </p>
       </div>
 

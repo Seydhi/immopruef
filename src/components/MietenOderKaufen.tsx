@@ -228,7 +228,7 @@ export default function MietenOderKaufen() {
       <div className="mt-8 bg-green text-cream rounded-xl p-6 text-center">
         <h2 className="font-display text-xl font-medium mb-2">Kaufen kann sich lohnen — aber passt das Objekt?</h2>
         <p className="text-cream/70 text-sm mb-4">
-          ImmoPrüf prüft aus dem Exposé-Link, ob Preis, Lage und Zustand stimmen — damit aus „kaufen lohnt sich" auch
+          ImmoPrüf prüft aus dem Exposé-Link, ob Preis, Lage und Zustand stimmen — damit aus „kaufen lohnt sich“ auch
           das richtige Objekt wird.
         </p>
         <a href="/" className="inline-block bg-cream text-green font-medium text-sm px-6 py-2.5 rounded-lg hover:bg-cream/90 transition-colors">

@@ -93,7 +93,7 @@ export default function KiTransparenz() {
             {[
               ['Angaben aus dem Exposé', 'werden übernommen und als solche behandelt — wir erfinden keine Objektdaten.'],
               ['Recherchierte Marktwerte', 'stammen aus einer Web-Recherche und werden mit Quelle ausgewiesen.'],
-              ['Schätzwerte', 'sind sichtbar als „regionaler Schätzwert" gekennzeichnet, wenn ein Wert weder im Exposé steht noch belegbar recherchiert werden konnte.'],
+              ['Schätzwerte', 'sind sichtbar als „regionaler Schätzwert“ gekennzeichnet, wenn ein Wert weder im Exposé steht noch belegbar recherchiert werden konnte.'],
             ].map(([t, d]) => (
               <li key={t} className="flex gap-2.5">
                 <span className="text-green mt-0.5 shrink-0" aria-hidden="true">✓</span>
@@ -154,7 +154,7 @@ export default function KiTransparenz() {
           <p>
             <strong className="text-ink">Unsere Regel für den Fall der Fälle:</strong> Sollten wir künftig
             ein KI-generiertes Bild einsetzen, wird es <strong className="text-ink">direkt im Bild sichtbar
-            gekennzeichnet</strong> („KI-generiertes Bild"), zusätzlich im Alternativtext benannt und
+            gekennzeichnet</strong> („KI-generiertes Bild“), zusätzlich im Alternativtext benannt und
             maschinenlesbar ausgezeichnet. Wir setzen keine KI-Bilder ein, die reale Objekte,
             Innenräume oder Personen darstellen könnten — bei einem Immobilien-Ratgeber wäre die
             Verwechslungsgefahr mit einem echten Objekt untragbar.

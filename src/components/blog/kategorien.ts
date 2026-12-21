@@ -1,13 +1,13 @@
 // Kategorie-Hubs für den Blog (/blog/thema/<slug>) — indexierbare Themen-
 // Einstiegsseiten. Nur Tags mit genügend Artikeln (≥3) bekommen einen Hub;
-// „Grundriss" (2) und „Recht" (1) wären Thin Content und bleiben ohne Hub.
-// „Kaufratgeber" steht auf allen 115 Artikeln und taugt daher nicht als Kategorie.
+// „Grundriss“ (2) und „Recht“ (1) wären Thin Content und bleiben ohne Hub.
+// „Kaufratgeber“ steht auf allen 115 Artikeln und taugt daher nicht als Kategorie.
 
 export interface Kategorie {
   slug: string
   tag: string // exakter Tag-Name aus BLOG_POSTS
   name: string // kurzer Anzeigename (Chips, Breadcrumb)
-  titel: string // H1 + SEO-Title (≤ 49 Zeichen, damit „ | ImmoPrüf" passt)
+  titel: string // H1 + SEO-Title (≤ 49 Zeichen, damit „ | ImmoPrüf“ passt)
   beschreibung: string // Meta-Description (140–160 Zeichen)
   intro: string // Einleitungsabsatz auf der Hub-Seite
   tools: { href: string; label: string }[]
@@ -22,7 +22,7 @@ export const KATEGORIEN: Kategorie[] = [
     beschreibung:
       'Alle Ratgeber zur Baufinanzierung: Eigenkapital, Zins und Tilgung, KfW-Förderung, Kaufnebenkosten und Anschlussfinanzierung — mit kostenlosen Rechnern.',
     intro:
-      'Von der Frage „Wie viel Haus kann ich mir leisten?" über Eigenkapital, Zinsbindung und Tilgung bis zu Förderprogrammen und Kaufnebenkosten: Diese Ratgeber führen durch die komplette Finanzierungsseite des Immobilienkaufs — nüchtern gerechnet statt schöngeredet.',
+      'Von der Frage „Wie viel Haus kann ich mir leisten?“ über Eigenkapital, Zinsbindung und Tilgung bis zu Förderprogrammen und Kaufnebenkosten: Diese Ratgeber führen durch die komplette Finanzierungsseite des Immobilienkaufs — nüchtern gerechnet statt schöngeredet.',
     tools: [
       { href: '/budgetrechner', label: 'Budgetrechner' },
       { href: '/tilgungsrechner', label: 'Tilgungsrechner' },

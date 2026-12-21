@@ -32,10 +32,29 @@ const jahrHinweis = (j: number): string | null => {
   return 'Baujahr ab 2002: Besserer Energiestandard. Prüfen Sie Wartung, Gewährleistung und Ausstattung.'
 }
 
+/**
+ * Vorbelegung aus einem Artikelrechner, zum Beispiel #art=wohnung&flaeche=80. Die Werte stehen
+ * hinter dem #, der Browser schickt sie also nicht an den Server.
+ */
+function vorbelegung() {
+  const p = new URLSearchParams(window.location.hash.slice(1))
+  const zahl = (name: string, min: number, max: number) => {
+    const n = Math.round(Number(p.get(name)))
+    return n >= min && n <= max ? n : undefined
+  }
+  const art = p.get('art')
+  return {
+    art: art === 'haus' || art === 'wohnung' ? (art as Art) : undefined,
+    preis: zahl('preis', 1000, 50_000_000),
+    flaeche: zahl('flaeche', 5, 5000),
+  }
+}
+
 export default function SofortCheck() {
-  const [art, setArt] = useState<Art>('wohnung')
-  const [preis, setPreis] = useState(350000)
-  const [flaeche, setFlaeche] = useState(85)
+  const [start] = useState(vorbelegung)
+  const [art, setArt] = useState<Art>(start.art ?? 'wohnung')
+  const [preis, setPreis] = useState(start.preis ?? 350000)
+  const [flaeche, setFlaeche] = useState(start.flaeche ?? 85)
   const [land, setLand] = useState('Nordrhein-Westfalen')
   const [makler, setMakler] = useState(true)
   const [ekProzent, setEkProzent] = useState(20)
@@ -125,6 +144,9 @@ export default function SofortCheck() {
 
       <section className="bg-white border border-ink/15 rounded-xl p-5 shadow-sm">
         <h2 className="font-display text-lg font-medium text-ink mb-3">1. Eckdaten aus dem Inserat</h2>
+        {(start.art || start.preis || start.flaeche) && (
+          <p className="text-[13px] text-ink-mid -mt-2 mb-3">Ihre Angaben aus dem Ratgeber sind schon eingetragen.</p>
+        )}
         <div className="flex gap-2 mb-4" role="group" aria-label="Objektart">
           <button type="button" className={chip(art === 'wohnung')} aria-pressed={art === 'wohnung'} onClick={() => setArt('wohnung')}>Wohnung</button>
           <button type="button" className={chip(art === 'haus')} aria-pressed={art === 'haus'} onClick={() => setArt('haus')}>Haus</button>

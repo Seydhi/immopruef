@@ -1,7 +1,7 @@
 // AiImage — Bild-Wrapper mit KI-Kennzeichnung nach Art. 50 KI-VO.
 //
 // Ist `ai` true, wird das Bild dreifach gekennzeichnet:
-//   1. SICHTBAR AUF DEM BILD: Badge-Overlay „KI-generiertes Bild"
+//   1. SICHTBAR AUF DEM BILD: Badge-Overlay „KI-generiertes Bild“
 //   2. Alternativtext: Hinweis wird an den alt-Text angehängt (Screenreader)
 //   3. Maschinenlesbar: data-ai-generated="true" am <figure>
 //

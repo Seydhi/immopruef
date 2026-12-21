@@ -2,7 +2,7 @@ import { STAND_ISO } from '../lib/quellen'
 import { useSEO, breadcrumbSchema, faqSchema } from '../lib/useSEO'
 import { zahlMitEinheit } from '../lib/text'
 
-// Landingpage für das Ziel-Keyword „Exposé prüfen lassen" (transaktionale Suchintention).
+// Landingpage für das Ziel-Keyword „Exposé prüfen lassen“ (transaktionale Suchintention).
 // SEO-Analyse 07/2026: schwächste SERP im Themenfeld (nur lokale Gutachter) bei
 // exakter Produktbeschreibung — deshalb eigene LP statt Blogartikel.
 
@@ -44,7 +44,7 @@ const FAQ_ITEMS = [
   },
   {
     question: 'Wie zuverlässig ist eine KI-gestützte Prüfung?',
-    answer: 'Alle Finanzberechnungen (Nebenkosten, Raten, Restschulden) werden deterministisch nachgerechnet, nicht von der KI geschätzt. Marktdaten werden per Web-Recherche mit Quellenangabe belegt. Werte ohne Beleg im Exposé sind ausdrücklich als „regionaler Schätzwert" markiert — im Gegensatz zu einer losen ChatGPT-Anfrage, bei der Sie jede Zahl selbst verifizieren müssten.',
+    answer: 'Alle Finanzberechnungen (Nebenkosten, Raten, Restschulden) werden deterministisch nachgerechnet, nicht von der KI geschätzt. Marktdaten werden per Web-Recherche mit Quellenangabe belegt. Werte ohne Beleg im Exposé sind ausdrücklich als „regionaler Schätzwert“ markiert — im Gegensatz zu einer losen ChatGPT-Anfrage, bei der Sie jede Zahl selbst verifizieren müssten.',
   },
 ]
 
@@ -143,7 +143,7 @@ export default function ExposePruefenLassen() {
         </div>
         <p className="text-xs text-ink-light mt-3 leading-relaxed">
           Alle Finanzwerte werden deterministisch nachgerechnet; Marktwerte tragen Quellenangaben; was nicht
-          im Exposé steht, ist ausdrücklich als „regionaler Schätzwert" markiert.
+          im Exposé steht, ist ausdrücklich als „regionaler Schätzwert“ markiert.
         </p>
         <p className="text-xs text-ink-light mt-2 leading-relaxed">
           Rechtsgrundlagen der geprüften Angaben: Pflichtangaben zum Energieausweis in Immobilienanzeigen nach{' '}
