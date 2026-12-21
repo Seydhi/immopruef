@@ -29,7 +29,6 @@ const FESTE: Record<string, Seite> = {
   '/mietrendite-rechner': seite(() => import('./components/MietrenditeRechner')),
   '/instandhaltungsruecklage-rechner': seite(() => import('./components/InstandhaltungRechner')),
   '/wohnflaechen-rechner': seite(() => import('./components/WohnflaechenRechner')),
-  '/kaufnebenkosten-index': seite(() => import('./components/KaufnebenkostenIndex')),
   '/immobilienpreise-nrw': seite(() => import('./components/ImmobilienpreiseNrw')),
   '/hauspreise-landkreise': seite(() => import('./components/HauspreiseLandkreise')),
   '/bodenrichtwerte': seite(() => import('./components/Bodenrichtwerte')),

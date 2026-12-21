@@ -89,7 +89,7 @@ export default function WarnsignaleExpose() {
         <li>Kein Hausmeisterservice, keine professionelle Verwaltung</li>
       </ul>
       <p>
-        Fragen Sie nach dem aktuellen Kontostand der Rücklage und lesen Sie die WEG-Protokolle der letzten drei Jahre. Geplante Sonderumlagen von 10.000 € oder mehr pro Einheit sind keine Seltenheit bei vernachlässigten Gebäuden.
+        Fragen Sie nach dem aktuellen Kontostand der Rücklage und lesen Sie die WEG-Protokolle der letzten drei Jahre. Fehlt das Geld für eine große Reparatur, zahlen die Eigentümer den Rest als Sonderumlage. Wie Sie Ihren Anteil ausrechnen, zeigt <a href="/blog/hausgeld-ruecklagen-sonderumlage">Sonderumlage beim Wohnungskauf</a>.
       </p>
 
       <h3>9. Keine Angabe zum Baujahr der Heizung</h3>
@@ -155,6 +155,9 @@ export default function WarnsignaleExpose() {
         <li><strong>Eigentum:</strong> Was gehört Ihnen allein, was der Gemeinschaft? Beim Balkon zählen Konstruktion, Abdichtung und Brüstung meist zum Gemeinschaftseigentum.</li>
         <li><strong>Sondernutzungsrechte:</strong> Sind Garten, Stellplatz oder Kellerraum genau dieser Wohnung zugeordnet?</li>
       </ul>
+      <p>
+        Alle 20 Punkte zum Abhaken stehen in der <a href="/blog/eigentumswohnung-kaufen-expose">Checkliste Eigentumswohnung</a>.
+      </p>
 
       <h3>Einfamilienhaus</h3>
       <p>
@@ -185,7 +188,7 @@ export default function WarnsignaleExpose() {
 
       <h2>Fazit: Kritisch prüfen heißt besser kaufen</h2>
       <p>
-        Warnsignale in einem Exposé bedeuten nicht automatisch, dass Sie die Immobilie meiden sollten. Sie bedeuten, dass Sie genauer hinschauen, mehr Fragen stellen und Zahlen nachrechnen müssen. Die meisten teuren Fehlkäufe entstehen nicht durch offensichtliche Mängel, sondern durch Informationen, die man nicht eingefordert hat. Den größeren Zusammenhang zeigt <a href="/blog/immobilie-bewerten-leitfaden">wie Sie ein Immobilienangebot richtig bewerten</a>.
+        Warnsignale in einem Exposé bedeuten nicht automatisch, dass Sie die Immobilie meiden sollten. Sie bedeuten, dass Sie genauer hinschauen, mehr Fragen stellen und Zahlen nachrechnen müssen. Die meisten teuren Fehlkäufe entstehen nicht durch offensichtliche Mängel, sondern durch Informationen, die man nicht eingefordert hat. Ob auch der Preis passt, prüfen Sie in <a href="/blog/angebotspreis-fair">vier Schritten</a>.
       </p>
       <p>
         <strong>ImmoPrüf</strong> hilft Ihnen, diese Prüfung zu systematisieren. Geben Sie den Link zum Exposé ein und erhalten Sie eine strukturierte Analyse: Preiseinordnung, Energiebewertung, Standortdaten, Risikobewertung und die Fragen, die Sie dem Verkäufer stellen sollten — meist innerhalb von 30 Minuten statt nach Stunden eigener Recherche.

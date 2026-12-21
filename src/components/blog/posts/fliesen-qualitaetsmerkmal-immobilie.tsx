@@ -176,7 +176,7 @@ export default function FliesenQualitaetsmerkmalImmobilie() {
         Praktisch heißt das für Käufer: Zwei Wohnungen mit identischer Formalbewertung können sich in tatsächlichem Modernisierungsbedarf um 10.000–30.000 € unterscheiden — allein wegen Fliesen, Untergrund und Abdichtung. Diese Lücke zwischen Formalbewertung und realem Sanierungsbedarf ist für Käufer ein Verhandlungshebel, wenn sie die Problempunkte konkret benennen können.
       </p>
       <p>
-        Wie Käufer-orientierte Bewertung jenseits der Formalverfahren funktioniert, erklärt <a href="/blog/immobilie-bewerten-leitfaden">Immobilienbewertung aus Käufer-Perspektive</a>. Wer systematisch Folgekosten kalkulieren möchte, findet in <a href="/blog/zustand-folgekosten">Zustand und Folgekosten</a> eine Rechenstruktur.
+        Ob der Preis insgesamt passt, prüfen Sie in <a href="/blog/angebotspreis-fair">vier Schritten</a>. Wer systematisch Folgekosten kalkulieren möchte, findet in <a href="/blog/zustand-folgekosten">Zustand und Folgekosten</a> eine Rechenstruktur.
       </p>
 
       <h2>Prüf-Checkliste: Fliesen vor dem Immobilienkauf</h2>

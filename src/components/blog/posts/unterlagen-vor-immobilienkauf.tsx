@@ -30,7 +30,7 @@ export default function UnterlagenVorImmobilienkauf() {
           <tr role="row"><td role="cell">Teilungserklärung mit Aufteilungsplan</td><td role="cell" data-label="Woher">Verkäufer, Verwaltung</td><td role="cell" data-label="Haus">Nein</td><td role="cell" data-label="Wohnung">Ja</td><td role="cell" data-label="Bank">Ja</td></tr>
           <tr role="row"><td role="cell">Protokolle der letzten drei Eigentümerversammlungen</td><td role="cell" data-label="Woher">Verkäufer, Verwaltung</td><td role="cell" data-label="Haus">Nein</td><td role="cell" data-label="Wohnung">Ja</td><td role="cell" data-label="Bank">Teilweise</td></tr>
           <tr role="row"><td role="cell">Hausgeldabrechnung, Wirtschaftsplan, Stand der Erhaltungsrücklage</td><td role="cell" data-label="Woher">Verkäufer, Verwaltung</td><td role="cell" data-label="Haus">Nein</td><td role="cell" data-label="Wohnung">Ja</td><td role="cell" data-label="Bank">Teilweise</td></tr>
-          <tr role="row"><td role="cell">Mietvertrag</td><td role="cell" data-label="Woher">Verkäufer</td><td role="cell" data-label="Haus">Wenn vermietet</td><td role="cell" data-label="Wohnung">Wenn vermietet</td><td role="cell" data-label="Bank">Wenn vermietet</td></tr>
+          <tr role="row"><td role="cell"><a href="/blog/vermietete-wohnung-kaufen">Mietvertrag</a></td><td role="cell" data-label="Woher">Verkäufer</td><td role="cell" data-label="Haus">Wenn vermietet</td><td role="cell" data-label="Wohnung">Wenn vermietet</td><td role="cell" data-label="Bank">Wenn vermietet</td></tr>
         </tbody>
       </table>
       <p>
@@ -86,8 +86,11 @@ export default function UnterlagenVorImmobilienkauf() {
         <li><strong>Teilungserklärung mit Aufteilungsplan:</strong> Sie regelt, was Ihnen allein gehört, was allen gehört und wie Kosten verteilt werden. Fenster und tragende Teile gehören in der Regel zum Gemeinschaftseigentum. Details: <a href="/blog/teilungserklaerung-pruefen">Teilungserklärung prüfen</a>.</li>
         <li><strong>Protokolle der Eigentümerversammlungen:</strong> Verlangen Sie die letzten drei Jahre. Dort stehen geplante Sanierungen, beschlossene Sonderumlagen, Streit und Zahlungsrückstände. Wird eine beschlossene Sonderumlage erst nach dem Eigentumswechsel fällig, zahlen Sie sie als neuer Eigentümer.</li>
         <li><strong>Hausgeldabrechnung und Wirtschaftsplan:</strong> Das Exposé nennt nur eine Summe. Die Abrechnung zeigt, wie viel davon in die Rücklage fließt und ob Heizkosten enthalten sind. Vergleichswerte: <a href="/blog/hausgeld-pro-qm">Hausgeld pro Quadratmeter</a>.</li>
-        <li><strong>Stand der Erhaltungsrücklage:</strong> Als Faustregel gelten 50 bis 100 € je Quadratmeter Wohnfläche des Gebäudes. Liegt deutlich weniger auf dem Konto und steht eine größere Sanierung an, ist eine Sonderumlage wahrscheinlich.</li>
+        <li><strong>Stand der Erhaltungsrücklage:</strong> Das Geld sollte für die nächste große Reparatur reichen. Ein neues Dach für 120.000 € sind bei 1.000 m² Wohnfläche 120 € je m². Liegt viel weniger auf dem Konto, ist eine Sonderumlage wahrscheinlich.</li>
       </ul>
+      <p>
+        Was Sie bei der Wohnung selbst prüfen sollten, steht in der <a href="/blog/eigentumswohnung-kaufen-expose">Checkliste Eigentumswohnung</a>.
+      </p>
 
       <h2>Unterlagen für die Bank</h2>
       <p>

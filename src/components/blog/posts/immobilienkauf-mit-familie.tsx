@@ -67,7 +67,7 @@ export default function ImmobilienkaufMitFamilie() {
         <li><strong>Welche Grundschule ist zuständig?</strong> In vielen Bundesländern entscheidet Ihre Adresse über die Schule, in Bayern etwa der Schulsprengel (<a href="https://www.gesetze-bayern.de/Content/Document/BayEUG-42" target="_blank" rel="noopener noreferrer">Art. 42 BayEUG</a>). Nordrhein-Westfalen und Hamburg kommen in der Regel ohne feste Einzugsgebiete aus (<a href="https://www.arag.de/rechtsschutzversicherung/familienrechtsschutz/einschulung/" target="_blank" rel="noopener noreferrer">ARAG</a>).</li>
         <li><strong>Wie läuft die Betreuung am Nachmittag?</strong> Wer seit dem Schuljahr 2026/27 eingeschult wird, hat bis zur vierten Klasse Anspruch auf acht Stunden Betreuung an Werktagen, Unterricht eingerechnet. Fragen Sie, an welcher Schule es sie gibt.</li>
       </ol>
-      <p>Laufen Sie den Schulweg selbst ab, am besten an einem Werktag um halb acht. Wie Sie Lärm, Wege und Umgebung prüfen, zeigt <a href="/blog/lagebewertung-hauskauf">Lagebewertung beim Hauskauf</a>.</p>
+      <p>Laufen Sie den Schulweg selbst ab, am besten an einem Werktag um halb acht. Wie Sie Lärm, Wege und Umgebung prüfen, zeigt <a href="/blog/lagebewertung-hauskauf">Lage einer Immobilie prüfen</a>.</p>
 
       <h2>Checkliste für die Besichtigung mit Kindern</h2>
       <ul>

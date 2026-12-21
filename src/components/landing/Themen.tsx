@@ -12,7 +12,6 @@ const RECHNER: [string, string][] = [
   ['/mietrendite-rechner', 'Mietrendite-Rechner'],
   ['/instandhaltungsruecklage-rechner', 'Instandhaltungsrücklage-Rechner'],
   ['/wohnflaechen-rechner', 'Wohnflächenrechner'],
-  ['/kaufnebenkosten-index', 'Kaufnebenkosten je Bundesland'],
   ['/bodenrichtwerte', 'Bodenrichtwerte aller Bundesländer'],
   ['/hauspreise-landkreise', 'Hauspreise nach Landkreis'],
   ['/immobilienpreise-nrw', 'Immobilienpreise in NRW'],
@@ -24,6 +23,7 @@ const THEMEN: { titel: string; links: [string, string][] }[] = [
     links: [
       ['unterlagen-vor-immobilienkauf', 'Unterlagen beim Hauskauf'],
       ['grundbuch-lesen', 'Grundbuch richtig lesen'],
+      ['eigentumswohnung-kaufen-expose', 'Checkliste Eigentumswohnung'],
       ['teilungserklaerung-pruefen', 'Teilungserklärung prüfen'],
       ['baulasten-grunddienstbarkeiten', 'Baulasten und Grunddienstbarkeiten'],
       ['hauskauf-absagen-vor-notartermin', 'Notartermin verschieben oder absagen'],
@@ -74,11 +74,12 @@ const THEMEN: { titel: string; links: [string, string][] }[] = [
   {
     titel: 'Preis und Exposé',
     links: [
-      ['immobilie-bewerten-leitfaden', 'Immobilie richtig bewerten'],
       ['angebotspreis-fair', 'Ist das Haus überteuert?'],
+      ['verkehrswert-kaufpreis-unterschied', 'Verkehrswert und Kaufpreis'],
       ['kaufpreis-verhandeln-immobilie', 'Kaufpreis verhandeln'],
       ['warnsignale-expose', 'Warnsignale im Exposé'],
       ['kaufpreisfaktor-mietrendite', 'Kaufpreisfaktor und Mietrendite'],
+      ['vermietete-wohnung-kaufen', 'Vermietete Wohnung kaufen'],
     ],
   },
 ]

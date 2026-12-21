@@ -60,6 +60,9 @@
 .prose-immo strong { color: var(--color-ink); font-weight: 600; }
 .prose-immo a { color: var(--color-green); text-decoration: underline; text-underline-offset: 2px; }
 .prose-immo a:hover { color: var(--color-green-mid); }
+/* Rechner mitten im Artikeltext: Dort gelten seine eigenen Klassen, nicht die Artikel-Stile.
+   Die stehen außerhalb der Tailwind-Ebenen und würden sonst gewinnen. */
+.prose-immo .werkzeug :is(h3, p, a, ul, ol, li, strong) { all: revert-layer; }
 .prose-immo blockquote {
   border-left: 3px solid var(--color-green);
   padding-left: 1rem;

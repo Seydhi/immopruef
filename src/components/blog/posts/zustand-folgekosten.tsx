@@ -105,17 +105,13 @@ export default function ZustandFolgekosten() {
 
       <h3>Kostenfalle 4: Sonderumlagen (bei ETW)</h3>
       <p>
-        Bei Eigentumswohnungen in älteren Gebäuden sind Sonderumlagen die häufigste unerwartete Belastung. Typische Anlässe und Kosten pro Wohneinheit:
+        Reicht die Rücklage für eine große Reparatur nicht, zahlen die Eigentümer den Rest. Typische Anlässe sind Dach, Heizung, Fassade, Aufzug und Leitungen.
       </p>
-      <ul>
-        <li>Dachsanierung: 8.000–15.000 €</li>
-        <li>Heizungstausch: 5.000–12.000 €</li>
-        <li>Fassadendämmung: 10.000–20.000 €</li>
-        <li>Aufzugsanierung: 3.000–8.000 €</li>
-        <li>Leitungssanierung: 5.000–10.000 €</li>
-      </ul>
       <p>
-        Das Fatale: Sonderumlagen werden von der Eigentümerversammlung beschlossen und sind dann für alle Eigentümer verbindlich. Auch für Sie — egal ob Sie gerade erst gekauft haben. Prüfen Sie deshalb immer die WEG-Protokolle der letzten 3 Jahre und den Kontostand der Instandhaltungsrücklage.
+        Ein Beispiel: Das neue Dach kostet 120.000 €, in der Rücklage liegen 40.000 €. Es fehlen 80.000 €. Bei 85 von 1.000 Anteilen zahlen Sie 6.800 €.
+      </p>
+      <p>
+        Wird die Umlage erst nach Ihrer Eintragung im Grundbuch fällig, zahlen Sie. Das gilt auch, wenn der Beschluss älter ist. Lesen Sie deshalb vor dem Kauf die Protokolle der letzten drei Jahre und fragen Sie nach dem Stand der Rücklage. Mehr dazu: <a href="/blog/hausgeld-ruecklagen-sonderumlage">Sonderumlage beim Wohnungskauf</a>.
       </p>
 
       <h3>Kostenfalle 5: Wertverlust</h3>

@@ -50,7 +50,7 @@ export default function WohnungKaufenVermietenKapitalanlage() {
       <p>Die Vergleichsmiete finden Sie im Mietspiegel Ihrer Stadt. Machen Sie danach die Gegenprobe mit 10 % weniger Miete: Können Sie den Zuschuss dann noch tragen?</p>
 
       <h3>Selbst einziehen geht oft erst nach Jahren</h3>
-      <p>Wurde die Wohnung erst nach dem Einzug des Mieters in Eigentum umgewandelt, sind Sie nach dem Kauf gebunden. Drei Jahre lang dürfen Sie dem Mieter nicht wegen Eigenbedarfs kündigen. In Gebieten mit Wohnungsmangel können es bis zu zehn Jahre sein (<a href="https://www.gesetze-im-internet.de/bgb/__577a.html" target="_blank" rel="noopener noreferrer">§ 577a BGB</a>).</p>
+      <p>Wurde die Wohnung erst nach dem Einzug des Mieters in Eigentum umgewandelt, sind Sie nach dem Kauf gebunden. Drei Jahre lang dürfen Sie dem Mieter nicht wegen Eigenbedarfs kündigen. In Gebieten mit Wohnungsmangel können es bis zu zehn Jahre sein (<a href="https://www.gesetze-im-internet.de/bgb/__577a.html" target="_blank" rel="noopener noreferrer">§ 577a BGB</a>). Die Frist für Ihr Bundesland und den üblichen Preisabschlag zeigt <a href="/blog/vermietete-wohnung-kaufen">Vermietete Wohnung kaufen</a>.</p>
 
       <h2>Was die Mietrechtsreform ändert</h2>
       <p>Der Bundestag hat am 17. Dezember 2026 eine Reform des Mietrechts beschlossen (Drucksachen <a href="https://dserver.bundestag.de/btd/21/068/2106807.pdf" target="_blank" rel="noopener noreferrer">21/6807</a> und <a href="https://dserver.bundestag.de/btd/21/099/2109936.pdf" target="_blank" rel="noopener noreferrer">21/9936</a>). Der Bundesrat ist noch am Zug (Stand: 21. Dezember 2026). Danach soll gelten:</p>

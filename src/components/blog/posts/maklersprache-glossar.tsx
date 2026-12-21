@@ -44,7 +44,7 @@ export default function MaklerspracheGlossar() {
       <tr><td>„familienfreundlich“</td><td>Unspezifisch — Verkehr, Spielflächen und Schulqualität selbst bewerten.</td></tr>
       </tbody>
       </table>
-      <p>Die systematische Standort-Prüfung mit Datenquellen erklärt <a href="/blog/lagebewertung-hauskauf">Lagebewertung beim Hauskauf</a>.</p>
+      <p>Mit welchen amtlichen Karten Sie solche Sätze überprüfen, zeigt <a href="/blog/lagebewertung-hauskauf">Lage einer Immobilie prüfen</a>.</p>
 
       <h2>Größe &amp; Grundriss</h2>
       <table>
@@ -94,7 +94,7 @@ export default function MaklerspracheGlossar() {
       <tr><td>„teilweise erneuert“</td><td>Minimalmaßnahmen möglich. Einzelliste mit Jahreszahlen verlangen.</td></tr>
       <tr><td>„Energieausweis in Erstellung“</td><td>Liegt nicht vor — spätestens zur Besichtigung ist er Pflicht. Dauerhaft fehlend: Warnsignal.</td></tr>
       <tr><td>„kurzfristig bezugsfrei“</td><td>Leerstand (warum?) oder Verkäufer unter Zeitdruck — beides ist eine Nachfrage wert.</td></tr>
-      <tr><td>„vermietet“ (bei Selbstnutzungswunsch)</td><td>Eigenbedarfskündigung ist ein langer, unsicherer Weg mit Fristen und Härtefallklauseln.</td></tr>
+      <tr><td>„vermietet“ (bei Selbstnutzungswunsch)</td><td>Selbst einziehen geht nur mit einer Kündigung wegen Eigenbedarfs, manchmal erst nach drei bis zehn Jahren. Mehr dazu: <a href="/blog/vermietete-wohnung-kaufen">Vermietete Wohnung kaufen</a>.</td></tr>
       <tr><td>„Übergabe nach Vereinbarung“</td><td>Unklarer Zeitplan. Konkretes Datum in den Kaufvertrag verhandeln.</td></tr>
       <tr><td>„Gartenanteil zur Alleinnutzung“</td><td>Meist Gemeinschaftseigentum mit Sondernutzungsrecht — steht in der Teilungserklärung, nicht im Exposé.</td></tr>
       <tr><td>„Stellplatz optional“</td><td>Kostet extra. Preis und Rechtsform (Sondereigentum? Miete?) erfragen.</td></tr>

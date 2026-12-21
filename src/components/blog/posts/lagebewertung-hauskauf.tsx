@@ -1,235 +1,89 @@
+export { default as Rechner } from '../ArtikelCheckLage'
+
 export default function LagebewertungHauskauf() {
   return (
     <>
-      <p>
-        Im Exposé steht „begehrte Lage“ oder „ruhiges Wohnviertel“. Doch was bedeutet das konkret? Die Lage ist der wichtigste Wertfaktor einer Immobilie und lässt sich im Gegensatz zu Zustand oder Ausstattung nicht verändern. Trotzdem verlassen sich viele Käufer auf den Stadtteilnamen oder die Beschreibung des Maklers, ohne die Mikrolage tatsächlich zu prüfen.
-      </p>
-      <p>
-        Dieser Ratgeber zeigt, welche Lagefaktoren wirklich zählen, wo Exposé-Sprache und Realität auseinanderklaffen und wie Sie die Lage einer Immobilie systematisch bewerten. Für die Alltagstauglichkeit kommen Ärzte, Arbeitsweg und Freizeit dazu, gewichtet nach Ihrer Lebenssituation. Den größeren Zusammenhang zeigt <a href="/blog/immobilie-bewerten-leitfaden">wie Sie ein Immobilienangebot richtig bewerten</a>.
-      </p>
+      <p>Die Lage einer Immobilie prüfen Sie am schnellsten mit amtlichen Karten im Internet. Sie sind kostenlos und zeigen, was in vielen Anzeigen nicht steht: Lärm, Hochwasser, Internet, Handyempfang und geplante Bauprojekte. Sie brauchen dafür nur die genaue Adresse. Fehlt sie im Exposé, fragen Sie den Makler danach.</p>
+      <p>Alle zehn Karten wurden am 21. Dezember 2026 geöffnet und ausprobiert. Einige sind am Anfang leer, bei anderen täuscht das Bild. Worauf Sie achten müssen, steht in den nächsten Abschnitten. Am Rechner geht es leichter als am Handy, weil die Menüs viel Platz brauchen.</p>
 
-      <h2>Makrolage vs. Mikrolage: Zwei verschiedene Welten</h2>
-      <p>
-        Bei der Lagebewertung unterscheiden Profis zwischen Makro- und Mikrolage. Beide sind relevant, aber die Mikrolage wird von Käufern häufig unterschätzt.
-      </p>
-
-      <h3>Makrolage: Die Region</h3>
-      <p>
-        Die Makrolage beschreibt die übergeordnete Region — Stadt, Landkreis, Wirtschaftsraum. Sie beeinflusst langfristige Wertentwicklung und Vermietbarkeit:
-      </p>
-      <ul>
-        <li><strong>Bevölkerungsentwicklung:</strong> Wachsende Städte wie München, Leipzig oder Berlin bedeuten steigende Nachfrage. Schrumpfende Regionen in Teilen Ostdeutschlands oder des Ruhrgebiets bedeuten Wertverlustrisiko.</li>
-        <li><strong>Wirtschaftskraft:</strong> Arbeitslosenquote, Kaufkraftindex, größte Arbeitgeber. Eine Region mit einem dominanten Arbeitgeber ist riskanter als ein diversifizierter Standort.</li>
-        <li><strong>Infrastrukturprojekte:</strong> Neue S-Bahn-Linie, Autobahnanbindung oder Universitätserweiterung können einen Stadtteil innerhalb weniger Jahre aufwerten.</li>
-      </ul>
-
-      <h3>Mikrolage: Die Straße</h3>
-      <p>
-        Die Mikrolage ist das, was Ihren Alltag bestimmt — und den Wiederverkaufswert. Zwei Wohnungen im selben Stadtteil können je nach Straße 20–30 % Preisunterschied haben. Entscheidende Faktoren:
-      </p>
-      <ul>
-        <li>Entfernung zur nächsten ÖPNV-Haltestelle</li>
-        <li>Lärmbelastung (Hauptstraße, Bahnlinie, Einflugschneise)</li>
-        <li>Sonneneinstrahlung und Ausrichtung</li>
-        <li>Nahversorgung (Supermarkt, Bäcker, Apotheke)</li>
-        <li>Nachbarschaft und Sozialstruktur</li>
-        <li>Grünflächen und Naherholung</li>
-      </ul>
-
-      <h2>Die 8 wichtigsten Lagefaktoren im Detail</h2>
-
-      <h3>1. ÖPNV-Anbindung</h3>
-      <p>
-        Die Entfernung zur nächsten Haltestelle ist einer der stärksten Preisfaktoren. Eine Faustregel: Jede Minute Fußweg zur U- oder S-Bahn kostet ca. 1–3 % Wertverlust. Ideal sind maximal 5–8 Minuten Fußweg. Prüfen Sie nicht nur die Entfernung, sondern auch die Taktung — eine Bushaltestelle mit Stundentakt ist weniger wert als eine S-Bahn im 10-Minuten-Takt.
-      </p>
-      <p>
-        Im Exposé steht oft „gute Verkehrsanbindung“. Prüfen Sie das konkret: Welche Linie? Wie oft? Wie lange zum Hauptbahnhof oder Arbeitsplatz?
-      </p>
-
-      <h3>2. Schulen und Kinderbetreuung</h3>
-      <p>
-        Für Familien sind Schulen oft das Hauptkriterium. Aber auch für kinderlose Käufer ist die Schulqualität relevant — sie beeinflusst den Wiederverkaufswert erheblich. Prüfen Sie:
-      </p>
-      <ul>
-        <li>Grundschulen im Einzugsgebiet (Schulweg unter 15 Minuten?)</li>
-        <li>Weiterführende Schulen und Gymnasien erreichbar?</li>
-        <li>Kindergärten und Kita-Plätze: Gibt es Wartelisten?</li>
-      </ul>
-      <p>
-        Ein Stadtteil mit überforderten Schulen und Kita-Mangel ist für Familien unattraktiv — das drückt langfristig die Preise, auch wenn die Lage sonst gut ist.
-      </p>
-
-      <h3>3. Einkaufsmöglichkeiten und Nahversorgung</h3>
-      <p>
-        Wie weit ist der nächste Supermarkt? Gibt es eine Apotheke, einen Arzt, einen Bäcker in Laufweite? Die Faustregel: Täglicher Bedarf sollte in maximal 10 Minuten zu Fuß erreichbar sein. Fehlt die Nahversorgung, sind Sie auf ein Auto angewiesen — das kostet Geld und Lebensqualität, besonders im Alter.
-      </p>
-
-      <h3>4. Lärmbelastung</h3>
-      <p>
-        Lärm ist der am häufigsten unterschätzte Lagefaktor. Ein Exposé erwähnt Lärm fast nie — Sie müssen selbst recherchieren. Relevante Quellen:
-      </p>
-      <ul>
-        <li><strong>Straßenlärm:</strong> Hauptverkehrsstraßen, Bundesstraßen, Autobahnnähe</li>
-        <li><strong>Schienenlärm:</strong> Bahnlinien, besonders Güterverkehr nachts</li>
-        <li><strong>Fluglärm:</strong> Einflugschneisen, Hubschrauberlandeplätze</li>
-        <li><strong>Gewerbelärm:</strong> Industriegebiete, Gastronomie, Sportanlagen</li>
-      </ul>
-      <p>
-        <strong>Tipp:</strong> Die Lärmkarten Ihrer Stadt sind öffentlich einsehbar (Umgebungslärmrichtlinie der EU). Prüfen Sie dort die konkreten Dezibel-Werte für die Adresse. Alles über 55 dB(A) tagsüber gilt als belastend, über 65 dB(A) als gesundheitsschädlich.
-      </p>
-      <p>
-        Wichtig: Besichtigen Sie die Immobilie zu verschiedenen Tageszeiten — morgens im Berufsverkehr, abends wenn die Gastronomie öffnet, nachts wenn Güterzüge fahren.
-      </p>
-
-      <h3>5. Hochwasser und Naturgefahren</h3>
-      <p>
-        Die Hochwasserereignisse der letzten Jahre haben gezeigt: Dieses Risiko ist real und kostet. Prüfen Sie vor dem Kauf:
-      </p>
-      <ul>
-        <li><strong>Hochwassergefahrenkarten</strong> des Bundeslandes (online frei verfügbar)</li>
-        <li><strong>Starkregengefährdung</strong> — auch abseits von Flüssen relevant</li>
-        <li><strong>Radonbelastung</strong> — regional unterschiedlich, besonders in Erzgebirge, Schwarzwald, Bayerischem Wald</li>
-      </ul>
-      <p>
-        Eine Immobilie in einem Hochwasserrisikogebiet kann schwer oder nur teuer versicherbar sein. Das drückt den Wert und die Finanzierbarkeit.
-      </p>
-
-      <h3>6. Bevölkerungsentwicklung und Demografie</h3>
-      <p>
-        Kaufen Sie in einer Region die wächst oder schrumpft? Die Bertelsmann Stiftung veröffentlicht Bevölkerungsprognosen bis 2040 auf Gemeindeebene. Wichtige Indikatoren:
-      </p>
-      <ul>
-        <li><strong>Zuzugs-/Wegzugssaldo:</strong> Mehr Zuzug = steigende Nachfrage = steigende Preise</li>
-        <li><strong>Altersstruktur:</strong> Hoher Seniorenanteil ohne Zuzug junger Familien = mittelfristig steigendes Angebot</li>
-        <li><strong>Kaufkraftindex:</strong> Über 100 = überdurchschnittliche Kaufkraft, unter 90 = unterdurchschnittlich</li>
-      </ul>
-
-      <h3>7. Entwicklungsperspektive</h3>
-      <p>
-        Was passiert in den nächsten 5–10 Jahren im Umfeld? Geplante Veränderungen können den Wert steigern oder senken:
-      </p>
-      <ul>
-        <li><strong>Positiv:</strong> Neue Trambahnlinie, Schulneubau, Parkanlage, Universitätscampus</li>
-        <li><strong>Negativ:</strong> Geplante Schnellstraße, Großbaustelle, Windkraftanlagen, Mobilfunkmast</li>
-      </ul>
-      <p>
-        Prüfen Sie den Bebauungsplan und den Flächennutzungsplan der Gemeinde. Beide sind öffentlich einsehbar — auf der Website der Stadt oder im Rathaus.
-      </p>
-
-      <h3>8. Internet und Mobilfunk</h3>
-      <p>
-        Im Homeoffice-Zeitalter ist schnelles Internet kein Luxus mehr, sondern Grundvoraussetzung. Prüfen Sie über den Breitbandatlas der Bundesnetzagentur:
-      </p>
-      <ul>
-        <li>Ist Glasfaser (FTTH) verfügbar oder geplant?</li>
-        <li>Welche DSL-Geschwindigkeit ist maximal möglich?</li>
-        <li>Wie ist die Mobilfunkabdeckung (4G/5G)?</li>
-      </ul>
-      <p>
-        In ländlichen Gebieten kann die Internetversorgung ein echter Dealbreaker sein — besonders wenn Sie auf Homeoffice angewiesen sind.
-      </p>
-
-      <h2>Infrastruktur im Alltag: Ärzte, Arbeitsweg, Freizeit</h2>
-      <p>
-        „Gute Infrastruktur“ im Exposé sagt nichts Konkretes. Prüfen Sie diese drei Punkte selbst.
-      </p>
-
-      <h3>Ärztliche Versorgung</h3>
-      <p>
-        Mit dem Alter wird dieser Punkt wichtiger. Auf dem Land kann die Versorgung lückenhaft sein, vor allem bei Fachärzten. Messen Sie die Fahrzeit zu Hausarzt, Kinderarzt, Zahnarzt und zur nächsten Notaufnahme. Haus- und Fachärzte in der Umgebung zeigt die Arztsuche der Kassenärztlichen Vereinigungen unter 116117.de.
-      </p>
-
-      <h3>Arbeitsweg und Pendelkosten</h3>
-      <p>
-        Prüfen Sie die Fahrzeit im Routenplaner mit Abfahrt am Montag um 7:30 Uhr, nicht am Sonntagnachmittag. Rechnen Sie Hin- und Rückweg zusammen. Mit dem Auto zählen auch Stau und Parkplatzsuche, mit Bus und Bahn Umstiege und Takt.
-      </p>
-      <p>
-        <strong>Rechenbeispiel:</strong> 25 km einfache Strecke mit dem Auto sind 50 km am Tag. Bei 220 Arbeitstagen und angenommenen 0,35 € je Kilometer für Sprit und Verschleiß kostet das 3.850 € im Jahr. Dazu kommen 200 bis 300 Stunden Fahrzeit. Eine Immobilie, die 10 km näher liegt, spart 1.540 € im Jahr. Ist sie 30.000 € teurer, dauert es ohne Zinsen und Steuern gerechnet gut 19 Jahre, bis die Fahrtkosten den Aufpreis ausgleichen. Für den kürzeren Weg spricht also eher die gewonnene Zeit als das gesparte Geld.
-      </p>
-
-      <h3>Freizeit und Erholung</h3>
-      <p>
-        Messen Sie die Wege zu den Orten, die Sie wirklich nutzen: Park, Wald, See, Sportverein, Schwimmbad, Spielplatz, Restaurants. Ein Park in Laufweite ist vor allem in der Innenstadt ein Plus.
-      </p>
-
-      <h2>Exposé-Sprache vs. Realität: Typische Diskrepanzen</h2>
-      <table>
-        <thead>
-          <tr><th>Im Exposé</th><th>Prüfen Sie</th></tr>
+      <h2>Lärm von Straße und Bahn</h2>
+      <p>Straßenlärm zeigt die <a href="https://gis.uba.de/maps/resources/apps/laermkartierung/index.html?lang=de" target="_blank" rel="noopener noreferrer">Lärmkarte des Umweltbundesamts</a>. Die Farben beginnen bei 55 Dezibel, in der Karte abgekürzt mit dB(A). So ordnen Sie die Werte ein:</p>
+      <table role="table" className="karten-handy">
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader">Straßenlärm vor dem Haus</th><th role="columnheader">Was das bedeutet</th></tr>
         </thead>
-        <tbody>
-          <tr><td>„Begehrte Lage“</td><td>Begehrte Lage laut wem? Prüfen Sie Bodenrichtwert und Preisentwicklung.</td></tr>
-          <tr><td>„Ruhige Wohnlage“</td><td>Ruhig = abgelegen? Wie weit zum nächsten Supermarkt, Bus, Arzt?</td></tr>
-          <tr><td>„Zentrale Lage“</td><td>Zentral = laut? Lärmkarte prüfen, Besichtigung zu Stoßzeiten.</td></tr>
-          <tr><td>„Familienfreundlich“</td><td>Gibt es tatsächlich Spielplätze, Schulen, Kinderärzte in der Nähe?</td></tr>
-          <tr><td>„Aufstrebendes Viertel“</td><td>Aufstrebend oder Wunschdenken? Konkrete Bauprojekte, Investitionen?</td></tr>
-          <tr><td>„Naturnahe Lage“</td><td>Natur = kein ÖPNV, keine Infrastruktur? Oder wirklich Park nebenan?</td></tr>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell">Am Tag unter 50 und in der Nacht unter 40 Dezibel</td><td role="cell" data-label="Was das bedeutet">Stört kaum, auch bei gekipptem Fenster</td></tr>
+          <tr role="row"><td role="cell">Am Tag über 55 Dezibel</td><td role="cell" data-label="Was das bedeutet">Stört zunehmend das Wohlbefinden</td></tr>
+          <tr role="row"><td role="cell">Am Tag über 65 oder in der Nacht über 55 Dezibel</td><td role="cell" data-label="Was das bedeutet">Kann die Gesundheit gefährden</td></tr>
         </tbody>
       </table>
-      <p>
-        Die Diskrepanz zwischen Exposé-Sprache und Realität ist bei der Lage besonders groß, weil Makler wissen, wie wichtig die Lage für Käufer ist — und entsprechend formulieren. Vertrauen Sie nicht auf Worte, sondern auf Daten und eigene Eindrücke.
-      </p>
+      <p>Die Werte stammen vom <a href="https://www.umweltbundesamt.de/themen/laerm/verkehrslaerm/strassenverkehrslaerm" target="_blank" rel="noopener noreferrer">Umweltbundesamt</a>. Die Weltgesundheitsorganisation ist strenger. Sie empfiehlt für Straßenlärm <a href="https://www.lfu.bayern.de/umweltdaten/indikatoren/umwelt_gesundheit/laermbelastung/index.htm" target="_blank" rel="noopener noreferrer">in der Nacht weniger als 45 Dezibel</a>.</p>
+      <p><strong>Weiß heißt nicht ruhig.</strong> Außerhalb der Großstädte zeigt die Karte nur <a href="https://www.umweltbundesamt.de/daten/umwelt-gesundheit/laermkartierung-laermaktionsplanung" target="_blank" rel="noopener noreferrer">Straßen ab 3 Millionen Fahrzeugen im Jahr</a>. Das sind rund 8.200 am Tag. Eine Ortsdurchfahrt mit 5.000 Autos am Tag fehlt also.</p>
+      <p>Für Züge nehmen Sie die <a href="https://geoportal.eisenbahn-bundesamt.de/" target="_blank" rel="noopener noreferrer">Karte des Eisenbahn-Bundesamts</a>. Sie ist zuerst leer. Suchen Sie die Adresse und kreuzen Sie im Menü „Isophonen - LNight (Bundesweit)“ an. Dann sehen Sie, wie laut es nachts ist. Straßenbahnen und private Bahnstrecken fehlen dort.</p>
 
-      <h2>Lage bei ETW vs. EFH: Unterschiedliche Prioritäten</h2>
+      <h2>Hochwasser und Starkregen</h2>
+      <p>Die <a href="https://geoportal.bafg.de/karten/HWRM_Aktuell/" target="_blank" rel="noopener noreferrer">Hochwasserkarte des Bundes</a> zeigt, welche Flächen ein Fluss überfluten kann und wie tief das Wasser dort steht. Suchen Sie die Adresse und stellen Sie die Eintrittswahrscheinlichkeit auf „niedrig“.</p>
+      <p><strong>Diesen Schritt nicht vergessen:</strong> Am Anfang steht die Karte auf „hoch“. Dann sehen Sie nur Flächen, die oft überflutet werden. „Mittel“ zeigt Hochwasser, das etwa einmal in 100 Jahren kommt, „niedrig“ auch noch seltenere (<a href="https://www.gesetze-im-internet.de/whg_2009/__74.html" target="_blank" rel="noopener noreferrer">§ 74 WHG</a>).</p>
+      <p>Starkregen trifft auch Häuser weit weg vom Fluss. Die <a href="https://www.geoportal.de/theme/weather/rain" target="_blank" rel="noopener noreferrer">Starkregenkarten</a> gibt es für 14 Bundesländer. Bayern hat eine <a href="https://www.lfu.bayern.de/wasser/starkregen_und_sturzfluten/hinweiskarte/index.htm" target="_blank" rel="noopener noreferrer">eigene Karte</a>. In Baden-Württemberg fragen Sie die Gemeinde.</p>
+      <p>Ist die Adresse betroffen, holen Sie vor dem Notartermin ein Angebot für die Elementarversicherung ein. Was sie kosten kann, steht unter <a href="/blog/hochwasser-risiko-immobilie-pruefen">Hochwasserrisiko einer Immobilie prüfen</a>.</p>
 
-      <h3>Eigentumswohnung</h3>
-      <ul>
-        <li>ÖPNV-Anbindung hat höchstes Gewicht (oft kein Zweitauto)</li>
-        <li>Nahversorgung in Laufweite wichtiger</li>
-        <li>Etage und Ausrichtung: Erdgeschoss zur Straße vs. 4. OG zum Hinterhof</li>
-        <li>Milieuschutzgebiet? Dann brauchen größere Umbauten eine Genehmigung. Ein <a href="/blog/vorkaufsrecht-gemeinde-milieuschutz">Vorkaufsrecht der Gemeinde</a> gibt es bei Eigentumswohnungen in der Regel nicht.</li>
-      </ul>
-
-      <h3>Einfamilienhaus</h3>
-      <ul>
-        <li>Grundstückszuschnitt und Nachbarbebauung</li>
-        <li>Straßenausbaubeiträge: Ist die Straße voll erschlossen?</li>
-        <li>Baurecht: Was dürfen Nachbarn auf ihrem Grundstück bauen?</li>
-        <li>Breitband: In ländlichen Lagen oft kritisch</li>
-      </ul>
-
-      <h2>Welche Lagefaktoren für wen zählen</h2>
-      <p>
-        Nicht jeder Faktor ist für alle gleich wichtig. Die Tabelle gibt eine grobe Orientierung:
-      </p>
-      <table>
-        <thead>
-          <tr><th>Faktor</th><th>Singles und Paare</th><th>Familien</th><th>Ältere Käufer</th></tr>
+      <h2>Internet und Handyempfang</h2>
+      <p>Suchen Sie die Adresse im <a href="https://gigabitgrundbuch.bund.de/GIGA/DE/Breitbandatlas/Vollbild/start.html" target="_blank" rel="noopener noreferrer">Breitbandatlas</a>. Die Karte listet dann alle Anbieter auf und zeigt, welche Technik sie dort haben. Die Kürzel bedeuten:</p>
+      <table role="table" className="karten-handy">
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader">Kürzel</th><th role="columnheader">So kommt das Internet ins Haus</th></tr>
         </thead>
-        <tbody>
-          <tr><td>ÖPNV</td><td>Sehr wichtig</td><td>Wichtig</td><td>Sehr wichtig</td></tr>
-          <tr><td>Supermarkt</td><td>Wichtig</td><td>Wichtig</td><td>Sehr wichtig, zu Fuß</td></tr>
-          <tr><td>Schulen und Kitas</td><td>Für den Wiederverkauf</td><td>Sehr wichtig</td><td>Für den Wiederverkauf</td></tr>
-          <tr><td>Ärzte</td><td>Normal</td><td>Kinderarzt wichtig</td><td>Sehr wichtig</td></tr>
-          <tr><td>Grünflächen</td><td>Wichtig</td><td>Sehr wichtig</td><td>Sehr wichtig</td></tr>
-          <tr><td>Gastronomie und Kultur</td><td>Sehr wichtig</td><td>Normal</td><td>Normal</td></tr>
-          <tr><td>Schnelles Internet</td><td>Sehr wichtig</td><td>Wichtig</td><td>Normal</td></tr>
-          <tr><td>Stellplatz</td><td>Wichtig</td><td>Sehr wichtig</td><td>Wichtig</td></tr>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell">FTTH</td><td role="cell" data-label="So kommt es ins Haus">Glasfaser bis in die Wohnung</td></tr>
+          <tr role="row"><td role="cell">FTTB</td><td role="cell" data-label="So kommt es ins Haus">Glasfaser bis in den Keller, manchmal auch nur bis vor das Haus</td></tr>
+          <tr role="row"><td role="cell">FTTC</td><td role="cell" data-label="So kommt es ins Haus">Glasfaser bis zum Kasten an der Straße, danach Kupferkabel</td></tr>
+          <tr role="row"><td role="cell">HFC</td><td role="cell" data-label="So kommt es ins Haus">Anschluss über das Fernsehkabel</td></tr>
         </tbody>
       </table>
-      <p>
-        Gewichten Sie nach Ihrem eigenen Alltag. Denken Sie aber an den Wiederverkauf: Dann zählt, was andere Käufer suchen. Was Familien im Einzelnen brauchen, zeigt <a href="/blog/immobilienkauf-mit-familie">Immobilienkauf mit Familie</a>.
-      </p>
+      <p><strong>Vorsicht bei FTTB:</strong> Dort zählt die Karte auch Häuser mit, <a href="https://gigabitgrundbuch.bund.de/GIGA/DE/Breitbandatlas/start.html" target="_blank" rel="noopener noreferrer">an denen die Glasfaser nur vorbeiführt</a> (Stand Juni 2026). Fragen Sie den Verkäufer, ob das Haus wirklich angeschlossen ist.</p>
+      <p>Auf der <a href="https://gigabitgrundbuch.bund.de/GIGA/DE/MobilfunkMonitoring/Vollbild/start.html" target="_blank" rel="noopener noreferrer">Mobilfunk-Karte</a> wählen Sie zuerst Ihren Anbieter. Sonst zeigt sie nur, ob irgendein Netz da ist, und fast ganz Deutschland sieht gut versorgt aus. Die Werte gelten für draußen. Im Haus kann der Empfang schlechter sein.</p>
 
-      <h2>Praktische Checkliste: Lage bewerten in 30 Minuten</h2>
+      <h2>Was in der Nähe gebaut wird</h2>
+      <p>Große Vorhaben wie Stromleitungen oder Windräder stehen im <a href="https://www.uvp-verbund.de/kartendienste" target="_blank" rel="noopener noreferrer">UVP-Portal der Länder</a>. Bahnstrecken finden Sie im <a href="https://www.uvp-portal.de/de" target="_blank" rel="noopener noreferrer">Portal des Bundes</a>. Kleinere Bauvorhaben stehen dort nicht.</p>
+      <p>Für die Wiese nebenan zählt der Bebauungsplan. Er legt fest, was dort gebaut werden darf. Jeder darf ihn bei der Gemeinde ansehen und nach dem Inhalt fragen (<a href="https://www.gesetze-im-internet.de/bbaug/__10.html" target="_blank" rel="noopener noreferrer">§ 10 BauGB</a>).</p>
+      <p>Gibt es keinen Bebauungsplan, darf innerhalb eines Ortes gebaut werden, was in die Umgebung passt (<a href="https://www.gesetze-im-internet.de/bbaug/__34.html" target="_blank" rel="noopener noreferrer">§ 34 BauGB</a>). Der „freie Blick“ aus dem Exposé kann dann verschwinden.</p>
+
+      <h2>Boden, Unfälle und Leerstand</h2>
+      <ul>
+        <li><strong>Radon:</strong> Das Gas kommt aus dem Boden und kann <a href="https://www.bfs.de/DE/themen/ion/umwelt/radon/einfuehrung/einfuehrung_node.html" target="_blank" rel="noopener noreferrer">Lungenkrebs auslösen</a>. Die <a href="https://www.bfs.de/DE/themen/ion/umwelt/radon/karten/boden.html" target="_blank" rel="noopener noreferrer">Radonkarte</a> ist eine Schätzung für Flächen von einem Kilometer. Ob ein Haus betroffen ist, zeigt nur eine Messung über <a href="https://www.bfs.de/DE/themen/ion/umwelt/radon/schutz/messen.html" target="_blank" rel="noopener noreferrer">drei bis zwölf Monate</a>. Als Maßstab gelten 300 Becquerel je Kubikmeter Luft (<a href="https://www.gesetze-im-internet.de/strlschg/__124.html" target="_blank" rel="noopener noreferrer">§ 124 StrlSchG</a>). Schutz ist <a href="https://www.bfs.de/DE/themen/ion/umwelt/radon/regelungen/referenzwert.html" target="_blank" rel="noopener noreferrer">auch bei weniger sinnvoll</a>.</li>
+        <li><strong>Unfälle:</strong> Der <a href="https://unfallatlas.statistikportal.de/" target="_blank" rel="noopener noreferrer">Unfallatlas</a> zeigt Unfälle mit Verletzten oder Toten bis 2025. Sie können nach Fahrrad und Fußgängern filtern. Das hilft beim Schulweg.</li>
+        <li><strong>Leerstand und Miete:</strong> Der <a href="https://atlas.zensus2022.de/" target="_blank" rel="noopener noreferrer">Zensusatlas</a> zeigt beides für Flächen von 100 mal 100 Metern, Stand Mai 2022. Wer vermieten will, kann damit die Miete aus dem Exposé vergleichen.</li>
+        <li><strong>Alter Bergbau:</strong> Für Nordrhein-Westfalen gibt es eine <a href="https://www.gdu.nrw.de/GDU_Online/" target="_blank" rel="noopener noreferrer">Karte der Gefahren im Untergrund</a>. Sie zeigt Quadrate von 500 Metern. Die Auskunft für ein einzelnes Grundstück kostet Geld.</li>
+      </ul>
+      <p>Altlasten im Boden zeigen diese Karten nicht. Stand auf dem Grundstück früher eine Tankstelle, Werkstatt oder Reinigung, fragen Sie beim Umweltamt nach.</p>
+
+      <h2>Einkaufen, Arzt und Bahn: Was ist normal?</h2>
+      <p>„Gute Infrastruktur“ sagt wenig. Messen Sie die Wege im Routenplaner und vergleichen Sie:</p>
+      <table role="table" className="karten-handy">
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader">Ziel</th><th role="columnheader">So nah haben es die meisten in Deutschland</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell">Supermarkt</td><td role="cell" data-label="So nah haben es die meisten"><a href="https://deutschlandatlas.bund.de/karten/wie-wir-uns-bewegen/erreichbarkeit-supermarkt" target="_blank" rel="noopener noreferrer">88 % brauchen mit dem Auto höchstens 5 Minuten</a></td></tr>
+          <tr role="row"><td role="cell">Hausarzt</td><td role="cell" data-label="So nah haben es die meisten"><a href="https://deutschlandatlas.bund.de/karten/unsere-gesundheitsversorgung/erreichbarkeit-hausarzt" target="_blank" rel="noopener noreferrer">89 % brauchen mit dem Auto höchstens 5 Minuten</a></td></tr>
+          <tr role="row"><td role="cell">Bus und Bahn</td><td role="cell" data-label="So nah haben es die meisten"><a href="https://deutschlandatlas.bund.de/karten/wie-wir-uns-bewegen/erreichbarkeit-haltestellen" target="_blank" rel="noopener noreferrer">93 % wohnen höchstens 600 Meter von einer Haltestelle oder 1.200 Meter von einem Bahnhof entfernt</a>, mit mindestens 20 Abfahrten am Werktag</td></tr>
+        </tbody>
+      </table>
+      <p>Sind die Wege länger, liegt die Immobilie abgelegener als die meisten. Das kann später auch den Verkauf erschweren. Ärzte in der Nähe zeigt die <a href="https://arztsuche.116117.de/" target="_blank" rel="noopener noreferrer">Arztsuche unter 116117</a>.</p>
+      <p><strong>Arbeitsweg:</strong> Stellen Sie im Routenplaner die Abfahrt auf Montag, 7:30 Uhr. Ein Beispiel für die Kosten: 25 km einfacher Weg sind bei 220 Arbeitstagen 11.000 km im Jahr. Mit angenommenen 0,35 € je Kilometer für Sprit und Verschleiß sind das 3.850 €.</p>
+
+      <h2>Vor Ort: drei Besuche zu verschiedenen Zeiten</h2>
       <ol>
-        <li><strong>Google Maps:</strong> Entfernungen zu ÖPNV, Schule, Supermarkt, Arzt messen</li>
-        <li><strong>Lärmkarte:</strong> Stadt + „Lärmkarte“ googeln, Dezibel-Werte für die Adresse prüfen</li>
-        <li><strong>Hochwasserkarte:</strong> Landesumweltamt, Adresse eingeben</li>
-        <li><strong>Bodenrichtwert:</strong> BORIS-Portal des Bundeslandes</li>
-        <li><strong>Breitbandatlas:</strong> breitbandatlas.de — Verfügbarkeit prüfen</li>
-        <li><strong>Bevölkerungsprognose:</strong> wegweiser-kommune.de — Trend der Gemeinde</li>
-        <li><strong>Bebauungsplan:</strong> Website der Gemeinde — geplante Bauvorhaben</li>
-        <li><strong>Vor Ort:</strong> Zu verschiedenen Tageszeiten vorbeigehen</li>
+        <li><strong>Werktags zwischen 7 und 8 Uhr:</strong> Wie dicht ist der Verkehr? Wo parken die Autos? Laufen Sie auch den Schulweg ab.</li>
+        <li><strong>Abends nach 22 Uhr:</strong> Hören Sie Züge, eine Kneipe oder die Hauptstraße?</li>
+        <li><strong>Am Samstag:</strong> Jetzt sind viele Nachbarn zu Hause. Fragen Sie, was sie an der Gegend stört.</li>
       </ol>
 
-      <h2>Fazit: Die Lage verdient mehr als einen flüchtigen Blick</h2>
-      <p>
-        Die Adresse allein sagt wenig über die tatsächliche Qualität einer Lage. Was zählt, ist die Summe aus Anbindung, Infrastruktur, Lärmbelastung, Naturgefahren und Zukunftsperspektive. Ein günstiger Kaufpreis in einer schwachen Lage kann langfristig teurer sein als ein höherer Preis in einer Lage mit Potenzial.
-      </p>
-      <p>
-        <strong>ImmoPrüf</strong> bewertet die Lage Ihrer Wunschimmobilie anhand von 8 Kategorien mit jeweils einem Score von 1 bis 10 — von ÖPNV über Schulen bis Lärmbelastung. Zusätzlich erhalten Sie demografische Daten, Wirtschaftsindikatoren und die Breitbandversorgung. So erkennen Sie auf einen Blick, ob die Lage hält, was das Exposé verspricht.
-      </p>
+      <h2>Was die Lage für den Preis bedeutet</h2>
+      <p>Wie viel die Lage ausmacht, zeigen die <a href="/immobilienpreise-nrw">amtlichen Kaufpreise für Nordrhein-Westfalen</a>: Ein gebrauchtes freistehendes Haus kostete 2025 in Düsseldorf im Schnitt 5.995 € je Quadratmeter, im Kreis Höxter 1.323 €. Für andere Regionen gibt es die <a href="/hauspreise-landkreise">Hauspreise nach Landkreis</a>, für die einzelne Straße den <a href="/bodenrichtwerte">Bodenrichtwert</a>.</p>
+      <p>Haben die Karten etwas Auffälliges gezeigt, nehmen Sie den Ausdruck mit in die <a href="/blog/kaufpreis-verhandeln-immobilie">Preisverhandlung</a>. Mit einer amtlichen Karte lässt sich besser verhandeln als mit einem Gefühl.</p>
+      <p><strong>ImmoPrüf</strong> wertet das Exposé aus und schreibt Ihnen auf, welche Angaben zu Lage, Preis und Zustand fehlen und was Sie den Makler fragen sollten. Mehr dazu unter <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a> (ab 19 €).</p>
     </>
   )
 }

@@ -80,7 +80,6 @@ const RECHNER_SUGGEST: { href: string; label: string; desc: string; match: strin
   { href: '/hauspreise-landkreise', label: 'Hauspreise nach Landkreis', desc: 'Was Käufer in Ihrem Landkreis je m² bezahlt haben, mit Vergleich für Ihr Angebot.', match: ['hauspreis', 'immobilienpreis', 'quadratmeterpreis'] },
   { href: '/immobilienpreise-nrw', label: 'Immobilienpreise in NRW', desc: 'Amtliche Kaufpreise für alle 396 Städte und Gemeinden, nach Hausart und Baujahr.', match: [] },
   { href: '/bodenrichtwerte', label: 'Bodenrichtwerte abrufen und einordnen', desc: 'Direkt zum amtlichen Portal Ihres Bundeslands, mit Rechner für den Bodenwert.', match: ['bodenrichtwert'] },
-  { href: '/kaufnebenkosten-index', label: 'Kaufnebenkosten aller Bundesländer', desc: 'Was der Kauf in jedem der 16 Länder zusätzlich kostet, für Ihren Kaufpreis gerechnet.', match: ['bundesland', 'bundeslaender'] },
 ]
 
 // Artikel, deren Titel den passenden Rechner nicht verrät. Nur eintragen, wenn er beim Thema wirklich hilft.
@@ -102,7 +101,6 @@ const RECHNER_FEST: Record<string, string[]> = {
   'immobilien-vergleichen': ['/tilgungsrechner', '/mietrendite-rechner'],
   'angebotspreis-fair': ['/hauspreise-landkreise', '/immobilienpreise-nrw'],
   'preissenkung-portal-deuten': ['/hauspreise-landkreise', '/bodenrichtwerte'],
-  'immobilie-bewerten-leitfaden': ['/hauspreise-landkreise', '/bodenrichtwerte'],
   'immobilienbewertung-vergleich': ['/hauspreise-landkreise', '/immobilienpreise-nrw'],
   'kostenlose-immobilienbewertung-serioes': ['/hauspreise-landkreise', '/immobilienpreise-nrw'],
   'lagebewertung-hauskauf': ['/hauspreise-landkreise', '/bodenrichtwerte'],
@@ -118,6 +116,7 @@ const RECHNER_FEST: Record<string, string[]> = {
   'kaufpreis-verhandeln-immobilie': ['/hauspreise-landkreise', '/wohnflaechen-rechner'],
   'verkehrswert-kaufpreis-unterschied': ['/hauspreise-landkreise', '/bodenrichtwerte'],
   'wohnung-kaufen-vermieten-kapitalanlage': ['/mietrendite-rechner', '/tilgungsrechner'],
+  'vermietete-wohnung-kaufen': ['/mietrendite-rechner', '/grunderwerbsteuer-rechner'],
   'nebenkosten-laufende-kosten': ['/instandhaltungsruecklage-rechner', '/budgetrechner'],
   'annuitaetendarlehen-erklaert': ['/tilgungsrechner', '/budgetrechner'],
   'grundbuch-lesen': ['/notarkosten-rechner'],

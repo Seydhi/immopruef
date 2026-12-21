@@ -21,10 +21,9 @@ Aktualisiert: 21.12.2026
 - [Mietrendite-Rechner](https://immopruef.de/mietrendite-rechner): Brutto-/Nettomietrendite und Kaufpreisfaktor.
 - [Instandhaltungsrücklage-Rechner](https://immopruef.de/instandhaltungsruecklage-rechner): Empfohlene Rücklage nach Faustregel und Peterscher Formel.
 - [Wohnflächenrechner](https://immopruef.de/wohnflaechen-rechner): Anrechenbare Wohnfläche nach WoFlV.
-- [Kaufnebenkosten je Bundesland](https://immopruef.de/kaufnebenkosten-index): Vergleich aller 16 Bundesländer.
 
 ## Übersichten für alle 16 Bundesländer
-- [Kaufnebenkosten je Bundesland](https://immopruef.de/kaufnebenkosten-index): Grunderwerbsteuersatz, Steuerbetrag und Nebenkosten mit und ohne Makler, für jeden Kaufpreis berechenbar.
+- [Grunderwerbsteuer nach Bundesland](https://immopruef.de/blog/grunderwerbsteuer-2026-bundeslaender): Steuer und Nebenkosten in allen 16 Bundesländern (3,5 % bis 6,5 %), für jeden Kaufpreis berechenbar. Dazu: seit wann die Sätze gelten, was 2027 geplant ist, Hessengeld und Ausnahmen.
 - [Bodenrichtwerte aller Bundesländer](https://immopruef.de/bodenrichtwerte): offizielle BORIS-Portale, Anleitung und Rechner für den Bodenanteil am Kaufpreis.
 
 ## Amtliche Kaufpreise (kostenlos)
@@ -47,6 +46,8 @@ Aktualisiert: 21.12.2026
 - [Warnsignale im Exposé: Checkliste für Käufer](https://immopruef.de/blog/warnsignale-expose): welche Formulierungen und fehlenden Angaben Nachfragen verdienen.
 - [Unterlagen beim Hauskauf](https://immopruef.de/blog/unterlagen-vor-immobilienkauf): welche Dokumente Verkäufer, Bank und Notar brauchen, getrennt nach Haus und Eigentumswohnung, mit [Checkliste als PDF](https://immopruef.de/checklisten/checkliste-unterlagen-hauskauf.pdf).
 - [Hausbesichtigung: 33 Fragen](https://immopruef.de/blog/besichtigung-vorbereitung): sortiert nach 8 Themen, mit [Checkliste als PDF](https://immopruef.de/checklisten/checkliste-hausbesichtigung.pdf).
+- [Checkliste Eigentumswohnung: 20 Punkte](https://immopruef.de/blog/eigentumswohnung-kaufen-expose): Angebot, Besichtigung und Unterlagen der Gemeinschaft mit Richtwerten, dazu amtliche Zahlen, was Baujahr, Etage und Stellplatz am Preis ändern, mit [Checkliste als PDF](https://immopruef.de/checklisten/checkliste-eigentumswohnung.pdf).
+- [Vermietete Wohnung kaufen](https://immopruef.de/blog/vermietete-wohnung-kaufen): üblicher Preisabschlag nach amtlicher Formel und Kündigungssperrfrist je Bundesland, beides mit Rechner.
 - [Notartermin verschieben oder absagen](https://immopruef.de/blog/hauskauf-absagen-vor-notartermin): Kosten nach GNotKG, wer den Vertragsentwurf zahlt, wann Schadensersatz droht.
 - [Was im Exposé fehlt: 10 Angaben aktiv einfordern](https://immopruef.de/blog/was-im-expose-fehlt)
 - [ChatGPT Exposé prüfen: Was der Gratis-Check kann](https://immopruef.de/blog/chatgpt-expose-pruefen): Stärken bei Textarbeit, Grenzen bei Marktwerten und Finanzmathematik.
@@ -61,7 +62,6 @@ Aktualisiert: 21.12.2026
 - [Maklersprache: 50 Exposé-Floskeln im Klartext](https://immopruef.de/blog/maklersprache-glossar)
 - [Kaufpreis verhandeln](https://immopruef.de/blog/kaufpreis-verhandeln-immobilie): Spielräume, Argumente, Nachlass-Kompass.
 - [Kaufnebenkosten beim Immobilienkauf](https://immopruef.de/blog/kaufnebenkosten-immobilienkauf)
-- [Grunderwerbsteuer 2026 nach Bundesland](https://immopruef.de/blog/grunderwerbsteuer-2026-bundeslaender): Sätze von 3,5 % bis 6,5 %.
 - [Bodenrichtwert verstehen und abfragen](https://immopruef.de/blog/bodenrichtwert-verstehen-abfragen): Mit Anleitungen für alle 16 Bundesländer.
 - [Hauskauf-Checkliste 2026](https://immopruef.de/blog/hauskauf-checkliste-2026)
 

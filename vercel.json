@@ -3,6 +3,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/blog/immobilie-bewerten-leitfaden",
+      "destination": "/blog/angebotspreis-fair",
+      "permanent": true
+    },
+    {
       "source": "/blog/haus-ueberteuert-erkennen",
       "destination": "/blog/angebotspreis-fair",
       "permanent": true
@@ -64,7 +69,7 @@
     },
     {
       "source": "/blog/immobilienbewertung-kaeufer",
-      "destination": "/blog/immobilie-bewerten-leitfaden",
+      "destination": "/blog/angebotspreis-fair",
       "permanent": true
     },
     {
@@ -89,7 +94,12 @@
     },
     {
       "source": "/kaufnebenkosten-:land(baden-wuerttemberg|bayern|berlin|brandenburg|bremen|hamburg|hessen|mecklenburg-vorpommern|niedersachsen|nordrhein-westfalen|rheinland-pfalz|saarland|sachsen|sachsen-anhalt|schleswig-holstein|thueringen)",
-      "destination": "/kaufnebenkosten-index",
+      "destination": "/blog/grunderwerbsteuer-2026-bundeslaender#:land",
+      "permanent": true
+    },
+    {
+      "source": "/kaufnebenkosten-index",
+      "destination": "/blog/grunderwerbsteuer-2026-bundeslaender",
       "permanent": true
     },
     {
@@ -127,6 +137,12 @@
       "source": "/checklisten/checkliste-hausbesichtigung.pdf",
       "headers": [
         { "key": "Link", "value": "<https://immopruef.de/blog/besichtigung-vorbereitung>; rel=\"canonical\"" }
+      ]
+    },
+    {
+      "source": "/checklisten/checkliste-eigentumswohnung.pdf",
+      "headers": [
+        { "key": "Link", "value": "<https://immopruef.de/blog/eigentumswohnung-kaufen-expose>; rel=\"canonical\"" }
       ]
     },
     {

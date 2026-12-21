@@ -20,12 +20,17 @@ export default function VerkehrswertKaufpreisUnterschied() {
       <h2>Was ist der Verkehrswert?</h2>
       <p>Das Gesetz beschreibt ihn als den Preis, der an einem bestimmten Tag bei einem normalen Verkauf zu erzielen wäre (<a href="https://www.gesetze-im-internet.de/bbaug/__194.html" target="_blank" rel="noopener noreferrer">§ 194 BauGB</a>). Persönliche Umstände zählen nicht. Ob der Verkäufer dringend Geld braucht oder der Käufer sich verliebt hat, spielt also keine Rolle. Verkehrswert und Marktwert bedeuten dasselbe.</p>
       <p>Gutachter nutzen dafür drei Verfahren und müssen ihre Wahl begründen (<a href="https://www.gesetze-im-internet.de/immowertv_2022/__6.html" target="_blank" rel="noopener noreferrer">§ 6 ImmoWertV</a>):</p>
-      <ul>
-        <li><strong>Vergleichswert:</strong> Was haben Käufer für ähnliche Immobilien bezahlt?</li>
-        <li><strong>Sachwert:</strong> Was würde das Gebäude heute kosten, abzüglich Alter, plus Grundstück?</li>
-        <li><strong>Ertragswert:</strong> Welchen Wert ergibt die Miete, die sich erzielen lässt?</li>
-      </ul>
-      <p>Mehr zu den Verfahren lesen Sie in <a href="/blog/immobilie-bewerten-leitfaden">Immobilie richtig bewerten</a>.</p>
+      <table role="table" className="karten-handy">
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader">Verfahren</th><th role="columnheader">So wird gerechnet</th><th role="columnheader">Passt vor allem für</th><th role="columnheader">Schwäche</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell">Vergleichswert</td><td role="cell" data-label="Rechnung">Kaufpreise ähnlicher Immobilien aus der Umgebung</td><td role="cell" data-label="Passt für">Wohnungen und Häuser, von denen viele verkauft werden</td><td role="cell" data-label="Schwäche">Hilft nicht bei Einzelstücken, etwa einem Denkmal</td></tr>
+          <tr role="row"><td role="cell">Sachwert</td><td role="cell" data-label="Rechnung">Heutige Baukosten abzüglich Alter, plus Grundstück</td><td role="cell" data-label="Passt für">Einfamilienhäuser ohne passende Vergleiche</td><td role="cell" data-label="Schwäche">Baukosten sind kein Marktpreis. Das Ergebnis muss angepasst werden</td></tr>
+          <tr role="row"><td role="cell">Ertragswert</td><td role="cell" data-label="Rechnung">Jährliche Miete nach Abzug der Kosten, umgerechnet auf einen Wert</td><td role="cell" data-label="Passt für">Mehrfamilienhäuser und vermietete Wohnungen</td><td role="cell" data-label="Schwäche">Sagt wenig, wenn Sie selbst einziehen</td></tr>
+        </tbody>
+      </table>
+      <p>Für Käufer sind die Vergleichspreise am wichtigsten, wenn es genug davon gibt. Beim Kauf einer Wohnung können Sie mit der Miete gegenrechnen: Der <a href="/blog/kaufpreisfaktor-mietrendite">Kaufpreisfaktor</a> zeigt, ob der Preis zur Miete passt.</p>
 
       <h2>Kaufpreis über dem Verkehrswert: Was heißt das?</h2>
       <p>Verboten ist das nicht. Sie dürfen mehr bezahlen, als ein Gutachter für angemessen hält. Zwei Folgen sollten Sie kennen:</p>

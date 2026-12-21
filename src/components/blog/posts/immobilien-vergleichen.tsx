@@ -185,7 +185,7 @@ export default function ImmobilienVergleichen() {
 
       <h3>Fehler 1: Äpfel mit Birnen vergleichen</h3>
       <p>
-        Eine Erdgeschosswohnung mit Garten ist nicht vergleichbar mit einer Dachgeschosswohnung mit Balkon — auch nicht im selben Haus. Erdgeschoss hat niedrigeren Quadratmeterpreis (Einbruchrisiko, weniger Licht), aber ggf. Gartennutzung. Achten Sie auf möglichst ähnliche Vergleichsobjekte: gleicher Gebäudetyp, ähnliche Etage, ähnliches Baujahr.
+        Vergleichen Sie nur Häuser mit Häusern und Wohnungen mit Wohnungen. Achten Sie dabei vor allem auf ein ähnliches Baujahr. In Hamburg kostete eine 10 Jahre alte Wohnung 28 % mehr je Quadratmeter als eine 30 Jahre alte. Zwischen Erdgeschoss und Dachgeschoss lagen nur rund 5 %. Woher diese Zahlen kommen, steht in der <a href="/blog/eigentumswohnung-kaufen-expose">Checkliste Eigentumswohnung</a>.
       </p>
 
       <h3>Fehler 2: Sanierungskosten ignorieren</h3>

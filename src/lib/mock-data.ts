@@ -131,7 +131,7 @@ export const MOCK_ANALYSIS_RESULT: AnalysisResult = {
   verhandlungstipps: [
     'Zielpreis 375.000 €, Einstiegsgebot 365.000 €: Der Quadratmeterpreis liegt schon 8% unter dem Stadtteil-Durchschnitt, der Zielpreis noch einmal 3,6% unter dem Angebot. Das ist realistisch, denn die bezahlten Preise lagen in Berlin Ende 2025 im Schnitt 5,5% unter den Angebotspreisen.',
     'Argumentieren Sie mit dem Sanierungsbedarf: Elektrik, Fenster und der Anteil an einer neuen Heizung kosten in den nächsten 10 Jahren rund 21.000–34.000 €. Das stützt den Zielpreis von 375.000 €.',
-    'Fragen Sie nach der Höhe der Instandhaltungsrücklage. Bei einem Haus von 1965 sollten rund 50–100 € je m² angespart sein, für 78 m² also 3.900–7.800 €. Liegt der Stand deutlich darunter, ist das ein starkes Verhandlungsargument.',
+    'Fragen Sie nach dem Stand der Erhaltungsrücklage. Reicht das Geld nicht für die neue Heizung des Hauses, zahlen die Eigentümer den Rest als Sonderumlage. Das ist ein starkes Argument für einen niedrigeren Preis.',
     'Die Energieeffizienzklasse D und der absehbare Heizungstausch sind weitere Kostenargumente.',
     'Erkundigen Sie sich nach den WEG-Protokollen der letzten 3 Jahre – geplante Sonderumlagen oder Streitigkeiten offenbaren Risiken.',
     'Bieten Sie eine schnelle, unkomplizierte Abwicklung an – das ist für viele Verkäufer wertvoller als ein höherer Preis.',

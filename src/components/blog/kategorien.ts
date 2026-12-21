@@ -65,7 +65,7 @@ export const KATEGORIEN: Kategorie[] = [
       { href: '/hauspreise-landkreise', label: 'Hauspreise nach Landkreis' },
       { href: '/immobilienpreise-nrw', label: 'Immobilienpreise in NRW' },
       { href: '/bodenrichtwerte', label: 'Bodenrichtwerte' },
-      { href: '/kaufnebenkosten-index', label: 'Kaufnebenkosten je Bundesland' },
+      { href: '/blog/grunderwerbsteuer-2026-bundeslaender', label: 'Grunderwerbsteuer nach Bundesland' },
     ],
   },
   {

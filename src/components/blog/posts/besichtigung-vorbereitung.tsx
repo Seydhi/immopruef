@@ -28,7 +28,7 @@ export default function BesichtigungVorbereitung() {
       <h2>Vor der Besichtigung: 15 Minuten Vorbereitung</h2>
       <ol>
         <li><strong>Exposé noch einmal lesen:</strong> Notieren Sie, was fehlt oder unklar ist. Daraus werden Ihre ersten Fragen.</li>
-        <li><strong>Lage ansehen:</strong> Prüfen Sie Entfernungen und Straßenbild im Kartendienst und den Lärm in der Lärmkarte Ihres Bundeslands.</li>
+        <li><strong>Lage ansehen:</strong> Prüfen Sie Entfernungen und Straßenbild im Kartendienst. Karten zu Lärm, Hochwasser und Internet finden Sie unter <a href="/blog/lagebewertung-hauskauf">Lage einer Immobilie prüfen</a>.</li>
         <li><strong>Unterlagen anfordern:</strong> Energieausweis, Grundriss und Wohnflächenberechnung sollten Sie vorher kennen. Die vollständige Liste: <a href="/blog/unterlagen-vor-immobilienkauf">Unterlagen beim Hauskauf</a>.</li>
         <li><strong>Checkliste ausdrucken</strong> oder auf das Handy laden.</li>
       </ol>
@@ -92,7 +92,7 @@ export default function BesichtigungVorbereitung() {
       <h2>5. Eigentümergemeinschaft (nur bei Wohnungen)</h2>
       <ol>
         <li><strong>Wie viel Geld liegt in der Erhaltungsrücklage?</strong>
-          <br/>Als Faustregel gelten 50 bis 100 € je Quadratmeter Wohnfläche des Gebäudes. Bei deutlich weniger ist eine Sonderumlage wahrscheinlich.</li>
+          <br/>Das Geld sollte für die nächste große Reparatur reichen. Ein neues Dach für 120.000 € sind bei 1.000 m² Wohnfläche 120 € je m². Liegt viel weniger auf dem Konto, ist eine Sonderumlage wahrscheinlich.</li>
         <li><strong>Sind Sonderumlagen geplant oder in den letzten drei Jahren beschlossen worden?</strong>
           <br/>Ein Nein ist nur glaubwürdig, wenn die Rücklage gefüllt ist und keine große Sanierung ansteht.</li>
         <li><strong>Kann ich die Protokolle der letzten drei Eigentümerversammlungen sehen?</strong>
@@ -102,6 +102,9 @@ export default function BesichtigungVorbereitung() {
         <li><strong>Gibt es Eigentümer mit Zahlungsrückständen?</strong>
           <br/>Fallen Zahlungen aus, müssen die übrigen Eigentümer die Lücke füllen.</li>
       </ol>
+      <p>
+        Für Wohnungen gibt es eine eigene Liste mit 20 Punkten: <a href="/blog/eigentumswohnung-kaufen-expose">Checkliste Eigentumswohnung</a>.
+      </p>
 
       <h2>6. Grundriss und Wohnfläche</h2>
       <ol>

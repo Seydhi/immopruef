@@ -1,8 +1,9 @@
+/** `breit`: nur auf breiten Bildschirmen, auf dem Handy fehlt der Platz */
 const NAV_LINKS = [
   { href: '/blog', label: 'Ratgeber' },
   { href: '/rechner', label: 'Rechner' },
-  { href: '/kaufnebenkosten-index', label: 'Kaufnebenkosten' },
-  { href: '/ueber-uns', label: 'Über uns' },
+  { href: '/grunderwerbsteuer-rechner', label: 'Kaufnebenkosten', breit: true },
+  { href: '/ueber-uns', label: 'Über uns', breit: true },
 ]
 
 export default function Header() {
@@ -18,7 +19,7 @@ export default function Header() {
             key={l.href}
             href={l.href}
             className={`text-cream/90 hover:text-gold-light transition-colors text-[13px] sm:text-sm font-medium whitespace-nowrap ${
-              l.href === '/kaufnebenkosten-index' || l.href === '/ueber-uns' ? 'hidden md:inline' : ''
+              l.breit ? 'hidden md:inline' : ''
             }`}
           >
             {l.label}

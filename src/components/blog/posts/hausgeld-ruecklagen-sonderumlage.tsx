@@ -92,6 +92,7 @@ export default function HausgeldRuecklagenSonderumlage() {
         <li>Schriftlich nach geplanten Umlagen fragen.</li>
         <li>Die Kosten im Kaufvertrag dem Verkäufer zuweisen oder vom Preis abziehen.</li>
       </ol>
+      <p>Was Sie sonst noch prüfen sollten, steht in der <a href="/blog/eigentumswohnung-kaufen-expose">Checkliste Eigentumswohnung</a>.</p>
       <p><strong>ImmoPrüf</strong> liest das Exposé einer Eigentumswohnung für Sie aus, ordnet das Hausgeld ein und nennt die Unterlagen, die noch fehlen. Mehr dazu unter <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a> (ab 19 €). Eine Rechtsberatung ersetzt das nicht.</p>
     </>
   )

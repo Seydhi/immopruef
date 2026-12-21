@@ -71,6 +71,7 @@ export default function VorkaufsrechtGemeindeMilieuschutz() {
 
       <h2>Nicht verwechseln: Vorkaufsrecht des Mieters</h2>
       <p>Wurde eine vermietete Wohnung erst nach dem Einzug des Mieters in Eigentum umgewandelt, hat der Mieter beim ersten Verkauf ein eigenes Vorkaufsrecht. Er hat zwei Monate Zeit, nachdem er vom Inhalt des Kaufvertrags erfahren hat (<a href="https://www.gesetze-im-internet.de/bgb/__577.html" target="_blank" rel="noopener noreferrer">§ 577 BGB</a>). Daneben kann im Grundbuch ein Vorkaufsrecht für eine bestimmte Person eingetragen sein, etwa für Nachbarn oder Angehörige.</p>
+      <p>Ab wann Sie bei einer vermieteten Wohnung selbst einziehen können, steht in <a href="/blog/vermietete-wohnung-kaufen">Vermietete Wohnung kaufen</a>.</p>
 
       <h2>So klären Sie es vor dem Notartermin</h2>
       <ol>
@@ -79,7 +80,7 @@ export default function VorkaufsrechtGemeindeMilieuschutz() {
         <li>Fragen Sie im Sanierungsgebiet nach dem Ausgleichsbetrag.</li>
         <li>Planen Sie einen Umbau, dann fragen Sie vor der Unterschrift, ob er genehmigt würde. Lassen Sie sich die Antwort schriftlich geben.</li>
       </ol>
-      <p>Im Exposé steht davon meist nichts. <strong>ImmoPrüf</strong> wertet das Angebot aus und schreibt Ihnen auf, welche Fragen zu Lage, Preis und Risiken offen sind. Mehr dazu unter <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a> (ab 19 €). Die Auskunft der Gemeinde ersetzt das nicht. Was die Lage sonst noch ausmacht, lesen Sie in <a href="/blog/lagebewertung-hauskauf">Lagebewertung beim Hauskauf</a>.</p>
+      <p>Im Exposé steht davon meist nichts. <strong>ImmoPrüf</strong> wertet das Angebot aus und schreibt Ihnen auf, welche Fragen zu Lage, Preis und Risiken offen sind. Mehr dazu unter <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a> (ab 19 €). Die Auskunft der Gemeinde ersetzt das nicht. Wie Sie Lärm, Hochwasser und Internet an der Adresse prüfen, steht unter <a href="/blog/lagebewertung-hauskauf">Lage einer Immobilie prüfen</a>.</p>
     </>
   )
 }

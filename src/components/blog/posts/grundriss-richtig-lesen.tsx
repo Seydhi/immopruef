@@ -171,7 +171,7 @@ export default function GrundrissRichtigLesen() {
       </p>
       <ul>
         <li><strong>Licht:</strong> Der Schreibtisch steht am besten so, dass das Fenster an der Seite liegt. Dann blendet die Sonne nicht, und der Bildschirm spiegelt nicht.</li>
-        <li><strong>Lärm:</strong> Besichtigen Sie an einem Werktag am Vormittag, also zu Ihrer Arbeitszeit. Öffnen Sie im künftigen Arbeitszimmer das Fenster und hören Sie eine Minute zu. Mehr dazu unter <a href="/blog/lagebewertung-hauskauf">Lagebewertung beim Hauskauf</a>.</li>
+        <li><strong>Lärm:</strong> Besichtigen Sie an einem Werktag am Vormittag, also zu Ihrer Arbeitszeit. Öffnen Sie im künftigen Arbeitszimmer das Fenster und hören Sie eine Minute zu. Wie laut die Straße ist, zeigt auch die amtliche Lärmkarte. Den Link finden Sie unter <a href="/blog/lagebewertung-hauskauf">Lage einer Immobilie prüfen</a>.</li>
         <li><strong>Internet:</strong> Fragen Sie den Verkäufer, welchen Anschluss er nutzt. Was an der Adresse möglich ist, zeigt der <a href="https://gigabitgrundbuch.bund.de/GIGA/DE/Breitbandatlas/Vollbild/start.html" target="_blank" rel="noopener noreferrer">Breitbandatlas</a> der Bundesnetzagentur, den Handyempfang ihr <a href="https://gigabitgrundbuch.bund.de/GIGA/DE/MobilfunkMonitoring/start.html" target="_blank" rel="noopener noreferrer">Mobilfunk-Monitoring</a>.</li>
         <li><strong>Strom:</strong> Zählen Sie die Steckdosen an der Wand, an der gearbeitet wird, und suchen Sie nach einem Netzwerkanschluss. In älteren Häusern lohnt sich dabei ein Blick auf die <a href="/blog/elektroinstallation-altbau-pruefen">Elektrik</a>.</li>
       </ul>

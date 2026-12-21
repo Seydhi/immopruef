@@ -63,8 +63,8 @@ export default function HausgeldProQm() {
       <li><strong>Serviceumfang:</strong> Hausmeister, Gartenpflege, Concierge — Komfort steht auf der Abrechnung.</li>
       </ul>
 
-      <h2>Die gesunde Zusammensetzung</h2>
-      <p>Die Gesamtsumme sagt wenig ohne die Aufschlüsselung. Als Faustwerte für ein normal bewirtschaftetes Gebäude:</p>
+      <h2>So setzt sich das Hausgeld zusammen</h2>
+      <p>Die Summe allein sagt wenig. Übliche Anteile sind:</p>
       <table>
       <thead>
       <tr><th>Block</th><th>Anteil am Hausgeld</th><th>Bei Vermietung umlagefähig?</th></tr>
@@ -72,27 +72,31 @@ export default function HausgeldProQm() {
       <tbody>
       <tr><td>Betriebskosten (Wasser, Müll, Versicherung, Hausmeister, Reinigung)</td><td>40–55 %</td><td>Ja, überwiegend</td></tr>
       <tr><td>Heizkosten-Vorauszahlung</td><td>15–25 %</td><td>Ja</td></tr>
-      <tr><td>Instandhaltungsrücklage</td><td>15–25 %</td><td>Nein</td></tr>
+      <tr><td>Erhaltungsrücklage</td><td>15–25 %, bei alten Häusern besser bis 40 %</td><td>Nein</td></tr>
       <tr><td>Verwaltung</td><td>25–40 € je Einheit</td><td>Nein</td></tr>
       </tbody>
       </table>
-      <p>Für Kapitalanleger ist die letzte Spalte bares Geld: Rücklage und Verwaltung bleiben beim Eigentümer hängen und schmälern die Rendite — Details in <a href="/blog/wohnung-kaufen-vermieten-kapitalanlage">Wohnung als Kapitalanlage</a>.</p>
+      <p>Wenn Sie vermieten, zählt die letzte Spalte: Rücklage und Verwaltung zahlen Sie selbst. Was dann übrig bleibt, steht in <a href="/blog/wohnung-kaufen-vermieten-kapitalanlage">Wohnung kaufen und vermieten</a>.</p>
 
-      <h2>Rücklagen-Benchmark: die zweite Zahl, die zählt</h2>
-      <p>Zum Hausgeld-Check gehört immer der Blick auf die Instandhaltungsrücklage — Kontostand <em>und</em> Zuführung:</p>
+      <h2>Reicht die Rücklage?</h2>
+      <p>Das Hausgeld zeigt, was Sie jeden Monat zahlen. Genauso wichtig ist die Erhaltungsrücklage, also das gesparte Geld für Reparaturen. Das Gesetz verlangt eine „angemessene“ Rücklage, nennt aber keine Zahl (<a href="https://www.gesetze-im-internet.de/woeigg/__19.html" target="_blank" rel="noopener noreferrer">§ 19 WEG</a>). Prüfen Sie deshalb zwei Dinge.</p>
+
+      <h3>Wie viel liegt auf dem Konto?</h3>
+      <p>Teilen Sie die Rücklage durch die Wohnfläche des ganzen Hauses. Vergleichen Sie das mit der nächsten großen Reparatur.</p>
+      <p>Ein Beispiel: In einem Haus mit 1.000 m² liegen 40.000 € auf dem Konto, also 40 € je m². Ein neues Dach für 120.000 € kostet 120 € je m². Es fehlen 80 € je m². Bei einer Wohnung mit 80 m² sind das 6.400 €.</p>
+
+      <h3>Wie viel kommt jeden Monat dazu?</h3>
       <table>
       <thead>
-      <tr><th>Kennzahl</th><th>Richtwert</th><th>Beispiel 10 Parteien, 800 m²</th></tr>
+      <tr><th>Baujahr</th><th>Richtwert je m²</th><th>Bei 80 m²</th></tr>
       </thead>
       <tbody>
-      <tr><td>Kontostand</td><td>50–100 € je m² Gesamtwohnfläche</td><td>40.000–80.000 €</td></tr>
-      <tr><td>Monatliche Zuführung, Baujahr ab 2010</td><td>rund 1,00 €/m²</td><td>800 €/Monat</td></tr>
-      <tr><td>Monatliche Zuführung, 1991 bis 2009</td><td>rund 1,50 €/m²</td><td>1.200 €/Monat</td></tr>
-      <tr><td>Monatliche Zuführung, bis 1990</td><td>rund 2,00 €/m²</td><td>1.600 €/Monat</td></tr>
-      <tr><td>Kritische Schwelle</td><td>Kontostand unter 20.000 € bei 10 Parteien</td><td>Jede größere Maßnahme = Sonderumlage</td></tr>
+      <tr><td>ab 2010</td><td>rund 1,00 €</td><td>80 €</td></tr>
+      <tr><td>1991 bis 2009</td><td>rund 1,50 €</td><td>120 €</td></tr>
+      <tr><td>bis 1990</td><td>rund 2,00 €</td><td>160 €</td></tr>
       </tbody>
       </table>
-      <p>Zur Größenordnung der Maßnahmen: Eine Dachsanierung am Mehrfamilienhaus kostet 80.000–150.000 € (8.000–15.000 € je Einheit), eine Fassadendämmung 100.000–200.000 € (10.000–20.000 € je Einheit). Die empfohlene Rücklage für ein konkretes Gebäude berechnet der <a href="/instandhaltungsruecklage-rechner">Instandhaltungsrücklage-Rechner</a> nach Faustregel und Peterscher Formel.</p>
+      <p>Zum Vergleich: Bei Sozialwohnungen gibt es amtliche Höchstsätze für Reparaturen (<a href="https://www.gesetze-im-internet.de/bvo_2/__28.html" target="_blank" rel="noopener noreferrer">§ 28 der Zweiten Berechnungsverordnung</a>). Seit Januar 2026 sind das je nach Alter des Hauses <a href="https://www.immowelt.de/ratgeber/wohnen/instandhaltungsruecklage" target="_blank" rel="noopener noreferrer">11,50 bis 18,62 € je m² im Jahr</a>, also 0,96 bis 1,55 € im Monat. Unsere Richtwerte liegen etwas höher, damit Sie auf der sicheren Seite sind. Was zu Ihrem Haus passt, rechnet der <a href="/instandhaltungsruecklage-rechner">Rücklagen-Rechner</a> aus.</p>
 
       <h2>Beispielrechnung: 80-m²-Wohnung</h2>
       <table>
@@ -115,13 +119,13 @@ export default function HausgeldProQm() {
       <ul>
       <li><strong>Hausgeld unter 2,50 €/m²:</strong> Meist fließt zu wenig in die Rücklage. Die Kosten sind dann nicht gespart, sondern verschoben.</li>
       <li><strong>Steigerung über 3 % pro Jahr:</strong> Ursache klären (Energie? Beschlossene Maßnahmen? Ausfälle?).</li>
-      <li><strong>Rücklage unter Richtwert + sichtbarer Sanierungsbedarf:</strong> Die Sonderumlage ist absehbar — bei Dach oder Heizung typisch 8.000–20.000 € je Einheit. Wichtig: Maßgeblich ist die <em>Fälligkeit</em>, nicht der Beschluss. Eine vor dem Kauf beschlossene, aber erst nach dem Eigentumsübergang fällige Umlage zahlt der Käufer; eine bereits vorher fällige schuldet der Verkäufer. Regeln Sie die Aufteilung ausdrücklich im Kaufvertrag.</li>
-      <li><strong>Aufschlüsselung wird nicht herausgegeben:</strong> Hausgeldabrechnung, Wirtschaftsplan und die WEG-Protokolle der letzten drei Jahre sind Standard-Unterlagen — Zurückhalten ist selbst ein Signal.</li>
+      <li><strong>Wenig Rücklage und sichtbarer Sanierungsbedarf:</strong> Dann ist eine Sonderumlage absehbar. Sie trifft den, der bei Fälligkeit im Grundbuch steht, auch wenn der Beschluss älter ist. Wie Sie das im Kaufvertrag regeln, steht in <a href="/blog/hausgeld-ruecklagen-sonderumlage">Sonderumlage beim Wohnungskauf</a>.</li>
+      <li><strong>Der Verkäufer rückt die Unterlagen nicht heraus:</strong> Hausgeldabrechnung, Wirtschaftsplan und die Protokolle der letzten drei Jahre kann jeder Eigentümer besorgen. Fragen Sie nach dem Grund.</li>
       </ul>
-      <p>Was genau in Teilungserklärung und WEG-Protokollen steht und wie Sie es lesen: <a href="/blog/teilungserklaerung-pruefen">Teilungserklärung prüfen</a> und <a href="/blog/eigentumswohnung-kaufen-expose">Eigentumswohnung kaufen: das Exposé richtig lesen</a>.</p>
+      <p>Alles, was Sie vor dem Kauf prüfen sollten, können Sie in der <a href="/blog/eigentumswohnung-kaufen-expose">Checkliste Eigentumswohnung</a> abhaken. Wie Sie das wichtigste Dokument lesen, zeigt <a href="/blog/teilungserklaerung-pruefen">Teilungserklärung prüfen</a>.</p>
 
       <h2>Fazit</h2>
-      <p>Der Benchmark in einer Zeile: <strong>3,00–4,50 €/m² normal, unter 2,50 €/m² verdächtig, über 6,00 €/m² erklärungsbedürftig</strong> — dazu Rücklagen-Kontostand 50–100 €/m² und Zuführung 1,00 bis 2,00 €/m² je nach Baujahr. Wer diese vier Zahlen vor dem Kauf abfragt, kennt die echte Monatsbelastung und das Sonderumlagen-Risiko, bevor der Notar den Stift zückt.</p>
+      <p><strong>3,00 bis 4,50 €/m² sind normal. Unter 2,50 €/m² und über 6,00 €/m² sollten Sie nachfragen.</strong> Je nach Baujahr sollten 1,00 bis 2,00 €/m² in die Rücklage fließen, und der Kontostand sollte für die nächste große Reparatur reichen. Fragen Sie diese Zahlen vor dem Kauf ab. Dann kennen Sie Ihre echte Belastung im Monat.</p>
       <p><strong>ImmoPrüf</strong> rechnet das für konkrete Angebote durch: Aus dem Exposé-Link oder PDF entsteht eine Ersteinschätzung mit vollständiger Kostenrechnung (inkl. Hausgeld-Einordnung bei Wohnungen), Preisbewertung, Risiken und den passenden Unterlagen-Fragen an den Verkäufer. <a href="/expose-pruefen-lassen">Jetzt Exposé prüfen lassen</a>.</p>
     </>
   )

@@ -66,8 +66,7 @@ export default function FehlerImmobilienkauf() {
       </p>
       <ul>
         <li>Google Maps: Entfernungen zu ÖPNV, Supermarkt, Schule messen</li>
-        <li>Lärmkarte der Stadt: Dezibel-Werte für die Adresse prüfen</li>
-        <li>Hochwasserkarte: Risikozone ausschließen</li>
+        <li>Lärm und Hochwasser: Adresse in den amtlichen Karten suchen. Die Links stehen unter <a href="/blog/lagebewertung-hauskauf">Lage einer Immobilie prüfen</a></li>
         <li>Bodenrichtwert über BORIS: Passt der Preis zur Lage?</li>
         <li>Street View: Wie sieht die Straße wirklich aus?</li>
         <li>wegweiser-kommune.de: Wächst oder schrumpft die Bevölkerung?</li>
@@ -102,16 +101,19 @@ export default function FehlerImmobilienkauf() {
         <strong>Der Irrtum:</strong> „Ich kaufe eine Wohnung, nicht eine Gemeinschaft.“
       </p>
       <p>
-        <strong>Die Realität:</strong> Bei einer Eigentumswohnung kaufen Sie sich in eine Eigentümergemeinschaft ein. Deren Entscheidungen betreffen direkt Ihr Geld: Sonderumlagen, Hausgeldhöhe, Sanierungsplan, Verwalterwahl. Eine schlecht geführte WEG mit leerer Rücklage und zerstrittenen Eigentümern kann den Wert Ihrer Wohnung um 10–20 % mindern.
+        <strong>Die Realität:</strong> Bei einer Eigentumswohnung kaufen Sie sich in eine Eigentümergemeinschaft ein. Deren Entscheidungen betreffen direkt Ihr Geld: Sonderumlagen, Hausgeldhöhe, Sanierungsplan, Verwalterwahl. Eine Gemeinschaft mit leerer Rücklage und zerstrittenen Eigentümern kostet Sie später Geld und macht den Wiederverkauf schwerer.
       </p>
       <p>
         <strong>So vermeiden Sie es:</strong> Fordern Sie vor dem Kauf drei Dokumente an:
       </p>
       <ol>
         <li><strong>WEG-Protokolle der letzten 3 Jahre:</strong> Geplante Sonderumlagen? Streitigkeiten? Rückstände?</li>
-        <li><strong>Kontostand der Instandhaltungsrücklage:</strong> Mindestens 50–100 € pro m² Wohnfläche sollten angespart sein</li>
-        <li><strong>Hausgeldabrechnung:</strong> Wie setzt sich das Hausgeld zusammen? Ist die Rücklage angemessen?</li>
+        <li><strong>Kontostand der Rücklage:</strong> Reicht das Geld für die nächste große Reparatur? Ein neues Dach für 120.000 € sind bei 1.000 m² Wohnfläche 120 € je m²</li>
+        <li><strong>Hausgeldabrechnung:</strong> Wie setzt sich das Hausgeld zusammen? Wie viel davon fließt in die Rücklage?</li>
       </ol>
+      <p>
+        Alle 20 Punkte zum Abhaken stehen in der <a href="/blog/eigentumswohnung-kaufen-expose">Checkliste Eigentumswohnung</a>.
+      </p>
 
       <h2>Fehler 7: Unvorbereitet besichtigen</h2>
       <p>

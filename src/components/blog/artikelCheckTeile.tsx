@@ -37,6 +37,33 @@ export function Auswahl<T extends string | number>({ titel, wert, moeglich, onCh
   )
 }
 
+/** Liste zum Abhaken mit zwei Antworten je Punkt. Ein zweiter Klick nimmt die Antwort zurück. */
+export function Abhakliste<P extends { id: string }, A extends string>({ punkte, name, antworten, stand, onChange, children }: {
+  punkte: P[]
+  name: (punkt: P) => string
+  antworten: { id: A; label: string }[]
+  stand: Partial<Record<string, A>>
+  onChange: (stand: Partial<Record<string, A>>) => void
+  children: (punkt: P) => ReactNode
+}) {
+  return (
+    <ul>
+      {punkte.map((p) => (
+        <li key={p.id} className="py-3.5 border-b border-ink/10 first:pt-0 sm:flex sm:items-center sm:justify-between sm:gap-5">
+          <div className="mb-2.5 sm:mb-0">{children(p)}</div>
+          <div role="group" aria-label={name(p)} className="flex gap-2 shrink-0">
+            {antworten.map((a) => (
+              <Chip key={a.id} aktiv={stand[p.id] === a.id} onClick={() => onChange({ ...stand, [p.id]: stand[p.id] === a.id ? undefined : a.id })}>
+                {a.label}
+              </Chip>
+            ))}
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export function Textfeld({ label, wert, onChange, platzhalter }: {
   label: string; wert: string; onChange: (wert: string) => void; platzhalter: string
 }) {
@@ -105,34 +132,38 @@ export function KopierText({ text, betreff, knopf }: { text: string; betreff?: s
   )
 }
 
+/** Ohne `frage` ist es der zweite Rechner im selben Artikel: Die Links zum Check stehen dann schon unter dem ersten. */
 export function Rahmen({ titel, einleitung, children, frage, werte = {} }: {
-  titel: string; einleitung: string; children: ReactNode; frage: string; werte?: Record<string, string | number>
+  titel: string; einleitung: ReactNode; children: ReactNode; frage?: string; werte?: Record<string, string | number>
 }) {
   const id = useId()
+  const Titel = frage ? 'h2' : 'h3'
   return (
-    <section aria-labelledby={id} className="mb-8 bg-white border border-gold/40 rounded-xl p-5 shadow-sm">
-      <h2 id={id} className="font-display text-xl font-semibold text-ink leading-snug mb-1">{titel}</h2>
+    <section aria-labelledby={id} className="werkzeug mb-8 bg-white border border-gold/40 rounded-xl p-5 shadow-sm">
+      <Titel id={id} className="font-display text-xl font-semibold text-ink leading-snug mb-1">{titel}</Titel>
       <p className="text-ink-mid text-sm leading-relaxed mb-4">{einleitung}</p>
       {children}
-      <div className="mt-4 pt-4 border-t border-ink/10">
-        <p className="text-sm text-ink leading-relaxed mb-3">{frage}</p>
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-          <a
-            href={zumCheck(werte)}
-            onClick={() => track('artikel_zum_check')}
-            className="inline-block bg-green text-cream font-medium text-sm px-5 py-2.5 rounded-lg hover:bg-green-mid transition-colors"
-          >
-            Kostenlos weiterprüfen
-          </a>
-          <a
-            href="/expose-pruefen-lassen"
-            onClick={() => track('artikel_zur_analyse')}
-            className="text-sm text-green underline underline-offset-2 hover:text-green-mid"
-          >
-            Exposé auswerten lassen, ab 19&nbsp;€
-          </a>
+      {frage && (
+        <div className="mt-4 pt-4 border-t border-ink/10">
+          <p className="text-sm text-ink leading-relaxed mb-3">{frage}</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <a
+              href={zumCheck(werte)}
+              onClick={() => track('artikel_zum_check')}
+              className="inline-block bg-green text-cream font-medium text-sm px-5 py-2.5 rounded-lg hover:bg-green-mid transition-colors"
+            >
+              Kostenlos weiterprüfen
+            </a>
+            <a
+              href="/expose-pruefen-lassen"
+              onClick={() => track('artikel_zur_analyse')}
+              className="text-sm text-green underline underline-offset-2 hover:text-green-mid"
+            >
+              Exposé auswerten lassen, ab 19&nbsp;€
+            </a>
+          </div>
         </div>
-      </div>
+      )}
     </section>
   )
 }

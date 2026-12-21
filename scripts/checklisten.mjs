@@ -1,11 +1,13 @@
-// Druck-Checklisten als PDF: node scripts/checklisten.mjs
+// Druck-Checklisten als PDF: node scripts/checklisten.mjs [hausbesichtigung | unterlagen-hauskauf | eigentumswohnung]
 // Ergebnis liegt eingecheckt in public/checklisten/ (kein Teil des Builds).
 // Inhaltlich gehören sie zu den Artikeln besichtigung-vorbereitung und
 // unterlagen-vor-immobilienkauf. Wer dort Fragen ändert, ändert sie auch hier.
+// Die Punkte für die Eigentumswohnung kommen aus src/lib/wohnungspunkte.ts.
 import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import puppeteer from 'puppeteer'
+import { WOHNUNGSPUNKTE, WOHNUNGSTEILE } from '../src/lib/wohnungspunkte.ts'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const ZIEL = join(ROOT, 'public', 'checklisten')
@@ -37,6 +39,7 @@ th { text-align: left; font-size: 7.6pt; font-weight: 600; color: #2d4a3e; borde
 td { border-bottom: .5pt solid #cfcfc7; padding: 1.25mm 1.4mm; vertical-align: top }
 .weit td { padding-top: 1.95mm; padding-bottom: 1.95mm }
 .m { text-align: center; width: 17mm }
+th.m { white-space: nowrap }
 .grau { color: #6b6b64 }
 .hinweis { background: #f5f2eb; border-left: 2pt solid #2d4a3e; padding: 2.4mm 3mm; margin-bottom: 4.5mm }
 .zeilen div { border-bottom: .5pt solid #b9b9b1; height: 6.6mm }
@@ -145,10 +148,31 @@ const UNTERLAGEN = dokument('Checkliste Unterlagen beim Hauskauf', [
     + fuss('Exposé vorab kostenlos prüfen:', 'immopruef.de/kostenloser-expose-check', 'Seite 2 von 2'),
 ])
 
+// ── Eigentumswohnung ────────────────────────────────────────────────────────
+const punkte = (teil) => `<h2>${esc(teil.titel)}</h2><table class="weit"><thead><tr><th style="width:7mm"></th><th>Punkt</th><th class="m">in Ordnung</th><th class="m">nachfragen</th><th style="width:44mm">Notiz</th></tr></thead><tbody>${teil.punkte.map((p) => `<tr><td>${WOHNUNGSPUNKTE.indexOf(p) + 1}</td><td><strong>${esc(p.name)}</strong><br><span class="grau">${esc(p.gut)}</span></td><td class="m"><i></i></td><td class="m"><i></i></td><td></td></tr>`).join('')}</tbody></table>`
+const WOHNUNG = dokument('Checkliste Eigentumswohnung', [
+  kopf('Checkliste Eigentumswohnung', `${WOHNUNGSPUNKTE.length} Punkte vom ersten Angebot bis zum Notartermin`)
+    + '<div class="kopf"><div>Adresse</div><div>Kaufpreis</div><div>Wohnfläche</div><div>Hausgeld im Monat</div></div>'
+    + punkte(WOHNUNGSTEILE[0]) + punkte(WOHNUNGSTEILE[1])
+    + fuss('Mit fertiger Nachricht an den Makler:', 'immopruef.de/blog/eigentumswohnung-kaufen-expose', 'Seite 1 von 2'),
+  kopf('Unterlagen und Zahlen', 'Erst unterschreiben, wenn Sie alles gelesen haben')
+    + punkte(WOHNUNGSTEILE[2])
+    + `<h2>Drei Zahlen zum Ausrechnen</h2><table><thead><tr><th>Zahl</th><th>So rechnen Sie</th><th style="width:34mm">Ihr Wert</th><th style="width:52mm">Zum Vergleich</th></tr></thead><tbody>${[
+      ['Preis je m²', 'Kaufpreis ohne Stellplatz : Wohnfläche', 'ähnliche Wohnungen im Viertel'],
+      ['Hausgeld je m²', 'Hausgeld im Monat : Wohnfläche', '3,00 bis 4,50 €'],
+      ['Rücklage je m²', 'Rücklage des Hauses : Fläche aller Wohnungen', 'nächste große Reparatur, umgerechnet auf den m²'],
+    ].map(([zahl, weg, vergleich]) => `<tr style="height:9.6mm"><td><strong>${zahl}</strong></td><td class="grau">${weg}</td><td style="text-align:right">€</td><td class="grau">${vergleich}</td></tr>`).join('')}</tbody></table>`
+    + '<div class="hinweis"><strong>Textvorlage:</strong> Guten Tag, vor dem Kauf möchte ich die Unterlagen der Eigentümergemeinschaft lesen. Bitte schicken Sie mir: Teilungserklärung mit Aufteilungsplan und Nachträgen, Protokolle der letzten drei Versammlungen, aktuellen Wirtschaftsplan, letzte Hausgeldabrechnung, letzten Vermögensbericht und die Berechnung der Wohnfläche. Sind Sonderumlagen beschlossen oder im Gespräch? Wer bezahlt neue Fenster? Mit freundlichen Grüßen</div>'
+    + `<h2>Notizen</h2><div class="zeilen">${'<div></div>'.repeat(7)}</div>`
+    + fuss('Exposé vorab kostenlos prüfen:', 'immopruef.de/kostenloser-expose-check', 'Seite 2 von 2'),
+])
+
 mkdirSync(ZIEL, { recursive: true })
 const browser = await puppeteer.launch({ headless: true })
 try {
-  for (const [datei, html] of [['checkliste-hausbesichtigung', BESICHTIGUNG], ['checkliste-unterlagen-hauskauf', UNTERLAGEN]]) {
+  for (const [name, html] of [['hausbesichtigung', BESICHTIGUNG], ['unterlagen-hauskauf', UNTERLAGEN], ['eigentumswohnung', WOHNUNG]]) {
+    if (process.argv[2] && process.argv[2] !== name) continue
+    const datei = `checkliste-${name}`
     const page = await browser.newPage()
     await page.setContent(html, { waitUntil: 'load' })
     await page.evaluate(() => document.fonts.ready)

@@ -120,7 +120,7 @@ export default function BaulastenGrunddienstbarkeiten() {
       </tbody>
       </table>
       
-      <p>Das Wegerecht zu Ihren Lasten und die Abstandsflächenbaulast schränken die Nutzung ein, ohne dass man sie der Immobilie ansieht. Wer einen späteren Anbau eingeplant hat, zahlt unter Umständen einen Preis, der die volle Bebaubarkeit voraussetzt, obwohl diese rechtlich gar nicht gegeben ist. Das eigene Zuwegungsrecht dagegen ist hier sogar ein Pluspunkt. Genau diese Unterscheidung entscheidet, ob ein Angebot fair bepreist ist. Wie Sie die Lage insgesamt einordnen, behandelt unser Beitrag zur <a href="/blog/lagebewertung-hauskauf">Lagebewertung beim Hauskauf</a>.</p>
+      <p>Das Wegerecht zu Ihren Lasten und die Abstandsflächenbaulast schränken die Nutzung ein, ohne dass man sie der Immobilie ansieht. Wer einen späteren Anbau eingeplant hat, zahlt unter Umständen einen Preis, der die volle Bebaubarkeit voraussetzt, obwohl diese rechtlich gar nicht gegeben ist. Das eigene Zuwegungsrecht dagegen ist hier sogar ein Pluspunkt. Genau diese Unterscheidung entscheidet, ob ein Angebot fair bepreist ist. Wie Sie die Lage insgesamt prüfen, steht unter <a href="/blog/lagebewertung-hauskauf">Lage einer Immobilie prüfen</a>.</p>
       
       <h2>So prüfen Sie beide Register vor dem Kauf</h2>
       

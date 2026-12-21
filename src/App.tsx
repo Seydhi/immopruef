@@ -44,7 +44,7 @@ const FUSS: [string, string][] = [
   ['/expose-pruefen-lassen', 'Exposé prüfen lassen'],
   ['/blog', 'Blog'],
   ['/rechner', 'Rechner'],
-  ['/kaufnebenkosten-index', 'Kaufnebenkosten je Bundesland'],
+  ['/blog/grunderwerbsteuer-2026-bundeslaender', 'Grunderwerbsteuer nach Bundesland'],
   ['/hauspreise-landkreise', 'Hauspreise nach Landkreis'],
   ['/immobilienpreise-nrw', 'Immobilienpreise NRW'],
   ['/ueber-uns', 'Über uns'],

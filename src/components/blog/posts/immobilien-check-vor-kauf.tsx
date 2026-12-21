@@ -42,12 +42,12 @@ export default function ImmobilienCheckVorKauf() {
         </thead>
         <tbody role="rowgroup">
           <tr role="row"><td role="cell">ÖPNV-Anbindung</td><td role="cell" data-label="Tool">Google Maps</td><td role="cell" data-label="Risiko">Wertverlust bei schlechter Anbindung</td></tr>
-          <tr role="row"><td role="cell">Lärmbelastung</td><td role="cell" data-label="Tool">Lärmkarte der Stadt</td><td role="cell" data-label="Risiko">Gesundheit, Wohnqualität, Wiederverkauf</td></tr>
-          <tr role="row"><td role="cell">Hochwasserrisiko</td><td role="cell" data-label="Tool">Hochwasserkarte des Landes</td><td role="cell" data-label="Risiko">Versicherbarkeit, Substanzschäden</td></tr>
+          <tr role="row"><td role="cell">Lärmbelastung</td><td role="cell" data-label="Tool">Lärmkarte des Umweltbundesamts</td><td role="cell" data-label="Risiko">Gesundheit, Wohnqualität, Wiederverkauf</td></tr>
+          <tr role="row"><td role="cell">Hochwasserrisiko</td><td role="cell" data-label="Tool">Hochwasserkarte des Bundes</td><td role="cell" data-label="Risiko">Versicherbarkeit, Substanzschäden</td></tr>
           <tr role="row"><td role="cell">Nahversorgung</td><td role="cell" data-label="Tool">Google Maps</td><td role="cell" data-label="Risiko">Auto-Abhängigkeit, Wertstabilität</td></tr>
           <tr role="row"><td role="cell">Bevölkerungstrend</td><td role="cell" data-label="Tool">wegweiser-kommune.de</td><td role="cell" data-label="Risiko">Langfristige Wertentwicklung</td></tr>
           <tr role="row"><td role="cell">Bebauungsplan</td><td role="cell" data-label="Tool">Website der Gemeinde</td><td role="cell" data-label="Risiko">Nachverdichtung, Verschattung, Gewerbe</td></tr>
-          <tr role="row"><td role="cell">Breitband</td><td role="cell" data-label="Tool">breitbandatlas.de</td><td role="cell" data-label="Risiko">Homeoffice-Tauglichkeit</td></tr>
+          <tr role="row"><td role="cell">Breitband</td><td role="cell" data-label="Tool">Breitbandatlas</td><td role="cell" data-label="Risiko">Homeoffice-Tauglichkeit</td></tr>
         </tbody>
       </table>
       <p>
@@ -163,12 +163,12 @@ export default function ImmobilienCheckVorKauf() {
       </p>
       <ul>
         <li><strong>Lärm:</strong> Die <a href="https://gis.uba.de/maps/resources/apps/laermkartierung/index.html?lang=de" target="_blank" rel="noopener noreferrer">Lärmkarte des Umweltbundesamts</a> zeigt den Lärm von Straßen, Bahnstrecken und Flughäfen. Schalten Sie auch den Nachtwert ein. Zum Schutz der Gesundheit sollten es nachts höchstens 55 dB(A) sein, so das <a href="https://www.umweltbundesamt.de/themen/laerm/verkehrslaerm/strassenverkehrslaerm" target="_blank" rel="noopener noreferrer">Umweltbundesamt</a>. Erfasst sind nur Ballungsräume mit mehr als 100.000 Einwohnern, stark befahrene Straßen und Bahnstrecken sowie große Flughäfen. Zeigt die Karte an Ihrer Adresse nichts an, kann es dort trotzdem laut sein.</li>
-        <li><strong>Hochwasser:</strong> Die <a href="https://geoportal.bafg.de/karten/HWRM_Aktuell/" target="_blank" rel="noopener noreferrer">Hochwasserkarte der Bundesanstalt für Gewässerkunde</a> zeigt, welche Flächen überflutet werden können und wie hoch das Wasser dort steht. Erfasst sind nur Gebiete mit erheblichem Risiko an Flüssen und Küsten. Starkregen ist nicht enthalten. Die Folgen für Versicherung und Kaufpreis erklärt <a href="/blog/hochwasser-risiko-immobilie-pruefen">Hochwasserrisiko einer Immobilie prüfen</a>.</li>
+        <li><strong>Hochwasser:</strong> Die <a href="https://geoportal.bafg.de/karten/HWRM_Aktuell/" target="_blank" rel="noopener noreferrer">Hochwasserkarte der Bundesanstalt für Gewässerkunde</a> zeigt, welche Flächen überflutet werden können und wie hoch das Wasser dort steht. Stellen Sie die Eintrittswahrscheinlichkeit auf „niedrig“, sonst sehen Sie nur häufiges Hochwasser. Erfasst sind nur Gebiete mit erheblichem Risiko an Flüssen und Küsten. Starkregen ist nicht enthalten. Die Folgen für Versicherung und Kaufpreis erklärt <a href="/blog/hochwasser-risiko-immobilie-pruefen">Hochwasserrisiko einer Immobilie prüfen</a>.</li>
         <li><strong>Bodenrichtwert:</strong> Unsere <a href="/bodenrichtwerte">Übersicht der Bodenrichtwerte</a> führt zu den Portalen aller 16 Bundesländer. Bei einem Haus multiplizieren Sie den Wert mit der Grundstücksfläche. Das ergibt ungefähr den Bodenwert, der Rest des Kaufpreises entfällt auf das Gebäude.</li>
-        <li><strong>Internet:</strong> Der <a href="https://www.breitbandatlas.de" target="_blank" rel="noopener noreferrer">Breitbandatlas der Bundesnetzagentur</a> zeigt, welche Geschwindigkeiten in der Umgebung verfügbar sind. Für das einzelne Haus ist er nicht genau genug, fragen Sie deshalb zusätzlich bei einem Anbieter nach. Für das Homeoffice sollten es mindestens 50 Mbit/s sein, besser 100 Mbit/s oder Glasfaser.</li>
+        <li><strong>Internet:</strong> Suchen Sie die Adresse im <a href="https://gigabitgrundbuch.bund.de/GIGA/DE/Breitbandatlas/Vollbild/start.html" target="_blank" rel="noopener noreferrer">Breitbandatlas der Bundesnetzagentur</a>. Er listet alle Anbieter mit ihrer Technik auf. Steht dort FTTB, kann die Glasfaser auch nur am Haus vorbeiführen. Fragen Sie deshalb den Verkäufer, welchen Anschluss er nutzt. Für das Homeoffice sollten es mindestens 50 Mbit/s sein, besser 100 Mbit/s oder Glasfaser.</li>
       </ul>
       <p>
-        Die acht wichtigsten Lagefaktoren erklärt <a href="/blog/lagebewertung-hauskauf">Lagebewertung beim Hauskauf</a>.
+        Welche amtlichen Karten Lärm, Hochwasser und Internet zeigen, steht unter <a href="/blog/lagebewertung-hauskauf">Lage einer Immobilie prüfen</a>.
       </p>
 
       <h2>Der 30-Minuten Schnell-Check</h2>

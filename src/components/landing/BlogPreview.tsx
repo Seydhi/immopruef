@@ -1,4 +1,5 @@
 import { BLOG_POSTS } from '../blog/posts'
+import { zahlMitEinheit } from '../../lib/text'
 
 // Zeigt die 3 neuesten Artikel am Ende der Startseite, damit neue Seiten sofort
 // gefunden werden. Die dauerhaft wichtigen Artikel verlinkt Themen.tsx direkt darüber.
@@ -64,9 +65,7 @@ export default function BlogPreview() {
                 {p.title}
               </h3>
               <p className="text-xs text-ink-mid leading-relaxed mb-3 flex-1">
-                {p.description.length > 120
-                  ? p.description.slice(0, 120) + '…'
-                  : p.description}
+                {zahlMitEinheit(p.description)}
               </p>
               <div className="flex items-center gap-2 text-[10px] text-ink-light mt-auto pt-2 border-t border-ink/8">
                 <time>{p.date}</time>

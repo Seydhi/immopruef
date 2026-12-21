@@ -5,7 +5,7 @@ export default function KaufpreisfaktorMietrendite() {
       
       <p>Das Prinzip dahinter ist einfach: Die Miete ist der Ertrag, den eine Immobilie erwirtschaften kann. Steht der Kaufpreis in einem ungesunden Verhältnis zu diesem Ertrag, sollte das jeden Käufer aufhorchen lassen – auch Eigennutzer, die nie vermieten wollen. Denn ein überhöhter Einstiegspreis lässt sich später weder durch Mieteinnahmen noch durch Wertsteigerung verlässlich aufholen.</p>
       
-      <p>In diesem Artikel erfahren Sie, wie Sie beide Kennzahlen selbst berechnen, welche Werte als günstig oder teuer gelten und wo die Grenzen dieser einfachen Rechnung liegen. Ein durchgerechnetes Beispiel zeigt Schritt für Schritt, wie aus den Angaben im Exposé eine erste Preiseinschätzung wird. Den größeren Zusammenhang zeigt unser Leitfaden dazu, <a href="/blog/immobilie-bewerten-leitfaden">wie Sie ein Immobilienangebot richtig bewerten</a>.</p>
+      <p>In diesem Artikel erfahren Sie, wie Sie beide Kennzahlen selbst berechnen, welche Werte als günstig oder teuer gelten und wo die Grenzen dieser einfachen Rechnung liegen. Ein durchgerechnetes Beispiel zeigt Schritt für Schritt, wie aus den Angaben im Exposé eine erste Preiseinschätzung wird. Für ein Haus, in dem Sie selbst wohnen wollen, passt eher die <a href="/blog/angebotspreis-fair">Preisprüfung in vier Schritten</a>.</p>
       
       <h2>Was ist der Kaufpreisfaktor?</h2>
       
@@ -68,6 +68,8 @@ export default function KaufpreisfaktorMietrendite() {
       </ol>
       
       <p>Mit einem Faktor von 28,4 liegt das Angebot klar im teuren Bereich, wie er für Großstadtlagen typisch ist. Das ist kein automatisches Ausschlusskriterium – aber ein deutlicher Hinweis darauf, dass der Preis nur dann gerechtfertigt ist, wenn Lage, Zustand und Entwicklungsperspektive überdurchschnittlich gut sind. Genau diese Punkte sollten Sie vor der Besichtigung gezielt hinterfragen.</p>
+      
+      <p>Vermietete Wohnungen kosten meist weniger als freie. Welcher Abschlag bei Ihrer Miete üblich ist, zeigt der Rechner in <a href="/blog/vermietete-wohnung-kaufen">Vermietete Wohnung kaufen</a>.</p>
       
       <h2>Bruttomietrendite: die schnelle Gegenprobe</h2>
       

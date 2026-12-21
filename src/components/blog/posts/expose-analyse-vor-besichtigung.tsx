@@ -93,7 +93,7 @@ export default function ExposeAnalyseVorBesichtigung() {
       <ul>
         <li><strong>Google Maps:</strong> Fußweg zur nächsten Haltestelle, zum Supermarkt, zur Schule messen</li>
         <li><strong>Street View:</strong> Wie sieht die Straße aus? Hauptverkehrsstraße oder ruhige Nebenstraße?</li>
-        <li><strong>Lärmkarte:</strong> Nach „[Stadt] Lärmkarte“ suchen und die Dezibel-Werte für die Adresse ablesen</li>
+        <li><strong>Lärmkarte:</strong> Adresse suchen und die Dezibel-Werte ablesen. Den Link zur amtlichen Karte finden Sie unter <a href="/blog/lagebewertung-hauskauf">Lage einer Immobilie prüfen</a></li>
       </ul>
 
       <h4>Risiken abklopfen</h4>
