@@ -7,6 +7,7 @@ import ArtikelCheck from './ArtikelCheck'
 import { useSEO, articleSchema, breadcrumbSchema, faqSchema, FOUNDER_ID } from '../../lib/useSEO'
 import { track } from '../../lib/track'
 import { ARTIKEL_MIT_RECHNER } from '../../lib/artikelrechner'
+import { germanDateToIso } from '../../lib/datum'
 import { zahlMitEinheit } from '../../lib/text'
 
 // Benannter Autor (E-E-A-T): Seydhan Cakmak ist laut /ueber-uns redaktionell
@@ -60,25 +61,6 @@ export interface BlogMeta {
 interface BlogLayoutProps {
   meta: BlogMeta
   children: ReactNode
-}
-
-// Konvertiert "11. April 2026" zu ISO 8601 für Schema.org
-export function germanDateToIso(date: string): string {
-  const months: Record<string, string> = {
-    Januar: '01', Februar: '02', März: '03', April: '04', Mai: '05', Juni: '06',
-    Juli: '07', August: '08', September: '09', Oktober: '10', November: '11', Dezember: '12',
-  }
-  const m = date.match(/(\d+)\.\s*([A-Za-zäöüÄÖÜ]+)\s*(\d{4})/)
-  if (!m || !months[m[2]]) {
-    // Wichtig: Fallback auf "today" macht Schema.org-Daten inkonsistent.
-    // Bessere Lösung: Loggen damit Fehler sichtbar werden, festes Fallback-Datum nutzen.
-    console.warn(`[BlogLayout] Unparseable date "${date}" — using fallback 2026-01-01`)
-    return '2026-01-01T08:00:00+02:00'
-  }
-  const day = m[1].padStart(2, '0')
-  const month = months[m[2]]
-  const year = m[3]
-  return `${year}-${month}-${day}T08:00:00+02:00`
 }
 
 // Rechner-Empfehlungen: zentrale Zuordnung statt 102 Einzel-Edits.

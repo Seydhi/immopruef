@@ -1,9 +1,9 @@
 import type { BlogMeta } from './BlogLayout'
-import { germanDateToIso } from './BlogLayout'
 import { BLOG_POSTS } from './posts'
 import { KATEGORIEN } from './kategorien'
 import AiImage from './AiImage'
 import { useSEO, breadcrumbSchema } from '../../lib/useSEO'
+import { germanDateToIso } from '../../lib/datum'
 import { zahlMitEinheit } from '../../lib/text'
 
 interface BlogIndexProps {

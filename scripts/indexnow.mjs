@@ -14,6 +14,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { ARTIKEL, BASE, fingerabdruck } from './artikel.mjs'
 
 const HIER = dirname(fileURLToPath(import.meta.url))
 const HOST = 'immopruef.de'
@@ -28,17 +29,23 @@ const xml = await (await fetch(`https://${HOST}/sitemap.xml`, { cache: 'no-store
 const live = Object.fromEntries([...xml.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)].map((m) => [m[1], m[2]]))
 if (Object.keys(live).length < 50) throw new Error('Live-Sitemap unvollständig, Abbruch')
 const alt = existsSync(STATE) ? JSON.parse(readFileSync(STATE, 'utf8')) : {}
+// Artikel zusätzlich mit Prüfsumme: Zwei Änderungen am selben Tag haben dasselbe Datum.
+const summe = new Map(ARTIKEL.map((a) => [`${BASE}/blog/${a.slug}`, fingerabdruck(a)]))
+const stand = Object.fromEntries(Object.entries(live).map(([u, datum]) => [u, summe.has(u) ? `${datum} ${summe.get(u)}` : datum]))
+const unveraendert = (u) => alt[u] === stand[u] || alt[u] === live[u] // älterer Stand ohne Prüfsumme
+const merken = () => writeFileSync(STATE, JSON.stringify(stand, null, 1) + '\n')
 
 const urlList = pfade.length
   ? pfade.map((p) => (p.startsWith('http') ? p : `https://${HOST}${p.startsWith('/') ? p : `/${p}`}`))
   : [
-      ...Object.keys(live).filter((u) => alt[u] !== live[u]), // neu oder geändert
+      ...Object.keys(live).filter((u) => !unveraendert(u)), // neu oder geändert
       ...Object.keys(alt).filter((u) => !(u in live)), // entfernt oder weitergeleitet
     ]
 
 // Kein process.exit(): unter Windows bricht Node sonst mit offenen Verbindungen ab.
 if (urlList.length === 0) {
   console.log('IndexNow: keine Änderungen seit der letzten Meldung.')
+  if (!dry) merken()
 } else if (dry) {
   console.log(`IndexNow (Probelauf): ${urlList.length} URLs\n${urlList.join('\n')}`)
 } else {
@@ -53,7 +60,7 @@ if (urlList.length === 0) {
     console.error(await res.text())
     process.exitCode = 1
   } else if (!pfade.length) {
-    writeFileSync(STATE, JSON.stringify(live, null, 1) + '\n')
+    merken()
   }
   // 204 = angenommen. Google empfiehlt WebSub für Feeds in der Doku „Sitemap einreichen“.
   const hub = await fetch('https://pubsubhubbub.appspot.com/', {

@@ -1,5 +1,6 @@
 // Gemeinsamer Zugriff der Build-Skripte auf die Artikelliste in posts/index.ts.
 // Die Liste ist ein reines Objekt-Literal und wird deshalb direkt ausgewertet.
+import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -25,4 +26,19 @@ export function germanToIso(d) {
   const mon = m && MONATE[m[2].toLowerCase()]
   if (!mon) throw new Error(`Datum nicht lesbar: ${d}`)
   return `${m[3]}-${mon}-${m[1].padStart(2, '0')}`
+}
+
+/** "2026-12-21" → Mitternacht deutscher Zeit, nie in der Zukunft (wie src/lib/datum.ts) */
+export function mitternacht(iso) {
+  const [jahr, monat, tag] = iso.split('-').map(Number)
+  const letzterSonntag = (m) => 31 - new Date(Date.UTC(jahr, m - 1, 31)).getUTCDay()
+  const sommerzeit = (monat > 3 && monat < 10) || (monat === 3 && tag > letzterSonntag(3)) || (monat === 10 && tag <= letzterSonntag(10))
+  return `${iso}T00:00:00${sommerzeit ? '+02:00' : '+01:00'}`
+}
+
+/** Prüfsumme über Titel, Beschreibung, Kurzantwort, Fragen und sichtbaren Text eines Artikels */
+export function fingerabdruck({ slug, title, description, kurzantwort, faq }) {
+  const tsx = readFileSync(resolve(ROOT, `src/components/blog/posts/${slug}.tsx`), 'utf8')
+  const text = tsx.slice(tsx.indexOf('return')).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ')
+  return createHash('sha1').update(JSON.stringify([title, description, kurzantwort, faq, text])).digest('hex').slice(0, 8)
 }

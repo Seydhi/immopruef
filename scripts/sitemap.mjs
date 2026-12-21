@@ -9,7 +9,7 @@
 // gibt `npm run indexnow` nach dem Deploy.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { ARTIKEL, ROOT, BASE, germanToIso } from './artikel.mjs'
+import { ARTIKEL, ROOT, BASE, germanToIso, mitternacht as zeit } from './artikel.mjs'
 
 const artikel = ARTIKEL.map((a) => ({ loc: `${BASE}/blog/${a.slug}`, lastmod: germanToIso(a.updated ?? a.date), a }))
 const neuester = artikel.map((x) => x.lastmod).sort().at(-1)
@@ -32,7 +32,6 @@ writeFileSync(
 )
 
 const xml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-const zeit = (iso) => `${iso}T08:00:00+01:00`
 const eintraege = artikel.slice().sort((x, y) => y.lastmod.localeCompare(x.lastmod))
 writeFileSync(
   resolve(ROOT, 'public/feed.xml'),
