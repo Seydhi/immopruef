@@ -1,4 +1,3 @@
-import { STAND_PREISE } from '../lib/quellen'
 import { useSEO, breadcrumbSchema, faqSchema } from '../lib/useSEO'
 import { FaqSection, type FaqItem } from './calcUi'
 
@@ -61,7 +60,6 @@ export default function RechnerHub() {
       'Alle kostenlosen Immobilien-Rechner: Kaufnebenkosten, Budget, Tilgung, Notarkosten, Mietrendite, Rücklage und Wohnfläche — ohne Anmeldung nutzbar.',
     canonical: 'https://immopruef.de/rechner',
     type: 'website',
-    modifiedTime: STAND_PREISE.iso,
     author: true,
     jsonLd: [
       {

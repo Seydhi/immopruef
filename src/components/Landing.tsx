@@ -21,7 +21,6 @@ export default function Landing() {
     description: 'Immobilie vor dem Kauf prüfen lassen: Preisvergleich, Nebenkosten, Risiken und Verhandlungsschreiben aus Link oder PDF. Ab 19 €, Sofort-Check kostenlos.',
     canonical: 'https://immopruef.de/',
     type: 'website',
-    modifiedTime: '2026-12-14',
     jsonLd: [
       organizationSchema(),
       webSiteSchema(),

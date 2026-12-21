@@ -1,4 +1,4 @@
-import { STAND_ISO, QUELLEN } from '../lib/quellen'
+import { QUELLEN } from '../lib/quellen'
 import { useState, useMemo } from 'react'
 import { useSEO, faqSchema, breadcrumbSchema } from '../lib/useSEO'
 import { eur } from '../lib/kaufnebenkosten'
@@ -56,7 +56,6 @@ export default function InstandhaltungRechner() {
       'Kostenloser Rechner für die Instandhaltungsrücklage: empfohlene Zuführung nach Faustregel und Peterscher Formel — mit Ampel, ob Ihre Rücklage reicht.',
     canonical: 'https://immopruef.de/instandhaltungsruecklage-rechner',
     type: 'website',
-    modifiedTime: STAND_ISO,
     author: true,
     jsonLd: [
       {

@@ -2,6 +2,7 @@ import { BLOG_POSTS } from './posts'
 import { KATEGORIEN, kategorieForSlug } from './kategorien'
 import { PostCard } from './BlogIndex'
 import { useSEO, breadcrumbSchema } from '../../lib/useSEO'
+import { neuesteAenderung } from '../../lib/datum'
 
 // Kategorie-Hub (/blog/thema/<slug>): indexierbare Themen-Einstiegsseite.
 // Listet alle Artikel eines Tags, verlinkt passende Rechner und die anderen Hubs.
@@ -31,6 +32,7 @@ function KategorieSeite({ kat }: { kat: (typeof KATEGORIEN)[number] }) {
     description: kat.beschreibung,
     canonical: url,
     type: 'website',
+    modifiedTime: neuesteAenderung(posts),
     jsonLd: [
       {
         '@context': 'https://schema.org',

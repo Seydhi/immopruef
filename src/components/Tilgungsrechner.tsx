@@ -1,4 +1,4 @@
-import { STAND_ISO, QUELLEN } from '../lib/quellen'
+import { QUELLEN } from '../lib/quellen'
 import { useState, useMemo } from 'react'
 import { useSEO, faqSchema, breadcrumbSchema } from '../lib/useSEO'
 import { eur } from '../lib/kaufnebenkosten'
@@ -104,7 +104,6 @@ export default function Tilgungsrechner() {
       'Kostenloser Tilgungsrechner: aus Darlehen, Sollzins und Tilgung sofort Monatsrate, Restschuld nach Zinsbindung und Gesamtzinsen — inkl. Sondertilgung.',
     canonical: 'https://immopruef.de/tilgungsrechner',
     type: 'website',
-    modifiedTime: STAND_ISO,
     author: true,
     jsonLd: [
       {

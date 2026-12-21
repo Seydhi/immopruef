@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Ermittelt für jede feste Seite das ECHTE Datum der letzten inhaltlichen Änderung aus der
-// Git-Historie und schreibt scripts/lastmod.json (wird von sitemap.mjs gelesen und eingecheckt).
+// Git-Historie und schreibt scripts/lastmod.json (eingecheckt). Daraus lesen sitemap.mjs und
+// useSEO.ts, damit Sitemap und strukturierte Daten immer dasselbe Datum nennen.
 //
 // Warum nicht beim Build? Vercel klont nur wenige Commits; `git log` liefert dort falsche
 // Daten. Früher stand bei 60 Seiten nach jedem Deploy "heute geändert" in der Sitemap.
@@ -10,8 +11,11 @@
 //
 // Reine Umbauten ohne sichtbare Änderung bekommen in der Commit-Nachricht eine Zeile, die mit
 // „Nur-Technik:" beginnt. Solche Commits zählen hier nicht als Änderung der Seite.
+//
+// Rechner und Preisseiten zeigen unten „Zuletzt geprüft: …" aus src/lib/quellen.ts. Wird dieses
+// Datum angehoben, hat sich die Seite sichtbar geändert, auch wenn ihre eigene Datei gleich blieb.
 import { execFileSync } from 'node:child_process'
-import { writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -46,12 +50,22 @@ export const QUELLEN = {
   '/barrierefreiheit': [L + 'Barrierefreiheit.tsx'],
 }
 
+const text = (datei) => readFileSync(resolve(ROOT, datei), 'utf8')
+const [, standIso] = text('src/lib/quellen.ts').match(/STAND_ISO = '(\d{4}-\d{2}-\d{2})'/)
+const [, standPreise] = text('src/lib/quellen.ts').match(/STAND_PREISE: Stand = \{ iso: '(\d{4}-\d{2}-\d{2})'/)
+/** Das sichtbare „Zuletzt geprüft" der Seite, leer ohne diese Zeile */
+function geprueft(datei) {
+  if (!datei.endsWith('.tsx') || !text(datei).includes('<FaqSection')) return ''
+  return text(datei).includes('stand={STAND_PREISE}') ? standPreise : standIso
+}
+
 const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).trim()
 const heute = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' })
 const out = {}
 for (const [pfad, dateien] of Object.entries(QUELLEN)) {
   const offen = git('status', '--porcelain', '--', ...dateien)
-  const datum = offen ? heute : git('log', '-1', '--format=%cs', '--invert-grep', '--grep=^Nur-Technik:', '--', ...dateien)
+  const inhalt = offen ? heute : git('log', '-1', '--format=%cs', '--invert-grep', '--grep=^Nur-Technik:', '--', ...dateien)
+  const datum = [inhalt, geprueft(dateien[0])].sort().at(-1)
   if (!/^\d{4}-\d{2}-\d{2}$/.test(datum)) throw new Error(`Kein Datum für ${pfad}`)
   out[pfad] = datum
 }

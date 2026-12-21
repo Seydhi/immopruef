@@ -171,7 +171,6 @@ export default function HauspreiseLandkreise() {
     image: '/daten/hauspreise-landkreise-teilen.png',
     type: 'website',
     publishedTime: '2026-12-21',
-    modifiedTime: STAND_PREISE.iso,
     author: true,
     jsonLd: JSON_LD,
   })

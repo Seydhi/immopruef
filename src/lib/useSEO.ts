@@ -1,4 +1,6 @@
 import { useEffect } from 'react'
+import seitenstand from '../../scripts/lastmod.json'
+import { mitternacht } from './datum'
 
 export interface SEOMeta {
   title: string
@@ -7,7 +9,7 @@ export interface SEOMeta {
   image?: string                      // absolute URL für OG/Twitter
   type?: 'website' | 'article'        // OG type
   publishedTime?: string              // ISO 8601 für Article
-  modifiedTime?: string               // ISO 8601 für Article
+  modifiedTime?: string               // ISO 8601, nur für Artikel und Übersichten: feste Seiten siehe geaendertAm()
   tags?: string[]                     // Article tags
   jsonLd?: object | object[]          // Schema.org JSON-LD
   author?: boolean                    // WebPage-Knoten bekommt den Betreiber als Autor (fachliche Seiten)
@@ -21,6 +23,14 @@ const DEFAULT_IMAGE = 'https://immopruef.de/og-image.png'
 export const ORG_ID = `${SITE_URL}/#organization`
 export const WEBSITE_ID = `${SITE_URL}/#website`
 export const FOUNDER_ID = `${SITE_URL}/ueber-uns#seydhan-cakmak`
+
+const SEITENTYPEN = ['WebPage', 'AboutPage', 'CollectionPage', 'ContactPage', 'BlogPosting', 'Article']
+
+/** Letzte inhaltliche Änderung einer festen Seite, aus derselben Datei wie die Sitemap (npm run lastmod) */
+function geaendertAm(canonical: string): string | undefined {
+  const tag = (seitenstand as Record<string, string>)[new URL(canonical).pathname]
+  return tag && mitternacht(tag)
+}
 
 const typesOf = (o: object): string[] => {
   const t = (o as { '@type'?: string | string[] })['@type']
@@ -48,6 +58,7 @@ export function useSEO(meta: SEOMeta): void {
 
     // Canonical URL
     const canonical = meta.canonical || `${SITE_URL}${window.location.pathname}`
+    const geaendert = meta.modifiedTime ?? geaendertAm(canonical)
     setLink('canonical', canonical)
 
     // Open Graph
@@ -77,7 +88,7 @@ export function useSEO(meta: SEOMeta): void {
 
     // Aktualisierungsdatum auch für Nicht-Artikel-Seiten (Rechner, Länderseiten)
     const ogUpd = document.querySelector('meta[property="og:updated_time"]')
-    if (meta.modifiedTime) setMetaProp('og:updated_time', meta.modifiedTime)
+    if (geaendert) setMetaProp('og:updated_time', geaendert)
     else if (ogUpd) ogUpd.remove()
 
     // KI-Transparenz (Art. 50 KI-VO): maschinenlesbarer Hinweis, dass Inhalte
@@ -95,11 +106,13 @@ export function useSEO(meta: SEOMeta): void {
     // Erst ALLE bestehenden useSEO-managed Scripts löschen (von vorheriger Seite)
     document.querySelectorAll('script[data-useseo="1"]').forEach(el => el.remove())
     {
-      const items: object[] = meta.jsonLd ? (Array.isArray(meta.jsonLd) ? [...meta.jsonLd] : [meta.jsonLd]) : []
+      const items: object[] = [meta.jsonLd ?? []].flat()
       const present = new Set(items.flatMap(typesOf))
       // Seitenknoten: verbindet jede URL mit Website + Organisation und trägt das Änderungsdatum.
-      const hasPage = ['WebPage', 'AboutPage', 'CollectionPage', 'ContactPage', 'BlogPosting', 'Article'].some((t) => present.has(t))
-      if (!hasPage) {
+      const seite = items.findIndex((o) => typesOf(o).some((t) => SEITENTYPEN.includes(t)))
+      if (seite >= 0) {
+        if (!('dateModified' in items[seite])) items[seite] = { ...items[seite], dateModified: geaendert }
+      } else {
         items.push({
           '@context': 'https://schema.org',
           '@type': 'WebPage',
@@ -112,7 +125,7 @@ export function useSEO(meta: SEOMeta): void {
           publisher: { '@id': ORG_ID },
           author: meta.author ? { '@id': FOUNDER_ID } : undefined,
           datePublished: meta.publishedTime,
-          dateModified: meta.modifiedTime,
+          dateModified: geaendert,
         })
       }
       if (!present.has('Organization')) items.push(organizationSchema())

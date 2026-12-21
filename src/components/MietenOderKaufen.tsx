@@ -1,4 +1,4 @@
-import { STAND_ISO, QUELLEN } from '../lib/quellen'
+import { QUELLEN } from '../lib/quellen'
 import { useState, useMemo } from 'react'
 import { useSEO, faqSchema, breadcrumbSchema } from '../lib/useSEO'
 import { eur } from '../lib/kaufnebenkosten'
@@ -93,7 +93,6 @@ export default function MietenOderKaufen() {
       'Kostenloser Mieten-oder-Kaufen-Rechner: Vermögensvergleich über die Jahre mit Break-even-Jahr — kaufen oder mieten und die Differenz anlegen?',
     canonical: 'https://immopruef.de/mieten-oder-kaufen-rechner',
     type: 'website',
-    modifiedTime: STAND_ISO,
     author: true,
     jsonLd: [
       {

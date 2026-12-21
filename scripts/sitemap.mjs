@@ -2,7 +2,7 @@
 // Erzeugt public/sitemap.xml und public/feed.xml. lastmod ist immer das echte Änderungsdatum:
 //   Artikel  → `updated`, sonst `date` aus posts/index.ts
 //   Seiten   → scripts/lastmod.json (npm run lastmod, siehe dort)
-//   Blog-Übersichten → neuester Artikel
+//   Blog-Übersichten → neuester Artikel der jeweiligen Liste (wie neuesteAenderung() in src/lib/datum.ts)
 // changefreq und priority fehlen bewusst, Google ignoriert beide.
 // Der Feed (Atom) nennt alle Artikel, die zuletzt geänderten zuerst. Google und Bing lesen ihn
 // als zweite Sitemap. Über den Hub (WebSub) erfährt Google sofort von Änderungen, den Anstoß
@@ -17,8 +17,9 @@ const neuester = artikel.map((x) => x.lastmod).sort().at(-1)
 const feste = Object.entries(JSON.parse(readFileSync(resolve(ROOT, 'scripts/lastmod.json'), 'utf8')))
   .map(([pfad, lastmod]) => ({ loc: `${BASE}${pfad}`, lastmod }))
 
-const themen = [...readFileSync(resolve(ROOT, 'src/components/blog/kategorien.ts'), 'utf8').matchAll(/slug:\s*'([a-z-]+)'/g)]
-  .map((m) => ({ loc: `${BASE}/blog/thema/${m[1]}`, lastmod: neuester }))
+const themen = [...readFileSync(resolve(ROOT, 'src/components/blog/kategorien.ts'), 'utf8').matchAll(/slug:\s*'([a-z-]+)',\s*tag:\s*'([^']+)'/g)]
+  .map(([, slug, tag]) => ({ loc: `${BASE}/blog/thema/${slug}`, lastmod: artikel.filter((x) => x.a.tags.includes(tag)).map((x) => x.lastmod).sort().at(-1) }))
+if (themen.length < 6 || themen.some((t) => !t.lastmod)) throw new Error('Themenseiten unvollständig gelesen')
 
 const urls = [...feste, { loc: `${BASE}/blog`, lastmod: neuester }, ...themen, ...artikel]
 const doppelt = urls.map((u) => u.loc).filter((u, i, a) => a.indexOf(u) !== i)

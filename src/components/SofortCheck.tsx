@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { STAND_ISO, QUELLEN } from '../lib/quellen'
+import { QUELLEN } from '../lib/quellen'
 import { useSEO, faqSchema, breadcrumbSchema } from '../lib/useSEO'
 import { GREST, NOTAR_SATZ, GRUNDBUCH_SATZ, MAKLER_DEFAULT, grestSatzFor, eur, pct } from '../lib/kaufnebenkosten'
 import { track } from '../lib/track'
@@ -105,7 +105,6 @@ export default function SofortCheck() {
     description: 'Exposé kostenlos prüfen, ohne Anmeldung: Preis pro m², Kaufnebenkosten, Monatsrate und fehlende Angaben in einer Minute, mit fertigen Fragen an den Makler.',
     canonical: 'https://immopruef.de/kostenloser-expose-check',
     type: 'website',
-    modifiedTime: STAND_ISO,
     author: true,
     jsonLd: [
       {

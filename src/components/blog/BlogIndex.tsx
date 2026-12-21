@@ -3,7 +3,7 @@ import { BLOG_POSTS } from './posts'
 import { KATEGORIEN } from './kategorien'
 import AiImage from './AiImage'
 import { useSEO, breadcrumbSchema } from '../../lib/useSEO'
-import { germanDateToIso } from '../../lib/datum'
+import { germanDateToIso, neuesteAenderung } from '../../lib/datum'
 import { zahlMitEinheit } from '../../lib/text'
 
 // Markenkonforme Themen-Farbwelten für die generierten Cover.
@@ -147,6 +147,7 @@ export default function BlogIndex() {
     description: `${postCount} Ratgeber rund um Exposé-Prüfung, Preisbewertung, Energieausweis, Standortanalyse und Finanzierung. Fundiertes Wissen für Käufer in Deutschland.`,
     canonical: 'https://immopruef.de/blog',
     type: 'website',
+    modifiedTime: neuesteAenderung(BLOG_POSTS),
     jsonLd: [
       {
         '@context': 'https://schema.org',

@@ -1,4 +1,4 @@
-import { STAND_ISO, QUELLEN } from '../lib/quellen'
+import { QUELLEN } from '../lib/quellen'
 import { useState, useMemo } from 'react'
 import { useSEO, faqSchema, breadcrumbSchema } from '../lib/useSEO'
 import { eur } from '../lib/kaufnebenkosten'
@@ -43,7 +43,6 @@ export default function WohnflaechenRechner() {
       'Kostenloser Wohnflächenrechner nach WoFlV: anrechenbare Fläche aus Dachschrägen und Balkon berechnen und den echten Quadratmeterpreis ermitteln.',
     canonical: 'https://immopruef.de/wohnflaechen-rechner',
     type: 'website',
-    modifiedTime: STAND_ISO,
     author: true,
     jsonLd: [
       {

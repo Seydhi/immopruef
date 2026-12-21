@@ -1,4 +1,3 @@
-import { STAND_ISO } from '../lib/quellen'
 import { useSEO, breadcrumbSchema, faqSchema } from '../lib/useSEO'
 import { zahlMitEinheit } from '../lib/text'
 
@@ -62,7 +61,6 @@ export default function ExposePruefenLassen() {
       'Immobilien-Exposé prüfen lassen ab 19 €: Preis, Kaufnebenkosten, Warnsignale und Finanzierung — käuferseitig, ohne Makler-Leads. Ergebnis per E-Mail.',
     canonical: 'https://immopruef.de/expose-pruefen-lassen',
     type: 'website',
-    modifiedTime: STAND_ISO,
     author: true,
     jsonLd: [
       {

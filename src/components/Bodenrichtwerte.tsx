@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { STAND_ISO, QUELLEN } from '../lib/quellen'
+import { QUELLEN } from '../lib/quellen'
 import { useSEO, faqSchema, breadcrumbSchema } from '../lib/useSEO'
 import { eur, pct } from '../lib/kaufnebenkosten'
 import { BODEN, BORIS_D } from '../lib/bodenrichtwert'
@@ -40,7 +40,6 @@ export default function Bodenrichtwerte() {
     description: 'Bodenrichtwerte kostenlos abfragen: die offiziellen BORIS-Portale aller 16 Bundesländer in einer Tabelle, Anleitung in 5 Schritten und Bodenwert-Rechner.',
     canonical: 'https://immopruef.de/bodenrichtwerte',
     type: 'website',
-    modifiedTime: STAND_ISO,
     author: true,
     jsonLd: [
       faqSchema(faqs),

@@ -15,6 +15,11 @@ export function mitternacht(iso: string): string {
   return `${iso}T00:00:00${sommerzeit ? '+02:00' : '+01:00'}`
 }
 
+/** Letzte Änderung unter mehreren Artikeln, für Übersichtsseiten (gleiche Regel wie in scripts/sitemap.mjs) */
+export function neuesteAenderung(artikel: { date: string; updated?: string }[]): string | undefined {
+  return artikel.map((a) => germanDateToIso(a.updated ?? a.date)).sort().at(-1)
+}
+
 /** "11. April 2026" → "2026-04-11T00:00:00+02:00" für Schema.org */
 export function germanDateToIso(date: string): string {
   const m = date.match(/(\d+)\.\s*([A-Za-zäöüÄÖÜ]+)\s*(\d{4})/)
