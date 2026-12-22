@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist', 'social']),
+  globalIgnores(['dist', 'dist-erweiterung', 'social']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
@@ -20,4 +20,6 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  // Das Fenster der Erweiterung ist nur ein Einstieg und hat keinen Entwicklungsserver
+  { files: ['erweiterung/*.tsx'], rules: { 'react-refresh/only-export-components': 'off' } },
 ])

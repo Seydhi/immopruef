@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
 // Zahl und Einheit bleiben in allen Seitentexten zusammen: „200 €“ bricht nicht mehr vor dem Euro-Zeichen um, „§ 24“ nicht nach dem §.
-const zahlMitEinheit: Plugin = {
+export const zahlMitEinheit: Plugin = {
   name: 'zahl-mit-einheit',
   enforce: 'pre',
   transform(code, id) {
