@@ -3,7 +3,7 @@
 //   dist-erweiterung/chrome, dist-erweiterung/firefox   entpackt, zum Ausprobieren
 //   dist-erweiterung/*.zip                              zum Hochladen in die Stores
 // Chrome und Edge bekommen dasselbe Paket. Firefox verlangt eine eigene Kennung und die Angabe,
-// welche Daten gesammelt werden (keine).
+// welche Daten gesammelt werden (keine). Firefox am Handy fehlt bewusst: dort ist nichts getestet.
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -53,7 +53,6 @@ schreibe(firefox, {
   minimum_chrome_version: undefined,
   browser_specific_settings: {
     gecko: { id: 'erweiterung@immopruef.de', strict_min_version: '140.0', data_collection_permissions: { required: ['none'] } },
-    gecko_android: { strict_min_version: '142.0' },
   },
 })
 zip(chrome, join(AUS, `immopruef-chrome-edge-${manifest.version}.zip`))
