@@ -97,8 +97,8 @@ export function Ergebnis({ label, wert, farbe = 'text-ink', children }: {
   )
 }
 
-/** Vorschau eines Textes mit Kopierknopf */
-export function KopierText({ text, betreff, knopf }: { text: string; betreff?: string; knopf: string }) {
+/** Vorschau eines Textes mit Kopierknopf. Steht der Text schon auf der Seite, reicht der Knopf. */
+export function KopierText({ text, betreff, knopf, vorschau = true }: { text: string; betreff?: string; knopf: string; vorschau?: boolean }) {
   const [kopiert, setKopiert] = useState<{ text: string; ok: boolean } | null>(null)
   // Nach jeder Änderung am Text gilt die alte Meldung nicht mehr
   const stand = kopiert?.text === text ? kopiert : null
@@ -115,10 +115,10 @@ export function KopierText({ text, betreff, knopf }: { text: string; betreff?: s
 
   return (
     <>
-      <div className="mt-4 bg-cream rounded-lg p-4 text-sm text-ink leading-relaxed">
+      {vorschau && <div className="mt-4 bg-cream rounded-lg p-4 text-sm text-ink leading-relaxed">
         {betreff && <p className="break-words mb-3"><span className="text-ink-mid">Betreff:</span> {betreff}</p>}
         <p className="whitespace-pre-line break-words">{text}</p>
-      </div>
+      </div>}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-3">
         <button type="button" onClick={() => void kopieren()} className="border border-green text-green font-medium text-sm px-5 py-2.5 rounded-lg hover:bg-green/5 transition-colors">
           {knopf}

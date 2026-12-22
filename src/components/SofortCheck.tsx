@@ -1,10 +1,9 @@
 import { useRef, useState, type ReactNode } from 'react'
 import { QUELLEN } from '../lib/quellen'
 import { useSEO, faqSchema, breadcrumbSchema } from '../lib/useSEO'
-import { type Befund, type Eckdaten, type Punkt, nurLink, pruefeText, punkteFuer } from '../lib/check'
+import { HAUSARTEN, type Befund, type Eckdaten, type Punkt, eckdaten, kurzfassung, nurLink, pruefeText, punkteFuer, vollstaendig } from '../lib/check'
 import type { Hausart, Objekt } from '../lib/expose'
-import { GREST, MAKLER_DEFAULT, eur, pct } from '../lib/kaufnebenkosten'
-import { zahl } from '../lib/orte'
+import { GREST, MAKLER_DEFAULT, pct } from '../lib/kaufnebenkosten'
 import { track } from '../lib/track'
 import { isValidPropertyUrl } from '../lib/validation'
 import { Auswahl } from './blog/artikelCheckTeile'
@@ -13,12 +12,6 @@ import { Field, FaqSection, type FaqItem } from './calcUi'
 
 // Kostenloser Sofort-Check: Lesen und Rechnen laufen ausschließlich im Browser, keine KI, keine Übertragung.
 
-const HAUSARTEN: { id: Hausart; label: string }[] = [
-  { id: 'f', label: 'Freistehend' },
-  { id: 'd', label: 'Doppelhaushälfte, Reihenendhaus' },
-  { id: 'r', label: 'Reihenmittelhaus' },
-  { id: 'm', label: 'Mehrfamilienhaus' },
-]
 const PFAD_TEXT = '/kostenloser-expose-check/text'
 /** Frei erfunden, damit man den Check ohne eigenes Angebot ausprobieren kann */
 const BEISPIEL = `Vermietete Eigentumswohnung mit Balkon
@@ -30,7 +23,9 @@ Baujahr: 1965
 Hausgeld: 295 €
 Kaltmiete: 640 € im Monat
 Gasheizung, Energieverbrauch 148 kWh/(m²*a), Klasse E
-Provision: 3,57 %`
+Provision: 3,57 %
+
+Gepflegte Wohnung in verkehrsgünstiger Lage. Der Hobbyraum im Keller gehört dazu.`
 const LINK = 'text-green hover:text-green-mid underline underline-offset-2'
 
 /**
@@ -106,11 +101,9 @@ export default function SofortCheck() {
     setRunde((n) => n + 1)
     setDa(a.da)
     setBaujahr(a.baujahr ? String(a.baujahr) : '')
-    setE({
-      art: a.art ?? 'haus', haus: a.haus ?? 'f', preis: a.preis ?? 0, flaeche: a.flaeche ?? 0, land: b.land ?? '',
-      baujahr: a.baujahr, provision: a.provision ?? MAKLER_DEFAULT, miete: a.miete,
-    })
-    if (a.preis && a.flaeche) {
+    const neu = eckdaten(b)
+    setE(neu)
+    if (vollstaendig(neu)) {
       track('check_ergebnis', roh === BEISPIEL ? '/kostenloser-expose-check/beispiel' : PFAD_TEXT)
       return zeige()
     }
@@ -138,7 +131,6 @@ export default function SofortCheck() {
     aendere({ baujahr: gueltig ? jahr : undefined })
     setDa((alt) => [...alt.filter((x) => x !== 'baujahr'), ...(gueltig ? ['baujahr' as const] : [])])
   }
-  const vollstaendig = e.preis >= 1000 && e.flaeche >= 5
   const a = befund?.angebot
 
   // Eine Quelle für sichtbaren FAQ-Abschnitt und FAQPage-JSON-LD (Text = Schema).
@@ -205,9 +197,9 @@ export default function SofortCheck() {
           Exposé kostenlos prüfen: der Sofort-Check
         </h1>
         <p className="text-ink-mid text-sm leading-relaxed">
-          Kopieren Sie den Text eines Angebots und fügen Sie ihn hier ein. Sie sehen sofort, welche Angaben fehlen, wie der
-          Preis im Vergleich zu echten Verkäufen liegt und was Sie den Makler fragen sollten. Kostenlos, ohne Anmeldung,
-          ohne E-Mail. Der Text bleibt in Ihrem Browser.
+          Kopieren Sie den Text eines Angebots und fügen Sie ihn hier ein. Sie sehen sofort, wie der Preis im Vergleich zu
+          echten Verkäufen liegt, welche Angaben fehlen, was die Maklersprache bedeuten kann und was Sie fragen sollten.
+          Kostenlos, ohne Anmeldung, ohne E-Mail. Der Text bleibt in Ihrem Browser.
         </p>
       </header>
 
@@ -251,7 +243,7 @@ export default function SofortCheck() {
 
         {vonHand && (
           <div>
-            {ausArtikel && !befund && <p className="text-[13px] text-ink-mid mb-3">Ihre Angaben aus dem Ratgeber sind schon eingetragen.</p>}
+            {ausArtikel && !befund && <p className="text-[13px] text-ink-mid mb-3">Ihre Angaben sind schon eingetragen.</p>}
             <Auswahl titel="Was wird angeboten?" wert={e.art} moeglich={[{ id: 'wohnung', label: 'Wohnung' }, { id: 'haus', label: 'Haus' }]} onChange={(art: Objekt) => aendere({ art })} />
             {e.art === 'haus' && <Auswahl titel="Welche Art von Haus?" wert={e.haus} moeglich={HAUSARTEN} onChange={(haus: Hausart) => aendere({ haus })} />}
             <div className="grid sm:grid-cols-2 gap-4 mt-4">
@@ -286,7 +278,7 @@ export default function SofortCheck() {
             </div>
             <button
               type="button"
-              disabled={!vollstaendig}
+              disabled={!vollstaendig(e)}
               onClick={() => { setMeldung(null); track('check_ergebnis'); zeige() }}
               className="mt-6 w-full bg-green text-cream px-6 py-3.5 rounded-lg font-medium hover:bg-green-mid transition-colors disabled:opacity-50"
             >
@@ -296,12 +288,12 @@ export default function SofortCheck() {
         )}
       </section>
 
-      {fertig && vollstaendig && (
+      {fertig && vollstaendig(e) && (
         <section id="ergebnis" className="mt-6 scroll-mt-20" aria-label="Ergebnis">
           {a && (
             <div className="mb-4 px-1 text-sm text-ink-mid leading-relaxed" role="status">
               <span className="font-medium text-ink">{text === BEISPIEL ? 'Beispiel, frei erfunden: ' : 'Gelesen: '}</span>
-              {[e.art === 'wohnung' ? 'Wohnung' : HAUSARTEN.find((h) => h.id === e.haus)!.label.replace('Freistehend', 'Freistehendes Haus'), a.ort, eur(e.preis), `${zahl(e.flaeche)}\u00a0m²`, e.baujahr && `Baujahr ${e.baujahr}`].filter(Boolean).join(' · ')}.{' '}
+              {kurzfassung(e, a.ort)}.{' '}
               {!vonHand && <button type="button" onClick={() => { setVonHand(true); window.scrollTo({ top: 0, behavior: 'smooth' }) }} className={LINK}>Angaben ändern</button>}
             </div>
           )}
@@ -311,6 +303,7 @@ export default function SofortCheck() {
             da={da}
             ausText={!!befund}
             warnzeichen={a?.hinweise}
+            floskeln={a?.floskeln}
             stellen={befund?.stellen}
             ortsname={a?.ort}
             onLand={(land) => aendere({ land })}

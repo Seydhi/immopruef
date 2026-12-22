@@ -2,10 +2,12 @@
 import { useState } from 'react'
 import { anfrage, jahrHinweis, kosten, punkteFuer, type Eckdaten, type Punkt } from '../../lib/check'
 import type { Warnzeichen } from '../../lib/expose'
+import type { Floskel } from '../../lib/maklersprache'
 import { GREST, eur, grestSatzFor, pct } from '../../lib/kaufnebenkosten'
 import { track } from '../../lib/track'
 import type { Stelle } from '../../lib/vergleich'
 import { Field, Row } from '../calcUi'
+import Klartext from './Klartext'
 import PreisImVergleich from './PreisImVergleich'
 
 const KARTE = 'bg-white border border-ink/15 rounded-xl p-5 shadow-sm'
@@ -46,7 +48,7 @@ function Kosten({ e, onLand }: { e: Eckdaten; onLand: (land: string) => void }) 
   )
 }
 
-function FehlendeAngaben({ e, da, ausText, ortsname }: { e: Eckdaten; da: Punkt[]; ausText: boolean; ortsname?: string }) {
+function FehlendeAngaben({ e, da, ausText, ortsname, tipp }: { e: Eckdaten; da: Punkt[]; ausText: boolean; ortsname?: string; tipp?: string }) {
   const [kopiert, setKopiert] = useState('')
   const liste = punkteFuer(e.art, ausText)
   const fehlt = liste.filter((p) => !da.includes(p.id))
@@ -57,7 +59,7 @@ function FehlendeAngaben({ e, da, ausText, ortsname }: { e: Eckdaten; da: Punkt[
       <h2 className={`${H2} mb-1`}>
         {fehlt.length === 0 ? 'Die wichtigsten Angaben sind da' : `${fehlt.length} von ${liste.length} wichtigen Angaben ${fehlt.length === 1 ? 'fehlt' : 'fehlen'}`}
       </h2>
-      {ausText && fehlt.length > 0 && <p className="text-[13px] text-ink-light leading-relaxed">Diese Punkte haben wir im Text nicht gefunden.</p>}
+      {ausText && fehlt.length > 0 && <p className="text-[13px] text-ink-light leading-relaxed">Diese Punkte haben wir im Text nicht gefunden.{tipp && ` ${tipp}`}</p>}
       {fehlt.length > 0 ? (
         <>
           <ul className="space-y-3 mt-3">
@@ -87,18 +89,21 @@ function FehlendeAngaben({ e, da, ausText, ortsname }: { e: Eckdaten; da: Punkt[
   )
 }
 
-export default function CheckErgebnis({ e, da, ausText = false, warnzeichen = [], stellen = [], ortsname, seite = '', link, onLand }: {
+export default function CheckErgebnis({ e, da, ausText = false, warnzeichen = [], floskeln = [], stellen = [], ortsname, seite = '', link, tipp, onLand }: {
   e: Eckdaten
   /** Angaben, die im Exposé stehen */
   da: Punkt[]
   ausText?: boolean
   warnzeichen?: Warnzeichen[]
+  floskeln?: Floskel[]
   stellen?: Stelle[]
   ortsname?: string
   /** Vorsatz für Links, in der Erweiterung https://immopruef.de */
   seite?: string
   /** Adresse des Angebots, füllt das Bestellformular vor */
   link?: string
+  /** Hinweis, wenn eine Angabe doch auf der Seite steht */
+  tipp?: string
   onLand: (land: string) => void
 }) {
   return (
@@ -119,7 +124,16 @@ export default function CheckErgebnis({ e, da, ausText = false, warnzeichen = []
         </div>
       )}
 
-      <FehlendeAngaben e={e} da={da} ausText={ausText} ortsname={ortsname} />
+      {floskeln.length > 0 && (
+        <div className={KARTE}>
+          <h2 className={`${H2} mb-1`}>Maklersprache im Klartext</h2>
+          <p className="text-[13px] text-ink-light mb-3">Das kann hinter den Floskeln stecken. Ob es hier stimmt, klärt Ihre Nachfrage.</p>
+          <Klartext floskeln={floskeln.slice(0, 5)} />
+          <p className="text-[13px] mt-3"><a href={`${seite}/blog/maklersprache-glossar`} className={LINK}>Alle 50 Begriffe</a></p>
+        </div>
+      )}
+
+      <FehlendeAngaben e={e} da={da} ausText={ausText} ortsname={ortsname} tipp={tipp} />
       <Kosten e={e} onLand={onLand} />
 
       <div className="bg-green text-cream rounded-xl p-6">

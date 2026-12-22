@@ -215,13 +215,32 @@ export default function Datenschutz() {
           <p>
             Wir zählen, wie oft unsere Seiten aufgerufen und bestimmte Schaltflächen genutzt werden.
             Gespeichert werden ausschließlich <strong>Tagessummen</strong> je Seite, je Schaltfläche und
-            je verweisender Website (nur die Domain, z.B. „google.com“). Wir speichern dabei keine
+            je verweisender Website (nur die Domain, z.B. „google.com“, oder der Hinweis, dass ein Klick aus
+            unserer Browser-Erweiterung kam). Wir speichern dabei keine
             IP-Adresse, keine Kennung und keine Angaben zu Ihrem Gerät, setzen kein Cookie und legen
             nichts auf Ihrem Gerät ab. Ein Rückschluss auf einzelne Personen ist aus diesen Summen nicht
             möglich. Bei der Übertragung wird Ihre IP-Adresse technisch bedingt verarbeitet, sie wird von uns
             nicht mit der Zählung gespeichert. Die Zählung läuft über unsere Datenbank bei Supabase
             (siehe Abschnitt 4). Rechtsgrundlage ist unser berechtigtes Interesse an der Verbesserung
             des Angebots (Art. 6 Abs. 1 lit. f DSGVO).
+          </p>
+          <h3 id="browser-erweiterung" className="font-semibold text-ink mt-3 mb-1 scroll-mt-24">Browser-Erweiterung „ImmoPrüf“</h3>
+          <p>
+            Unsere Browser-Erweiterung liest den sichtbaren Text und die Adresse der geöffneten Seite nur dann,
+            wenn Sie auf ihr Symbol klicken. Sie wertet beides ausschließlich auf Ihrem Gerät aus und zeigt das
+            Ergebnis an. Die Erweiterung <strong>überträgt nichts</strong> an uns oder an Dritte. Sie speichert
+            nichts, setzt keine Cookies, zählt nicht mit und verändert die geöffnete Seite nicht.
+          </p>
+          <p className="mt-1">
+            Erst wenn Sie in der Erweiterung einen Link anklicken, öffnet sich unsere Website. Der Link enthält
+            dann den Hinweis, dass Sie aus der Erweiterung kommen. Bei „Analyse starten“ und „Selbst eintragen“
+            stehen außerdem die Adresse des Angebots oder die Eckdaten hinter dem Zeichen „#“ im Link. Damit
+            füllt Ihr Browser das Formular vor. Dieser Teil des Links wird nicht an unseren Server gesendet.
+            Übermittelt werden die Angaben nur, wenn Sie das Bestellformular selbst absenden.
+          </p>
+          <p className="mt-1">
+            Die Erweiterung hält die Richtlinie des Chrome Web Store zu Nutzerdaten ein, einschließlich der
+            Anforderungen zur eingeschränkten Nutzung („Limited Use“).
           </p>
         </section>
 

@@ -3,23 +3,23 @@
   "wohnung-kaufen-vermieten-kapitalanlage",
   "vorkaufsrecht-gemeinde-milieuschutz",
   "eigentumswohnung-kaufen-expose",
+  "verkehrswert-kaufpreis-unterschied",
   "kaufpreisfaktor-mietrendite",
-  "zwangsversteigerung-immobilie-kaufen",
-  "verkehrswert-kaufpreis-unterschied"
+  "zwangsversteigerung-immobilie-kaufen"
  ],
  "energieausweis-2027-was-sich-aendert": [
   "energetische-sanierung-foerderung-2026",
   "energieausweis-expose",
   "heizungsgesetz-reform-2026-kaeufer",
-  "geg-sanierungspflichten-altbau-kauf",
   "jung-kauft-alt-kfw-308-2026",
+  "geg-sanierungspflichten-altbau-kauf",
   "unterlagen-vor-immobilienkauf"
  ],
  "ueberbau-grundstuecksgrenze-bgh-2026": [
   "grundbuch-lesen",
   "maklerprovision-zweifamilienhaus-bgh",
-  "baulasten-grunddienstbarkeiten",
   "kaufvertrag-immobilie-pruefen",
+  "baulasten-grunddienstbarkeiten",
   "unterlagen-vor-immobilienkauf",
   "wohnrecht-niessbrauch-immobilie-kaufen"
  ],
@@ -28,16 +28,16 @@
   "energetische-sanierung-foerderung-2026",
   "geg-sanierungspflichten-altbau-kauf",
   "energieausweis-2027-was-sich-aendert",
-  "immobilienkauf-mit-familie",
-  "bausparvertrag-immobilienkauf"
+  "bausparvertrag-immobilienkauf",
+  "immobilienkauf-mit-familie"
  ],
  "maklerprovision-zweifamilienhaus-bgh": [
   "maklerprovision-immobilienkauf",
   "provisionsfrei-immobilie-bedeutung",
   "ueberbau-grundstuecksgrenze-bgh-2026",
   "reservierungsgebuehr-immobilie",
-  "hauskauf-absagen-vor-notartermin",
-  "jung-kauft-alt-kfw-308-2026"
+  "jung-kauft-alt-kfw-308-2026",
+  "hauskauf-absagen-vor-notartermin"
  ],
  "heizungsgesetz-reform-2026-kaeufer": [
   "geg-sanierungspflichten-altbau-kauf",
@@ -53,7 +53,7 @@
   "angebotspreis-fair",
   "verkehrswert-kaufpreis-unterschied",
   "zwangsversteigerung-immobilie-kaufen",
-  "kaufpreis-verhandeln-immobilie"
+  "bodenrichtwert-verstehen-abfragen"
  ],
  "hausgeld-pro-qm": [
   "nebenkosten-laufende-kosten",
@@ -64,12 +64,12 @@
   "immobilien-vergleichen"
  ],
  "maklersprache-glossar": [
-  "warnsignale-expose",
+  "chatgpt-expose-pruefen",
   "exposes-richtig-lesen",
-  "sanierungsbedarf-erkennen",
-  "kaufpreis-verhandeln-immobilie",
+  "warnsignale-expose",
+  "was-im-expose-fehlt",
   "fehler-immobilienkauf",
-  "grundriss-richtig-lesen"
+  "kfw-wohneigentum-familien-2026"
  ],
  "wie-viel-haus-kann-ich-mir-leisten": [
   "eigenkapital-immobilienkauf",
@@ -98,10 +98,10 @@
  "zweite-besichtigung-checkliste": [
   "besichtigung-vorbereitung",
   "bausachverstaendiger-hauskauf-kosten",
+  "immobilien-check-vor-kauf",
   "immobilie-zustand-pruefen-leitfaden",
   "grundriss-richtig-lesen",
-  "fehler-immobilienkauf",
-  "immobilien-check-vor-kauf"
+  "rauchen-dampfen-wohnqualitaet"
  ],
  "preissenkung-portal-deuten": [
   "kaufpreis-verhandeln-immobilie",
@@ -109,7 +109,7 @@
   "besichtigung-vorbereitung",
   "bieterverfahren-immobilie",
   "immobilienanfragen-bearbeiten",
-  "zwangsversteigerung-immobilie-kaufen"
+  "verkehrswert-kaufpreis-unterschied"
  ],
  "keine-rueckmeldung-makler": [
   "immobilienanfragen-bearbeiten",
@@ -123,7 +123,7 @@
   "immobilienbewertung-vergleich",
   "was-im-expose-fehlt",
   "kostenlose-immobilienbewertung-serioes",
-  "bodenrichtwert-verstehen-abfragen",
+  "maklersprache-glossar",
   "expose-analyse-vor-besichtigung",
   "keine-rueckmeldung-makler"
  ],
@@ -132,8 +132,8 @@
   "grunderwerbsteuer-2026-bundeslaender",
   "zwangsversteigerung-immobilie-kaufen",
   "immobilienbewertung-vergleich",
-  "kostenlose-immobilienbewertung-serioes",
-  "vermietete-wohnung-kaufen"
+  "kaufpreis-verhandeln-immobilie",
+  "kostenlose-immobilienbewertung-serioes"
  ],
  "hauskauf-absagen-vor-notartermin": [
   "fristen-immobilienkauf",
@@ -144,12 +144,12 @@
   "hauskauf-ablauf-leitfaden"
  ],
  "kaufpreis-verhandeln-immobilie": [
-  "quadratmeterpreis-bewerten",
   "preissenkung-portal-deuten",
+  "quadratmeterpreis-bewerten",
   "bieterverfahren-immobilie",
   "angebotspreis-fair",
   "verkehrswert-kaufpreis-unterschied",
-  "maklersprache-glossar"
+  "immobilienbewertung-vergleich"
  ],
  "hauskauf-ablauf-leitfaden": [
   "hauskauf-checkliste-2026",
@@ -171,8 +171,8 @@
   "besichtigung-vorbereitung",
   "schimmel-feuchtigkeit-hauskauf",
   "dach-pruefen-hauskauf",
-  "bausachverstaendiger-hauskauf-kosten",
   "risse-im-mauerwerk-beurteilen",
+  "bausachverstaendiger-hauskauf-kosten",
   "asbest-im-haus-erkennen"
  ],
  "kostenlose-immobilienbewertung-serioes": [
@@ -187,8 +187,8 @@
   "kaufnebenkosten-immobilienkauf",
   "grunderwerbsteuer-2026-bundeslaender",
   "nebenkosten-laufende-kosten",
-  "bodenrichtwert-verstehen-abfragen",
   "vorkaufsrecht-gemeinde-milieuschutz",
+  "kostenlose-immobilienbewertung-serioes",
   "grunderwerbsteuer-sparen-inventar"
  ],
  "wohngebaeudeversicherung-hauskauf": [
@@ -210,7 +210,7 @@
  "photovoltaik-immobilie-bewerten": [
   "heizungsarten-vergleich-kosten",
   "energieausweis-expose",
-  "sondertilgung-sinnvoll",
+  "baulasten-grunddienstbarkeiten",
   "elektroinstallation-altbau-pruefen",
   "wohngebaeudeversicherung-hauskauf",
   "geg-sanierungspflichten-altbau-kauf"
@@ -221,7 +221,7 @@
   "bausachverstaendiger-hauskauf-kosten",
   "besichtigung-vorbereitung",
   "dach-pruefen-hauskauf",
-  "fehler-immobilienkauf"
+  "zweite-besichtigung-checkliste"
  ],
  "elektroinstallation-altbau-pruefen": [
   "immobilie-zustand-pruefen-leitfaden",
@@ -292,8 +292,8 @@
   "lagebewertung-hauskauf",
   "immobilien-check-vor-kauf",
   "bodenrichtwert-verstehen-abfragen",
-  "was-im-expose-fehlt",
-  "nebenkosten-laufende-kosten"
+  "besichtigung-vorbereitung",
+  "vorkaufsrecht-gemeinde-milieuschutz"
  ],
  "neubau-bautraeger-vertrag-mabv": [
   "altbau-oder-neubau-kaufen",
@@ -309,14 +309,14 @@
   "bodenrichtwert-verstehen-abfragen",
   "grundbuch-lesen",
   "einfamilienhaus-kaufen-expose",
-  "teilungserklaerung-pruefen"
+  "grunderwerbsteuer-2026-bundeslaender"
  ],
  "zwangsversteigerung-immobilie-kaufen": [
   "grundbuch-lesen",
   "verkehrswert-kaufpreis-unterschied",
   "bieterverfahren-immobilie",
   "kostenlose-immobilienbewertung-serioes",
-  "immobilienbewertung-vergleich",
+  "vermietete-wohnung-kaufen",
   "wohnung-kaufen-vermieten-kapitalanlage"
  ],
  "bodenrichtwert-verstehen-abfragen": [
@@ -404,15 +404,15 @@
   "hauskauf-ohne-eigenkapital",
   "wie-viel-haus-kann-ich-mir-leisten",
   "eigenkapital-immobilienkauf",
-  "grundschuld-vs-hypothek",
-  "anschlussfinanzierung-forward-darlehen"
+  "sondertilgung-sinnvoll",
+  "grundschuld-vs-hypothek"
  ],
  "erschliessungskosten-erschliessungsbeitrag": [
   "grundstueck-kaufen-worauf-achten",
   "baulasten-grunddienstbarkeiten",
   "bodenrichtwert-verstehen-abfragen",
   "notarkosten-grundbuchkosten-immobilienkauf",
-  "vorkaufsrecht-gemeinde-milieuschutz",
+  "kaufnebenkosten-immobilienkauf",
   "bieterverfahren-immobilie"
  ],
  "vorkaufsrecht-gemeinde-milieuschutz": [
@@ -516,32 +516,32 @@
   "baulasten-grunddienstbarkeiten",
   "wohnrecht-niessbrauch-immobilie-kaufen",
   "unterlagen-vor-immobilienkauf",
-  "ueberbau-grundstuecksgrenze-bgh-2026",
-  "vorkaufsrecht-gemeinde-milieuschutz"
+  "zwangsversteigerung-immobilie-kaufen",
+  "ueberbau-grundstuecksgrenze-bgh-2026"
  ],
  "teilungserklaerung-pruefen": [
   "hausgeld-ruecklagen-sonderumlage",
   "eigentumswohnung-kaufen-expose",
   "unterlagen-vor-immobilienkauf",
-  "baulasten-grunddienstbarkeiten",
   "hausgeld-pro-qm",
-  "neubau-bautraeger-vertrag-mabv"
+  "neubau-bautraeger-vertrag-mabv",
+  "baulasten-grunddienstbarkeiten"
  ],
  "energetische-sanierung-foerderung-2026": [
   "heizungsgesetz-reform-2026-kaeufer",
   "energieausweis-2027-was-sich-aendert",
   "altbau-oder-neubau-kaufen",
-  "jung-kauft-alt-kfw-308-2026",
   "energieausweis-expose",
-  "kfw-wohneigentum-familien-2026"
+  "jung-kauft-alt-kfw-308-2026",
+  "geg-sanierungspflichten-altbau-kauf"
  ],
  "grunderwerbsteuer-2026-bundeslaender": [
   "hausgeld-ruecklagen-sonderumlage",
   "grundsteuer-reform-2025-2026",
   "verkehrswert-kaufpreis-unterschied",
-  "kaufnebenkosten-immobilienkauf",
   "maklerprovision-immobilienkauf",
-  "haus-geerbt-verkaufen-vermieten"
+  "haus-geerbt-verkaufen-vermieten",
+  "grunderwerbsteuer-sparen-inventar"
  ],
  "hauskauf-checkliste-2026": [
   "hauskauf-ablauf-leitfaden",
@@ -565,7 +565,7 @@
   "grunderwerbsteuer-2026-bundeslaender",
   "reservierungsgebuehr-immobilie",
   "kaufnebenkosten-immobilienkauf",
-  "grunderwerbsteuer-sparen-inventar"
+  "notarkosten-grundbuchkosten-immobilienkauf"
  ],
  "notarkosten-grundbuchkosten-immobilienkauf": [
   "notartermin-ablauf-hauskauf",
@@ -578,8 +578,8 @@
  "eigenkapital-immobilienkauf": [
   "hauskauf-ohne-eigenkapital",
   "wie-viel-haus-kann-ich-mir-leisten",
-  "baufinanzierung-leitfaden",
   "sondertilgung-sinnvoll",
+  "baufinanzierung-leitfaden",
   "bonitaet-schufa-baufinanzierung",
   "kaufen-oder-mieten-2026"
  ],
@@ -595,9 +595,9 @@
   "energetische-sanierung-foerderung-2026",
   "neubau-bautraeger-vertrag-mabv",
   "geg-sanierungspflichten-altbau-kauf",
-  "zustand-folgekosten",
+  "denkmalschutz-immobilie-kaufen",
   "sanierungskosten-tabelle-2026",
-  "denkmalschutz-immobilie-kaufen"
+  "energieausweis-expose"
  ],
  "innenausbau-bewerten": [
   "fliesen-qualitaetsmerkmal-immobilie",
@@ -621,7 +621,7 @@
   "fliesen-qualitaetsmerkmal-immobilie",
   "bilder-im-expose-bewerten",
   "zweite-besichtigung-checkliste",
-  "bausachverstaendiger-hauskauf-kosten"
+  "elektroinstallation-altbau-pruefen"
  ],
  "fristen-immobilienkauf": [
   "hauskauf-absagen-vor-notartermin",
@@ -637,7 +637,7 @@
   "hauskauf-checkliste-2026",
   "bonitaet-schufa-baufinanzierung",
   "expose-analyse-vor-besichtigung",
-  "warnsignale-expose"
+  "kaufpreis-verhandeln-immobilie"
  ],
  "unterlagen-vor-immobilienkauf": [
   "besichtigung-vorbereitung",
@@ -660,16 +660,16 @@
   "hausgeld-ruecklagen-sonderumlage",
   "immobilien-vergleichen",
   "heizungsarten-vergleich-kosten",
-  "bausparvertrag-immobilienkauf",
-  "wohngebaeudeversicherung-hauskauf"
+  "wohngebaeudeversicherung-hauskauf",
+  "bausparvertrag-immobilienkauf"
  ],
  "bilder-im-expose-bewerten": [
   "grundriss-richtig-lesen",
   "warnsignale-expose",
   "exposes-richtig-lesen",
   "rauchen-dampfen-wohnqualitaet",
-  "zweite-besichtigung-checkliste",
-  "maklersprache-glossar"
+  "sanierungsbedarf-erkennen",
+  "einfamilienhaus-kaufen-expose"
  ],
  "hausgeld-ruecklagen-sonderumlage": [
   "hausgeld-pro-qm",
@@ -685,7 +685,7 @@
   "warnsignale-expose",
   "quadratmeterpreis-bewerten",
   "bilder-im-expose-bewerten",
-  "maklersprache-glossar"
+  "einfamilienhaus-kaufen-expose"
  ],
  "grundriss-richtig-lesen": [
   "wohnflaeche-richtig-einordnen",
@@ -693,7 +693,7 @@
   "einfamilienhaus-kaufen-expose",
   "zweite-besichtigung-checkliste",
   "immobilienkauf-mit-familie",
-  "maklersprache-glossar"
+  "innenausbau-bewerten"
  ],
  "baujahr-und-modernisierung": [
   "sanierungsbedarf-erkennen",
@@ -708,15 +708,15 @@
   "besichtigung-vorbereitung",
   "warnsignale-expose",
   "immobilien-check-vor-kauf",
-  "was-im-expose-fehlt",
-  "sanierungsbedarf-erkennen"
+  "fehler-immobilienkauf",
+  "grundriss-richtig-lesen"
  ],
  "eigentumswohnung-kaufen-expose": [
   "hausgeld-ruecklagen-sonderumlage",
-  "was-im-expose-fehlt",
   "hausgeld-pro-qm",
-  "vermietete-wohnung-kaufen",
+  "was-im-expose-fehlt",
   "teilungserklaerung-pruefen",
+  "vermietete-wohnung-kaufen",
   "unterlagen-vor-immobilienkauf"
  ],
  "besichtigung-vorbereitung": [
@@ -725,13 +725,13 @@
   "einfamilienhaus-kaufen-expose",
   "immobilie-zustand-pruefen-leitfaden",
   "immobilien-check-vor-kauf",
-  "was-im-expose-fehlt"
+  "warnsignale-expose"
  ],
  "zustand-folgekosten": [
   "sanierungsbedarf-erkennen",
   "immobilien-vergleichen",
   "quadratmeterpreis-bewerten",
-  "energieausweis-expose",
+  "hausgeld-pro-qm",
   "baujahr-und-modernisierung",
   "fehler-immobilienkauf"
  ],
@@ -741,7 +741,7 @@
   "besichtigung-vorbereitung",
   "lagebewertung-hauskauf",
   "hochwasser-risiko-immobilie-pruefen",
-  "einfamilienhaus-kaufen-expose"
+  "expose-analyse-vor-besichtigung"
  ],
  "fehler-immobilienkauf": [
   "immobilien-check-vor-kauf",
@@ -755,9 +755,9 @@
   "quadratmeterpreis-bewerten",
   "kostenlose-immobilienbewertung-serioes",
   "kaufpreis-verhandeln-immobilie",
-  "verkehrswert-kaufpreis-unterschied",
   "immobilienbewertung-vergleich",
-  "kaufpreisfaktor-mietrendite"
+  "kaufpreisfaktor-mietrendite",
+  "verkehrswert-kaufpreis-unterschied"
  ],
  "expose-analyse-vor-besichtigung": [
   "immobilien-check-vor-kauf",
@@ -779,7 +779,7 @@
   "quadratmeterpreis-bewerten",
   "immobilien-vergleichen",
   "warnsignale-expose",
-  "fehler-immobilienkauf",
+  "maklersprache-glossar",
   "expose-analyse-vor-besichtigung",
   "kaufnebenkosten-immobilienkauf"
  ],
@@ -787,8 +787,8 @@
   "quadratmeterpreis-bewerten",
   "zustand-folgekosten",
   "exposes-richtig-lesen",
-  "hausgeld-pro-qm",
   "wohnflaeche-richtig-einordnen",
+  "expose-analyse-vor-besichtigung",
   "kaufpreisfaktor-mietrendite"
  ],
  "sanierungsbedarf-erkennen": [
@@ -802,10 +802,10 @@
  "lagebewertung-hauskauf": [
   "immobilien-check-vor-kauf",
   "hochwasser-risiko-immobilie-pruefen",
-  "was-im-expose-fehlt",
   "bodenrichtwert-verstehen-abfragen",
-  "expose-analyse-vor-besichtigung",
-  "angebotspreis-fair"
+  "was-im-expose-fehlt",
+  "angebotspreis-fair",
+  "grundstueck-kaufen-worauf-achten"
  ],
  "kaufnebenkosten-immobilienkauf": [
   "notarkosten-grundbuchkosten-immobilienkauf",
@@ -826,10 +826,10 @@
  "warnsignale-expose": [
   "immobilien-check-vor-kauf",
   "exposes-richtig-lesen",
-  "maklersprache-glossar",
+  "was-im-expose-fehlt",
   "einfamilienhaus-kaufen-expose",
-  "besichtigung-vorbereitung",
-  "was-im-expose-fehlt"
+  "fehler-immobilienkauf",
+  "besichtigung-vorbereitung"
  ],
  "quadratmeterpreis-bewerten": [
   "angebotspreis-fair",

@@ -1,5 +1,6 @@
 // Liest die Eckdaten aus dem Text eines Immobilienangebots, zum Beispiel aus einem Portal kopiert oder aus einem PDF.
 // Läuft nur auf dem Gerät des Besuchers, nichts wird übertragen. Prüfungen: npm test
+import { type Floskel, uebersetze } from './maklersprache.ts'
 import { LAENDER, STADTSTAATEN, plzLand } from './plz.ts'
 
 export type Objekt = 'wohnung' | 'haus'
@@ -32,6 +33,7 @@ export interface Angebot {
   /** Was im Text steht. Alles andere fehlt im Angebot. */
   da: Angabe[]
   hinweise: Warnzeichen[]
+  floskeln: Floskel[]
 }
 
 // ---------- Text vorbereiten
@@ -245,7 +247,7 @@ const WARNZEICHEN: (Warnzeichen & { wort: RegExp })[] = [
   { id: 'teileigentum', wort: /\bteileigentum\b/gi, titel: 'Teileigentum', artikel: 'teilungserklaerung-pruefen', text: 'Diese Räume sind laut Teilungserklärung nicht zum Wohnen bestimmt. Fragen Sie nach, ob Wohnen dort erlaubt ist.' },
   { id: 'umlage', wort: /sonderumlage/gi, titel: 'Sonderumlage', artikel: 'hausgeld-ruecklagen-sonderumlage', text: 'Fragen Sie, wie hoch sie ist und wer sie bezahlt: der Verkäufer oder Sie.' },
   { id: 'denkmal', wort: /denkmal(?:schutz|geschützt|objekt|immobilie)/gi, titel: 'Denkmalschutz', artikel: 'denkmalschutz-immobilie-kaufen', text: 'Fenster, Dach und Fassade dürfen Sie nur mit Genehmigung ändern. Dafür gibt es Steuervorteile.' },
-  { id: 'sanierung', wort: /(?:sanierungs|renovierungs|modernisierungs)(?:bedürftig|bedarf|stau)|für handwerker|bastler/gi, titel: 'Renovierungsbedarf', artikel: 'sanierungskosten-tabelle-2026', text: 'Das steht schon im Angebot. Holen Sie vor dem Kauf Preise von Handwerkern ein.' },
+  { id: 'sanierung', wort: /(?:sanierungs|renovierungs|modernisierungs)(?:bedürftig|bedarf|stau)|für (?:[\wäöüß-]+(?:,| und| oder) ){0,3}(?:heim|hobby)?handwerker|handwerker(?:haus|objekt)|bastler/gi, titel: 'Renovierungsbedarf', artikel: 'sanierungskosten-tabelle-2026', text: 'Das steht schon im Angebot. Holen Sie vor dem Kauf Preise von Handwerkern ein.' },
   { id: 'feuchte', wort: /feucht(?!raum|biotop)|schimmel|wasserschaden/gi, titel: 'Feuchtigkeit oder Schimmel', artikel: 'schimmel-feuchtigkeit-hauskauf', text: 'Das Angebot erwähnt Feuchtigkeit. Klären Sie die Ursache, bevor Sie über den Preis sprechen.' },
   { id: 'asbest', wort: /asbest|eternit/gi, titel: 'Asbest', artikel: 'asbest-im-haus-erkennen', text: 'Das Angebot nennt Asbest oder Eternit. Ausbau und Entsorgung kosten extra.' },
   { id: 'hochwasser', wort: /hochwasser|überschwemmungsgebiet/gi, titel: 'Hochwasser', artikel: 'hochwasser-risiko-immobilie-pruefen', text: 'Sehen Sie sich die Gefahrenkarte an und fragen Sie nach der Versicherung gegen Naturgefahren.' },
@@ -315,5 +317,6 @@ export function liesExpose(roh: string): Angebot {
     land: ort?.land ?? (ort && plzLand(ort.plz)) ?? (laender.length === 1 ? laender[0] : undefined),
     da: (Object.keys(da) as Angabe[]).filter((k) => da[k]),
     hinweise: warnzeichen(text),
+    floskeln: uebersetze(text).filter((f) => !f.warnzeichen),
   }
 }

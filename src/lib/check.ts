@@ -1,6 +1,7 @@
 // Was der kostenlose Check auswertet. Genutzt von /kostenloser-expose-check und von der Browser-Erweiterung.
 import type { Angabe, Angebot, Hausart, Objekt } from './expose'
-import { GRUNDBUCH_SATZ, NOTAR_SATZ, eur, grestSatzFor } from './kaufnebenkosten'
+import { GRUNDBUCH_SATZ, MAKLER_DEFAULT, NOTAR_SATZ, eur, grestSatzFor } from './kaufnebenkosten'
+import { zahl } from './orte'
 import type { Stelle } from './vergleich'
 
 export interface Eckdaten {
@@ -16,6 +17,21 @@ export interface Eckdaten {
   /** Kaltmiete im Monat */
   miete?: number
 }
+
+export const HAUSARTEN: { id: Hausart; label: string }[] = [
+  { id: 'f', label: 'Freistehend' },
+  { id: 'd', label: 'Doppelhaushälfte, Reihenendhaus' },
+  { id: 'r', label: 'Reihenmittelhaus' },
+  { id: 'm', label: 'Mehrfamilienhaus' },
+]
+const hausname = (h: Hausart) => (h === 'f' ? 'Freistehendes Haus' : HAUSARTEN.find((x) => x.id === h)!.label)
+
+/** „Wohnung · Essen · 209.000 € · 76 m² · Baujahr 1965“ */
+export const kurzfassung = (e: Eckdaten, ort?: string) =>
+  [e.art === 'wohnung' ? 'Wohnung' : hausname(e.haus), ort, eur(e.preis), `${zahl(e.flaeche)}\u00a0m²`, e.baujahr && `Baujahr ${e.baujahr}`].filter(Boolean).join(' · ')
+
+/** Reicht das für ein Ergebnis? */
+export const vollstaendig = (e: Eckdaten) => e.preis >= 1000 && e.flaeche >= 5
 
 export type Punkt = Angabe | 'fotos'
 export interface Pruefpunkt { id: Punkt; label: string; nur?: Objekt; warum: string; frage: string }
@@ -84,6 +100,12 @@ export async function pruefeText(text: string): Promise<Befund> {
   const angebot = liesExpose(text.slice(0, 80_000))
   return { angebot, ...(angebot.status === 'angebot' ? vergleich.findeStellen(angebot) : { stellen: [] }) }
 }
+
+/** Was im Text steht, als Eingabe für das Ergebnis. Fehlt die Provision, gilt der übliche Satz. */
+export const eckdaten = ({ angebot: a, land }: Befund): Eckdaten => ({
+  art: a.art ?? 'haus', haus: a.haus ?? 'f', preis: a.preis ?? 0, flaeche: a.flaeche ?? 0, land: land ?? '',
+  baujahr: a.baujahr, provision: a.provision ?? MAKLER_DEFAULT, miete: a.miete,
+})
 
 /** Nur ein Link statt des Textes? Dann die Adresse, sonst undefined. */
 export function nurLink(text: string): string | undefined {

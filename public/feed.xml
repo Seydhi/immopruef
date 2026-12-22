@@ -6,8 +6,16 @@
   <link rel="alternate" type="text/html" href="https://immopruef.de/blog"/>
   <link rel="self" type="application/atom+xml" href="https://immopruef.de/feed.xml"/>
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
-  <updated>2026-12-21T00:00:00+01:00</updated>
+  <updated>2026-12-22T00:00:00+01:00</updated>
   <author><name>ImmoPrüf-Redaktion</name><uri>https://immopruef.de/ueber-uns</uri></author>
+  <entry>
+    <title>Maklersprache übersetzen: 50 Floskeln im Klartext</title>
+    <id>https://immopruef.de/blog/maklersprache-glossar</id>
+    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/maklersprache-glossar"/>
+    <published>2026-07-13T00:00:00+02:00</published>
+    <updated>2026-12-22T00:00:00+01:00</updated>
+    <summary>Text aus dem Angebot einfügen und lesen, was „gepflegt“, „verkehrsgünstig“ oder „viel Potenzial“ heißen kann. Dazu 50 Floskeln aus Exposés im Klartext.</summary>
+  </entry>
   <entry>
     <title>Vermietete Wohnung kaufen: Wie viel Abschlag ist üblich?</title>
     <id>https://immopruef.de/blog/vermietete-wohnung-kaufen</id>
@@ -327,14 +335,6 @@
     <published>2026-04-11T00:00:00+02:00</published>
     <updated>2026-12-21T00:00:00+01:00</updated>
     <summary>Lärm, Hochwasser, Internet, Handyempfang, Bauprojekte: Mit diesen zehn amtlichen Karten prüfen Sie jede Adresse kostenlos. Mit Checkliste zum Abhaken.</summary>
-  </entry>
-  <entry>
-    <title>Maklersprache: 50 Exposé-Floskeln im Klartext</title>
-    <id>https://immopruef.de/blog/maklersprache-glossar</id>
-    <link rel="alternate" type="text/html" href="https://immopruef.de/blog/maklersprache-glossar"/>
-    <published>2026-07-13T00:00:00+02:00</published>
-    <updated>2026-12-14T00:00:00+01:00</updated>
-    <summary>Was „gepflegt“, „Liebhaberobjekt“ oder „VB“ wirklich meinen: 50 Exposé-Floskeln im Klartext, sortiert nach Zustand, Lage und Preis, mit passender Nachfrage.</summary>
   </entry>
   <entry>
     <title>Kaufpreis verhandeln: Wie viel Nachlass ist üblich?</title>

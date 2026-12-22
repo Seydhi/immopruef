@@ -193,11 +193,11 @@ export const BLOG_POSTS: BlogMeta[] = [
   },
   {
     slug: 'maklersprache-glossar',
-    title: 'Maklersprache: 50 Exposé-Floskeln im Klartext',
-    description: 'Was „gepflegt“, „Liebhaberobjekt“ oder „VB“ wirklich meinen: 50 Exposé-Floskeln im Klartext, sortiert nach Zustand, Lage und Preis, mit passender Nachfrage.',
+    title: 'Maklersprache übersetzen: 50 Floskeln im Klartext',
+    description: 'Text aus dem Angebot einfügen und lesen, was „gepflegt“, „verkehrsgünstig“ oder „viel Potenzial“ heißen kann. Dazu 50 Floskeln aus Exposés im Klartext.',
     date: '13. Juli 2026',
-    updated: '14. Dezember 2026',
-    kurzantwort: 'Maklersprache im Exposé ist Verkaufssprache, die Positives betont und Schwächen weichzeichnet. So bedeutet „gepflegt“ meist bewohnbar und sauber, aber technisch nichts erneuert, „verkehrsgünstig“ häufig eine Lage an Hauptstraße oder Bahntrasse und „gemütlich“ schlicht klein. Keine der 50 Floskeln ist für sich ein Ausschlusskriterium: Jede ist ein Anlass für eine konkrete Nachfrage nach belegbaren Fakten.',
+    updated: '22. Dezember 2026',
+    kurzantwort: 'Maklersprache ist Verkaufssprache: Sie betont das Gute und beschreibt Schwächen weich. „Gepflegt“ heißt sauber und bewohnbar, sagt aber nichts über das Alter von Heizung, Dach und Leitungen. „Verkehrsgünstig“ kann eine laute Straße oder Bahnstrecke bedeuten, „gemütlich“ heißt oft klein. Keine der 50 Floskeln ist allein ein Grund abzusagen. Jede ist ein Anlass, nach belegbaren Fakten zu fragen.',
     quellen: [
       { label: 'ImmoScout24 und Sprengnetter (Angebotspreis und Kaufpreis im Vergleich)', url: 'https://www.scout24.com/fileadmin/user_upload/IS24_20260213_Verhandlungsspielraum.pdf' },
       { label: 'Wohnflächenverordnung (WoFlV)', url: 'https://www.gesetze-im-internet.de/woflv/' },
@@ -206,11 +206,11 @@ export const BLOG_POSTS: BlogMeta[] = [
     tags: ['Exposé'],
     image: '/blog-img/12955837.jpg',
     faq: [
-      { question: 'Was bedeutet „renovierungsbedürftig“ wirklich?', answer: 'Meist: Oberflächen fällig — Böden, Tapeten, Malerarbeiten. Das ist die günstigste Stufe. Abzugrenzen von „modernisierungsbedürftig“ (Technik wie Heizung, Fenster, Bad veraltet — schnell ein mittlerer fünfstelliger Betrag) und „sanierungsbedürftig“ (Eingriff in die Substanz, Kernsanierung 800–1.500 €/m²). Fragen Sie konkret, welche Gewerke gemeint sind.' },
-      { question: 'Was heißt „gepflegt“ bei einer Immobilie?', answer: 'Bewohnbar und optisch in Ordnung — aber technisch in der Regel nichts erneuert. Heizung, Elektrik und Fenster sind oft noch auf dem Stand des Baujahrs. „Gepflegt“ beschreibt den Eindruck, nicht den Modernisierungsstand; fragen Sie nach der Sanierungshistorie mit Jahreszahlen.' },
-      { question: 'Was ist ein „Liebhaberobjekt“?', answer: 'Eine Immobilie, deren Preis sich über übliche Vergleichswerte nicht rechtfertigen lässt — oft stark sanierungsbedürftig, ungewöhnlich geschnitten oder eine Sonderimmobilie. Für Banken ist die Bewertung schwierig, was die Finanzierung erschwert. Der Begriff verlagert die Preisbegründung vom Markt auf Ihr Gefühl.' },
-      { question: 'Was bedeutet „VB“ beim Immobilienpreis?', answer: '„Verhandlungsbasis“: Der genannte Preis ist der Startpunkt des Verkäufers, kein Endpreis. Eigentumswohnungen wurden Anfang 2026 im Schnitt 5,8 Prozent unter dem Angebotspreis beurkundet. Bestimmen Sie den fairen Wert unabhängig und verhandeln Sie von dort — nicht vom Anker des Inserats.' },
-      { question: 'Warum steht „Angaben ohne Gewähr“ in jedem Exposé?', answer: 'Als pauschaler Haftungsschutz des Maklers für Angaben, die vom Verkäufer stammen. Er entbindet aber nicht von Pflichten: Der Energieausweis mit Kennwerten ist Pflichtangabe, und nachweislich falsche Zusicherungen können trotzdem haften. Für Sie heißt es schlicht: Kernangaben vor dem Kauf belegen lassen.' },
+      { question: 'Was bedeutet „renovierungsbedürftig“ wirklich?', answer: 'Meist sind Böden, Tapeten und Farbe fällig. Das ist die günstigste Stufe. Bei „modernisierungsbedürftig“ ist die Technik veraltet, zum Beispiel Heizung, Fenster oder Bad. Das kostet schnell mehrere zehntausend Euro. „Sanierungsbedürftig“ heißt, dass es an die Substanz geht: Eine Kernsanierung kostet 800 bis 1.500 € je m². Fragen Sie, welche Arbeiten genau gemeint sind.' },
+      { question: 'Was heißt „gepflegt“ bei einer Immobilie?', answer: 'Sauber und bewohnbar. Das Wort beschreibt den Eindruck, nicht die Technik. Heizung, Elektrik und Fenster können noch vom Baujahr sein. Lassen Sie sich eine Liste geben, was in welchem Jahr erneuert wurde.' },
+      { question: 'Was ist ein „Liebhaberobjekt“?', answer: 'Eine Immobilie, die sich schwer mit anderen vergleichen lässt. Oft ist sie ungewöhnlich geschnitten, sehr alt oder stark sanierungsbedürftig. Auch die Bank tut sich mit der Bewertung schwer, das kann die Finanzierung erschweren. Der Preis soll dann über das Gefühl überzeugen, nicht über den Vergleich.' },
+      { question: 'Was bedeutet „VB“ beim Immobilienpreis?', answer: '„VB“ steht für Verhandlungsbasis. Der genannte Preis ist der Startpunkt des Verkäufers, kein Endpreis. Eigentumswohnungen wurden Anfang 2026 im Schnitt 5,8 Prozent unter dem Angebotspreis verkauft. Klären Sie zuerst, was die Immobilie wert ist, und verhandeln Sie von dort aus.' },
+      { question: 'Warum steht „Angaben ohne Gewähr“ in jedem Exposé?', answer: 'Die meisten Angaben kommen vom Verkäufer, und der Makler will für Fehler darin nicht haften. Lassen Sie sich deshalb die wichtigen Angaben vor dem Kauf belegen: Wohnfläche, Baujahr, Energieausweis und alles, was erneuert wurde.' },
     ],
   },
   {
