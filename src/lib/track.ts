@@ -19,6 +19,8 @@ export type TrackEvent =
 const SEEN = new Set<string>()
 
 function refDomain(): string {
+  // Links aus der Browser-Erweiterung haben keine Herkunft und tragen deshalb eine Marke
+  if (/[#&?]von=erweiterung\b/.test(window.location.href)) return 'erweiterung'
   try {
     const h = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''
     return h === window.location.hostname.replace(/^www\./, '') ? 'intern' : h.slice(0, 80)

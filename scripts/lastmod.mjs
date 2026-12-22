@@ -26,7 +26,7 @@ const L = 'src/components/legal/'
 export const QUELLEN = {
   '/': [C + 'Landing.tsx', C + 'landing'],
   '/expose-pruefen-lassen': [C + 'ExposePruefenLassen.tsx'],
-  '/kostenloser-expose-check': [C + 'SofortCheck.tsx'],
+  '/kostenloser-expose-check': [C + 'SofortCheck.tsx', C + 'check', 'src/lib/check.ts'],
   '/beispiel-analyse': [C + 'BeispielAnalyse.tsx', 'src/lib/mock-data.ts'],
   '/beispiel-premium-report': [C + 'BeispielAnalyse.tsx', 'src/lib/mock-premium.ts'],
   '/rechner': [C + 'RechnerHub.tsx'],

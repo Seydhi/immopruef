@@ -31,7 +31,7 @@ Aktualisiert: 21.12.2026
 - [Immobilienpreise NRW](https://immopruef.de/immobilienpreise-nrw): Kaufpreise 2025 für alle 396 Städte und Gemeinden, nach Hausart und Baujahr, mit CSV-Datei zum Herunterladen. Landesschnitt: 2.530 €/m² für freistehende Häuser.
 
 ## Kostenlos
-- [Kostenloser Exposé-Check](https://immopruef.de/kostenloser-expose-check): Preis pro m², Kaufnebenkosten, Monatsrate und fehlende Angaben im Exposé, ohne Anmeldung.
+- [Kostenloser Exposé-Check](https://immopruef.de/kostenloser-expose-check): Text eines Immobilienangebots einfügen und sofort sehen, wie der Preis im Vergleich zu echten Verkäufen liegt, welche Angaben fehlen und was der Kauf insgesamt kostet. Mit fertigen Fragen an den Makler. Läuft im Browser, ohne Anmeldung.
 
 ## Ratgeber-Themen (über 100 Artikel)
 - [Alle Ratgeber](https://immopruef.de/blog)

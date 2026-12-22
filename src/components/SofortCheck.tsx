@@ -1,36 +1,37 @@
-import { useState } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import { QUELLEN } from '../lib/quellen'
 import { useSEO, faqSchema, breadcrumbSchema } from '../lib/useSEO'
-import { GREST, NOTAR_SATZ, GRUNDBUCH_SATZ, MAKLER_DEFAULT, grestSatzFor, eur, pct } from '../lib/kaufnebenkosten'
+import { type Befund, type Eckdaten, type Punkt, nurLink, pruefeText, punkteFuer } from '../lib/check'
+import type { Hausart, Objekt } from '../lib/expose'
+import { GREST, MAKLER_DEFAULT, eur, pct } from '../lib/kaufnebenkosten'
+import { zahl } from '../lib/orte'
 import { track } from '../lib/track'
-import { Field, Row, FaqSection, type FaqItem } from './calcUi'
+import { isValidPropertyUrl } from '../lib/validation'
+import { Auswahl } from './blog/artikelCheckTeile'
+import CheckErgebnis from './check/CheckErgebnis'
+import { Field, FaqSection, type FaqItem } from './calcUi'
 
-// Kostenloser Sofort-Check: rechnet ausschließlich im Browser, keine KI, keine Übertragung.
+// Kostenloser Sofort-Check: Lesen und Rechnen laufen ausschließlich im Browser, keine KI, keine Übertragung.
 
-type Art = 'wohnung' | 'haus'
-
-interface Angabe { id: string; label: string; nur?: Art; warum: string; frage: string }
-
-const ANGABEN: Angabe[] = [
-  { id: 'baujahr', label: 'Baujahr', warum: 'Ohne Baujahr lässt sich der Sanierungsbedarf kaum einschätzen.', frage: 'In welchem Jahr wurde das Gebäude errichtet, und was wurde seitdem wann modernisiert?' },
-  { id: 'energie', label: 'Energiekennwert und Effizienzklasse', warum: 'Liegt ein Energieausweis vor, gehören die Werte in die Anzeige. Spätestens bei der Besichtigung muss er vorgelegt werden.', frage: 'Können Sie mir den vollständigen Energieausweis vorab schicken?' },
-  { id: 'heizung', label: 'Alter der Heizung', warum: 'Eine Heizung hält meist 15 bis 25 Jahre. Das Alter entscheidet, ob bald ein Austausch ansteht.', frage: 'Wann wurde die Heizung eingebaut und zuletzt gewartet?' },
-  { id: 'hausgeld', label: 'Hausgeld und Erhaltungsrücklage', nur: 'wohnung', warum: 'Eine kleine Rücklage bedeutet ein höheres Risiko für Sonderumlagen.', frage: 'Wie hoch ist die Erhaltungsrücklage, und sind Sonderumlagen beschlossen oder geplant?' },
-  { id: 'protokolle', label: 'Hinweis auf Protokolle der Eigentümerversammlung', nur: 'wohnung', warum: 'In den Protokollen stehen geplante Sanierungen und Streitigkeiten.', frage: 'Kann ich die Protokolle der letzten drei Eigentümerversammlungen einsehen?' },
-  { id: 'grundstueck', label: 'Grundstücksgröße', nur: 'haus', warum: 'Sie brauchen die Größe, um den Bodenwert vom Gebäudewert zu trennen.', frage: 'Wie groß ist das Grundstück laut Grundbuch?' },
-  { id: 'dach', label: 'Zustand von Dach und Fenstern', nur: 'haus', warum: 'Dach und Fenster gehören zu den teuersten Einzelposten einer Sanierung.', frage: 'Wann wurden Dach und Fenster zuletzt erneuert?' },
-  { id: 'fotos', label: 'Fotos von Bad, Küche und Keller', warum: 'Fehlende Bilder sind oft ein Hinweis auf den Zustand dieser Räume.', frage: 'Können Sie mir Fotos von Bad, Küche, Keller und Heizungsraum schicken?' },
-  { id: 'adresse', label: 'Genaue Adresse oder Lage', warum: 'Erst mit der Adresse lassen sich Bodenrichtwert, Lärm und Hochwasserrisiko prüfen.', frage: 'Wie lautet die genaue Adresse des Objekts?' },
+const HAUSARTEN: { id: Hausart; label: string }[] = [
+  { id: 'f', label: 'Freistehend' },
+  { id: 'd', label: 'Doppelhaushälfte, Reihenendhaus' },
+  { id: 'r', label: 'Reihenmittelhaus' },
+  { id: 'm', label: 'Mehrfamilienhaus' },
 ]
-
-const jahrHinweis = (j: number): string | null => {
-  if (j < 1800 || j > 2030) return null
-  if (j < 1949) return 'Altbau vor 1949: Elektrik, Leitungen, Feuchtigkeit im Keller und Dämmung gezielt ansprechen.'
-  if (j < 1978) return 'Baujahr vor der ersten Wärmeschutzverordnung (1977): Dämmstandard meist niedrig. Bis 1993 wurde außerdem Asbest verbaut.'
-  if (j <= 1993) return 'Baujahr bis 1993: Asbesthaltige Baustoffe sind möglich. Fragen Sie nach Boden, Dach und Fassade.'
-  if (j < 2002) return 'Baujahr 1994 bis 2001: Solide Substanz, aber Heizung, Fenster und Bad sind oft noch im Originalzustand.'
-  return 'Baujahr ab 2002: Besserer Energiestandard. Prüfen Sie Wartung, Gewährleistung und Ausstattung.'
-}
+const PFAD_TEXT = '/kostenloser-expose-check/text'
+/** Frei erfunden, damit man den Check ohne eigenes Angebot ausprobieren kann */
+const BEISPIEL = `Vermietete Eigentumswohnung mit Balkon
+45131 Essen - Rüttenscheid
+Kaufpreis: 209.000 €
+Wohnfläche: 76 m²
+Zimmer: 3
+Baujahr: 1965
+Hausgeld: 295 €
+Kaltmiete: 640 € im Monat
+Gasheizung, Energieverbrauch 148 kWh/(m²*a), Klasse E
+Provision: 3,57 %`
+const LINK = 'text-green hover:text-green-mid underline underline-offset-2'
 
 /**
  * Vorbelegung aus einem Artikelrechner, zum Beispiel #art=wohnung&flaeche=80. Die Werte stehen
@@ -44,47 +45,115 @@ function vorbelegung() {
   }
   const art = p.get('art')
   return {
-    art: art === 'haus' || art === 'wohnung' ? (art as Art) : undefined,
+    art: art === 'haus' || art === 'wohnung' ? (art as Objekt) : undefined,
     preis: zahl('preis', 1000, 50_000_000),
     flaeche: zahl('flaeche', 5, 5000),
     land: GREST.find((g) => g.land === p.get('land'))?.land,
   }
 }
 
+const STANDARD: Eckdaten = { art: 'wohnung', haus: 'f', preis: 350000, flaeche: 85, land: 'Nordrhein-Westfalen', provision: MAKLER_DEFAULT }
+
 export default function SofortCheck() {
   const [start] = useState(vorbelegung)
-  const [art, setArt] = useState<Art>(start.art ?? 'wohnung')
-  const [preis, setPreis] = useState(start.preis ?? 350000)
-  const [flaeche, setFlaeche] = useState(start.flaeche ?? 85)
-  const [land, setLand] = useState(start.land ?? 'Nordrhein-Westfalen')
-  const [makler, setMakler] = useState(true)
-  const [ekProzent, setEkProzent] = useState(20)
-  const [zins, setZins] = useState(4)
+  const ausArtikel = !!(start.art || start.preis || start.flaeche)
+  const [e, setE] = useState<Eckdaten>({ ...STANDARD, ...Object.fromEntries(Object.entries(start).filter(([, v]) => v)) })
+  const [da, setDa] = useState<Punkt[]>([])
   const [baujahr, setBaujahr] = useState('')
-  const [da, setDa] = useState<Record<string, boolean>>({})
+  const [vonHand, setVonHand] = useState(ausArtikel)
+  const [text, setText] = useState('')
+  const [meldung, setMeldung] = useState<ReactNode>(null)
+  const [befund, setBefund] = useState<Befund | null>(null)
   const [fertig, setFertig] = useState(false)
+  const [liest, setLiest] = useState(false)
+  // Neuer Text oder neue Eingabe von Hand: Der Vergleich fängt dann wieder von vorn an
+  const [runde, setRunde] = useState(0)
+  const feld = useRef<HTMLTextAreaElement>(null)
 
-  // Das Baujahr wird oben eingetragen und gilt als vorhanden, sobald dort eine plausible Zahl steht
-  const jahr = Number(baujahr)
-  const jahrDa = jahr >= 1800 && jahr <= 2030
-  const liste = ANGABEN.filter((a) => !a.nur || a.nur === art)
-  const fehlt = liste.filter((a) => (a.id === 'baujahr' ? !jahrDa : !da[a.id]))
+  const aendere = (teil: Partial<Eckdaten>) => setE((alt) => ({ ...alt, ...teil }))
+  const zeige = () => {
+    setFertig(true)
+    setTimeout(() => document.getElementById('ergebnis')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50)
+  }
 
-  const grest = (preis * grestSatzFor(land)) / 100
-  const notar = (preis * (NOTAR_SATZ + GRUNDBUCH_SATZ)) / 100
-  const prov = makler ? (preis * MAKLER_DEFAULT) / 100 : 0
-  const nk = grest + notar + prov
-  const gesamt = preis + nk
-  const ek = (preis * ekProzent) / 100
-  const darlehen = Math.max(0, gesamt - ek)
-  const rate = (darlehen * (zins + 2)) / 100 / 12
-  const qm = flaeche > 0 ? preis / flaeche : 0
+  async function lies(roh: string) {
+    setMeldung(null)
+    setFertig(false)
+    const link = nurLink(roh)
+    if (link) {
+      setMeldung(
+        <>
+          Das ist nur der Link. Der kostenlose Check braucht den Text: Öffnen Sie das Angebot, kopieren Sie die ganze Seite und fügen Sie sie hier ein.{' '}
+          {isValidPropertyUrl(link) && <>Die Analyse ab 19&nbsp;€ liest den Link selbst: <a href={`/#angebot=${encodeURIComponent(link)}`} onClick={() => track('check_zur_analyse')} className={LINK}>mit diesem Link starten</a>.</>}
+        </>,
+      )
+      return
+    }
+    setLiest(true)
+    const b = await pruefeText(roh).catch(() => null)
+    setLiest(false)
+    if (!b) return setMeldung('Das hat nicht geklappt. Bitte laden Sie die Seite neu und versuchen Sie es noch einmal.')
+    const { angebot: a } = b
+    if (a.status !== 'angebot') {
+      track('check_ergebnis', `${PFAD_TEXT}-${a.status}`)
+      return setMeldung({
+        nichts: 'In diesem Text haben wir kein Kaufangebot gefunden. Kopieren Sie am besten die ganze Seite des Angebots.',
+        miete: 'Das sieht nach einem Mietangebot aus. Der Check ist für Wohnungen und Häuser, die verkauft werden.',
+        liste: 'Das ist eine Trefferliste mit mehreren Angeboten. Öffnen Sie ein Angebot und kopieren Sie dessen Text.',
+      }[a.status])
+    }
+    setBefund(b)
+    setRunde((n) => n + 1)
+    setDa(a.da)
+    setBaujahr(a.baujahr ? String(a.baujahr) : '')
+    setE({
+      art: a.art ?? 'haus', haus: a.haus ?? 'f', preis: a.preis ?? 0, flaeche: a.flaeche ?? 0, land: b.land ?? '',
+      baujahr: a.baujahr, provision: a.provision ?? MAKLER_DEFAULT, miete: a.miete,
+    })
+    if (a.preis && a.flaeche) {
+      track('check_ergebnis', roh === BEISPIEL ? '/kostenloser-expose-check/beispiel' : PFAD_TEXT)
+      return zeige()
+    }
+    setVonHand(true)
+    setMeldung(`${a.preis ? 'Die Wohnfläche' : a.flaeche ? 'Den Preis' : 'Preis und Wohnfläche'} haben wir im Text nicht gefunden. Bitte unten eintragen.`)
+  }
+
+  async function ausZwischenablage() {
+    if (text.trim()) return lies(text)
+    try {
+      const t = await navigator.clipboard.readText()
+      if (!t.trim()) throw new Error('leer')
+      setText(t)
+      await lies(t)
+    } catch {
+      feld.current?.focus()
+      setMeldung('Fügen Sie den Text bitte selbst ein: am Computer mit Strg + V, am Handy lange in das Feld tippen und „Einfügen“ wählen.')
+    }
+  }
+
+  const setzeBaujahr = (t: string) => {
+    const jahr = Number(t.replace(/\D/g, ''))
+    const gueltig = jahr >= 1500 && jahr <= 2040
+    setBaujahr(t.replace(/\D/g, ''))
+    aendere({ baujahr: gueltig ? jahr : undefined })
+    setDa((alt) => [...alt.filter((x) => x !== 'baujahr'), ...(gueltig ? ['baujahr' as const] : [])])
+  }
+  const vollstaendig = e.preis >= 1000 && e.flaeche >= 5
+  const a = befund?.angebot
 
   // Eine Quelle für sichtbaren FAQ-Abschnitt und FAQPage-JSON-LD (Text = Schema).
   const faqs: FaqItem[] = [
     {
       question: 'Kann ich ein Exposé kostenlos prüfen?',
-      answer: 'Ja. Der Sofort-Check auf dieser Seite berechnet kostenlos und ohne Anmeldung Quadratmeterpreis, Kaufnebenkosten, Gesamtkosten und Monatsrate. Außerdem zeigt er, welche Angaben im Exposé fehlen, und liefert die passenden Fragen an den Makler.',
+      answer: 'Ja. Fügen Sie den Text des Angebots auf dieser Seite ein. Der Sofort-Check zeigt kostenlos und ohne Anmeldung, welche Angaben fehlen, vergleicht den Preis mit echten Verkäufen in der Region und berechnet Kaufnebenkosten und Monatsrate. Die passenden Fragen an den Makler bekommen Sie fertig formuliert dazu.',
+    },
+    {
+      question: 'Woher kommt der Preisvergleich?',
+      answer: 'Aus den Auswertungen der Gutachterausschüsse. Sie bekommen jeden notariellen Kaufvertrag. Für Nordrhein-Westfalen vergleicht der Check mit dem Durchschnitt Ihrer Gemeinde, auch bei Wohnungen und nach Baujahr. Im übrigen Deutschland gibt es Preisklassen für Häuser je Landkreis.',
+    },
+    {
+      question: 'Von welchen Portalen kann ich den Text einfügen?',
+      answer: 'Von allen. Der Check sucht im Text nach Preis, Wohnfläche, Baujahr und den anderen Angaben. Ob er von einem Immobilienportal, von der Website eines Maklers oder aus einem PDF stammt, spielt keine Rolle.',
     },
     {
       question: 'Welche Angaben gehören in ein gutes Exposé?',
@@ -92,17 +161,17 @@ export default function SofortCheck() {
     },
     {
       question: 'Was ist der Unterschied zur kostenpflichtigen Analyse?',
-      answer: 'Der Sofort-Check rechnet mit Ihren Eingaben. Die Analyse ab 19 € liest das Exposé selbst aus, vergleicht den Preis mit regionalen Daten aus dem Internet, bewertet Standort, Energie und Risiken und erstellt ein Anschreiben für die Preisverhandlung.',
+      answer: 'Der Sofort-Check liest nur die Eckdaten und vergleicht sie mit Durchschnittswerten. Die Analyse ab 19 € wertet das ganze Exposé aus, vergleicht den Preis mit regionalen Daten aus dem Internet, bewertet Standort, Energie und Risiken und erstellt ein Anschreiben für die Preisverhandlung.',
     },
     {
       question: 'Werden meine Eingaben gespeichert?',
-      answer: 'Nein. Die Berechnung läuft vollständig in Ihrem Browser. Preis, Fläche, Baujahr und alle anderen Eingaben werden weder übertragen noch gespeichert.',
+      answer: 'Nein. Der eingefügte Text wird nur in Ihrem Browser gelesen. Text, Preis, Fläche und alle anderen Eingaben werden weder übertragen noch gespeichert.',
     },
   ]
 
   useSEO({
     title: 'Exposé kostenlos prüfen: Sofort-Check für Käufer',
-    description: 'Exposé kostenlos prüfen, ohne Anmeldung: Preis pro m², Kaufnebenkosten, Monatsrate und fehlende Angaben in einer Minute, mit fertigen Fragen an den Makler.',
+    description: 'Text aus dem Angebot einfügen und sofort sehen, was fehlt, ob der Preis zur Region passt und was Sie den Makler fragen sollten. Kostenlos, ohne Anmeldung.',
     canonical: 'https://immopruef.de/kostenloser-expose-check',
     type: 'website',
     author: true,
@@ -126,8 +195,8 @@ export default function SofortCheck() {
     ],
   })
 
-  const chip = (aktiv: boolean) =>
-    `px-4 py-2 rounded-lg text-sm font-medium border transition-colors ${aktiv ? 'bg-green text-cream border-green' : 'bg-white text-ink-mid border-ink/15 hover:border-green/50'}`
+  const reiter = (aktiv: boolean) =>
+    `px-4 py-2.5 rounded-lg text-sm font-medium border transition-colors ${aktiv ? 'bg-green text-cream border-green' : 'bg-white text-ink-mid border-ink/15 hover:border-green/50'}`
 
   return (
     <div className="max-w-[680px] mx-auto">
@@ -136,112 +205,116 @@ export default function SofortCheck() {
           Exposé kostenlos prüfen: der Sofort-Check
         </h1>
         <p className="text-ink-mid text-sm leading-relaxed">
-          Ein paar Eckdaten aus dem Inserat reichen: Sie sehen sofort, was die Immobilie wirklich kostet, welche Angaben im
-          Exposé fehlen und was Sie den Makler fragen sollten. Kostenlos, ohne Anmeldung, ohne E-Mail. Die Eingaben
-          bleiben in Ihrem Browser.
+          Kopieren Sie den Text eines Angebots und fügen Sie ihn hier ein. Sie sehen sofort, welche Angaben fehlen, wie der
+          Preis im Vergleich zu echten Verkäufen liegt und was Sie den Makler fragen sollten. Kostenlos, ohne Anmeldung,
+          ohne E-Mail. Der Text bleibt in Ihrem Browser.
         </p>
       </header>
 
       <section className="bg-white border border-ink/15 rounded-xl p-5 shadow-sm">
-        <h2 className="font-display text-lg font-medium text-ink mb-3">1. Eckdaten aus dem Inserat</h2>
-        {(start.art || start.preis || start.flaeche) && (
-          <p className="text-[13px] text-ink-mid -mt-2 mb-3">Ihre Angaben aus dem Ratgeber sind schon eingetragen.</p>
+        <div className="flex flex-wrap gap-2 mb-4" role="group" aria-label="So möchten Sie prüfen">
+          <button type="button" className={reiter(!vonHand)} aria-pressed={!vonHand} onClick={() => setVonHand(false)}>Text einfügen</button>
+          <button type="button" className={reiter(vonHand)} aria-pressed={vonHand} onClick={() => setVonHand(true)}>Selbst eintragen</button>
+        </div>
+
+        {!vonHand && (
+          <>
+            <label htmlFor="sc-text" className="block font-display text-lg font-medium text-ink mb-1">Text aus dem Angebot</label>
+            <p className="text-[13px] text-ink-mid leading-relaxed mb-3">
+              Am Computer: Angebot öffnen, <kbd className="font-body font-semibold">Strg + A</kbd>, dann <kbd className="font-body font-semibold">Strg + C</kbd>, hier <kbd className="font-body font-semibold">Strg + V</kbd>.
+              Am Handy: lange auf den Text tippen, „Alles auswählen“, „Kopieren“. Auch Text aus einem PDF klappt.
+            </p>
+            <textarea
+              id="sc-text"
+              ref={feld}
+              rows={6}
+              maxLength={80000}
+              value={text}
+              onChange={(ev) => setText(ev.target.value)}
+              onPaste={(ev) => { if (!text.trim()) void lies(ev.clipboardData.getData('text')) }}
+              placeholder={'Reihenendhaus in ruhiger Straße\n312.000 €\n84307 Eggenfelden\nWohnfläche 128 m² …'}
+              className="w-full border border-ink/20 rounded-lg px-3.5 py-3 text-base sm:text-sm leading-relaxed bg-cream focus:outline-none focus:ring-2 focus:ring-green/30 focus:border-green transition-colors"
+            />
+            <button type="button" disabled={liest} onClick={() => void ausZwischenablage()} className="mt-3 w-full bg-green text-cream px-6 py-3.5 rounded-lg font-medium hover:bg-green-mid transition-colors disabled:opacity-60">
+              {liest ? 'Wird gelesen …' : text.trim() ? 'Angebot prüfen' : 'Kopierten Text einfügen und prüfen'}
+            </button>
+            {!text.trim() && (
+              <p className="mt-3 text-center text-sm text-ink-mid">
+                Gerade kein Angebot zur Hand?{' '}
+                <button type="button" onClick={() => { setText(BEISPIEL); void lies(BEISPIEL) }} className={LINK}>Mit einem Beispiel ausprobieren</button>
+              </p>
+            )}
+          </>
         )}
-        <div className="flex gap-2 mb-4" role="group" aria-label="Objektart">
-          <button type="button" className={chip(art === 'wohnung')} aria-pressed={art === 'wohnung'} onClick={() => setArt('wohnung')}>Wohnung</button>
-          <button type="button" className={chip(art === 'haus')} aria-pressed={art === 'haus'} onClick={() => setArt('haus')}>Haus</button>
-        </div>
-        <div className="grid sm:grid-cols-2 gap-4">
-          <Field label="Kaufpreis" value={preis} onChange={setPreis} suffix="€" step={5000} />
-          <Field label="Wohnfläche" value={flaeche} onChange={setFlaeche} suffix="m²" />
-          <div>
-            <label htmlFor="sc-baujahr" className="block text-[13px] font-medium text-ink-mid mb-1.5">Baujahr (falls angegeben)</label>
-            <input id="sc-baujahr" type="text" inputMode="numeric" maxLength={4} value={baujahr} onChange={(e) => setBaujahr(e.target.value.replace(/\D/g, ''))} placeholder="z. B. 1975" className="w-full border border-ink/20 rounded-lg px-3.5 py-2.5 text-sm bg-cream focus:outline-none focus:ring-2 focus:ring-green/30 focus:border-green transition-colors tabular-nums" />
-          </div>
-          <div>
-            <label htmlFor="sc-land" className="block text-[13px] font-medium text-ink-mid mb-1.5">Bundesland</label>
-            <select id="sc-land" value={land} onChange={(e) => setLand(e.target.value)} className="w-full bg-cream border border-ink/15 rounded-lg px-3 py-2.5 text-sm text-ink focus:outline-none focus:border-green">
-              {GREST.map((g) => <option key={g.land} value={g.land}>{g.land}</option>)}
-            </select>
-          </div>
-        </div>
-        <label className="flex items-center gap-2 mt-4 text-sm text-ink-mid">
-          <input type="checkbox" checked={makler} onChange={(e) => setMakler(e.target.checked)} className="w-4 h-4 accent-green" />
-          Kauf über Makler (Käuferanteil {pct(MAKLER_DEFAULT)})
-        </label>
 
-        <h2 className="font-display text-lg font-medium text-ink mt-6 mb-1">2. Was steht im Exposé?</h2>
-        <p className="text-[13px] text-ink-light mb-3">Haken Sie an, was Sie dort finden.</p>
-        <div className="grid sm:grid-cols-2 gap-x-4 gap-y-2">
-          {liste.filter((a) => a.id !== 'baujahr').map((a) => (
-            <label key={a.id} className="flex items-start gap-2 text-sm text-ink-mid">
-              <input type="checkbox" checked={!!da[a.id]} onChange={(e) => setDa({ ...da, [a.id]: e.target.checked })} className="w-4 h-4 mt-0.5 accent-green shrink-0" />
-              {a.label}
+        <div role="status">{meldung && <p className="mt-3 text-sm text-ink leading-relaxed bg-cream border-l-2 border-gold px-3.5 py-2.5">{meldung}</p>}</div>
+
+        {vonHand && (
+          <div>
+            {ausArtikel && !befund && <p className="text-[13px] text-ink-mid mb-3">Ihre Angaben aus dem Ratgeber sind schon eingetragen.</p>}
+            <Auswahl titel="Was wird angeboten?" wert={e.art} moeglich={[{ id: 'wohnung', label: 'Wohnung' }, { id: 'haus', label: 'Haus' }]} onChange={(art: Objekt) => aendere({ art })} />
+            {e.art === 'haus' && <Auswahl titel="Welche Art von Haus?" wert={e.haus} moeglich={HAUSARTEN} onChange={(haus: Hausart) => aendere({ haus })} />}
+            <div className="grid sm:grid-cols-2 gap-4 mt-4">
+              <Field label="Kaufpreis" value={e.preis} onChange={(preis) => aendere({ preis })} suffix="€" step={5000} />
+              <Field label="Wohnfläche" value={e.flaeche} onChange={(flaeche) => aendere({ flaeche })} suffix="m²" />
+              <div>
+                <label htmlFor="sc-baujahr" className="block text-[13px] font-medium text-ink-mid mb-1.5">Baujahr (falls angegeben)</label>
+                <input id="sc-baujahr" type="text" inputMode="numeric" maxLength={4} value={baujahr} onChange={(ev) => setzeBaujahr(ev.target.value)} placeholder="z. B. 1975" className="w-full border border-ink/20 rounded-lg px-3.5 py-2.5 text-sm bg-cream focus:outline-none focus:ring-2 focus:ring-green/30 focus:border-green transition-colors tabular-nums" />
+              </div>
+              <div>
+                <label htmlFor="sc-land" className="block text-[13px] font-medium text-ink-mid mb-1.5">Bundesland</label>
+                <select id="sc-land" value={e.land} onChange={(ev) => aendere({ land: ev.target.value })} className="w-full bg-cream border border-ink/15 rounded-lg px-3 py-2.5 text-sm text-ink focus:outline-none focus:border-green">
+                  {!e.land && <option value="" disabled>Bitte wählen</option>}
+                  {GREST.map((g) => <option key={g.land} value={g.land}>{g.land}</option>)}
+                </select>
+              </div>
+            </div>
+            <label className="flex items-center gap-2 mt-4 text-sm text-ink-mid">
+              <input type="checkbox" checked={e.provision > 0} onChange={(ev) => aendere({ provision: ev.target.checked ? a?.provision || MAKLER_DEFAULT : 0 })} className="w-4 h-4 accent-green" />
+              Kauf über Makler (Käuferanteil {pct(e.provision || a?.provision || MAKLER_DEFAULT)})
             </label>
-          ))}
-        </div>
 
-        <button
-          type="button"
-          onClick={() => { setFertig(true); track('check_ergebnis'); setTimeout(() => document.getElementById('ergebnis')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50) }}
-          className="mt-6 w-full bg-green text-cream px-6 py-3.5 rounded-lg font-medium hover:bg-green-mid transition-colors"
-        >
-          Kostenloses Ergebnis anzeigen
-        </button>
+            <h2 className="font-display text-lg font-medium text-ink mt-6 mb-1">Was steht im Exposé?</h2>
+            <p className="text-[13px] text-ink-light mb-3">{befund ? 'Was wir im Text gefunden haben, ist schon angehakt.' : 'Haken Sie an, was Sie dort finden.'}</p>
+            <div className="grid sm:grid-cols-2 gap-x-4 gap-y-2">
+              {punkteFuer(e.art, !!befund).filter((p) => p.id !== 'baujahr').map((p) => (
+                <label key={p.id} className="flex items-start gap-2 text-sm text-ink-mid">
+                  <input type="checkbox" checked={da.includes(p.id)} onChange={(ev) => setDa(ev.target.checked ? [...da, p.id] : da.filter((x) => x !== p.id))} className="w-4 h-4 mt-0.5 accent-green shrink-0" />
+                  {p.label}
+                </label>
+              ))}
+            </div>
+            <button
+              type="button"
+              disabled={!vollstaendig}
+              onClick={() => { setMeldung(null); track('check_ergebnis'); zeige() }}
+              className="mt-6 w-full bg-green text-cream px-6 py-3.5 rounded-lg font-medium hover:bg-green-mid transition-colors disabled:opacity-50"
+            >
+              Kostenloses Ergebnis anzeigen
+            </button>
+          </div>
+        )}
       </section>
 
-      {fertig && (
-        <section id="ergebnis" className="mt-6 scroll-mt-20" aria-live="polite">
-          <div className="bg-white border border-gold/40 rounded-xl p-5 shadow-sm">
-            <h2 className="font-display text-xl font-semibold text-ink mb-2">Was die Immobilie wirklich kostet</h2>
-            <Row label="Preis pro Quadratmeter" value={`${Math.round(qm).toLocaleString('de-DE')} €/m²`} />
-            <Row label="Grunderwerbsteuer" sub={`${land}, ${pct(grestSatzFor(land))}`} value={eur(grest)} />
-            <Row label="Notar und Grundbuch" sub="ca. 2 % des Kaufpreises" value={eur(notar)} />
-            {makler && <Row label="Maklerprovision" sub={pct(MAKLER_DEFAULT)} value={eur(prov)} />}
-            <Row label="Gesamtkosten des Kaufs" sub={`Kaufpreis plus ${eur(nk)} Nebenkosten`} value={eur(gesamt)} strong />
-            <div className="grid sm:grid-cols-2 gap-4 mt-4 pt-4 border-t border-ink/10">
-              <Field label="Eigenkapital (Anteil am Kaufpreis)" value={ekProzent} onChange={setEkProzent} suffix="%" max={100} />
-              <Field label="Sollzins" value={zins} onChange={setZins} suffix="%" step={0.1} max={15} />
+      {fertig && vollstaendig && (
+        <section id="ergebnis" className="mt-6 scroll-mt-20" aria-label="Ergebnis">
+          {a && (
+            <div className="mb-4 px-1 text-sm text-ink-mid leading-relaxed" role="status">
+              <span className="font-medium text-ink">{text === BEISPIEL ? 'Beispiel, frei erfunden: ' : 'Gelesen: '}</span>
+              {[e.art === 'wohnung' ? 'Wohnung' : HAUSARTEN.find((h) => h.id === e.haus)!.label.replace('Freistehend', 'Freistehendes Haus'), a.ort, eur(e.preis), `${zahl(e.flaeche)}\u00a0m²`, e.baujahr && `Baujahr ${e.baujahr}`].filter(Boolean).join(' · ')}.{' '}
+              {!vonHand && <button type="button" onClick={() => { setVonHand(true); window.scrollTo({ top: 0, behavior: 'smooth' }) }} className={LINK}>Angaben ändern</button>}
             </div>
-            <Row label="Monatsrate" sub={`Darlehen ${eur(darlehen)}, anfängliche Tilgung 2 %`} value={eur(rate)} strong />
-          </div>
-
-          <div className="mt-4 bg-white border border-ink/15 rounded-xl p-5 shadow-sm">
-            <h2 className="font-display text-xl font-semibold text-ink mb-1">
-              {fehlt.length === 0 ? 'Das Exposé ist vollständig' : `${fehlt.length} von ${liste.length} wichtigen Angaben ${fehlt.length === 1 ? 'fehlt' : 'fehlen'}`}
-            </h2>
-            {jahrDa && <p className="text-sm text-ink-mid leading-relaxed mb-3">{jahrHinweis(jahr)}</p>}
-            {fehlt.length > 0 ? (
-              <ul className="space-y-3 mt-3">
-                {fehlt.map((a) => (
-                  <li key={a.id} className="border-l-2 border-gold pl-3">
-                    <div className="text-sm font-medium text-ink">{a.label}</div>
-                    <p className="text-[13px] text-ink-mid leading-relaxed">{a.warum}</p>
-                    <p className="text-[13px] text-green leading-relaxed mt-0.5">Frage an den Makler: „{a.frage}“</p>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="text-sm text-ink-mid leading-relaxed">Gute Grundlage. Entscheidend ist jetzt, ob Preis, Lage und Zustand zusammenpassen.</p>
-            )}
-          </div>
-
-          <div className="mt-4 bg-green text-cream rounded-xl p-6">
-            <h2 className="font-display text-xl font-medium mb-2">Ist der Preis von {Math.round(qm).toLocaleString('de-DE')} €/m² fair?</h2>
-            <p className="text-cream/80 text-sm leading-relaxed mb-4">
-              Das kann der Sofort-Check nicht beantworten, dafür braucht es Vergleichsdaten zur Lage. Die ImmoPrüf-Analyse
-              liest das Exposé aus, vergleicht den Preis regional, bewertet Standort, Energie und Risiken und schreibt
-              Ihnen das Anschreiben für die Verhandlung.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <a href="/#analyse-form" onClick={() => track('check_zur_analyse')} className="inline-block bg-cream text-green font-medium text-sm px-6 py-3 rounded-lg hover:bg-cream/90 transition-colors">
-                Analyse starten, ab 19 €
-              </a>
-              <a href="/beispiel-analyse" className="inline-block border border-cream/40 text-cream text-sm px-6 py-3 rounded-lg hover:bg-cream/10 transition-colors">
-                Beispiel ansehen
-              </a>
-            </div>
-          </div>
+          )}
+          <CheckErgebnis
+            key={runde}
+            e={e}
+            da={da}
+            ausText={!!befund}
+            warnzeichen={a?.hinweise}
+            stellen={befund?.stellen}
+            ortsname={a?.ort}
+            onLand={(land) => aendere({ land })}
+          />
         </section>
       )}
 
@@ -260,9 +333,10 @@ export default function SofortCheck() {
             ist, berechnet der <a href="/budgetrechner" className="text-green hover:text-green-mid underline">Budgetrechner</a>.
           </p>
           <p>
-            <strong className="text-ink">Vor dem Preisgespräch:</strong> Vergleichen Sie den Quadratmeterpreis nur mit
-            Objekten ähnlicher Lage, Größe und Baujahr. Was Käufer in Ihrer Gegend für Häuser bezahlt haben, zeigt unsere
-            Karte der <a href="/hauspreise-landkreise" className="text-green hover:text-green-mid underline">Hauspreise nach Landkreis</a>.
+            <strong className="text-ink">Vor dem Preisgespräch:</strong> Ein Durchschnitt kennt weder Zustand noch Straße.
+            Vergleichen Sie deshalb auch mit Objekten ähnlicher Größe in der Nähe. Alle Werte finden Sie auf den Karten{' '}
+            <a href="/immobilienpreise-nrw" className="text-green hover:text-green-mid underline">Immobilienpreise in NRW</a> und{' '}
+            <a href="/hauspreise-landkreise" className="text-green hover:text-green-mid underline">Hauspreise nach Landkreis</a>.
             Für Wohnungen hilft der Ratgeber{' '}
             <a href="/blog/quadratmeterpreis-bewerten" className="text-green hover:text-green-mid underline">Quadratmeterpreis bewerten</a>.
           </p>

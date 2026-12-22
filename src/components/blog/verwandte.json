@@ -644,8 +644,8 @@
   "was-im-expose-fehlt",
   "grundbuch-lesen",
   "fristen-immobilienkauf",
-  "hausgeld-pro-qm",
-  "hausgeld-ruecklagen-sonderumlage"
+  "eigentumswohnung-kaufen-expose",
+  "hausgeld-pro-qm"
  ],
  "immobilienkauf-mit-familie": [
   "kfw-wohneigentum-familien-2026",
@@ -713,8 +713,8 @@
  ],
  "eigentumswohnung-kaufen-expose": [
   "hausgeld-ruecklagen-sonderumlage",
-  "hausgeld-pro-qm",
   "was-im-expose-fehlt",
+  "hausgeld-pro-qm",
   "vermietete-wohnung-kaufen",
   "teilungserklaerung-pruefen",
   "unterlagen-vor-immobilienkauf"
@@ -771,8 +771,8 @@
   "unterlagen-vor-immobilienkauf",
   "immobilien-check-vor-kauf",
   "hausgeld-ruecklagen-sonderumlage",
-  "eigentumswohnung-kaufen-expose",
   "chatgpt-expose-pruefen",
+  "eigentumswohnung-kaufen-expose",
   "keine-rueckmeldung-makler"
  ],
  "exposes-richtig-lesen": [
