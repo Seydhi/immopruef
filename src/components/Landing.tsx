@@ -15,6 +15,12 @@ import FAQ, { FAQS } from './landing/FAQ'
 import BlogPreview from './landing/BlogPreview'
 import Themen from './landing/Themen'
 
+/** /#angebot=<Link> kommt vom kostenlosen Check: Der Link steht dann schon im Formular */
+function linkAusAdresse(): string {
+  const link = new URLSearchParams(window.location.hash.slice(1)).get('angebot') ?? ''
+  return isValidPropertyUrl(link) ? link : ''
+}
+
 export default function Landing() {
   useSEO({
     title: 'ImmoPrüf: Immobilie vor dem Kauf prüfen, ab 19 €',
@@ -33,13 +39,13 @@ export default function Landing() {
 
   // Links wie /#analyse-form direkt zum Formular führen, /#analyse-premium wählt dort gleich den Premium-Report
   useEffect(() => {
-    if (['#analyse-form', '#analyse-premium'].includes(window.location.hash)) {
+    if (/^#(?:analyse-form|analyse-premium|angebot=)/.test(window.location.hash)) {
       const t = setTimeout(() => formRef.current?.scrollIntoView({ block: 'start' }), 150)
       return () => clearTimeout(t)
     }
   }, [])
   const [pkg, setPkg] = useState<Package>(() => (window.location.hash === '#analyse-premium' ? 'premium' : 'single'))
-  const [urls, setUrls] = useState<string[]>([''])
+  const [urls, setUrls] = useState<string[]>(() => [linkAusAdresse()])
   const [errors, setErrors] = useState<string[]>([])
   // Eingabeweg: Portal-Link oder hochgeladenes Exposé (PDF/Fotos) — Upload nur bei 1-Objekt-Paketen
   const [inputMode, setInputMode] = useState<'link' | 'upload'>('link')

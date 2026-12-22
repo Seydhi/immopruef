@@ -289,7 +289,7 @@ export default function ExposePruefenLassen() {
           Rechnern überschlagen Sie Nebenkosten und Finanzierung selbst:
         </p>
         <ul className="text-sm space-y-1.5">
-          <li><a href="/kostenloser-expose-check" className="text-green underline decoration-green/30 hover:decoration-green transition-colors">Kostenloser Exposé-Check: Preis pro m², Nebenkosten, fehlende Angaben</a></li>
+          <li><a href="/kostenloser-expose-check" className="text-green underline decoration-green/30 hover:decoration-green transition-colors">Kostenloser Exposé-Check: Preis im Vergleich, Nebenkosten, fehlende Angaben</a></li>
           <li><a href="/blog/was-im-expose-fehlt" className="text-green underline decoration-green/30 hover:decoration-green transition-colors">Was im Exposé fehlt: 10 Angaben, die Sie einfordern sollten</a></li>
           <li><a href="/blog/warnsignale-expose" className="text-green underline decoration-green/30 hover:decoration-green transition-colors">Warnsignale im Exposé richtig deuten</a></li>
           <li><a href="/rechner" className="text-green underline decoration-green/30 hover:decoration-green transition-colors">Alle kostenlosen Immobilien-Rechner</a></li>

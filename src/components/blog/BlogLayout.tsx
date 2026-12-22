@@ -170,18 +170,18 @@ function findRelatedPosts(slug: string): BlogMeta[] {
 function checkHinweis(meta: BlogMeta): { titel: string; text: string } {
   const s = meta.slug
   if (s === 'immobilienanfragen-bearbeiten') {
-    return { titel: 'Exposé da, aber der Makler antwortet nicht?', text: 'Der kostenlose Check zeigt in einer Minute, welche Angaben fehlen, und formuliert die passenden Fragen für Ihre nächste Nachricht.' }
+    return { titel: 'Exposé da, aber der Makler antwortet nicht?', text: 'Fügen Sie den Text des Angebots in den kostenlosen Check ein. Sie sehen, welche Angaben fehlen, und bekommen die Fragen als fertige Nachricht.' }
   }
   if (s.includes('besichtigung')) {
-    return { titel: 'Besichtigung geplant?', text: 'Der kostenlose Check zeigt vorab Quadratmeterpreis, Gesamtkosten und fehlende Angaben, mit fertigen Fragen für den Termin.' }
+    return { titel: 'Besichtigung geplant?', text: 'Fügen Sie den Text des Angebots in den kostenlosen Check ein. Sie sehen vorab, ob der Preis zur Region passt, was fehlt und was Sie vor Ort fragen sollten.' }
   }
   if (/absagen|reservierung|notartermin|kaufvertrag|fristen/.test(s)) {
-    return { titel: 'Noch unsicher, ob Sie kaufen sollen?', text: 'Der kostenlose Check zeigt in einer Minute Quadratmeterpreis, Gesamtkosten und Monatsrate, bevor Sie sich festlegen.' }
+    return { titel: 'Noch unsicher, ob Sie kaufen sollen?', text: 'Fügen Sie den Text des Angebots in den kostenlosen Check ein. Sie sehen, ob der Preis zur Region passt und was der Kauf insgesamt kostet.' }
   }
   if (meta.tags.some((t) => t === 'Finanzierung' || t === 'Kosten')) {
-    return { titel: 'Was kostet Ihr Wunschobjekt wirklich?', text: 'Der kostenlose Check rechnet Kaufnebenkosten, Gesamtkosten und Monatsrate in einer Minute aus. Ohne Anmeldung.' }
+    return { titel: 'Was kostet Ihr Wunschobjekt wirklich?', text: 'Fügen Sie den Text des Angebots in den kostenlosen Check ein. Er rechnet Nebenkosten und Monatsrate aus und vergleicht den Preis mit der Region. Ohne Anmeldung.' }
   }
-  return { titel: 'Schon ein konkretes Angebot im Blick?', text: 'Der kostenlose Check zeigt in einer Minute Quadratmeterpreis, Gesamtkosten, Monatsrate und welche Angaben im Exposé fehlen. Ohne Anmeldung.' }
+  return { titel: 'Schon ein konkretes Angebot im Blick?', text: 'Fügen Sie den Text in den kostenlosen Check ein. Sie sehen sofort, ob der Preis zur Region passt, was im Angebot fehlt und was der Kauf insgesamt kostet. Ohne Anmeldung.' }
 }
 
 export default function BlogLayout({ meta, rechner, children }: BlogLayoutProps) {
@@ -422,7 +422,7 @@ export default function BlogLayout({ meta, rechner, children }: BlogLayoutProps)
       <div className="mt-12 bg-green text-cream rounded-xl p-6 text-center">
         <h2 className="font-display text-xl font-medium mb-2">Immobilie gefunden?</h2>
         <p className="text-cream/80 text-sm mb-5 max-w-[460px] mx-auto">
-          Prüfen Sie Ihr Wunschobjekt kostenlos im Sofort-Check. Oder lassen Sie das Exposé ausführlich prüfen:
+          Fügen Sie den Text des Angebots in den kostenlosen Sofort-Check ein. Oder lassen Sie das Exposé ausführlich prüfen:
           Preis, Nebenkosten, Standort und Risiken, Ergebnis per E-Mail.
         </p>
         <div className="flex flex-col sm:flex-row justify-center gap-3">

@@ -149,7 +149,7 @@ export default function Bodenrichtwerte() {
       <div className="mt-8 bg-green text-cream rounded-xl p-6 text-center">
         <h2 className="font-display text-xl font-medium mb-2">Ist der Angebotspreis plausibel?</h2>
         <p className="text-cream/70 text-sm mb-4">
-          Der kostenlose Sofort-Check rechnet Preis pro m², Nebenkosten und Monatsrate für Ihr Objekt aus.
+          Fügen Sie den Text des Angebots in den kostenlosen Sofort-Check ein. Er vergleicht den Preis mit Verkäufen in der Region.
         </p>
         <a href="/kostenloser-expose-check" className="inline-block bg-cream text-green font-medium text-sm px-6 py-2.5 rounded-lg hover:bg-cream/90 transition-colors">
           Kostenlos prüfen

@@ -204,7 +204,7 @@ export function PromptBaukasten() {
     <Rahmen
       titel="Fertiger Prompt für ChatGPT, Claude und Gemini"
       einleitung="Drei Angaben genügen. Kopieren Sie den Text in den Chatbot und hängen Sie das Exposé als PDF an."
-      frage="Ohne Prompt geht es auch: Der kostenlose Check rechnet Quadratmeterpreis, Nebenkosten und Monatsrate mit festen Formeln aus."
+      frage="Ohne Prompt geht es auch: Fügen Sie den Text des Angebots in den kostenlosen Check ein. Er zeigt fehlende Angaben und vergleicht den Preis mit amtlichen Zahlen."
       werte={{ art }}
     >
       <Auswahl titel="Art der Immobilie" wert={art} moeglich={ARTEN} onChange={mitZaehlung(setArt)} />

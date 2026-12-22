@@ -4,7 +4,7 @@ import { FaqSection, type FaqItem } from './calcUi'
 interface Tool { href: string; name: string; desc: string }
 
 const TOOLS: Tool[] = [
-  { href: '/kostenloser-expose-check', name: 'Kostenloser Exposé-Check', desc: 'Preis pro m², Gesamtkosten, Monatsrate und fehlende Angaben im Exposé, mit fertigen Fragen an den Makler.' },
+  { href: '/kostenloser-expose-check', name: 'Kostenloser Exposé-Check', desc: 'Text des Angebots einfügen und sofort sehen: Preis im Vergleich zur Region, fehlende Angaben, Nebenkosten und fertige Fragen an den Makler.' },
   { href: '/grunderwerbsteuer-rechner', name: 'Kaufnebenkosten- & Grunderwerbsteuer-Rechner', desc: 'Grunderwerbsteuer je Bundesland, Notar, Grundbuch und Maklerprovision für Ihren Kaufpreis.' },
   { href: '/notarkosten-rechner', name: 'Notarkosten-Rechner (GNotKG)', desc: 'Notar- und Grundbuchkosten exakt nach GNotKG-Gebührentabelle — Kaufvertrag, Grundschuld und USt einzeln aufgeschlüsselt.' },
   { href: '/budgetrechner', name: 'Budgetrechner', desc: 'Wie viel Immobilie kann ich mir leisten? Aus Einkommen, Eigenkapital, Zins und Tilgung.' },

@@ -25,7 +25,7 @@ export default function HeroSection({ onCta }: HeroSectionProps) {
       </button>
       <p className="mt-3 text-sm">
         <a href="/kostenloser-expose-check" className="text-green underline underline-offset-4 hover:text-green-mid">
-          Oder zuerst kostenlos prüfen: Sofort-Check ohne Anmeldung
+          Oder zuerst kostenlos prüfen: Text aus dem Angebot einfügen, Ergebnis sofort sehen
         </a>
       </p>
       <div className="mt-6 flex items-center justify-center gap-6 text-xs text-ink-light">
