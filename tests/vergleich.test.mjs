@@ -328,6 +328,15 @@ test('Neubau', () => {
   assert.match(w.hinweis, /Neuere Gebäude/)
 })
 
+// Die Redaktion des Immobilienmarktberichts verlangt diesen Quellenvermerk bei jeder Veröffentlichung
+test('Jeder Preisvergleich nennt seine Quelle', () => {
+  const [rottal] = findeStellen({ ort: 'Eggenfelden', kreise: ['Rottal-Inn'] }).stellen, [neuss] = findeStellen({ plz: '41460', ort: 'Neuss', kreise: [] }).stellen
+  const haus = { art: 'haus', haus: 'd', preis: 312_000, flaeche: 128 }
+  assert.equal(vergleiche(rottal, haus).quelle, 'AK OGA, Immobilienmarktbericht Deutschland 2025')
+  assert.equal(vergleiche(neuss, haus).quelle, 'Gutachterausschüsse NRW, Grundstücksmarktdaten 2026')
+  assert.equal(vergleiche(neuss, { ...haus, art: 'wohnung', baujahr: new Date().getFullYear() }).quelle, 'Gutachterausschüsse NRW, Grundstücksmarktdaten 2026')
+})
+
 test('Ergebnis als kurzer Text zum Weiterschicken', () => {
   const haus = { art: 'haus', haus: 'd', preis: 312_000, flaeche: 128.4, land: 'Bayern', baujahr: 1972, provision: 3.57 }
   const text = (e, s, mehr = {}) => zusammenfassung(e, { ort: 'Eggenfelden', vergleich: s && vergleiche(s, e), auffaellig: [], fehlt: [], ...mehr }).replace(/\u00a0/g, ' ')
@@ -336,7 +345,8 @@ test('Ergebnis als kurzer Text zum Weiterschicken', () => {
     'Reihenendhaus · Eggenfelden · 312.000 € · 128,4 m² · Baujahr 1972',
     '2.430 €/m². Durchschnitt für Reihenhäuser und Doppelhaushälften: 2.250 bis 2.500 €/m² (Landkreis Rottal-Inn, 2024). Das Angebot liegt genau in diesem Bereich.',
     'Fällt auf: Ölheizung, Vermietet', 'Fehlt noch: Genaue Adresse', 'Mit Nebenkosten: 340.298 €',
-    'https://beispiel.de/haus?id=7', 'Geprüft mit https://immopruef.de/kostenloser-expose-check',
+    'https://beispiel.de/haus?id=7', 'Quelle für den Durchschnitt: AK OGA, Immobilienmarktbericht Deutschland 2025',
+    'Geprüft mit https://immopruef.de/kostenloser-expose-check',
   ].join('\n'))
   assert.match(text({ ...haus, preis: 400_000 }, rottal), /Das Angebot liegt 25 % über der oberen Grenze\./)
   assert.match(text({ ...haus, preis: 200_000 }, rottal), /Das Angebot liegt 31 % unter der unteren Grenze\./)

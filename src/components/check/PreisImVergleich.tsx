@@ -144,7 +144,7 @@ export default function PreisImVergleich({ e, stand, stellen, ortsname, warnunge
       )}
 
       <p className="text-[12px] text-ink-light leading-relaxed mt-3">
-        {v && <>Grundlage sind notarielle Kaufverträge, keine Angebotspreise. <a href={seite + v.mehr} className={LINK}>Alle Zahlen und Quellen</a></>}
+        {v && <>Grundlage sind notarielle Kaufverträge, keine Angebotspreise. Quelle: {v.quelle}. <a href={seite + v.mehr} className={LINK}>Alle Zahlen</a></>}
         {gewaehlt && !suchen && <>{v && ' · '}<button type="button" onClick={() => setSuchen(true)} className={LINK}>Anderen Ort wählen</button></>}
       </p>
     </div>

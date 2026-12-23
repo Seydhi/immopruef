@@ -130,6 +130,7 @@ export function zusammenfassung(e: Eckdaten, { ort, vergleich: v, auffaellig, fe
     fehlt.length > 0 && `Fehlt noch: ${fehlt.join(', ')}`,
     e.land && !warnungen.includes('ohnegrund') && `Mit Nebenkosten: ${eur(kosten(e, warnungen).gesamt)}`,
     quelle,
+    v && `Quelle für den Durchschnitt: ${v.quelle}`,
     'Geprüft mit https://immopruef.de/kostenloser-expose-check',
   ].filter(Boolean).join('\n')
 }

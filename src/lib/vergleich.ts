@@ -187,6 +187,8 @@ export interface Vergleich {
   offen?: boolean
   hinweis?: string
   mehr: string
+  /** Quellenvermerk, steht immer direkt beim Vergleich */
+  quelle: string
 }
 
 /** Untergrenzen der Baujahresklassen, Reihenfolge wie in nrw.BAUJAHRE */
@@ -202,7 +204,7 @@ export function vergleiche(s: Stelle, { haus = 'f', ...a }: { art: Objekt; haus?
   if (s.ort) {
     const art: nrw.Art = a.art === 'wohnung' ? 'w' : (haus as nrw.Art)
     const { mehrere } = nrw.ARTEN.find((x) => x.id === art)!
-    const basis = { angebot, jahr: nrw.JAHR, mehr: `/immobilienpreise-nrw#${kennung(s.ort.n)}` }
+    const basis = { angebot, jahr: nrw.JAHR, mehr: `/immobilienpreise-nrw#${kennung(s.ort.n)}`, quelle: 'Gutachterausschüsse NRW, Grundstücksmarktdaten 2026' }
     const neu = bj && bj >= DIESES_JAHR - 1 ? nrw.neubau(s.ort.w, art) : null
     if (neu) return { ...basis, wo: s.ort.n, was: mehrere.replace('gebrauchte', '').trim() + ' im Neubau', durchschnitt: neu[1], verkaeufe: neu[0], ab: prozent(neu[1]) }
     const p = nrw.preisFuer(s.ort, art, bj ? KLASSEN.findIndex((ab) => bj >= ab) : -1)
@@ -228,6 +230,7 @@ export function vergleiche(s: Stelle, { haus = 'f', ...a }: { art: Objekt; haus?
     offen: !spanne.bis && angebot >= spanne.von,
     hinweis: bj && bj > 2018 ? 'Der Wert gilt für gebrauchte Häuser aller Baujahre. Neuere Gebäude kosten meist mehr.' : undefined,
     mehr: `/hauspreise-landkreise#${kreise.kennungVon(s.region)}`,
+    quelle: 'AK OGA, Immobilienmarktbericht Deutschland 2025', // Wortlaut gibt die Redaktion vor
   }
 }
 
