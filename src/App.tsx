@@ -41,6 +41,7 @@ function resolveRoute(rawPath: string): AppView | null {
 // Links im Seitenfuß. Sie wechseln ohne Neuladen, damit eine laufende Abfrage weiterläuft.
 const FUSS: [string, string][] = [
   ['/kostenloser-expose-check', 'Kostenloser Exposé-Check'],
+  ['/kostenloser-expose-check#chrome-erweiterung', 'Erweiterung für Chrome'],
   ['/expose-pruefen-lassen', 'Exposé prüfen lassen'],
   ['/blog', 'Blog'],
   ['/rechner', 'Rechner'],
@@ -450,7 +451,7 @@ export default function App() {
               <a
                 href={pfad}
                 onClick={(e) => {
-                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return // neuer Tab
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || pfad.includes('#')) return // neuer Tab, Sprungmarke
                   e.preventDefault()
                   gehe(pfad)
                 }}

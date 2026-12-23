@@ -11,6 +11,7 @@ export type TrackEvent =
   | 'artikel_zur_analyse'
   | 'check_ergebnis'
   | 'check_zur_analyse'
+  | 'erweiterung_geklickt'
   | 'formular_gestartet'
   | 'bestellung_unvollstaendig'
   | 'bestellung_geklickt'

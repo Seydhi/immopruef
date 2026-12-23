@@ -16,6 +16,7 @@ export default function AngebotspreisFair() {
         <li><strong>Andere Länder:</strong> Hessen und Niedersachsen haben eigene Preisrechner. Was sie kosten, steht in <a href="/blog/kostenlose-immobilienbewertung-serioes">Kostenlose Immobilienbewertung</a>.</li>
       </ul>
       <p>Für Wohnungen in acht Großstädten haben wir Angebotspreise und den üblichen Abstand zum Kaufpreis gesammelt: <a href="/blog/quadratmeterpreis-bewerten">Quadratmeterpreis bewerten</a>.</p>
+      <p>Sie sehen sich am Computer viele Angebote an? Unsere kostenlose <a href="/kostenloser-expose-check#chrome-erweiterung">Erweiterung für Chrome</a> zeigt den Vergleich direkt neben dem Inserat: für Häuser in ganz Deutschland, für Wohnungen in Nordrhein-Westfalen.</p>
       <p>Unsere Faustregel: Liegt der Preis mehr als 15 % über dem Vergleichswert, lassen Sie sich den Grund zeigen.</p>
       <p>Prüfen Sie auch die Wohnfläche. Ist sie zu groß angegeben, sieht der Preis je Quadratmeter niedriger aus, als er ist. Mit dem <a href="/wohnflaechen-rechner">Wohnflächenrechner</a> können Sie die Angabe nachrechnen.</p>
 

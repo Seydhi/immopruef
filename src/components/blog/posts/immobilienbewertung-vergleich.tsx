@@ -22,7 +22,7 @@ export default function ImmobilienbewertungVergleich() {
       <h2>Welcher Weg passt zu Ihrer Frage?</h2>
       <ul>
       <li><strong>„Was kosten Häuser in dieser Gegend?“</strong> Amtlicher Rechner oder <a href="/hauspreise-landkreise">Hauspreise nach Landkreis</a>. Alle Links stehen unter <a href="/blog/kostenlose-immobilienbewertung-serioes">Immobilienbewertung kostenlos</a>.</li>
-      <li><strong>„Was steht in diesem Exposé und was fehlt?“</strong> Ein Chatbot oder der <a href="/kostenloser-expose-check">kostenlose Exposé-Check</a>.</li>
+      <li><strong>„Was steht in diesem Exposé und was fehlt?“</strong> Ein Chatbot oder der <a href="/kostenloser-expose-check">kostenlose Exposé-Check</a>, am Computer auch als <a href="/kostenloser-expose-check#chrome-erweiterung">Erweiterung für Chrome</a>.</li>
       <li><strong>„Ist dieser Preis fair, und was kommt noch dazu?“</strong> Prüfung des Exposés mit Quellen und fester Rechnung.</li>
       <li><strong>„Ist das Haus in Ordnung?“</strong> Nur ein Mensch vor Ort. Was das kostet, steht unter <a href="/blog/bausachverstaendiger-hauskauf-kosten">Bausachverständiger beim Hauskauf</a>.</li>
       <li><strong>„Welcher Wert gilt vor Gericht?“</strong> Ein Verkehrswertgutachten vom Gutachterausschuss oder von einem öffentlich bestellten Sachverständigen.</li>

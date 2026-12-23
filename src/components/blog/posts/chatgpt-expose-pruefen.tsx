@@ -66,7 +66,7 @@ export default function ChatgptExposePruefen() {
 
       <h2>Worin sich ImmoPrüf unterscheidet</h2>
       <p>Auch wir arbeiten mit künstlicher Intelligenz und sagen das offen. Der Unterschied liegt in den Schritten danach: Nebenkosten, Rate und Rendite rechnet ein festes Programm aus, nicht das Sprachmodell. Marktpreise werden im Internet recherchiert und mit Quelle angegeben. Und was geschätzt ist, ist als Schätzung gekennzeichnet. Wo auch wir an Grenzen stoßen, steht unter <a href="/blog/immobilienbewertung-vergleich">Gratis, KI oder Gutachter</a>.</p>
-      <p>Wer keinen Prompt schreiben will, fügt den Text des Angebots in den <a href="/kostenloser-expose-check">kostenlosen Exposé-Check</a> ein. Er arbeitet ohne KI, nach festen Regeln: Er zeigt fehlende Angaben und vergleicht den Preis mit amtlichen Zahlen. Eine Anmeldung brauchen Sie nicht.</p>
+      <p>Wer keinen Prompt schreiben will, fügt den Text des Angebots in den <a href="/kostenloser-expose-check">kostenlosen Exposé-Check</a> ein. Er arbeitet ohne KI, nach festen Regeln: Er zeigt fehlende Angaben und vergleicht den Preis mit amtlichen Zahlen. Eine Anmeldung brauchen Sie nicht. Am Computer geht es mit der <a href="/kostenloser-expose-check#chrome-erweiterung">Erweiterung für Chrome</a> auch ohne Kopieren.</p>
 
       <h2>Fazit</h2>
       <p>Für den ersten Blick ist ChatGPT ein guter Helfer: Eckdaten, Lücken, Fragen. Bei Preis, Kosten und Lage prüfen Sie nach. Was kostenlose Bewertungen im Netz taugen, lesen Sie unter <a href="/blog/kostenlose-immobilienbewertung-serioes">Kostenlose Immobilienbewertung</a>.</p>

@@ -32,6 +32,7 @@ Aktualisiert: 21.12.2026
 
 ## Kostenlos
 - [Kostenloser Exposé-Check](https://immopruef.de/kostenloser-expose-check): Text eines Immobilienangebots einfügen und sofort sehen, wie der Preis im Vergleich zu echten Verkäufen liegt, welche Angaben fehlen, was Maklerfloskeln bedeuten können und was der Kauf insgesamt kostet. Mit fertigen Fragen an den Makler. Läuft im Browser, ohne Anmeldung.
+- [Erweiterung für Chrome](https://chromewebstore.google.com/detail/immopr%C3%BCf-immobilienangebo/onbghbohkmigfpogknafiedpcpcgfkhp): derselbe Check mit einem Klick direkt neben einem geöffneten Immobilienangebot, ohne Kopieren. Kostenlos, liest die Seite erst nach dem Klick und überträgt nichts. Beschreibung auf [immopruef.de](https://immopruef.de/kostenloser-expose-check#chrome-erweiterung).
 
 ## Ratgeber-Themen (über 100 Artikel)
 - [Alle Ratgeber](https://immopruef.de/blog)

@@ -13,6 +13,7 @@ import { FaqSection, type FaqItem } from './calcUi'
 // Kostenloser Sofort-Check: Lesen und Rechnen laufen ausschließlich im Browser, keine KI, keine Übertragung.
 
 const PFAD_TEXT = '/kostenloser-expose-check/text'
+const CHROME_STORE = 'https://chromewebstore.google.com/detail/immopr%C3%BCf-immobilienangebo/onbghbohkmigfpogknafiedpcpcgfkhp'
 /** Frei erfunden, damit man den Check ohne eigenes Angebot ausprobieren kann */
 const BEISPIEL = `Vermietete Eigentumswohnung mit Balkon
 45131 Essen - Rüttenscheid
@@ -153,6 +154,10 @@ export default function SofortCheck() {
       answer: 'Von allen. Der Check sucht im Text nach Preis, Wohnfläche, Baujahr und den anderen Angaben. Ob er von einem Immobilienportal, von der Website eines Maklers oder aus einem PDF stammt, spielt keine Rolle.',
     },
     {
+      question: 'Gibt es den Exposé-Check auch als Browser-Erweiterung?',
+      answer: 'Ja, für Chrome am Computer. Die Erweiterung „ImmoPrüf“ ist kostenlos und steht im Chrome Web Store. Sie öffnen ein Angebot, klicken auf das ImmoPrüf-Symbol und sehen das Ergebnis direkt daneben: Preis im Vergleich, fehlende Angaben, Maklersprache und Nebenkosten. Die Erweiterung liest die Seite erst nach Ihrem Klick und überträgt nichts.',
+    },
+    {
       question: 'Welche Angaben gehören in ein gutes Exposé?',
       answer: 'Neben Preis, Wohnfläche und Zimmerzahl vor allem Baujahr, Energiekennwert mit Effizienzklasse, Alter der Heizung, genaue Lage und Fotos aller Räume. Bei Wohnungen kommen Hausgeld und Erhaltungsrücklage dazu, bei Häusern Grundstücksgröße sowie der Zustand von Dach und Fenstern.',
     },
@@ -180,6 +185,19 @@ export default function SofortCheck() {
         url: 'https://immopruef.de/kostenloser-expose-check',
         applicationCategory: 'FinanceApplication',
         operatingSystem: 'Web',
+        inLanguage: 'de-DE',
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+        publisher: { '@id': 'https://immopruef.de/#organization' },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        name: 'ImmoPrüf: Immobilienangebote prüfen',
+        description: 'Erweiterung für Chrome. Prüft ein geöffnetes Immobilienangebot auf Klick: Preis im Vergleich zu echten Verkäufen, fehlende Angaben und Nebenkosten.',
+        url: 'https://immopruef.de/kostenloser-expose-check#chrome-erweiterung',
+        installUrl: CHROME_STORE,
+        applicationCategory: 'BrowserApplication',
+        operatingSystem: 'Chrome',
         inLanguage: 'de-DE',
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
         publisher: { '@id': 'https://immopruef.de/#organization' },
@@ -240,10 +258,15 @@ export default function SofortCheck() {
               {liest ? 'Wird gelesen …' : text.trim() ? 'Angebot prüfen' : 'Kopierten Text einfügen und prüfen'}
             </button>
             {!text.trim() && (
-              <p className="mt-3 text-center text-sm text-ink-mid">
-                Gerade kein Angebot zur Hand?{' '}
-                <button type="button" onClick={() => { setText(BEISPIEL); void lies(BEISPIEL) }} className={LINK}>Mit einem Beispiel ausprobieren</button>
-              </p>
+              <>
+                <p className="mt-3 text-center text-sm text-ink-mid">
+                  Gerade kein Angebot zur Hand?{' '}
+                  <button type="button" onClick={() => { setText(BEISPIEL); void lies(BEISPIEL) }} className={LINK}>Mit einem Beispiel ausprobieren</button>
+                </p>
+                <p className="mt-2 text-center text-sm text-ink-mid hidden sm:block">
+                  Sie prüfen mehrere Angebote? Ohne Kopieren geht es mit der <a href="#chrome-erweiterung" className={LINK}>Erweiterung für Chrome</a>.
+                </p>
+              </>
             )}
           </>
         )}
@@ -324,6 +347,44 @@ export default function SofortCheck() {
             <a href="/blog/quadratmeterpreis-bewerten" className="text-green hover:text-green-mid underline">Quadratmeterpreis bewerten</a>.
           </p>
         </div>
+      </section>
+
+      <section id="chrome-erweiterung" className="mt-10 scroll-mt-20">
+        <h2 className="font-display text-xl font-medium text-green mb-3">Direkt im Angebot prüfen: die Erweiterung für Chrome</h2>
+        <p className="text-sm text-ink-mid leading-relaxed">
+          Wer am Computer viele Angebote ansieht, spart sich damit das Kopieren. Öffnen Sie ein Angebot und klicken Sie oben im
+          Browser auf das ImmoPrüf-Symbol. Das Ergebnis erscheint gleich daneben: Preis im Vergleich, fehlende Angaben und Nebenkosten.
+        </p>
+        <figure className="my-4">
+          <img
+            src="/blog-img/chrome-erweiterung.webp"
+            srcSet="/blog-img/chrome-erweiterung-680.webp 680w, /blog-img/chrome-erweiterung.webp 1360w"
+            sizes="(min-width: 728px) 680px, calc(100vw - 48px)"
+            width={1360}
+            height={1000}
+            loading="lazy"
+            alt="Fenster der ImmoPrüf-Erweiterung neben einem Beispielangebot: 4.462 € je m², 22 % mehr als der Durchschnitt in Neuss"
+            className="w-full h-auto rounded-xl border border-ink/15"
+          />
+          <figcaption className="mt-1.5 text-[12px] text-ink-light">Beispiel mit frei erfundenem Angebot</figcaption>
+        </figure>
+        <ul className="list-disc pl-5 space-y-1 text-sm text-ink-mid leading-relaxed">
+          <li>Kostenlos und ohne Anmeldung</li>
+          <li>Liest die Seite erst, wenn Sie klicken</li>
+          <li>Rechnet in Ihrem Browser, überträgt nichts und speichert nichts (<a href="/datenschutz#browser-erweiterung" className={LINK}>Datenschutz</a>)</li>
+        </ul>
+        <a
+          href={CHROME_STORE}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => track('erweiterung_geklickt')}
+          className="mt-4 inline-block w-full sm:w-auto text-center bg-green text-cream px-6 py-3 rounded-lg font-medium hover:bg-green-mid transition-colors"
+        >
+          Im Chrome Web Store ansehen
+        </a>
+        <p className="mt-2 text-[12px] text-ink-light leading-relaxed">
+          Nur für Chrome am Computer. Am Handy nutzen Sie den Check oben auf dieser Seite. Chrome und Chrome Web Store sind Marken von Google LLC.
+        </p>
       </section>
 
       <FaqSection quellen={QUELLEN.kaufnebenkosten} title="Häufige Fragen zum kostenlosen Exposé-Check" items={faqs} />

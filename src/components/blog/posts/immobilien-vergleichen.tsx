@@ -7,6 +7,9 @@ export default function ImmobilienVergleichen() {
       <p>
         In diesem Ratgeber zeigen wir, welche Kennzahlen tatsächlich vergleichbar sind, wo typische Denkfehler lauern und wie Sie aus Einzelwerten eine belastbare Gesamteinschätzung ableiten. Wer beim Vergleich ein einzelnes „Schnäppchen“ entdeckt, sollte vorher <a href="/blog/quadratmeterpreis-bewerten">Quadratmeterpreis bewerten</a> und <a href="/blog/immobilien-check-vor-kauf">Immobilien-Check vor dem Kauf</a> lesen.
       </p>
+      <p>
+        Preis je Quadratmeter, fehlende Angaben und Nebenkosten zeigt der <a href="/kostenloser-expose-check">kostenlose Exposé-Check</a> für jedes Angebot einzeln. Am Computer geht das mit der <a href="/kostenloser-expose-check#chrome-erweiterung">Erweiterung für Chrome</a> direkt neben dem Inserat.
+      </p>
 
       <h2>Warum der Kaufpreis allein nicht vergleichbar ist</h2>
       <p>
