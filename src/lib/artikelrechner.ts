@@ -61,15 +61,15 @@ export function leistbarerKaufpreis(netto: number, eigenkapital: number) {
 
 export interface Massnahme { id: string; label: string; von: number; bis: number; nachFlaeche: boolean }
 
-/** Spannen der Gewerke-Tabelle für ein Einfamilienhaus mit 140 m² Wohnfläche */
+/** Spannen der Gewerke-Tabelle für ein Einfamilienhaus mit 140 m² Wohnfläche. tests/sanierungspreise.test.mjs vergleicht sie mit dem Artikel */
 export const MASSNAHMEN: Massnahme[] = [
   { id: 'dach', label: 'Dach neu eindecken', von: 15000, bis: 30000, nachFlaeche: true },
-  { id: 'fassade', label: 'Fassade dämmen', von: 15000, bis: 40000, nachFlaeche: true },
+  { id: 'fassade', label: 'Fassade dämmen', von: 22000, bis: 38000, nachFlaeche: true },
   { id: 'fenster', label: 'Fenster tauschen', von: 10000, bis: 25000, nachFlaeche: true },
-  { id: 'waermepumpe', label: 'Wärmepumpe', von: 18000, bis: 35000, nachFlaeche: false },
-  { id: 'bad', label: 'Bad sanieren', von: 12000, bis: 20000, nachFlaeche: false },
-  { id: 'elektrik', label: 'Elektrik erneuern', von: 8000, bis: 15000, nachFlaeche: true },
-  { id: 'leitungen', label: 'Wasserleitungen', von: 8000, bis: 15000, nachFlaeche: true },
+  { id: 'waermepumpe', label: 'Wärmepumpe', von: 25000, bis: 40000, nachFlaeche: false },
+  { id: 'bad', label: 'Bad sanieren', von: 15000, bis: 30000, nachFlaeche: false },
+  { id: 'elektrik', label: 'Elektrik erneuern', von: 14000, bis: 24000, nachFlaeche: true },
+  { id: 'leitungen', label: 'Wasserleitungen', von: 5000, bis: 15000, nachFlaeche: true },
   { id: 'boeden', label: 'Neue Böden', von: 6000, bis: 14000, nachFlaeche: true },
   { id: 'maler', label: 'Malerarbeiten', von: 5000, bis: 10000, nachFlaeche: true },
 ]

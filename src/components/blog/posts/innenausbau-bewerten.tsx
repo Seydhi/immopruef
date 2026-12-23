@@ -155,7 +155,7 @@ export default function InnenausbauBewerten() {
         <li>Fenster im Bad beschlagen? Undichtigkeiten an der Fuge zwischen Fenster­rahmen und Wand?</li>
       </ul>
       <p>
-        Feuchte­schäden sind teuer zu sanieren, weil Bad-Öffnungen Kaskadenkosten auslösen: Fliesen entfernen, Abdichtung erneuern, Estrich trocknen oder ersetzen, Sanitär­objekte demontieren, Leitungen möglicherweise erneuern, alles wieder einbauen. Ein einziger versteckter Wasser­schaden kann ein komplettes Bad zu einem 10.000–25.000-Euro-Fall machen.
+        Feuchte­schäden sind teuer zu sanieren, weil Bad-Öffnungen Kaskadenkosten auslösen: Fliesen entfernen, Abdichtung erneuern, Estrich trocknen oder ersetzen, Sanitär­objekte demontieren, Leitungen möglicherweise erneuern, alles wieder einbauen. Ein einziger versteckter Wasser­schaden kann ein komplettes Bad zu einem 15.000–30.000-Euro-Fall machen.
       </p>
 
       <h2>Renovierungsbedarf erkennen: Altersphasen der Immobilie</h2>

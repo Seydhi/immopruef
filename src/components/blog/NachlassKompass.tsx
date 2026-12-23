@@ -38,11 +38,11 @@ const ENERGIE = [
 
 // Belegbare Sanierungsposten — Mittelwerte der Spannen aus dem Artikel (EFH).
 const POSTEN = [
-  { key: 'heizung', label: 'Heizung über 20 Jahre', spanne: '15.000–30.000 €', wert: 22500 },
+  { key: 'heizung', label: 'Heizung über 20 Jahre', spanne: '8.000–40.000 €', wert: 24000 },
   { key: 'dach', label: 'Dach fällig', spanne: '15.000–30.000 €', wert: 22500 },
   { key: 'fenster', label: 'Fenster komplett', spanne: '10.000–25.000 €', wert: 17500 },
-  { key: 'bad', label: 'Bad veraltet', spanne: '10.000–25.000 €', wert: 17500 },
-  { key: 'elektrik', label: 'Elektrik ohne FI-Schutz', spanne: '8.000–15.000 €', wert: 11500 },
+  { key: 'bad', label: 'Bad veraltet', spanne: '15.000–30.000 €', wert: 22500 },
+  { key: 'elektrik', label: 'Elektrik ohne FI-Schutz', spanne: '14.000–24.000 €', wert: 19000 },
 ]
 
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n))

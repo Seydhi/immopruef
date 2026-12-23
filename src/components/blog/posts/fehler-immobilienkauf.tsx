@@ -13,7 +13,7 @@ export default function FehlerImmobilienkauf() {
         <strong>Der Irrtum:</strong> „Die Wohnung kostet 320.000 €, das passt ins Budget.“
       </p>
       <p>
-        <strong>Die Realität:</strong> Die Wohnung kostet 320.000 € plus 19.200 € Grunderwerbsteuer (Berlin, 6 %), plus 5.760 € Notar und Grundbuch, plus 11.424 € Makler. Das sind 356.384 €. Dazu kommen 15.000 € für neue Böden und Bad-Renovierung. Tatsächliche Investition: 371.384 €. Das sind 16 % mehr als der Kaufpreis.
+        <strong>Die Realität:</strong> Die Wohnung kostet 320.000 € plus 19.200 € Grunderwerbsteuer (Berlin, 6 %), plus 5.760 € Notar und Grundbuch, plus 11.424 € Makler. Das sind 356.384 €. Dazu kommen 25.000 € für neue Böden und ein neues Bad. Tatsächliche Investition: 381.384 €. Das sind 19 % mehr als der Kaufpreis.
       </p>
       <p>
         <strong>So vermeiden Sie es:</strong> Rechnen Sie bei jedem Exposé sofort die Kaufnebenkosten drauf. In den teuersten Bundesländern (Brandenburg, NRW, Saarland, Schleswig-Holstein) kommen allein durch Grunderwerbsteuer, Notar und Makler bis zu rund 12 % hinzu. Planen Sie zusätzlich 5–10 % für Renovierung und Einrichtung ein.
@@ -80,17 +80,17 @@ export default function FehlerImmobilienkauf() {
         <strong>Der Irrtum:</strong> „Das Haus sieht doch gut aus, ein bisschen streichen und fertig.“
       </p>
       <p>
-        <strong>Die Realität:</strong> Was man sieht (Wände, Böden, Küche) ist der günstige Teil. Die teuren Probleme sind unsichtbar: veraltete Elektrik, marode Wasserleitungen, undichtes Dach von innen, fehlende Dämmung, Heizung am Ende. Ein unsaniertes Haus Baujahr 1975 hat typischerweise 50.000–100.000 € Sanierungsbedarf — auch wenn es von außen gepflegt aussieht.
+        <strong>Die Realität:</strong> Was man sieht (Wände, Böden, Küche) ist der günstige Teil. Die teuren Probleme sind unsichtbar: veraltete Elektrik, marode Wasserleitungen, undichtes Dach von innen, fehlende Dämmung, Heizung am Ende. Ein unsaniertes Haus Baujahr 1975 hat typischerweise 85.000–160.000 € Sanierungsbedarf — auch wenn es von außen gepflegt aussieht.
       </p>
       <p>
         <strong>So vermeiden Sie es:</strong> Leiten Sie den Sanierungsbedarf aus dem Baujahr ab. Wenn seit dem Bau keine Maßnahmen dokumentiert sind, müssen Sie von folgenden Erneuerungskosten ausgehen:
       </p>
       <ul>
-        <li>Heizung (Lebensdauer 15–25 Jahre): 15.000–30.000 €</li>
-        <li>Dach (Lebensdauer 40–60 Jahre): 15.000–30.000 €</li>
+        <li>Heizung (Lebensdauer 15–25 Jahre): 8.000–40.000 €, je nach System</li>
+        <li>Dach (Lebensdauer 40–60 Jahre): 15.000–30.000 €, mit Dämmung mehr</li>
         <li>Fenster (Lebensdauer 25–40 Jahre): 10.000–25.000 €</li>
-        <li>Elektrik (Lebensdauer 30–40 Jahre): 8.000–15.000 €</li>
-        <li>Bäder (Lebensdauer 20–30 Jahre): 10.000–25.000 € pro Bad</li>
+        <li>Elektrik (Lebensdauer 30–40 Jahre): 14.000–24.000 €</li>
+        <li>Bäder (Lebensdauer 20–30 Jahre): 15.000–30.000 € pro Bad</li>
       </ul>
       <p>
         Bei Altbauten vor 1980: Lassen Sie einen Bausachverständigen mit zur Besichtigung kommen (Kaufberatung 400–1.500 €). Die Investition macht sich fast immer bezahlt.
@@ -178,7 +178,7 @@ export default function FehlerImmobilienkauf() {
         <tbody>
           <tr><td>Nebenkosten unterschätzt</td><td>20.000–50.000 € fehlend im Budget</td></tr>
           <tr><td>Energieklasse ignoriert</td><td>15.000–40.000 € Mehrkosten über 20 Jahre</td></tr>
-          <tr><td>Sanierungsbedarf übersehen</td><td>30.000–100.000 € unerwartete Investition</td></tr>
+          <tr><td>Sanierungsbedarf übersehen</td><td>30.000–160.000 € unerwartete Investition</td></tr>
           <tr><td>Sonderumlage nicht geprüft</td><td>10.000–25.000 € nach dem Kauf</td></tr>
           <tr><td>Lage falsch eingeschätzt</td><td>10–20 % Wertverlust bei Wiederverkauf</td></tr>
           <tr><td>Kein Gutachter</td><td>5.000–50.000 € verdeckte Mängel</td></tr>

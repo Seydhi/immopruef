@@ -387,7 +387,9 @@ export default function AnalysisResult({ result: ergebnis, options, url, showBac
               </tbody>
             </table>
             </div>
-            <div className="bg-emerald-50 px-4 py-2.5 text-xs text-emerald-700 font-medium">💰 <MitAbzeichen text={result.energieanalyse.foerdermittelGesamt} /></div>
+            {result.energieanalyse.foerdermittelGesamt?.trim() && (
+              <div className="bg-emerald-50 px-4 py-2.5 text-xs text-emerald-700 font-medium">💰 <MitAbzeichen text={result.energieanalyse.foerdermittelGesamt} /></div>
+            )}
           </div>
         </div>
       )}

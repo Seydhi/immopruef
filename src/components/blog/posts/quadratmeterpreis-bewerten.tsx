@@ -49,10 +49,10 @@ export default function QuadratmeterpreisBewerten() {
         Ein Altbau von 1960 hat andere Kosten als ein Neubau von 2020. Entscheidend ist nicht nur das Baujahr, sondern ob und wann saniert wurde. Typische Kostenfallen bei älteren Gebäuden:
       </p>
       <ul>
-        <li>Heizungstausch: 15.000–30.000 €</li>
-        <li>Dachsanierung: 15.000–30.000 €</li>
+        <li>Heizungstausch: 8.000–40.000 €, je nach System</li>
+        <li>Dachsanierung: 15.000–30.000 €, mit Dämmung mehr</li>
         <li>Fensteraustausch: 10.000–25.000 €</li>
-        <li>Elektrik erneuern: 8.000–15.000 €</li>
+        <li>Elektrik erneuern: 14.000–24.000 €</li>
       </ul>
       <p>
         Ein niedriger Quadratmeterpreis bei einem unsanierten Objekt kann nach Einrechnung der Sanierungskosten teurer sein als ein höherer Preis für ein bereits modernisiertes Gebäude.

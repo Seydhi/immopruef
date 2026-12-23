@@ -61,10 +61,10 @@ export default function JungKauftAltKfw3082026() {
       <tr><th>Maßnahme</th><th>Anforderung</th><th>Typische Kosten (EFH, vor Förderung)</th></tr>
       </thead>
       <tbody>
-      <tr><td>Heizungstausch</td><td>mindestens 65 % erneuerbare Energien</td><td>18.000–35.000 €</td></tr>
+      <tr><td>Heizungstausch</td><td>mindestens 65 % erneuerbare Energien</td><td>Wärmepumpe: 25.000–40.000 €</td></tr>
       <tr><td>Fenstertausch</td><td>nach BEG EM Ziffer 5.1 b)</td><td>10.000–25.000 €</td></tr>
-      <tr><td>Fassadendämmung</td><td>nach BEG EM Ziffer 5.1 a)</td><td>15.000–40.000 €</td></tr>
-      <tr><td>Dach oder oberste Geschossdecke dämmen</td><td>gegen unbeheizte Dachräume</td><td>4.000–8.000 € (Geschossdecke); 25.000–50.000 € (Dach inkl. Dämmung)</td></tr>
+      <tr><td>Fassadendämmung</td><td>nach BEG EM Ziffer 5.1 a)</td><td>22.000–38.000 €</td></tr>
+      <tr><td>Dach oder oberste Geschossdecke dämmen</td><td>gegen unbeheizte Dachräume</td><td>Geschossdecke: 3.000–8.000 €; Dach mit Dämmung: 38.000–58.000 €</td></tr>
       </tbody>
       </table>
       <p>Die Kostenangaben sind Orientierungswerte aus unserer <a href="/blog/sanierungskosten-tabelle-2026">Sanierungskosten-Tabelle 2026</a> für ein Einfamilienhaus mit rund 140 m² und ersetzen kein Angebot. Zwei Ausnahmen entschärfen die Auflage: Vom Heizungstausch ausgenommen sind Anlagen, die bereits 65 Prozent erneuerbare Energien nutzen oder an ein Wärmenetz angeschlossen sind. Von der Dämmpflicht ausgenommen sind Bauteilflächen, die schon die Anforderungen der EnEV 2001 erfüllen. Erfolgt die Sanierung über Einzelmaßnahmen, kann eine Fachunternehmererklärung nach § 35c Einkommensteuergesetz die Einhaltung bestätigen — eine Energieeffizienz-Expertin ist dann nicht zwingend.</p>

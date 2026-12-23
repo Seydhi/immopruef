@@ -55,11 +55,11 @@ export default function EinfamilienhausKaufenExpose() {
         <tbody role="rowgroup">
           <tr role="row"><td role="cell">Steildach (Ziegel/Betondachstein)</td><td role="cell" data-label="Lebensdauer">40–60 Jahre</td><td role="cell" data-label="Sanierungskosten">15.000–30.000 €</td></tr>
           <tr role="row"><td role="cell">Steildach (Schiefer)</td><td role="cell" data-label="Lebensdauer">80–100 Jahre</td><td role="cell" data-label="Sanierungskosten">25.000–50.000 €</td></tr>
-          <tr role="row"><td role="cell">Flachdach</td><td role="cell" data-label="Lebensdauer">20–30 Jahre</td><td role="cell" data-label="Sanierungskosten">10.000–20.000 €</td></tr>
+          <tr role="row"><td role="cell">Flachdach</td><td role="cell" data-label="Lebensdauer">20–30 Jahre</td><td role="cell" data-label="Sanierungskosten">25.000–39.000 € (100 m², mit Dämmung)</td></tr>
         </tbody>
       </table>
       <p>
-        Dazu kommt die Dachdämmung: Ist das Dach ungedämmt oder nur minimal gedämmt (Baujahr vor 1995), kostet eine nachträgliche Dämmung 50–150 €/m² Dachfläche. Bei einem 120-m²-Dach sind das 6.000–18.000 € zusätzlich.
+        Dazu kommt die Dachdämmung: Ist das Dach ungedämmt oder nur minimal gedämmt (Baujahr vor 1995), kostet eine Dämmung zwischen den Sparren 55–150 €/m². Bei 150 m² sind das 8.000–23.000 € zusätzlich. Wird sie von außen aufgelegt, kostet das Dach samt neuer Eindeckung 38.000–58.000 €.
       </p>
       <p>
         <strong>Fragen Sie:</strong> Wann wurde das Dach zuletzt eingedeckt? Ist die Dachkonstruktion (Sparren, Pfetten) in Ordnung? Gibt es Hinweise auf Feuchtigkeit im Dachboden?
@@ -70,7 +70,7 @@ export default function EinfamilienhausKaufenExpose() {
         Die Fassade schützt die Bausubstanz. Schäden an der Fassade führen zu Feuchtigkeit in den Wänden — mit Folgeschäden die ein Vielfaches der Fassadensanierung kosten.
       </p>
       <ul>
-        <li><strong>Putzfassade:</strong> Lebensdauer 30–50 Jahre. Risse, Abplatzungen, Algenbefall sind Warnsignale. Sanierung: 15.000–40.000 € für ein EFH.</li>
+        <li><strong>Putzfassade:</strong> Lebensdauer 30–50 Jahre. Risse, Abplatzungen, Algenbefall sind Warnsignale. Neuer Putz mit Dämmung: 22.000–38.000 € für ein EFH.</li>
         <li><strong>WDVS (Wärmedämmverbundsystem):</strong> Lebensdauer 25–40 Jahre. Schäden durch Spechte, Risse, Algen. Sanierung teurer als Erstanbringung.</li>
         <li><strong>Klinker:</strong> Lebensdauer 80–100+ Jahre. Praktisch wartungsfrei. Nur Fugen müssen nach 30–40 Jahren erneuert werden.</li>
       </ul>
@@ -89,10 +89,10 @@ export default function EinfamilienhausKaufenExpose() {
           <tr role="row"><th role="columnheader">Heizungstyp</th><th role="columnheader">Lebensdauer</th><th role="columnheader">Tauschkosten</th><th role="columnheader">Rechtslage</th></tr>
         </thead>
         <tbody role="rowgroup">
-          <tr role="row"><td role="cell">Gas-Niedertemperatur</td><td role="cell" data-label="Lebensdauer">15–25 Jahre</td><td role="cell" data-label="Tauschkosten">8.000–15.000 €</td><td role="cell" data-label="Rechtslage">Keine Tauschpflicht mehr</td></tr>
+          <tr role="row"><td role="cell">Gas-Niedertemperatur</td><td role="cell" data-label="Lebensdauer">15–25 Jahre</td><td role="cell" data-label="Tauschkosten">8.000–12.000 €</td><td role="cell" data-label="Rechtslage">Keine Tauschpflicht mehr</td></tr>
           <tr role="row"><td role="cell">Gas-Brennwert</td><td role="cell" data-label="Lebensdauer">15–25 Jahre</td><td role="cell" data-label="Tauschkosten">8.000–12.000 €</td><td role="cell" data-label="Rechtslage">Keine Tauschpflicht</td></tr>
-          <tr role="row"><td role="cell">Ölheizung</td><td role="cell" data-label="Lebensdauer">15–25 Jahre</td><td role="cell" data-label="Tauschkosten">10.000–18.000 € (Öltank-Entsorgung extra)</td><td role="cell" data-label="Rechtslage">Keine Tauschpflicht mehr</td></tr>
-          <tr role="row"><td role="cell">Wärmepumpe</td><td role="cell" data-label="Lebensdauer">15–20 Jahre</td><td role="cell" data-label="Tauschkosten">18.000–35.000 €</td><td role="cell" data-label="Rechtslage">Erneuerbar, keine Auflagen</td></tr>
+          <tr role="row"><td role="cell">Ölheizung</td><td role="cell" data-label="Lebensdauer">15–25 Jahre</td><td role="cell" data-label="Tauschkosten">12.000–15.000 € (Öltank-Entsorgung extra)</td><td role="cell" data-label="Rechtslage">Keine Tauschpflicht mehr</td></tr>
+          <tr role="row"><td role="cell">Wärmepumpe</td><td role="cell" data-label="Lebensdauer">15–20 Jahre</td><td role="cell" data-label="Tauschkosten">25.000–40.000 €</td><td role="cell" data-label="Rechtslage">Erneuerbar, keine Auflagen</td></tr>
           <tr role="row"><td role="cell">Pellet-/Holzheizung</td><td role="cell" data-label="Lebensdauer">15–20 Jahre</td><td role="cell" data-label="Tauschkosten">20.000–30.000 €</td><td role="cell" data-label="Rechtslage">Erneuerbar, keine Auflagen</td></tr>
         </tbody>
       </table>
@@ -111,7 +111,7 @@ export default function EinfamilienhausKaufenExpose() {
         <li><strong>Dreifachverglasung:</strong> Ab 2010 Standard. U-Wert ca. 0,5–0,7 W/m²K.</li>
       </ul>
       <p>
-        Kosten für Fenstertausch: 500–800 € pro Fenster. Bei einem EFH mit 15–20 Fenstern: 7.500–16.000 €. Fragen Sie nach dem Baujahr der Fenster und prüfen Sie bei der Besichtigung auf Kondenswasser zwischen den Scheiben.
+        Kosten für Fenstertausch: 600–1.200 € pro Fenster, je nach Material. Bei einem EFH mit 15–20 Fenstern: 10.000–25.000 €. Fragen Sie nach dem Baujahr der Fenster und prüfen Sie bei der Besichtigung auf Kondenswasser zwischen den Scheiben.
       </p>
 
       <h2>Keller: Feuchtigkeit ist die Regel</h2>
@@ -128,7 +128,7 @@ export default function EinfamilienhausKaufenExpose() {
         <li>Keine Horizontalsperre (vor 1960 oft fehlend) = aufsteigende Feuchtigkeit dauerhaft</li>
       </ul>
       <p>
-        <strong>Kosten bei Feuchtigkeitsproblemen:</strong> Nachträgliche Horizontalsperre 150–300 €/lfm. Kellerabdichtung von außen 500–1.000 €/lfm. Bei einem typischen EFH-Keller (40 lfm Außenwand): 6.000–40.000 €. Das sind Kosten die im Exposé nie erwähnt werden.
+        <strong>Kosten bei Feuchtigkeitsproblemen:</strong> Nachträgliche Horizontalsperre 150–300 €/lfm. Kellerabdichtung von außen mit Aufgraben 850–1.500 €/lfm. Bei einem typischen EFH-Keller (40 lfm Außenwand) sind das 6.000 bis 60.000 €. Diese Kosten stehen nie im Exposé.
       </p>
 
       <h2>Elektrik und Leitungen: Das unsichtbare Risiko</h2>
@@ -139,7 +139,7 @@ export default function EinfamilienhausKaufenExpose() {
       <h3>Elektrik</h3>
       <ul>
         <li>Lebensdauer: 30–40 Jahre</li>
-        <li>Kosten Erneuerung: 8.000–15.000 € (EFH)</li>
+        <li>Kosten Erneuerung: 14.000–24.000 € (EFH)</li>
         <li>Warnsignal: Alter Sicherungskasten mit Schraubsicherungen, kein FI-Schutzschalter, wenige Steckdosen</li>
         <li>Gefahr: Brandrisiko bei alter Elektrik, nicht normgerecht für heutige Geräte</li>
       </ul>

@@ -58,8 +58,8 @@ export default function KostenloseImmobilienbewertungSerioes() {
       <h2>So prüfen Käufer damit den Angebotspreis</h2>
       <ol>
       <li><strong>Wert abfragen:</strong> mit den Daten aus dem Exposé. Gibt es für Ihr Land keinen Rechner, nehmen Sie die Preise im Landkreis.</li>
-      <li><strong>Zustand abziehen:</strong> Der Rechner geht von einem durchschnittlichen Haus aus. Steht ein Heizungstausch an, sind das 15.000 bis 30.000 €, ein neues Dach kostet noch einmal so viel. Mehr dazu unter <a href="/blog/sanierungskosten-tabelle-2026">Sanierungskosten</a>.</li>
-      <li><strong>Vergleichen:</strong> Der Rechner nennt 380.000 €, die Heizung ist fällig, verlangt werden 420.000 €. Dann liegen Sie 55.000 bis 70.000 € auseinander. Das ist kein Beweis, aber eine gute Frage an den Verkäufer.</li>
+      <li><strong>Zustand abziehen:</strong> Der Rechner geht von einem durchschnittlichen Haus aus. Steht ein Heizungstausch an, sind das 8.000 bis 40.000 €, je nach System. Ein neues Dach kostet 15.000 bis 30.000 €, mit Dämmung mehr. Mehr dazu unter <a href="/blog/sanierungskosten-tabelle-2026">Sanierungskosten</a>.</li>
+      <li><strong>Vergleichen:</strong> Der Rechner nennt 380.000 €, die Heizung ist fällig, verlangt werden 420.000 €. Dann liegen Sie 48.000 bis 80.000 € auseinander. Das ist kein Beweis, aber eine gute Frage an den Verkäufer.</li>
       <li><strong>Verhandeln:</strong> Wie Sie den Abschlag begründen, steht unter <a href="/blog/kaufpreis-verhandeln-immobilie">Kaufpreis verhandeln</a>.</li>
       </ol>
       <p>Nehmen Sie Angebotspreise aus Portalen nur als Hinweis. Sie zeigen, was Verkäufer möchten, nicht was Käufer zahlen.</p>

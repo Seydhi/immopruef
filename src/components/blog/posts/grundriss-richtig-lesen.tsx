@@ -128,7 +128,7 @@ export default function GrundrissRichtigLesen() {
         <li><strong>Mindestgröße für Komfort:</strong> 6–8 m² für ein Hauptbad mit Dusche und Wanne. Unter 4 m² ist es eng.</li>
         <li><strong>Fenster:</strong> Bad mit Fenster = Belüftung und Tageslicht. Innenliegendes Bad = mechanische Lüftung nötig, Schimmelrisiko höher.</li>
         <li><strong>Zweites Bad/Gäste-WC:</strong> Ab 3–4 Personen im Haushalt fast unverzichtbar. Im Grundriss prüfen ob Platz für ein Gäste-WC vorhanden ist oder nachrüstbar wäre.</li>
-        <li><strong>Anschlüsse:</strong> Im Grundriss erkennbar an den Positionen von WC, Waschbecken, Wanne/Dusche. Umbauten im Bad sind teuer weil Leitungen verlegt werden müssen (5.000–15.000 €).</li>
+        <li><strong>Anschlüsse:</strong> Im Grundriss erkennbar an den Positionen von WC, Waschbecken, Wanne/Dusche. Umbauten im Bad sind teuer, weil neue Leitungen nötig sind. Ein komplett neues Bad kostet 15.000–30.000 €.</li>
       </ul>
 
       <h3>8. Stauraum: Keller, Abstellkammer, Dachboden</h3>
@@ -252,7 +252,7 @@ export default function GrundrissRichtigLesen() {
           <tr><td>Nicht tragende Wand entfernen</td><td>Ja, unkompliziert</td><td>1.500–3.000 €</td></tr>
           <tr><td>Tragende Wand öffnen (Durchbruch)</td><td>Ja, mit Statiker + Stahlträger</td><td>3.000–8.000 €</td></tr>
           <tr><td>Tragende Wand komplett entfernen</td><td>Sehr aufwendig, nicht immer möglich</td><td>5.000–15.000 €+</td></tr>
-          <tr><td>Bad versetzen</td><td>Begrenzt (Fallrohre, Leitungen)</td><td>8.000–20.000 €</td></tr>
+          <tr><td>Bad versetzen</td><td>Begrenzt (Fallrohre, Leitungen)</td><td>wie ein neues Bad: 15.000–30.000 €, dazu neue Leitungen</td></tr>
           <tr><td>Küche versetzen</td><td>Möglich, aber aufwendig</td><td>5.000–15.000 €</td></tr>
           <tr><td>Zimmer teilen (neue Wand)</td><td>Ja, wenn beide Teile ein Fenster haben</td><td>1.000–3.000 €</td></tr>
         </tbody>

@@ -202,7 +202,7 @@ export const MOCK_PREMIUM_REPORT: PremiumReport = {
       { punkt: 'Etablierter Makler mit 18 Jahren Erfahrung', begruendung: 'Der erfundene Beispiel-Makler hat knapp 300 Bewertungen mit einem Schnitt von 4,7. Das ersetzt keine eigene Prüfung, ist aber ein gutes Zeichen.', einfluss: 'mittel' },
     ],
     schwaechen: [
-      { punkt: 'Baujahr 1965 — kritische Asbest-Periode', begruendung: 'Bodenbeläge, Fliesenkleber und Fensterkitt aus diesen Jahren können Asbest enthalten. Dann darf nur eine Fachfirma sanieren, das kann eine Renovierung um 30–50 % verteuern.', einfluss: 'hoch' },
+      { punkt: 'Baujahr 1965 — kritische Asbest-Periode', begruendung: 'Bodenbeläge, Fliesenkleber und Fensterkitt aus diesen Jahren können Asbest enthalten. Dann darf nur eine Fachfirma sanieren, das macht eine Renovierung deutlich teurer.', einfluss: 'hoch' },
       { punkt: 'Mietrendite mit 2,85 % netto unterdurchschnittlich', begruendung: 'Berliner Innenstadtlagen werden primär aus Wertsteigerungserwartung gekauft, nicht aus Cashflow. Wer das Objekt zur reinen Vermietung sucht, findet bessere Renditen in B-Städten.', einfluss: 'mittel' },
       { punkt: 'Milieuschutz: Umbauten brauchen eine Genehmigung', begruendung: 'Grundriss ändern, Balkon anbauen oder hochwertig modernisieren: Das muss der Bezirk genehmigen (§ 172 BauGB). Ein Vorkaufsrecht der Gemeinde gibt es beim Kauf einer Eigentumswohnung dagegen in der Regel nicht.', einfluss: 'mittel' },
       { punkt: 'Kein Stellplatz im Exposé', begruendung: 'In Kreuzberg sind Parkplätze knapp. Das kann den Wiederverkauf erschweren, vor allem bei Familien.', einfluss: 'niedrig' },

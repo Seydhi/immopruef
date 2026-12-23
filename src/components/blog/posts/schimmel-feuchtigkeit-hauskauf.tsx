@@ -60,14 +60,14 @@ export default function SchimmelFeuchtigkeitHauskauf() {
       <td>Aufsteigende Feuchtigkeit bei fehlender Sperre</td>
       </tr>
       <tr>
-      <td>Kellerabdichtung von außen</td>
-      <td>20.000 bis 40.000 €</td>
+      <td>Kellerabdichtung von außen, mit Aufgraben</td>
+      <td>30.000 bis 60.000 €</td>
       <td>Drückendes Wasser, undichte Kellerwände</td>
       </tr>
       </tbody>
       </table>
       
-      <p>Ein Beispiel zur Einordnung: Wird ein Haus für 400.000 € angeboten und stellt sich heraus, dass eine Kellerabdichtung von außen mit rund 30.000 € nötig ist, entspricht das 7,5 % des Kaufpreises. Diesen Betrag sollten Sie entweder in die Preisverhandlung einbringen oder fest in Ihre Finanzierungsplanung einrechnen. Eine oberflächliche Behandlung für 1.000 € fällt dagegen kaum ins Gewicht, sofern die Ursache wirklich oberflächlich ist und nicht ein tieferliegendes Problem nur überdeckt wird.</p>
+      <p>Ein Beispiel zur Einordnung: Wird ein Haus für 400.000 € angeboten und stellt sich heraus, dass eine Kellerabdichtung von außen mit rund 40.000 € nötig ist, entspricht das 10 % des Kaufpreises. Diesen Betrag sollten Sie entweder in die Preisverhandlung einbringen oder fest in Ihre Finanzierungsplanung einrechnen. Eine oberflächliche Behandlung für 1.000 € fällt dagegen kaum ins Gewicht, sofern die Ursache wirklich oberflächlich ist und nicht ein tieferliegendes Problem nur überdeckt wird.</p>
       
       <p>Beachten Sie außerdem, dass Schimmel nicht nur ein bautechnisches, sondern auch ein <strong>Gesundheitsrisiko</strong> ist. Eine reine Kostenrechnung greift deshalb zu kurz, wenn die Ursache nicht dauerhaft beseitigt wird. Wie Sie Sanierungsbedarf insgesamt einschätzen, behandelt unser Beitrag zum <a href="/blog/sanierungsbedarf-erkennen">Sanierungsbedarf erkennen</a>.</p>
       
@@ -89,7 +89,7 @@ export default function SchimmelFeuchtigkeitHauskauf() {
       
       <p>Wenn die Warnzeichen sich häufen oder Sie sich unsicher sind, sollten Sie einen Bausachverständigen hinzuziehen. Eine fachkundige Begehung kostet je nach Aufwand typischerweise 300 bis 800 € und bringt Klarheit darüber, wie ernst ein Befund ist und welche Maßnahmen tatsächlich nötig wären.</p>
       
-      <p>Diese Ausgabe ist gut investiert, denn sie ist deutlich günstiger als eine später entdeckte Durchfeuchtung, deren Sanierung schnell das Zehn- bis Vierzigfache kosten kann. Im folgenden Vergleich wird der Unterschied deutlich:</p>
+      <p>Diese Ausgabe ist gut investiert, denn sie ist deutlich günstiger als eine später entdeckte Durchfeuchtung, deren Sanierung ein Vielfaches davon kosten kann. Im folgenden Vergleich wird der Unterschied deutlich:</p>
       
       <table>
       <thead>
@@ -108,8 +108,8 @@ export default function SchimmelFeuchtigkeitHauskauf() {
       <td>5.000 bis 15.000 €</td>
       </tr>
       <tr>
-      <td>Kellerabdichtung von außen</td>
-      <td>20.000 bis 40.000 €</td>
+      <td>Kellerabdichtung von außen, mit Aufgraben</td>
+      <td>30.000 bis 60.000 €</td>
       </tr>
       </tbody>
       </table>

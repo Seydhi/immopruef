@@ -84,12 +84,12 @@ export default function KaufnebenkostenImmobilienkauf() {
       </p>
       <ul>
         <li>Malerarbeiten und Bodenbeläge: 5.000–15.000 €</li>
-        <li>Badezimmer-Renovierung: 10.000–25.000 € pro Bad</li>
+        <li>Badezimmer komplett sanieren: 15.000–30.000 € pro Bad</li>
         <li>Küche: 5.000–20.000 €</li>
-        <li>Fensteraustausch: 500–800 € pro Fenster</li>
+        <li>Fensteraustausch: 600–1.200 € pro Fenster</li>
       </ul>
       <p>
-        Bei umfassenderem Sanierungsbedarf (Dach, Heizung, Elektrik) können schnell 50.000–100.000 € zusammenkommen. Diese Kosten werden von vielen Käufern systematisch unterschätzt, weil sie sich auf den Kaufpreis konzentrieren.
+        Bei größerem Bedarf kommen schnell 40.000–90.000 € zusammen, etwa für Dach, Heizung und Elektrik. Diese Kosten werden von vielen Käufern systematisch unterschätzt, weil sie sich auf den Kaufpreis konzentrieren.
       </p>
 
       <h3>6. Gutachterkosten</h3>

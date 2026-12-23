@@ -454,7 +454,7 @@ export default function ImmobilienpreiseNrw() {
       <ol className="list-decimal pl-5 space-y-2 text-sm text-ink-mid leading-relaxed">
         <li><strong className="text-ink">Preis je m² ausrechnen.</strong> Teilen Sie den Kaufpreis durch die Wohnfläche. Einbauküche und Möbel ziehen Sie vorher ab.</li>
         <li><strong className="text-ink">Richtig vergleichen.</strong> Nehmen Sie den Wert für Ihren Ort, die passende Hausart und das passende Baujahr.</li>
-        <li><strong className="text-ink">Den Unterschied erklären.</strong> Ein neues Dach kostet oft 15.000 bis 30.000&nbsp;€, eine neue Heizung ebenso viel. Ist beides schon gemacht, darf das Haus mehr kosten. Steht es noch an, ist das ein Argument für einen niedrigeren Preis.</li>
+        <li><strong className="text-ink">Den Unterschied erklären.</strong> Ein neues Dach kostet oft 15.000 bis 30.000&nbsp;€, eine neue Heizung je nach System 8.000 bis 40.000&nbsp;€. Ist beides schon gemacht, darf das Haus mehr kosten. Steht es noch an, ist das ein Argument für einen niedrigeren Preis.</li>
         <li><strong className="text-ink">Die genaue Adresse prüfen.</strong> Innerhalb einer Stadt schwanken die Preise stark. Der kostenlose Preisrechner des Landes rechnet mit Lage und Ausstattung. Wie er funktioniert, steht im Ratgeber <a href="/blog/kostenlose-immobilienbewertung-serioes" className={LINK}>Kostenlose Immobilienbewertung</a>.</li>
       </ol>
       <p className={`${P} mt-3`}>

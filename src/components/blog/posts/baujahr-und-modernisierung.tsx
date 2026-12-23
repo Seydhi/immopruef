@@ -22,7 +22,7 @@ export default function BaujahrUndModernisierung() {
           <tr role="row"><td role="cell">Dach</td><td role="cell" data-label="Haus A, unsaniert">Original, möglicherweise undicht</td><td role="cell" data-label="Haus B, saniert">Neu eingedeckt und gedämmt 2020</td></tr>
           <tr role="row"><td role="cell">Elektrik</td><td role="cell" data-label="Haus A, unsaniert">50 Jahre alt, kein FI-Schutz</td><td role="cell" data-label="Haus B, saniert">Komplett erneuert 2020</td></tr>
           <tr role="row"><td role="cell">Energieklasse</td><td role="cell" data-label="Haus A, unsaniert">F–G (180–250 kWh/m²a)</td><td role="cell" data-label="Haus B, saniert">B (55 kWh/m²a)</td></tr>
-          <tr role="row"><td role="cell">Sanierungsbedarf</td><td role="cell" data-label="Haus A, unsaniert">70.000–120.000 €</td><td role="cell" data-label="Haus B, saniert">0–5.000 €</td></tr>
+          <tr role="row"><td role="cell">Sanierungsbedarf</td><td role="cell" data-label="Haus A, unsaniert">85.000–160.000 €</td><td role="cell" data-label="Haus B, saniert">0–5.000 €</td></tr>
           <tr role="row"><td role="cell">Fairer Kaufpreis</td><td role="cell" data-label="Haus A, unsaniert">Deutlich unter Markt</td><td role="cell" data-label="Haus B, saniert">Nahe Neubauniveau</td></tr>
         </tbody>
       </table>
@@ -67,10 +67,10 @@ export default function BaujahrUndModernisierung() {
           <tr role="row"><th role="columnheader">Heizungstyp</th><th role="columnheader">Lebensdauer</th><th role="columnheader">Tauschkosten</th><th role="columnheader">Rechtslage</th></tr>
         </thead>
         <tbody role="rowgroup">
-          <tr role="row"><td role="cell">Öl-Niedertemperatur</td><td role="cell" data-label="Lebensdauer">15–25 Jahre</td><td role="cell" data-label="Tauschkosten">15.000–25.000 €</td><td role="cell" data-label="Rechtslage">Keine Tauschpflicht mehr</td></tr>
-          <tr role="row"><td role="cell">Gas-Niedertemperatur</td><td role="cell" data-label="Lebensdauer">15–25 Jahre</td><td role="cell" data-label="Tauschkosten">8.000–15.000 €</td><td role="cell" data-label="Rechtslage">Keine Tauschpflicht mehr</td></tr>
+          <tr role="row"><td role="cell">Öl-Niedertemperatur</td><td role="cell" data-label="Lebensdauer">15–25 Jahre</td><td role="cell" data-label="Tauschkosten">12.000–15.000 €</td><td role="cell" data-label="Rechtslage">Keine Tauschpflicht mehr</td></tr>
+          <tr role="row"><td role="cell">Gas-Niedertemperatur</td><td role="cell" data-label="Lebensdauer">15–25 Jahre</td><td role="cell" data-label="Tauschkosten">8.000–12.000 €</td><td role="cell" data-label="Rechtslage">Keine Tauschpflicht mehr</td></tr>
           <tr role="row"><td role="cell">Gas-Brennwert</td><td role="cell" data-label="Lebensdauer">15–25 Jahre</td><td role="cell" data-label="Tauschkosten">8.000–12.000 €</td><td role="cell" data-label="Rechtslage">Keine Tauschpflicht</td></tr>
-          <tr role="row"><td role="cell">Wärmepumpe</td><td role="cell" data-label="Lebensdauer">15–20 Jahre</td><td role="cell" data-label="Tauschkosten">18.000–35.000 €</td><td role="cell" data-label="Rechtslage">Zukunftssicher</td></tr>
+          <tr role="row"><td role="cell">Wärmepumpe</td><td role="cell" data-label="Lebensdauer">15–20 Jahre</td><td role="cell" data-label="Tauschkosten">25.000–40.000 €</td><td role="cell" data-label="Rechtslage">Zukunftssicher</td></tr>
           <tr role="row"><td role="cell">Pellet/Holz</td><td role="cell" data-label="Lebensdauer">15–20 Jahre</td><td role="cell" data-label="Tauschkosten">20.000–30.000 €</td><td role="cell" data-label="Rechtslage">Erneuerbar, keine Auflagen</td></tr>
         </tbody>
       </table>
@@ -85,22 +85,22 @@ export default function BaujahrUndModernisierung() {
         <li><strong>Ab 2010:</strong> Dreifachverglasung (U-Wert 0,5–0,7). Aktueller Standard. Kein Handlungsbedarf.</li>
       </ul>
       <p>
-        Kosten Fenstertausch: 500–800 € pro Fenster. Bei 15 Fenstern: 7.500–12.000 €. Oft unterschätzt, weil man Fenster nicht als „kaputt“ wahrnimmt — sie funktionieren ja noch, sind nur energetisch schlecht.
+        Kosten Fenstertausch: 600–1.200 € pro Fenster, je nach Material. Bei 15 bis 20 Fenstern sind das 10.000–25.000 €. Oft unterschätzt, weil man Fenster nicht als „kaputt“ wahrnimmt — sie funktionieren ja noch, sind nur energetisch schlecht.
       </p>
 
       <h3>3. Dach</h3>
       <ul>
         <li><strong>Ziegeldach:</strong> Lebensdauer 40–60 Jahre. Sanierung 15.000–30.000 €.</li>
-        <li><strong>Flachdach:</strong> Lebensdauer 20–30 Jahre. Sanierung 10.000–20.000 €.</li>
-        <li><strong>Dachdämmung:</strong> Vor 1995 oft fehlend oder unzureichend. Nachrüstung 6.000–18.000 €.</li>
+        <li><strong>Flachdach:</strong> Lebensdauer 20–30 Jahre. Sanierung mit Dämmung 25.000–39.000 € bei 100 m².</li>
+        <li><strong>Dachdämmung:</strong> Vor 1995 oft fehlend oder unzureichend. Zwischen den Sparren nachrüsten kostet 8.000–23.000 €.</li>
       </ul>
       <p>
-        Das Dach ist die teuerste Einzelsanierung — und die wichtigste, weil ein undichtes Dach die gesamte Bausubstanz gefährdet.
+        Mit neuer Dämmung kostet das Dach 38.000–58.000 €. Es ist damit eine der teuersten Einzelsanierungen und die wichtigste, denn ein undichtes Dach gefährdet die gesamte Bausubstanz.
       </p>
 
       <h3>4. Fassade und Dämmung</h3>
       <ul>
-        <li><strong>Ungedämmt (vor 1977):</strong> Massive Energieverluste. Nachrüstung 100–250 €/m² Fassadenfläche.</li>
+        <li><strong>Ungedämmt (vor 1977):</strong> Massive Energieverluste. Nachrüstung 150–250 €/m² Fassadenfläche.</li>
         <li><strong>Erste WDVS-Generation (1980–2000):</strong> Möglicherweise Risse, Algen, Spechte. Instandsetzung teuer.</li>
         <li><strong>Modernes WDVS (ab 2005):</strong> In der Regel in gutem Zustand. Lebensdauer 30–40 Jahre.</li>
         <li><strong>Klinker:</strong> Praktisch wartungsfrei. Fugensanierung nach 30–40 Jahren.</li>
@@ -108,7 +108,7 @@ export default function BaujahrUndModernisierung() {
 
       <h3>5. Elektrik</h3>
       <ul>
-        <li><strong>Vor 1980:</strong> Wahrscheinlich unterdimensioniert, kein FI-Schutzschalter. Kompletterneuerung: 8.000–15.000 €.</li>
+        <li><strong>Vor 1980:</strong> Wahrscheinlich unterdimensioniert, kein FI-Schutzschalter. Kompletterneuerung: 14.000–24.000 €.</li>
         <li><strong>1980–2000:</strong> Grundsätzlich funktional, aber möglicherweise zu wenig Stromkreise für heutigen Bedarf.</li>
         <li><strong>Ab 2000:</strong> In der Regel normgerecht. Kein Handlungsbedarf.</li>
       </ul>
@@ -133,13 +133,13 @@ export default function BaujahrUndModernisierung() {
           <tr role="row"><td role="cell">Heizung</td><td role="cell" data-label="Zuletzt erneuert">2019</td><td role="cell" data-label="Hält meist">15–25 Jahre</td><td role="cell" data-label="Kosten">noch keine</td></tr>
           <tr role="row"><td role="cell">Fenster</td><td role="cell" data-label="Zuletzt erneuert">2020</td><td role="cell" data-label="Hält meist">25–40 Jahre</td><td role="cell" data-label="Kosten">noch keine</td></tr>
           <tr role="row"><td role="cell">Dach (Ziegel)</td><td role="cell" data-label="Zuletzt erneuert">nie</td><td role="cell" data-label="Hält meist">40–60 Jahre</td><td role="cell" data-label="Kosten">15.000–30.000 €</td></tr>
-          <tr role="row"><td role="cell">Elektrik</td><td role="cell" data-label="Zuletzt erneuert">nie</td><td role="cell" data-label="Hält meist">30–40 Jahre</td><td role="cell" data-label="Kosten">8.000–15.000 €</td></tr>
+          <tr role="row"><td role="cell">Elektrik</td><td role="cell" data-label="Zuletzt erneuert">nie</td><td role="cell" data-label="Hält meist">30–40 Jahre</td><td role="cell" data-label="Kosten">14.000–24.000 €</td></tr>
           <tr role="row"><td role="cell">Wasserleitungen (Kupfer)</td><td role="cell" data-label="Zuletzt erneuert">nie</td><td role="cell" data-label="Hält meist">lange haltbar</td><td role="cell" data-label="Kosten">noch keine</td></tr>
-          <tr role="row"><td role="cell">Fassade</td><td role="cell" data-label="Zuletzt erneuert">nie</td><td role="cell" data-label="Hält meist">30–50 Jahre</td><td role="cell" data-label="Kosten">Dämmung freiwillig, 100–250 €/m²</td></tr>
+          <tr role="row"><td role="cell">Fassade</td><td role="cell" data-label="Zuletzt erneuert">nie</td><td role="cell" data-label="Hält meist">30–50 Jahre</td><td role="cell" data-label="Kosten">Dämmung freiwillig, 150–250 €/m²</td></tr>
         </tbody>
       </table>
       <p>
-        Für Dach und Elektrik kommen hier also 23.000 bis 45.000 € zusammen. Kann der Verkäufer für kein Bauteil ein neueres Jahr nennen, wurde seit dem Bau nichts Wesentliches gemacht. Rechnen Sie dann mit allen Posten.
+        Zusammen sind das 29.000 bis 54.000 € für Dach und Elektrik. Kann der Verkäufer für kein Bauteil ein neueres Jahr nennen, wurde seit dem Bau nichts Wesentliches gemacht. Rechnen Sie dann mit allen Posten.
       </p>
 
       <h2>5 typische Kombinationen und was sie bedeuten</h2>
@@ -157,7 +157,7 @@ export default function BaujahrUndModernisierung() {
         <strong>Beispiel:</strong> Baujahr 1978, neue Heizung 2019 und neue Fenster 2020. Dach, Elektrik und Fassade original.
       </p>
       <p>
-        <strong>Bewertung:</strong> Die teuersten laufenden Kosten (Heizung, Fenster) sind erledigt. Aber Dach (48 Jahre alt) und Elektrik (48 Jahre alt) stehen als nächstes an. Geschätzter Restbedarf: 23.000–45.000 €. Der Preis sollte entsprechend unter dem eines vollständig sanierten Hauses liegen.
+        <strong>Bewertung:</strong> Die teuersten laufenden Kosten (Heizung, Fenster) sind erledigt. Aber Dach (48 Jahre alt) und Elektrik (48 Jahre alt) stehen als nächstes an. Geschätzter Restbedarf: 29.000–54.000 €. Der Preis sollte entsprechend unter dem eines vollständig sanierten Hauses liegen.
       </p>
 
       <h3>Kombination 3: Altes Baujahr + keine Sanierung</h3>
@@ -165,7 +165,7 @@ export default function BaujahrUndModernisierung() {
         <strong>Beispiel:</strong> Baujahr 1975, „gepflegter Zustand“, keine Sanierung dokumentiert.
       </p>
       <p>
-        <strong>Bewertung:</strong> Alle Bauteile sind 50+ Jahre alt. Komplettsanierung absehbar: 60.000–120.000 €. Preis muss deutlich unter Markt liegen. Sachverständiger bei Besichtigung dringend empfohlen. Mögliche Schadstoffe (Asbest, KMF) prüfen lassen.
+        <strong>Bewertung:</strong> Alle Bauteile sind 50+ Jahre alt. Komplettsanierung absehbar: 85.000–160.000 €. Preis muss deutlich unter Markt liegen. Sachverständiger bei Besichtigung dringend empfohlen. Mögliche Schadstoffe (Asbest, KMF) prüfen lassen.
       </p>
 
       <h3>Kombination 4: Mittleres Baujahr + keine Sanierung</h3>
@@ -173,7 +173,7 @@ export default function BaujahrUndModernisierung() {
         <strong>Beispiel:</strong> Baujahr 1998, kein Sanierungshinweis im Exposé.
       </p>
       <p>
-        <strong>Bewertung:</strong> 28 Jahre alt — Heizung steht als erstes an (15.000–25.000 €). Fenster und Bäder sind funktional aber nicht mehr aktuell. Gesamtbedarf in 5–10 Jahren: 25.000–50.000 €. Preis sollte das widerspiegeln, muss aber nicht drastisch unter Markt liegen.
+        <strong>Bewertung:</strong> 28 Jahre alt — Heizung steht als erstes an (8.000–40.000 €, je nach System). Fenster und Bäder sind funktional aber nicht mehr aktuell. Gesamtbedarf in 5–10 Jahren: 35.000–70.000 €. Preis sollte das widerspiegeln, muss aber nicht drastisch unter Markt liegen.
       </p>
 
       <h3>Kombination 5: Junges Baujahr + vernachlässigte Wartung</h3>
@@ -181,7 +181,7 @@ export default function BaujahrUndModernisierung() {
         <strong>Beispiel:</strong> Baujahr 2008, keine Wartungsnachweise. WDVS mit Algenbefall, Heizung ohne Wartungsprotokoll.
       </p>
       <p>
-        <strong>Bewertung:</strong> Auch neue Gebäude brauchen Wartung. Eine 18 Jahre alte Heizung ohne Wartung kann deutlich früher ausfallen. WDVS ohne Pflege (Reinigung, Anstrich) altert schneller. Hier ist nicht das Baujahr das Problem, sondern die Vernachlässigung. Einzelne Maßnahmen absehbar: 10.000–25.000 €.
+        <strong>Bewertung:</strong> Auch neue Gebäude brauchen Wartung. Eine 18 Jahre alte Heizung ohne Wartung kann deutlich früher ausfallen. WDVS ohne Pflege (Reinigung, Anstrich) altert schneller. Hier ist nicht das Baujahr das Problem, sondern die Vernachlässigung. Einzelne Maßnahmen absehbar: 10.000–40.000 €.
       </p>
 
       <h2>Was „modernisiert“ im Exposé wirklich bedeutet</h2>
@@ -199,7 +199,7 @@ export default function BaujahrUndModernisierung() {
         </tbody>
       </table>
       <p>
-        Die Unterschiede in den Kosten: „Komplett modernisiert“ (Oberflächen) kostet 20.000–40.000 €. „Kernsaniert“ (Substanz) kostet 80.000–150.000 €. Beides wird mit dem gleichen Wort „modernisiert“ beschrieben. Deshalb ist die Frage nach <strong>konkreten Maßnahmen mit Jahreszahl und Beleg</strong> unverzichtbar.
+        Die Unterschiede in den Kosten: „Komplett modernisiert“ (Oberflächen) kostet beim Einfamilienhaus mit 140 m² rund 14.000–42.000 €. „Kernsaniert“ (Substanz) kostet 140.000–280.000 €. Beides wird mit dem gleichen Wort „modernisiert“ beschrieben. Deshalb ist die Frage nach <strong>konkreten Maßnahmen mit Jahreszahl und Beleg</strong> unverzichtbar.
       </p>
 
       <h2>Energieklasse als Sanierungsindikator</h2>

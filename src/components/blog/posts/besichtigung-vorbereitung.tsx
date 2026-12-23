@@ -62,19 +62,19 @@ export default function BesichtigungVorbereitung() {
         <li><strong>Gab es jemals Feuchtigkeit, Schimmel oder Wasserschäden?</strong>
           <br/>Auch behobene Schäden können Folgen haben. Fragen Sie, was die Ursache war und wer sie beseitigt hat.</li>
         <li><strong>Wie alt ist der Sicherungskasten? Gibt es einen FI-Schutzschalter?</strong>
-          <br/>Alte Elektrik ohne FI-Schalter ist ein Sicherheitsrisiko. Eine Erneuerung kostet rund 8.000 bis 15.000 €.</li>
+          <br/>Alte Elektrik ohne FI-Schalter ist ein Sicherheitsrisiko. Eine Erneuerung kostet im Einfamilienhaus rund 14.000 bis 24.000 €.</li>
       </ol>
 
       <h2>3. Heizung und Energie</h2>
       <ol>
         <li><strong>Wann wurde die Heizung eingebaut und zuletzt gewartet?</strong>
-          <br/>Ab etwa 20 Jahren steht ein Tausch an (15.000 bis 30.000 €). Eine gesetzliche Tauschpflicht nach 30 Jahren gibt es seit Juli 2026 nicht mehr. Lassen Sie sich das Wartungsprotokoll zeigen.</li>
+          <br/>Ab etwa 20 Jahren steht ein Tausch an (8.000 bis 40.000 €, je nach System). Eine gesetzliche Tauschpflicht nach 30 Jahren gibt es seit Juli 2026 nicht mehr. Lassen Sie sich das Wartungsprotokoll zeigen.</li>
         <li><strong>Was hat das Heizen im letzten Jahr gekostet?</strong>
           <br/>Vergleichen Sie die Zahl mit dem Energieausweis. Passt beides nicht zusammen, kann es am Heizverhalten oder an der Art des Ausweises liegen.</li>
         <li><strong>Womit wird geheizt, und ist ein Wechsel geplant?</strong>
           <br/>Bei Gas und Öl steigen die Kosten mit dem CO₂-Preis. Eine Wärmepumpe arbeitet nur bei passender Dämmung und niedriger Vorlauftemperatur sparsam.</li>
         <li><strong>Wie sind die Fenster verglast, und aus welchem Jahr sind sie?</strong>
-          <br/>Bei Doppelverglasung von vor 2000 sind die Dichtungen oft am Ende. Ein neues Fenster kostet 500 bis 800 €.</li>
+          <br/>Bei Doppelverglasung von vor 2000 sind die Dichtungen oft am Ende. Ein neues Fenster kostet 600 bis 1.200 €.</li>
       </ol>
 
       <h2>4. Kosten</h2>

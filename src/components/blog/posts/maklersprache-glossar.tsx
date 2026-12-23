@@ -8,7 +8,7 @@ const ZUSTAND: Eintrag[] = [
   ['„gut erhalten“', 'Oft noch auf dem Stand des Baujahrs. Fragen Sie, was seitdem erneuert wurde.'],
   ['„renovierungsbedürftig“', 'Böden, Tapeten und Farbe sind fällig. Das ist die günstigste Stufe, solange es dabei bleibt.'],
   ['„modernisierungsbedürftig“', 'Die Technik ist veraltet: Heizung, Fenster, Bad oder Elektrik. Das kostet schnell mehrere zehntausend Euro.'],
-  ['„sanierungsbedürftig“', 'Hier geht es an die Substanz. Eine Kernsanierung kostet 800 bis 1.500 € je m². Rechnen Sie das vor dem Kauf durch.'],
+  ['„sanierungsbedürftig“', 'Hier geht es an die Substanz. Eine Kernsanierung kostet 1.000 bis 2.000 € je m². Rechnen Sie das vor dem Kauf durch.'],
   ['„Handwerkerobjekt“ / „ideal für Handwerker“', 'Viel Eigenleistung nötig, oft nicht sofort bewohnbar.'],
   ['„Liebhaberobjekt“', 'Schwer mit anderen Häusern zu vergleichen, manchmal stark sanierungsbedürftig. Auch die Bank tut sich mit der Bewertung schwer.'],
   ['„mit viel Potenzial“', 'Hier ist noch viel zu tun. Die Kosten dafür tragen Sie.'],

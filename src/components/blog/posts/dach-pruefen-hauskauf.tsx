@@ -64,7 +64,7 @@ export default function DachPruefenHauskauf() {
       
       <h2>Was eine Dachsanierung kostet</h2>
       <p>Die Kosten hängen stark von Dachform, Größe und Umfang der Arbeiten ab. Die folgenden Zahlen geben Ihnen eine grobe Orientierung für die erste Einschätzung.</p>
-      <p>Eine Komplettsanierung eines Steildachs beim Einfamilienhaus, also neue Eindeckung samt Lattung und Dämmung, liegt häufig bei rund 20.000 bis 50.000 €. Eine Flachdachsanierung wird oft mit etwa 100 bis 250 € pro Quadratmeter angesetzt. Reine Teilreparaturen, etwa der Austausch einzelner Ziegel oder die Ausbesserung eines Anschlusses, sind deutlich günstiger.</p>
+      <p>Ein Steildach neu eindecken kostet beim Einfamilienhaus mit 150 m² Dachfläche rund 15.000 bis 30.000 €. Kommt eine Dämmung über den Sparren dazu, sind es 38.000 bis 58.000 €. Ein Flachdach mit Dämmung kostet etwa 250 bis 390 € pro Quadratmeter. Diese Spanne für Dächer mit Dämmung nennt die <a href="https://www.verbraucherzentrale-rlp.de/wissen/energie/energetische-sanierung/tipps-so-packen-sie-die-waermedaemmung-richtig-an-40001" target="_blank" rel="noopener noreferrer">Verbraucherzentrale</a>. Reine Teilreparaturen, etwa der Austausch einzelner Ziegel oder die Ausbesserung eines Anschlusses, sind deutlich günstiger. Alle Preise mit ihren Quellen stehen in der <a href="/blog/sanierungskosten-tabelle-2026">Sanierungskosten-Tabelle</a>.</p>
       
       <table>
       <thead>
@@ -75,12 +75,16 @@ export default function DachPruefenHauskauf() {
       </thead>
       <tbody>
       <tr>
-      <td>Komplettsanierung Steildach (Einfamilienhaus, Eindeckung, Lattung, Dämmung)</td>
-      <td>rund 20.000 bis 50.000 €</td>
+      <td>Steildach neu eindecken, ohne Dämmung (150 m²)</td>
+      <td>rund 15.000 bis 30.000 €</td>
       </tr>
       <tr>
-      <td>Flachdachsanierung</td>
-      <td>etwa 100 bis 250 € pro Quadratmeter</td>
+      <td>Steildach neu eindecken und über den Sparren dämmen (150 m²)</td>
+      <td>rund 38.000 bis 58.000 €</td>
+      </tr>
+      <tr>
+      <td>Flachdach mit Dämmung erneuern</td>
+      <td>etwa 250 bis 390 € pro Quadratmeter</td>
       </tr>
       <tr>
       <td>Teilreparaturen</td>
@@ -91,8 +95,8 @@ export default function DachPruefenHauskauf() {
       
       <h2>Beispielrechnung für ein Steildach</h2>
       <p>Stellen Sie sich ein Einfamilienhaus mit einem Steildach vor, dessen Eindeckung rund 50 Jahre alt ist. Beim Gang über den Dachboden entdecken Sie erste Feuchteflecken am Holz, eine Dämmung fehlt fast vollständig.</p>
-      <p>Hier ist eine Komplettsanierung absehbar. Setzen Sie für die Kalkulation einen mittleren Wert von etwa 35.000 € an, der innerhalb der genannten Spanne von 20.000 bis 50.000 € liegt. Bei einem Kaufpreis von 400.000 € entspricht das rund 8,75 Prozent des Preises, also ein Betrag, der Ihre Finanzierung spürbar belastet.</p>
-      <p>Diese 35.000 € sollten Sie nicht als unvermeidbaren Verlust sehen, sondern als konkretes Argument am Verhandlungstisch. Ein nachweisbar sanierungsbedürftiges Dach rechtfertigt einen Preisabschlag oder eine Vereinbarung über die Aufteilung der Kosten.</p>
+      <p>Hier ist eine Komplettsanierung absehbar. Setzen Sie für die Kalkulation einen mittleren Wert von etwa 48.000 € an. Das ist die Mitte der Spanne für ein Dach mit Dämmung. Bei einem Kaufpreis von 400.000 € entspricht das 12 Prozent des Preises, also ein Betrag, der Ihre Finanzierung spürbar belastet.</p>
+      <p>Diese 48.000 € sollten Sie nicht als unvermeidbaren Verlust sehen, sondern als konkretes Argument am Verhandlungstisch. Ein nachweisbar sanierungsbedürftiges Dach rechtfertigt einen Preisabschlag oder eine Vereinbarung über die Aufteilung der Kosten.</p>
       <p>Rechnen Sie zum Vergleich ein zweites Szenario: Das gleiche Dach ist erst rund 20 Jahre alt, gut gedämmt und zeigt keine Auffälligkeiten. Hier reicht in absehbarer Zeit voraussichtlich eine Sichtkontrolle und gegebenenfalls eine kleine Teilreparatur. Der Unterschied zwischen beiden Fällen kann mehrere zehntausend Euro betragen, obwohl das Haus von außen ähnlich aussieht. Genau deshalb lohnt es sich, beim Dach genauer hinzuschauen als bei vielen anderen Bauteilen.</p>
       <p>Ein praktischer Hinweis: Lassen Sie sich, wenn möglich, Rechnungen oder Belege zu früheren Dacharbeiten zeigen. Eine dokumentierte Sanierung vor wenigen Jahren ist ein gutes Zeichen und nimmt Ihrer Kalkulation viel Unsicherheit. Fehlen solche Unterlagen vollständig, sollten Sie eher vorsichtig kalkulieren.</p>
       

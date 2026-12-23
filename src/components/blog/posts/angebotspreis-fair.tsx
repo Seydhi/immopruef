@@ -45,12 +45,12 @@ export default function AngebotspreisFair() {
           <tr role="row"><th role="columnheader">Arbeit</th><th role="columnheader">Kosten</th></tr>
         </thead>
         <tbody role="rowgroup">
-          <tr role="row"><td role="cell">Heizung tauschen</td><td role="cell" data-label="Kosten">15.000 bis 30.000 €</td></tr>
-          <tr role="row"><td role="cell">Dach erneuern</td><td role="cell" data-label="Kosten">15.000 bis 30.000 €</td></tr>
+          <tr role="row"><td role="cell">Heizung tauschen, je nach System</td><td role="cell" data-label="Kosten">8.000 bis 40.000 €</td></tr>
+          <tr role="row"><td role="cell">Dach erneuern, ohne Dämmung</td><td role="cell" data-label="Kosten">15.000 bis 30.000 €</td></tr>
           <tr role="row"><td role="cell">Alle Fenster</td><td role="cell" data-label="Kosten">10.000 bis 25.000 €</td></tr>
-          <tr role="row"><td role="cell">Bad</td><td role="cell" data-label="Kosten">12.000 bis 20.000 €</td></tr>
-          <tr role="row"><td role="cell">Elektrik</td><td role="cell" data-label="Kosten">8.000 bis 15.000 €</td></tr>
-          <tr role="row"><td role="cell"><strong>Alles zusammen</strong></td><td role="cell" data-label="Kosten"><strong>60.000 bis 120.000 €</strong></td></tr>
+          <tr role="row"><td role="cell">Bad</td><td role="cell" data-label="Kosten">15.000 bis 30.000 €</td></tr>
+          <tr role="row"><td role="cell">Elektrik</td><td role="cell" data-label="Kosten">14.000 bis 24.000 €</td></tr>
+          <tr role="row"><td role="cell"><strong>Alles zusammen</strong></td><td role="cell" data-label="Kosten"><strong>62.000 bis 149.000 €</strong></td></tr>
         </tbody>
       </table>
       <p>Weitere Posten stehen in der <a href="/blog/sanierungskosten-tabelle-2026">Tabelle der Sanierungskosten</a>. Rechnen Sie die Summe auf den Kaufpreis und teilen Sie noch einmal durch die Wohnfläche. Erst dann können Sie das Haus mit einem sanierten vergleichen.</p>
@@ -79,9 +79,9 @@ export default function AngebotspreisFair() {
           <tr role="row"><td role="cell">Alle Häuser in der Stadt</td><td role="cell" data-label="Zahlen">2.626 €/m² aus 73 Verkäufen</td><td role="cell" data-label="Ergebnis">Angebot liegt 14 % darüber</td></tr>
           <tr role="row"><td role="cell">Häuser von 1950 bis 1974</td><td role="cell" data-label="Zahlen">2.330 €/m² aus 30 Verkäufen</td><td role="cell" data-label="Ergebnis"><strong>Angebot liegt 29 % darüber</strong></td></tr>
           <tr role="row"><td role="cell">Üblicher Preis für dieses Alter</td><td role="cell" data-label="Zahlen">140 m² × 2.330 €</td><td role="cell" data-label="Ergebnis">326.200 €</td></tr>
-          <tr role="row"><td role="cell">Sanierung (Annahme)</td><td role="cell" data-label="Zahlen">Heizung 20.000 €, Dach 25.000 €, Elektrik 12.000 €</td><td role="cell" data-label="Ergebnis">57.000 €</td></tr>
-          <tr role="row"><td role="cell">Preis mit Sanierung</td><td role="cell" data-label="Zahlen">477.000 € ÷ 140 m²</td><td role="cell" data-label="Ergebnis">3.407 €/m²</td></tr>
-          <tr role="row"><td role="cell">Jüngere Häuser, 1975 bis 1994</td><td role="cell" data-label="Zahlen">2.740 €/m² aus 19 Verkäufen</td><td role="cell" data-label="Ergebnis">Mit Sanierung 24 % darüber</td></tr>
+          <tr role="row"><td role="cell">Sanierung (Annahme)</td><td role="cell" data-label="Zahlen">Heizung 20.000 €, Dach 25.000 €, Elektrik 15.000 €</td><td role="cell" data-label="Ergebnis">60.000 €</td></tr>
+          <tr role="row"><td role="cell">Preis mit Sanierung</td><td role="cell" data-label="Zahlen">480.000 € ÷ 140 m²</td><td role="cell" data-label="Ergebnis">3.429 €/m²</td></tr>
+          <tr role="row"><td role="cell">Jüngere Häuser, 1975 bis 1994</td><td role="cell" data-label="Zahlen">2.740 €/m² aus 19 Verkäufen</td><td role="cell" data-label="Ergebnis">Mit Sanierung 25 % darüber</td></tr>
         </tbody>
       </table>
       <p>Mit dem Durchschnitt der Stadt sieht der Preis noch vertretbar aus. Erst das Baujahr zeigt das Problem: Für ein Haus aus dieser Zeit verlangt der Verkäufer 93.800 € mehr als üblich. Und selbst nach der Sanierung hätten Sie mehr bezahlt als andere Käufer für ein jüngeres Haus.</p>

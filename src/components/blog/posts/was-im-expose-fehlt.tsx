@@ -42,10 +42,10 @@ export default function WasImExposeFehlt() {
           <tr><th>Bauteil</th><th>Übliche Kosten beim Einfamilienhaus</th></tr>
         </thead>
         <tbody>
-          <tr><td>Heizung tauschen</td><td>15.000 bis 30.000 €</td></tr>
-          <tr><td>Dach neu decken</td><td>15.000 bis 30.000 €</td></tr>
-          <tr><td>Elektrik erneuern</td><td>8.000 bis 15.000 €</td></tr>
-          <tr><td>Fenster</td><td>500 bis 800 € je Stück</td></tr>
+          <tr><td>Heizung tauschen, je nach System</td><td>8.000 bis 40.000 €</td></tr>
+          <tr><td>Dach neu decken, ohne Dämmung</td><td>15.000 bis 30.000 €</td></tr>
+          <tr><td>Elektrik erneuern</td><td>14.000 bis 24.000 €</td></tr>
+          <tr><td>Fenster</td><td>600 bis 1.200 € je Stück</td></tr>
         </tbody>
       </table>
       <p>Alle Gewerke mit Preisen finden Sie in der <a href="/blog/sanierungskosten-tabelle-2026">Sanierungskosten-Tabelle</a>.</p>

@@ -51,17 +51,17 @@ export default function ElektroinstallationAltbauPruefen() {
       </tr>
       <tr role="row">
       <td role="cell">Komplettsanierung Einfamilienhaus (Altbau)</td>
-      <td role="cell" data-label="Kosten grob">häufig ca. 8.000 – 20.000 € und mehr</td>
+      <td role="cell" data-label="Kosten grob">ca. 14.000–24.000 € bei 140 m²</td>
       <td role="cell" data-label="Anmerkung">stark abhängig von Fläche und Ausstattung</td>
       </tr>
       <tr role="row">
-      <td role="cell">Pro Quadratmeter (Altbau, einfacher Standard)</td>
-      <td role="cell" data-label="Kosten grob">grob ca. 60 – 130 € je m²</td>
+      <td role="cell">Pro Quadratmeter Wohnfläche</td>
+      <td role="cell" data-label="Kosten grob">ca. 100–170 € je m²</td>
       <td role="cell" data-label="Anmerkung">Komfortausstattung deutlich höher</td>
       </tr>
       </tbody>
       </table>
-      <p>Für ein Einfamilienhaus liegt eine vollständige Neuverkabelung als Richtwert bei rund 8.000 bis 15.000 €. Im <strong>Altbau</strong> rutscht sie regelmäßig ans obere Ende oder darüber — rund 12.000 bis 18.000 € —, weil Leitungen in massive Wände gestemmt, Decken geöffnet und Putz erneuert werden müssen. Bei größeren Häusern oder gehobener Ausstattung liegt sie auch darüber. Sehen Sie diese Zahlen als groben Rahmen für Ihre Budgetplanung, nicht als Festpreis. Ein verbindliches Angebot bekommen Sie nur über eine Begehung durch einen Elektrofachbetrieb.</p>
+      <p>Für eine vollständige Neuverkabelung nennt die <a href="https://www.sparkasse.de/pk/ratgeber/wohnen/immobilie-modernisieren/modernisierungskosten.html" target="_blank" rel="noopener noreferrer">Sparkasse</a> 100 bis 170 € je m² Wohnfläche. Bei 140 m² sind das rund 14.000 bis 24.000 €. Im <strong>Altbau</strong> landen Sie eher am oberen Ende, weil Leitungen in massive Wände gestemmt, Decken geöffnet und Putz erneuert werden müssen. Gehobene Ausstattung kostet noch mehr. Sehen Sie diese Zahlen als groben Rahmen für Ihre Budgetplanung, nicht als Festpreis. Ein verbindliches Angebot bekommen Sie nur über eine Begehung durch einen Elektrofachbetrieb.</p>
       <p>Bedenken Sie außerdem, dass die Elektrik oft nicht isoliert saniert wird. Werden Wände ohnehin geöffnet, bietet sich an, gleich weitere Modernisierungen mitzudenken. Wie Sie den allgemeinen Ausbaustandard eines Objekts bewerten, lesen Sie im Beitrag <a href="/blog/innenausbau-bewerten">Innenausbau bewerten</a>.</p>
       
       <h2>Der E-Check als Zustandsnachweis</h2>

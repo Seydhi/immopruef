@@ -57,17 +57,17 @@ export default function ZustandFolgekosten() {
           <tr role="row"><th role="columnheader">Bauteil</th><th role="columnheader">Lebensdauer</th><th role="columnheader">Status nach 50 Jahren</th><th role="columnheader">Erneuerungskosten</th></tr>
         </thead>
         <tbody role="rowgroup">
-          <tr role="row"><td role="cell">Heizung</td><td role="cell" data-label="Lebensdauer">15–25 Jahre</td><td role="cell" data-label="Nach 50 Jahren">Längst überfällig</td><td role="cell" data-label="Erneuerungskosten">15.000–30.000 €</td></tr>
+          <tr role="row"><td role="cell">Heizung (je nach System)</td><td role="cell" data-label="Lebensdauer">15–25 Jahre</td><td role="cell" data-label="Nach 50 Jahren">Längst überfällig</td><td role="cell" data-label="Erneuerungskosten">8.000–40.000 €</td></tr>
           <tr role="row"><td role="cell">Fenster</td><td role="cell" data-label="Lebensdauer">25–40 Jahre</td><td role="cell" data-label="Nach 50 Jahren">Am Ende</td><td role="cell" data-label="Erneuerungskosten">10.000–25.000 €</td></tr>
           <tr role="row"><td role="cell">Dach (Ziegel)</td><td role="cell" data-label="Lebensdauer">40–60 Jahre</td><td role="cell" data-label="Nach 50 Jahren">Bald fällig</td><td role="cell" data-label="Erneuerungskosten">15.000–30.000 €</td></tr>
-          <tr role="row"><td role="cell">Elektrik</td><td role="cell" data-label="Lebensdauer">30–40 Jahre</td><td role="cell" data-label="Nach 50 Jahren">Überfällig</td><td role="cell" data-label="Erneuerungskosten">8.000–15.000 €</td></tr>
+          <tr role="row"><td role="cell">Elektrik</td><td role="cell" data-label="Lebensdauer">30–40 Jahre</td><td role="cell" data-label="Nach 50 Jahren">Überfällig</td><td role="cell" data-label="Erneuerungskosten">14.000–24.000 €</td></tr>
           <tr role="row"><td role="cell">Wasserleitungen</td><td role="cell" data-label="Lebensdauer">30–50 Jahre</td><td role="cell" data-label="Nach 50 Jahren">Kritisch</td><td role="cell" data-label="Erneuerungskosten">5.000–15.000 €</td></tr>
-          <tr role="row"><td role="cell">Bäder</td><td role="cell" data-label="Lebensdauer">20–30 Jahre</td><td role="cell" data-label="Nach 50 Jahren">Überfällig</td><td role="cell" data-label="Erneuerungskosten">10.000–25.000 € pro Bad</td></tr>
-          <tr role="row"><td role="cell">Fassade/Putz</td><td role="cell" data-label="Lebensdauer">30–50 Jahre</td><td role="cell" data-label="Nach 50 Jahren">Bald fällig</td><td role="cell" data-label="Erneuerungskosten">15.000–40.000 €</td></tr>
+          <tr role="row"><td role="cell">Bäder</td><td role="cell" data-label="Lebensdauer">20–30 Jahre</td><td role="cell" data-label="Nach 50 Jahren">Überfällig</td><td role="cell" data-label="Erneuerungskosten">15.000–30.000 € pro Bad</td></tr>
+          <tr role="row"><td role="cell">Fassade (Putz mit Dämmung)</td><td role="cell" data-label="Lebensdauer">30–50 Jahre</td><td role="cell" data-label="Nach 50 Jahren">Bald fällig</td><td role="cell" data-label="Erneuerungskosten">22.000–38.000 €</td></tr>
         </tbody>
       </table>
       <p>
-        Gesamter Sanierungsstau: <strong>78.000–180.000 €</strong>. Auch wenn nicht alles sofort gemacht werden muss — die Kosten kommen, und sie kommen ungeplant. Ein Rohrbruch im Winter wartet nicht auf Ihr Budget.
+        Gesamter Sanierungsstau, wenn wirklich alles fällig ist: <strong>89.000–202.000 €</strong>. Oft ist ein Teil schon gemacht, und nicht alles muss sofort sein. Die Kosten kommen aber, und sie kommen ungeplant. Ein Rohrbruch im Winter wartet nicht auf Ihr Budget.
       </p>
 
       <h3>Kostenfalle 2: Energiekosten</h3>

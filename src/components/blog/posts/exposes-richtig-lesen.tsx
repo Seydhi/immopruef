@@ -139,7 +139,7 @@ export default function ExposesRichtigLesen() {
 
       <h3>Den Sanierungsbedarf</h3>
       <p>
-        Ein Haus Baujahr 1975 ohne dokumentierte Sanierung hat mit hoher Wahrscheinlichkeit 50.000–100.000 € Sanierungsbedarf in den nächsten 5–10 Jahren. Dieser Betrag wird beim Kaufpreis oft nicht eingerechnet — aber er bestimmt die wahren Kosten der Immobilie.
+        Ein Einfamilienhaus Baujahr 1975 ohne dokumentierte Sanierung hat mit hoher Wahrscheinlichkeit 85.000–160.000 € Sanierungsbedarf. Nicht alles ist sofort fällig, das meiste aber in den nächsten Jahren. Beim Kaufpreis wird dieser Betrag oft nicht eingerechnet, obwohl er die wahren Kosten der Immobilie bestimmt.
       </p>
 
       <h3>Die laufenden Kosten</h3>

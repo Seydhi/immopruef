@@ -48,7 +48,7 @@ export default function ImmobilienbewertungVergleich() {
       <h2>Warum zwei Bewertungen verschieden ausfallen</h2>
       <ul>
       <li><strong>Andere Daten:</strong> Gutachterausschüsse werten Kaufverträge aus. Portale nutzen oft Angebotspreise, also Wünsche der Verkäufer.</li>
-      <li><strong>Anderer Zustand:</strong> Rechner nehmen ein durchschnittliches Haus an. Eine fällige Heizung für 15.000 bis 30.000 € taucht dort nicht auf.</li>
+      <li><strong>Anderer Zustand:</strong> Rechner nehmen ein durchschnittliches Haus an. Eine fällige Heizung für 8.000 bis 40.000 € taucht dort nicht auf.</li>
       <li><strong>Andere Flächen:</strong> 10 m² weniger Wohnfläche ändern das Ergebnis sofort. Prüfen Sie deshalb die <a href="/blog/wohnflaeche-richtig-einordnen">Wohnfläche</a>.</li>
       <li><strong>Anderer Auftrag:</strong> Wer den Verkauf vermitteln möchte, schaut anders auf den Preis als jemand, der für den Käufer arbeitet.</li>
       </ul>

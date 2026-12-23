@@ -11,7 +11,7 @@ export default function HeizungsartenVergleichKosten() {
       <p>Für die Einordnung eines Angebots lohnt es sich daher, die Heizung als eigenen Posten zu betrachten. Wie sie in die gesamten laufenden Kosten eines Hauses hineinspielt, erläutert der Beitrag zu <a href="/blog/nebenkosten-laufende-kosten">Nebenkosten und laufenden Kosten</a>.</p>
       
       <h2>Die Wärmepumpe: effizient, aber abhängig von der Dämmung</h2>
-      <p>Die Wärmepumpe gilt aktuell als das zukunftssicherste Heizsystem. Sie gewinnt Wärme aus der Umgebung, etwa aus der Außenluft (Luft-Wasser) oder aus dem Erdreich (Sole-Wasser), und benötigt dafür Strom. Die Anschaffung liegt grob zwischen 18.000 und 35.000 €, fällt also vergleichsweise hoch aus.</p>
+      <p>Die Wärmepumpe gilt aktuell als das zukunftssicherste Heizsystem. Sie gewinnt Wärme aus der Umgebung, etwa aus der Außenluft (Luft-Wasser) oder aus dem Erdreich (Sole-Wasser), und benötigt dafür Strom. Eine Luft-Wasser-Wärmepumpe kostet mit Einbau und vor Förderung meist 25.000 bis 40.000 €. Die Verbraucherzentrale Rheinland-Pfalz hat <a href="https://www.verbraucherzentrale-rlp.de/media/34390/download" target="_blank" rel="noopener noreferrer">160 Angebote</a> ausgewertet: Der mittlere Preis lag bei 34.898 €. Mit Erdwärme wird es teurer, weil eine Bohrung oder ein Graben dazukommt.</p>
       <p>Dafür sind die Betriebskosten niedrig, und die Förderung ist hoch. Über den KfW-Zuschuss 458 bekommen Sie 30 bis 70 % der förderfähigen Kosten zurück, bei niedrigem Einkommen bis zu 80 %. Gerechnet wird auf höchstens 28.000 € im Einfamilienhaus. Das senkt die effektive Anschaffung erheblich. Entscheidend für die Wirtschaftlichkeit ist allerdings der bauliche Zustand: Am effizientesten arbeitet eine Wärmepumpe in gut gedämmten Gebäuden.</p>
       <p>In schlecht gedämmten Altbauten mit hohen Vorlauftemperaturen sinkt die Effizienz, und der Stromverbrauch steigt. Ob ein Gebäude für eine Wärmepumpe geeignet ist, lässt sich oft schon am Energieausweis ablesen. Wie Sie diese Angaben einordnen, zeigt der Beitrag <a href="/blog/energieausweis-expose">Energieausweis im Exposé</a>.</p>
       
@@ -25,7 +25,7 @@ export default function HeizungsartenVergleichKosten() {
       <ul>
       <li><strong>Pelletheizung:</strong> Anschaffung rund 20.000 bis 30.000 €. Sie nutzt mit Holzpellets einen erneuerbaren Brennstoff, benötigt allerdings Lagerraum für die Pellets. Das macht sie eher für größere Häuser mit Platzangebot interessant.</li>
       <li><strong>Fernwärme:</strong> Geringe Anschaffungskosten, sofern am Standort ein Anschluss verfügbar ist. Der Nachteil liegt in der Preisbindung an den Anbieter, da kein Wechsel des Versorgers möglich ist. Die Preisentwicklung hängt damit je nach Vertrag stark vom lokalen Anbieter ab.</li>
-      <li><strong>Ölheizung:</strong> Sie gilt als Auslaufmodell. Bei einer Bestandsimmobilie mit Ölheizung sollten Sie davon ausgehen, dass mittelfristig ein Wechsel ansteht.</li>
+      <li><strong>Ölheizung:</strong> Anschaffung rund 12.000 bis 15.000 €. Sie gilt als Auslaufmodell. Bei einer Bestandsimmobilie mit Ölheizung sollten Sie davon ausgehen, dass mittelfristig ein Wechsel ansteht.</li>
       </ul>
       <p>Welches dieser Systeme passt, hängt stark vom Gebäude ab. Ob Altbau oder Neubau, spielt dabei eine große Rolle, wie der Beitrag <a href="/blog/altbau-oder-neubau-kaufen">Altbau oder Neubau kaufen</a> näher beleuchtet.</p>
       
@@ -43,7 +43,7 @@ export default function HeizungsartenVergleichKosten() {
       <tbody role="rowgroup">
       <tr role="row">
       <td role="cell">Wärmepumpe</td>
-      <td role="cell" data-label="Anschaffung">18.000 bis 35.000 €</td>
+      <td role="cell" data-label="Anschaffung">25.000 bis 40.000 €</td>
       <td role="cell" data-label="Brennstoff">Strom (Umweltwärme)</td>
       <td role="cell" data-label="Zukunftssicherheit">Hoch, hohe Förderung</td>
       </tr>
@@ -67,7 +67,7 @@ export default function HeizungsartenVergleichKosten() {
       </tr>
       <tr role="row">
       <td role="cell">Ölheizung</td>
-      <td role="cell" data-label="Anschaffung">Bestand</td>
+      <td role="cell" data-label="Anschaffung">12.000 bis 15.000 €</td>
       <td role="cell" data-label="Brennstoff">Heizöl (fossil)</td>
       <td role="cell" data-label="Zukunftssicherheit">Auslaufmodell</td>
       </tr>
