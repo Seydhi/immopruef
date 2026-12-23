@@ -81,7 +81,7 @@ export const ortMitKennung = (k: string) => {
 }
 
 /** Bei gleichem Rang steht der Ort mit mehr Verkäufen vorn */
-const verkaeufe = (o: Ort) => (gesamt(o.w, 'f')?.[0] ?? 0) + (gesamt(o.w, 'w')?.[0] ?? 0)
+export const verkaeufe = (o: Ort) => (gesamt(o.w, 'f')?.[0] ?? 0) + (gesamt(o.w, 'w')?.[0] ?? 0)
 export const sucheOrt = (text: string) => sucheName(text, ORTE, (o) => o.n, verkaeufe)
 
 /** Orte mit genug Verkäufen, nach Hauspreis sortiert, teuerste zuerst */

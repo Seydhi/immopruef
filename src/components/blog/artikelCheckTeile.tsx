@@ -23,7 +23,7 @@ export function Chip({ aktiv, onClick, children }: { aktiv: boolean; onClick: ()
 
 /** Eine Auswahl aus mehreren Möglichkeiten, mit sichtbarer Beschriftung */
 export function Auswahl<T extends string | number>({ titel, wert, moeglich, onChange }: {
-  titel: string; wert: T; moeglich: { id: T; label: string }[]; onChange: (wert: T) => void
+  titel: string; wert?: T; moeglich: { id: T; label: string }[]; onChange: (wert: T) => void
 }) {
   return (
     <fieldset className="mt-4 first-of-type:mt-0">

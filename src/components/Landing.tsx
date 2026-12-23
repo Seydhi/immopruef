@@ -37,9 +37,10 @@ export default function Landing() {
   const formRef = useRef<HTMLDivElement>(null)
   const scrollToForm = () => formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
 
-  // Links wie /#analyse-form direkt zum Formular führen, /#analyse-premium wählt dort gleich den Premium-Report
+  // Links wie /#analyse-form direkt zum Formular führen. /#analyse-premium wählt dort gleich den Premium-Report,
+  // /#analyse-upload das Hochladen (kommt aus der Browser-Erweiterung auf Seiten von Maklern).
   useEffect(() => {
-    if (/^#(?:analyse-form|analyse-premium|angebot=)/.test(window.location.hash)) {
+    if (/^#(?:analyse-|angebot=)/.test(window.location.hash)) {
       const t = setTimeout(() => formRef.current?.scrollIntoView({ block: 'start' }), 150)
       return () => clearTimeout(t)
     }
@@ -48,7 +49,7 @@ export default function Landing() {
   const [urls, setUrls] = useState<string[]>(() => [linkAusAdresse()])
   const [errors, setErrors] = useState<string[]>([])
   // Eingabeweg: Portal-Link oder hochgeladenes Exposé (PDF/Fotos) — Upload nur bei 1-Objekt-Paketen
-  const [inputMode, setInputMode] = useState<'link' | 'upload'>('link')
+  const [inputMode, setInputMode] = useState<'link' | 'upload'>(() => (window.location.hash === '#analyse-upload' ? 'upload' : 'link'))
   const [files, setFiles] = useState<File[]>([])
   const [fileError, setFileError] = useState('')
   const [uploading, setUploading] = useState(false)

@@ -42,5 +42,10 @@ export const regionMitKennung = (k: string) => {
 }
 
 /** Gefunden wird auch das Teilgebiet („Umland Berlin“), aber nicht, was ausdrücklich fehlt („ohne Stadt Fulda“) */
-const suchname = (r: Region) => (r.teil && !/^ohne|ohne /.test(r.teil) ? `${r.n} ${r.teil}` : r.n)
-export const sucheRegion = (text: string) => sucheName(text, REGIONEN, suchname, (r) => (r.t === 'Stadt' ? 1 : 0))
+export const suchname = (r: Region) => (r.teil && !/^ohne|ohne /.test(r.teil) ? `${r.n} ${r.teil}` : r.n)
+/** „LK Gifhorn“, „Kreis Gifhorn“ → „Gifhorn“ */
+export const ohneKreiswort = (text: string) => text.trim().replace(/^(?:(?:land)?kreis|lkr?\.?|region) +(?=\S)/i, '')
+export function sucheRegion(text: string): Region[] {
+  const name = ohneKreiswort(text), kreis = name !== text.trim()
+  return sucheName(name, REGIONEN, suchname, (r) => ((r.t === 'Stadt') === kreis ? 0 : 1))
+}
