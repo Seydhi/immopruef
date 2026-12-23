@@ -1,12 +1,13 @@
 // Was der kostenlose Check auswertet. Genutzt von /kostenloser-expose-check und von der Browser-Erweiterung.
 import type { Angabe, Angebot, Hausart, Objekt } from './expose'
 import { GRUNDBUCH_SATZ, MAKLER_DEFAULT, NOTAR_SATZ, eur, grestSatzFor } from './kaufnebenkosten'
-import { zahl } from './orte'
-import type { Stelle } from './vergleich'
+import { jeQm, zahl } from './orte'
+import type { Stelle, Vergleich } from './vergleich'
 
 export interface Eckdaten {
   art: Objekt
-  haus: Hausart
+  /** Leer, wenn das Angebot nur „Haus“ sagt. Verglichen wird dann mit freistehenden Häusern. */
+  haus?: Hausart
   preis: number
   flaeche: number
   /** Leer, solange das Bundesland nicht feststeht */
@@ -17,6 +18,8 @@ export interface Eckdaten {
   /** Kaltmiete im Monat */
   miete?: number
 }
+/** Frisch gelesen oder noch in Arbeit: Ob Wohnung oder Haus, steht nicht in jedem Text */
+export type Eingabe = Omit<Eckdaten, 'art'> & { art?: Objekt }
 
 export const HAUSARTEN: { id: Hausart; label: string }[] = [
   { id: 'f', label: 'Freistehend' },
@@ -24,35 +27,48 @@ export const HAUSARTEN: { id: Hausart; label: string }[] = [
   { id: 'r', label: 'Reihenmittelhaus' },
   { id: 'm', label: 'Mehrfamilienhaus' },
 ]
-const hausname = (h: Hausart) => (h === 'f' ? 'Freistehendes Haus' : HAUSARTEN.find((x) => x.id === h)!.label)
+const hausname = (h?: Hausart) => (!h ? 'Haus' : h === 'f' ? 'Freistehendes Haus' : HAUSARTEN.find((x) => x.id === h)!.label)
 
 /** „Wohnung · Essen · 209.000 € · 76 m² · Baujahr 1965“ */
-export const kurzfassung = (e: Eckdaten, ort?: string) =>
-  [e.art === 'wohnung' ? 'Wohnung' : hausname(e.haus), ort, eur(e.preis), `${zahl(e.flaeche)}\u00a0m²`, e.baujahr && `Baujahr ${e.baujahr}`].filter(Boolean).join(' · ')
+export const kurzfassung = (e: Eingabe, ort?: string) =>
+  [e.art === 'wohnung' ? 'Wohnung' : e.art && hausname(e.haus), ort, e.preis >= 1000 && eur(e.preis), e.flaeche >= 5 && `${zahl(e.flaeche)}\u00a0m²`, e.baujahr && `Baujahr ${e.baujahr}`].filter(Boolean).join(' · ')
 
 /** Reicht das für ein Ergebnis? */
-export const vollstaendig = (e: Eckdaten) => e.preis >= 1000 && e.flaeche >= 5
+export const vollstaendig = (e: Eingabe): e is Eckdaten => !!e.art && e.preis >= 1000 && e.flaeche >= 5
 
 export type Punkt = Angabe | 'fotos'
-export interface Pruefpunkt { id: Punkt; label: string; nur?: Objekt; warum: string; frage: string }
+/** bau: nur vor der Fertigstellung (true) oder nur danach (false) */
+export interface Pruefpunkt { id: Punkt; label: string; nur?: Objekt; bau?: boolean; warum: string; frage: string }
 
 const PUNKTE: Pruefpunkt[] = [
   { id: 'baujahr', label: 'Baujahr', warum: 'Ohne Baujahr lässt sich der Sanierungsbedarf kaum einschätzen.', frage: 'In welchem Jahr wurde das Gebäude errichtet, und was wurde seitdem wann modernisiert?' },
-  { id: 'energie', label: 'Energiekennwert und Effizienzklasse', warum: 'Liegt ein Energieausweis vor, gehören die Werte in die Anzeige. Spätestens bei der Besichtigung muss er vorgelegt werden.', frage: 'Können Sie mir den vollständigen Energieausweis vorab schicken?' },
-  { id: 'heizung', label: 'Alter der Heizung', warum: 'Eine Heizung hält meist 15 bis 25 Jahre. Das Alter entscheidet, ob bald ein Austausch ansteht.', frage: 'Wann wurde die Heizung eingebaut und zuletzt gewartet?' },
+  { id: 'energie', bau: false, label: 'Energiekennwert und Effizienzklasse', warum: 'Liegt ein Energieausweis vor, gehören die Werte in die Anzeige. Spätestens bei der Besichtigung muss er vorgelegt werden.', frage: 'Können Sie mir den vollständigen Energieausweis vorab schicken?' },
+  { id: 'energie', bau: true, label: 'Energiestandard', warum: 'Einen Energieausweis gibt es erst für das fertige Gebäude.', frage: 'Welchen Energiestandard bekommt das Gebäude, und steht er im Vertrag?' },
+  { id: 'baubeschreibung', bau: true, label: 'Bau- und Leistungsbeschreibung', warum: 'Nur sie sagt, was im Preis steckt, etwa Bodenplatte, Malerarbeiten und Böden.', frage: 'Können Sie mir die Bau- und Leistungsbeschreibung schicken?' },
+  { id: 'festpreis', bau: true, label: 'Festpreis', warum: 'Ohne Festpreis zahlen Sie mehr, wenn die Baukosten steigen.', frage: 'Ist das ein Festpreis, und wie lange gilt er?' },
+  { id: 'heizung', bau: false, label: 'Alter der Heizung', warum: 'Eine Heizung hält meist 15 bis 25 Jahre. Das Alter entscheidet, ob bald ein Austausch ansteht.', frage: 'Wann wurde die Heizung eingebaut und zuletzt gewartet?' },
   { id: 'hausgeld', label: 'Hausgeld', nur: 'wohnung', warum: 'Das Hausgeld zahlen Sie jeden Monat zusätzlich zur Rate.', frage: 'Wie hoch ist das monatliche Hausgeld, und was ist darin enthalten?' },
-  { id: 'ruecklage', label: 'Stand der Erhaltungsrücklage', nur: 'wohnung', warum: 'Eine kleine Rücklage bedeutet ein höheres Risiko für Sonderumlagen.', frage: 'Wie hoch ist die Erhaltungsrücklage, und sind Sonderumlagen beschlossen oder geplant?' },
-  { id: 'protokolle', label: 'Hinweis auf Protokolle der Eigentümerversammlung', nur: 'wohnung', warum: 'In den Protokollen stehen geplante Sanierungen und Streitigkeiten.', frage: 'Kann ich die Protokolle der letzten drei Eigentümerversammlungen einsehen?' },
+  { id: 'ruecklage', bau: false, label: 'Stand der Erhaltungsrücklage', nur: 'wohnung', warum: 'Eine kleine Rücklage bedeutet ein höheres Risiko für Sonderumlagen.', frage: 'Wie hoch ist die Erhaltungsrücklage, und sind Sonderumlagen beschlossen oder geplant?' },
+  { id: 'protokolle', bau: false, label: 'Hinweis auf Protokolle der Eigentümerversammlung', nur: 'wohnung', warum: 'In den Protokollen stehen geplante Sanierungen und Streitigkeiten.', frage: 'Kann ich die Protokolle der letzten drei Eigentümerversammlungen einsehen?' },
   { id: 'grundstueck', label: 'Grundstücksgröße', nur: 'haus', warum: 'Sie brauchen die Größe, um den Bodenwert vom Gebäudewert zu trennen.', frage: 'Wie groß ist das Grundstück laut Grundbuch?' },
-  { id: 'dach', label: 'Alter von Dach und Fenstern', nur: 'haus', warum: 'Dach und Fenster gehören zu den teuersten Einzelposten einer Sanierung.', frage: 'Wann wurden Dach und Fenster zuletzt erneuert?' },
-  { id: 'fotos', label: 'Fotos von Bad, Küche und Keller', warum: 'Fehlende Bilder sind oft ein Hinweis auf den Zustand dieser Räume.', frage: 'Können Sie mir Fotos von Bad, Küche, Keller und Heizungsraum schicken?' },
+  { id: 'dach', bau: false, label: 'Alter von Dach und Fenstern', nur: 'haus', warum: 'Dach und Fenster gehören zu den teuersten Einzelposten einer Sanierung.', frage: 'Wann wurden Dach und Fenster zuletzt erneuert?' },
+  { id: 'fotos', bau: false, label: 'Fotos von Bad, Küche und Keller', warum: 'Fehlende Bilder sind oft ein Hinweis auf den Zustand dieser Räume.', frage: 'Können Sie mir Fotos von Bad, Küche, Keller und Heizungsraum schicken?' },
   { id: 'adresse', label: 'Genaue Adresse', warum: 'Erst mit der Adresse lassen sich Bodenrichtwert, Lärm und Hochwasserrisiko prüfen.', frage: 'Wie lautet die genaue Adresse des Objekts?' },
 ]
+/** Jünger als zehn Jahre: Heizung, Dach und Fenster sind dann höchstens so alt wie das Haus */
+const jung = (baujahr?: number) => !!baujahr && baujahr >= new Date().getFullYear() - 10
+/** Das Gebäude ist noch nicht fertig */
+export const imBau = (baujahr?: number, ohneGrund = false) => ohneGrund || (baujahr ?? 0) > new Date().getFullYear()
+/** Baut eine Firma auf dem Grundstück des Käufers, zählt nur, was im Bauvertrag steht */
+const BAUVERTRAG: Punkt[] = ['energie', 'baubeschreibung', 'festpreis']
 /** Fotos lassen sich aus dem Text nicht beurteilen, deshalb fallen sie dort weg */
-export const punkteFuer = (art: Objekt, ausText: boolean) => PUNKTE.filter((p) => (!p.nur || p.nur === art) && !(ausText && p.id === 'fotos'))
+export const punkteFuer = (art: Objekt | undefined, ausText: boolean, baujahr?: number, ohneGrund = false) => PUNKTE.filter((p) =>
+  (!p.nur || p.nur === art) && (p.bau ?? imBau(baujahr, ohneGrund)) === imBau(baujahr, ohneGrund) && (ohneGrund ? BAUVERTRAG.includes(p.id) : p.id !== 'festpreis')
+  && !(ausText && p.id === 'fotos') && !(jung(baujahr) && (p.id === 'heizung' || p.id === 'dach')))
 
 export const jahrHinweis = (j: number): string | null => {
   if (j < 1500 || j > 2040) return null
+  if (imBau(j)) return 'Das Gebäude ist noch nicht fertig. Achten Sie im Vertrag auf Baubeschreibung, Fertigstellungstermin und Zahlungen nach Baufortschritt.'
   if (j < 1949) return 'Altbau vor 1949: Elektrik, Leitungen, Feuchtigkeit im Keller und Dämmung gezielt ansprechen.'
   if (j < 1978) return 'Baujahr vor der ersten Wärmeschutzverordnung (1977): Dämmstandard meist niedrig. Bis 1993 wurde außerdem Asbest verbaut.'
   if (j <= 1993) return 'Baujahr bis 1993: Asbesthaltige Baustoffe sind möglich. Fragen Sie nach Boden, Dach und Fassade.'
@@ -60,12 +76,51 @@ export const jahrHinweis = (j: number): string | null => {
   return 'Baujahr ab 2002: Besserer Energiestandard. Prüfen Sie Wartung, Gewährleistung und Ausstattung.'
 }
 
-export function kosten({ preis, land, provision }: Pick<Eckdaten, 'preis' | 'land' | 'provision'>) {
+/** Zuschlag und Grundbuch bei einer Versteigerung, laut Merkblatt im Ratgeber zur Zwangsversteigerung */
+const GERICHT_SATZ = 0.7
+/** warnungen: Bei einer Versteigerung gibt es weder Kaufvertrag beim Notar noch Makler */
+export function kosten({ preis, land, provision }: Pick<Eckdaten, 'preis' | 'land' | 'provision'>, warnungen: string[] = []) {
+  const versteigerung = warnungen.includes('versteigerung')
   const grest = (preis * grestSatzFor(land)) / 100
-  const notar = (preis * (NOTAR_SATZ + GRUNDBUCH_SATZ)) / 100
-  const makler = (preis * provision) / 100
+  const notar = (preis * (versteigerung ? GERICHT_SATZ : NOTAR_SATZ + GRUNDBUCH_SATZ)) / 100
+  const makler = versteigerung ? 0 : (preis * provision) / 100
   const neben = grest + notar + makler
   return { grest, notar, makler, neben, gesamt: preis + neben }
+}
+
+/** „Das Angebot liegt …“. Leer, wenn der Bericht keine obere Grenze nennt. */
+export function abstand({ ab, durchschnitt, spanne, offen }: Vergleich): string {
+  const prozent = `${Math.abs(ab)}\u00a0%`
+  if (durchschnitt) return Math.abs(ab) < 3 ? 'etwa beim Durchschnitt' : `${prozent} ${ab > 0 ? 'über' : 'unter'} dem Durchschnitt`
+  if (ab > 0) return `${prozent} über ${spanne!.von ? 'der oberen Grenze' : 'dieser Grenze'}`
+  if (ab < 0) return `${prozent} unter ${spanne!.bis ? 'der unteren Grenze' : 'dieser Grenze'}`
+  return offen ? '' : 'genau in diesem Bereich'
+}
+
+/** Beim Erbbaurecht und bei vielen Hausbaufirmen gehört der Boden nicht zum Preis. Der Vergleich wäre schief. */
+export const ohneBoden = (warnungen: string[]) => warnungen.some((id) => id === 'erbbau' || id === 'ohnegrund')
+
+/** Das Ergebnis als kurzer Text, etwa für Partner oder Familie */
+export function zusammenfassung(e: Eckdaten, { ort, vergleich: v, auffaellig, fehlt, quelle, warnungen = [] }: {
+  ort?: string
+  vergleich?: Vergleich | null
+  auffaellig: string[]
+  fehlt: string[]
+  /** Adresse des Angebots */
+  quelle?: string
+  /** Ohne Grundstück lassen sich die Nebenkosten nicht ausrechnen, bei einer Versteigerung sind es andere */
+  warnungen?: string[]
+}): string {
+  const lage = v && abstand(v)
+  return [
+    kurzfassung(e, ort),
+    jeQm(Math.round(e.preis / e.flaeche)) + (v ? `. Durchschnitt für ${v.was}: ${v.durchschnitt ? jeQm(v.durchschnitt) : v.spanne!.text} (${v.wo}, ${v.jahr}).` : '') + (lage ? ` Das Angebot liegt ${lage}.` : ''),
+    auffaellig.length > 0 && `Fällt auf: ${auffaellig.join(', ')}`,
+    fehlt.length > 0 && `Fehlt noch: ${fehlt.join(', ')}`,
+    e.land && !warnungen.includes('ohnegrund') && `Mit Nebenkosten: ${eur(kosten(e, warnungen).gesamt)}`,
+    quelle,
+    'Geprüft mit https://immopruef.de/kostenloser-expose-check',
+  ].filter(Boolean).join('\n')
 }
 
 /** Kaufpreis geteilt durch Jahresmiete, Stufen wie im Ratgeber zum Kaufpreisfaktor */
@@ -75,10 +130,10 @@ export function kaufpreisfaktor(preis: number, monatsmiete: number) {
 }
 
 /** Nachricht an den Makler, fertig zum Einfügen */
-export function anfrage(fragen: string[], { art, preis }: Pick<Eckdaten, 'art' | 'preis'>, ort?: string): string {
+export function anfrage(fragen: string[], { art, preis }: Pick<Eckdaten, 'art' | 'preis'>, ort?: string, bau = false): string {
   return `Guten Tag,
 
-ich interessiere mich für ${art === 'wohnung' ? 'die Wohnung' : 'das Haus'}${ort ? ` in ${ort}` : ''} für ${eur(preis)}. Vor einer Besichtigung habe ich noch ${fragen.length === 1 ? 'eine Frage' : 'einige Fragen'}:
+ich interessiere mich für ${art === 'wohnung' ? 'die Wohnung' : 'das Haus'}${ort ? ` in ${ort}` : ''} für ${eur(preis)}. ${bau ? 'Vorab' : 'Vor einer Besichtigung'} habe ich noch ${fragen.length === 1 ? 'eine Frage' : 'einige Fragen'}:
 
 ${fragen.map((f, i) => (fragen.length === 1 ? f : `${i + 1}. ${f}`)).join('\n')}
 
@@ -95,15 +150,25 @@ export interface Befund {
 
 /** Preisdaten und Leser werden erst geladen, wenn jemand sie braucht */
 export const ladeVergleich = () => import('./vergleich')
-export async function pruefeText(text: string): Promise<Befund> {
+/** umfeld: die ganze Seite, wenn nur ein Teil davon geprüft wird. Art und Ort stehen oft nur dort. */
+export async function pruefeText(text: string, umfeld?: Angebot): Promise<Befund> {
   const [{ liesExpose }, vergleich] = await Promise.all([import('./expose'), ladeVergleich()])
   const angebot = liesExpose(text.slice(0, 80_000))
-  return { angebot, ...(angebot.status === 'angebot' ? vergleich.findeStellen(angebot) : { stellen: [] }) }
+  if (umfeld && !angebot.art) Object.assign(angebot, { art: umfeld.art, haus: umfeld.haus })
+  if (umfeld && !angebot.plz && !angebot.ort) {
+    const { plz, ort, land, landUnsicher, vielleicht, kreise } = umfeld
+    Object.assign(angebot, { plz, ort, land, landUnsicher, vielleicht, kreise })
+  }
+  if (angebot.status !== 'angebot') return { angebot, stellen: [] }
+  const { ort, land, stellen, zweiOrte } = vergleich.findeStellen(angebot)
+  // Die Anschrift ist dann vielleicht die des Büros
+  if (zweiOrte) Object.assign(angebot, { plz: undefined, da: angebot.da.filter((x) => x !== 'adresse') })
+  return { angebot: { ...angebot, ort }, land, stellen }
 }
 
 /** Was im Text steht, als Eingabe für das Ergebnis. Fehlt die Provision, gilt der übliche Satz. */
-export const eckdaten = ({ angebot: a, land }: Befund): Eckdaten => ({
-  art: a.art ?? 'haus', haus: a.haus ?? 'f', preis: a.preis ?? 0, flaeche: a.flaeche ?? 0, land: land ?? '',
+export const eckdaten = ({ angebot: a, land }: Befund): Eingabe => ({
+  art: a.art, haus: a.haus, preis: a.preis ?? 0, flaeche: a.flaeche ?? 0, land: land ?? '',
   baujahr: a.baujahr, provision: a.provision ?? MAKLER_DEFAULT, miete: a.miete,
 })
 

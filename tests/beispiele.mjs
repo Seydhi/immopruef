@@ -317,3 +317,117 @@ const zeile = (i) => `Haus Nummer ${i} mit Garten\n${230 + i * 17}.000 €\n${10
 export const TREFFERLISTE = `39 Häuser kaufen in Gifhorn\nPreis\nWohnfläche\nZimmer\n${Array.from({ length: 12 }, (_, i) => zeile(i)).join('\n')}`
 
 export const KEIN_ANGEBOT = `Wetter in Hannover: Heute 7 Grad, morgen Regen. 1.200 Menschen kamen zum Konzert. Der Eintritt kostet 25.000 Besucher nichts.`
+
+// ---------- Maklerseiten: Der Aufbau folgt echten Seiten, der Inhalt ist erfunden
+
+/** Angaben mit Beschriftung, darunter fremde Angebote. Die Anschrift des Büros steht nur im Fuß. */
+export const BUERO_IM_FUSS = `Startseite
+Aktuelle Angebote
+Verkaufen
+Kontakt
+Viel Platz für zwei Generationen: Doppelhaushälfte mit Einliegerwohnung
+398.000€
+Das Haus eignet sich auch als Kapitalanlage, bei der eine Hälfte selbst bewohnt und die andere vermietet wird.
+Adresse
+Stadt: Butzbach
+Bundesland: Hessen
+PLZ: 35510
+Land: Deutschland
+In Google Maps öffnen
+Details
+Objekt ID: 20464-AB
+Preis: 398.000€
+Wohnfläche: 151,00 m2
+Grundstücksfläche: 284,00 m2
+Zimmer: 6
+Käuferprovision: 3 % vom Kaufpreis zzgl. der gesetzlichen MwSt. (=3,57%)
+Ist das Haus zurzeit vermietet?
+Neueste Immobilien
+4-FH mit Abgeschlossenheitsbescheinigung
+1.190.000€
+Vermietete Eigentumswohnung in Rosbach
+109.000€
+Kontakt zu uns
+Beispielring 26, 61169 Friedberg
+030 23125 100
+info@beispiel.invalid`
+
+/** Postleitzahl in einer Tabelle, das Büro in einem Kasten mitten auf der Seite */
+export const BUERO_IM_KASTEN = `Neubau-Doppelhaushälfte mit Südgarten
+Kaufpreis: 1.350.000,- €
+Grundstücksfläche\t300,0 m2
+Wohnfläche\tca. 137,0 m2
+Baujahr\t2026
+Daten zur Umgebung
+Postleitzahl\t84307
+Landkreis\tRottal-Inn
+Land\tDeutschland
+Ansprechpartner:in
+Erika Muster
+Muster Immobilien GmbH
+Beispielweg 4
+84347 Pfarrkirchen
+Impressum & rechtliche Angaben`
+
+const karte = (i) => `${20457 + i} Hamburg, Etagenwohnung\nWohnung Nummer ${i} mit Balkon\nObjekt-ID WP${7000 + i}  ${2 + (i % 4)} Zimmer  Wohnfläche ca. ${61 + i * 7} m²\nKaufpreis ${420 + i * 35}.000 EUR`
+const kachel = (i) => `Gifhorn\nHaus Nummer ${i} mit Garten\n${260 + i * 23}.000,00 €\n${4 + (i % 3)}\n${98 + i * 11} m²\nEinfamilienhaus`
+const mal = (n, f, dazwischen) => Array.from({ length: n }, (_, i) => f(i)).join(dazwischen)
+export const UEBERSICHT_MIT_WORTEN = `Immobilien\nSortierung:\nNeueste zuerst\n${mal(9, karte, '\n1 / 8\n')}`
+export const UEBERSICHT_MIT_KACHELN = `Unsere Immobilien\nAlle Standorte\n${mal(8, kachel, '\nfavorisieren\n')}`
+
+/** Ein Angebot mit langer Beschreibung, darunter andere unter einer Überschrift, die niemand vorhersagen kann */
+export const ANDERE_DARUNTER = `Einfamilienhaus am Ortsrand
+38518 Gifhorn
+312.000 €
+128 m²
+5 Zimmer
+Baujahr 1972
+${mal(12, (i) => `Absatz ${i + 1}: Das Haus liegt ruhig, der Garten ist eingewachsen, und die Räume sind hell geschnitten.`, '\n')}
+Vielleicht gefällt Ihnen auch eines davon
+${mal(8, kachel, '\nfavorisieren\n')}`
+
+export const PROJEKT = `Uferhöfe: Neubauwohnungen am Kanal
+22303 Hamburg, Bauprojekt
+Einheiten gesamt
+4
+Baujahr
+2028
+Fläche
+63 m² – 118 m²
+Zimmer
+2 – 4
+Kaufpreis
+615.000 EUR – 1.300.000 EUR
+Wohnung 1: 63 m², 615.000 EUR
+Wohnung 2: 84 m², 845.000 EUR
+Wohnung 3: 118 m², 1.300.000 EUR`
+
+export const VERKAUFT = `VERKAUFT – Doppelhaushälfte mit Garten
+38518 Gifhorn
+Wohnfläche ca.
+158 m²
+Grundstück ca.
+260 m²
+Baujahr
+2008
+Der Mehrwert gegenüber einer vergleichbaren Haushälfte mit ganz üblicher Ausstattung liegt nach unserer Schätzung bei ca. € 100.000,-.`
+
+/** Grundstück ohne Haus */
+export const BAUGRUNDSTUECK = `Baugrundstück in ruhiger Lage
+38518 Gifhorn, Niedersachsen
+120.000 €
+Kaufpreis
+800 m²
+Grundstück
+Objektbeschreibung
+Das voll erschlossene Baugrundstück liegt am Ortsrand. Möglich sind ein Einfamilienhaus oder eine Doppelhaushälfte mit zwei Vollgeschossen.`
+
+/** Hausbaufirma: Im Preis steckt nur das Haus */
+export const HAUSBAUFIRMA = `Ihr Traumhaus in Gifhorn
+38518 Gifhorn, Niedersachsen
+Kaufpreis: 289.000 €
+Wohnfläche: 135 m²
+Zimmer: 5
+Objektart: Einfamilienhaus
+Baujahr: 2027
+Wir bauen Ihr neues Zuhause massiv und schlüsselfertig. Der Preis versteht sich zzgl. Grundstück und Baunebenkosten.`

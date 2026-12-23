@@ -1,6 +1,7 @@
 @import "../src/index.css";
 @source "../src/components/check";
 @source "../src/components/calcUi.tsx";
+@source "../src/components/blog/artikelCheckTeile.tsx";
 @source "../src/components/Ortssuche.tsx";
 
 body {

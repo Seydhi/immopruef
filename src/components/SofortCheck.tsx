@@ -1,14 +1,14 @@
 import { useRef, useState, type ReactNode } from 'react'
 import { QUELLEN } from '../lib/quellen'
 import { useSEO, faqSchema, breadcrumbSchema } from '../lib/useSEO'
-import { HAUSARTEN, type Befund, type Eckdaten, type Punkt, eckdaten, kurzfassung, nurLink, pruefeText, punkteFuer, vollstaendig } from '../lib/check'
-import type { Hausart, Objekt } from '../lib/expose'
-import { GREST, MAKLER_DEFAULT, pct } from '../lib/kaufnebenkosten'
+import { type Befund, type Eingabe, type Punkt, eckdaten, kurzfassung, nurLink, pruefeText, punkteFuer, vollstaendig } from '../lib/check'
+import type { Objekt } from '../lib/expose'
+import { GREST, MAKLER_DEFAULT } from '../lib/kaufnebenkosten'
 import { track } from '../lib/track'
 import { isValidPropertyUrl } from '../lib/validation'
-import { Auswahl } from './blog/artikelCheckTeile'
 import CheckErgebnis from './check/CheckErgebnis'
-import { Field, FaqSection, type FaqItem } from './calcUi'
+import Eckdatenfelder from './check/Eckdatenfelder'
+import { FaqSection, type FaqItem } from './calcUi'
 
 // Kostenloser Sofort-Check: Lesen und Rechnen laufen ausschließlich im Browser, keine KI, keine Übertragung.
 
@@ -47,14 +47,13 @@ function vorbelegung() {
   }
 }
 
-const STANDARD: Eckdaten = { art: 'wohnung', haus: 'f', preis: 350000, flaeche: 85, land: 'Nordrhein-Westfalen', provision: MAKLER_DEFAULT }
+const STANDARD: Eingabe = { art: 'wohnung', haus: 'f', preis: 350000, flaeche: 85, land: 'Nordrhein-Westfalen', provision: MAKLER_DEFAULT }
 
 export default function SofortCheck() {
   const [start] = useState(vorbelegung)
   const ausArtikel = !!(start.art || start.preis || start.flaeche)
-  const [e, setE] = useState<Eckdaten>({ ...STANDARD, ...Object.fromEntries(Object.entries(start).filter(([, v]) => v)) })
+  const [e, setE] = useState<Eingabe>({ ...STANDARD, ...Object.fromEntries(Object.entries(start).filter(([, v]) => v)) })
   const [da, setDa] = useState<Punkt[]>([])
-  const [baujahr, setBaujahr] = useState('')
   const [vonHand, setVonHand] = useState(ausArtikel)
   const [text, setText] = useState('')
   const [meldung, setMeldung] = useState<ReactNode>(null)
@@ -65,15 +64,24 @@ export default function SofortCheck() {
   const [runde, setRunde] = useState(0)
   const feld = useRef<HTMLTextAreaElement>(null)
 
-  const aendere = (teil: Partial<Eckdaten>) => setE((alt) => ({ ...alt, ...teil }))
+  const aendere = (teil: Partial<Eingabe>) => {
+    setE((alt) => ({ ...alt, ...teil }))
+    if ('baujahr' in teil) setDa((alt) => alt.filter((x) => x !== 'baujahr'))
+  }
   const zeige = () => {
     setFertig(true)
     setTimeout(() => document.getElementById('ergebnis')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50)
   }
 
-  async function lies(roh: string) {
+  /** Was zum vorigen Angebot gehört, darf nicht im nächsten Ergebnis stehen */
+  const vergiss = () => {
     setMeldung(null)
     setFertig(false)
+    if (befund) { setBefund(null); setDa([]); setE(STANDARD) }
+  }
+
+  async function lies(roh: string) {
+    vergiss()
     const link = nurLink(roh)
     if (link) {
       setMeldung(
@@ -95,12 +103,14 @@ export default function SofortCheck() {
         nichts: 'In diesem Text haben wir kein Kaufangebot gefunden. Kopieren Sie am besten die ganze Seite des Angebots.',
         miete: 'Das sieht nach einem Mietangebot aus. Der Check ist für Wohnungen und Häuser, die verkauft werden.',
         liste: 'Das ist eine Trefferliste mit mehreren Angeboten. Öffnen Sie ein Angebot und kopieren Sie dessen Text.',
+        projekt: 'Hier werden mehrere Wohnungen oder Häuser zusammen angeboten. Kopieren Sie nur den Text zu einer davon.',
+        verkauft: 'Laut diesem Text ist das Objekt schon verkauft oder reserviert. Ein Preis steht nicht mehr da.',
+        grundstueck: <>Hier wird ein Grundstück ohne Haus angeboten. Der Check ist für Wohnungen und Häuser, die verkauft werden. <a href="/blog/grundstueck-kaufen-worauf-achten" className={LINK}>Worauf Sie beim Kauf eines Grundstücks achten sollten</a></>,
       }[a.status])
     }
     setBefund(b)
     setRunde((n) => n + 1)
     setDa(a.da)
-    setBaujahr(a.baujahr ? String(a.baujahr) : '')
     const neu = eckdaten(b)
     setE(neu)
     if (vollstaendig(neu)) {
@@ -108,6 +118,7 @@ export default function SofortCheck() {
       return zeige()
     }
     setVonHand(true)
+    if (a.preis && a.flaeche) return setMeldung('Wohnung oder Haus? Das steht nicht im Text. Bitte wählen Sie es unten aus.')
     setMeldung(`${a.preis ? 'Die Wohnfläche' : a.flaeche ? 'Den Preis' : 'Preis und Wohnfläche'} haben wir im Text nicht gefunden. Bitte unten eintragen.`)
   }
 
@@ -124,14 +135,8 @@ export default function SofortCheck() {
     }
   }
 
-  const setzeBaujahr = (t: string) => {
-    const jahr = Number(t.replace(/\D/g, ''))
-    const gueltig = jahr >= 1500 && jahr <= 2040
-    setBaujahr(t.replace(/\D/g, ''))
-    aendere({ baujahr: gueltig ? jahr : undefined })
-    setDa((alt) => [...alt.filter((x) => x !== 'baujahr'), ...(gueltig ? ['baujahr' as const] : [])])
-  }
   const a = befund?.angebot
+  const ortsname = a?.ort ?? a?.plz
 
   // Eine Quelle für sichtbaren FAQ-Abschnitt und FAQPage-JSON-LD (Text = Schema).
   const faqs: FaqItem[] = [
@@ -141,7 +146,7 @@ export default function SofortCheck() {
     },
     {
       question: 'Woher kommt der Preisvergleich?',
-      answer: 'Aus den Auswertungen der Gutachterausschüsse. Sie bekommen jeden notariellen Kaufvertrag. Für Nordrhein-Westfalen vergleicht der Check mit dem Durchschnitt Ihrer Gemeinde, auch bei Wohnungen und nach Baujahr. Im übrigen Deutschland gibt es Preisklassen für Häuser je Landkreis.',
+      answer: 'Aus den Auswertungen der Gutachterausschüsse. Sie bekommen jeden notariellen Kaufvertrag. Für Nordrhein-Westfalen vergleicht der Check mit dem Durchschnitt Ihrer Gemeinde, auch bei Wohnungen und nach Baujahr. Im übrigen Deutschland gibt es Preisklassen für Häuser je Landkreis. Ortsnamen und Postleitzahlen stammen aus Wikidata, bei größeren Städten auch aus Wikipedia.',
     },
     {
       question: 'Von welchen Portalen kann ich den Text einfügen?',
@@ -206,7 +211,11 @@ export default function SofortCheck() {
       <section className="bg-white border border-ink/15 rounded-xl p-5 shadow-sm">
         <div className="flex flex-wrap gap-2 mb-4" role="group" aria-label="So möchten Sie prüfen">
           <button type="button" className={reiter(!vonHand)} aria-pressed={!vonHand} onClick={() => setVonHand(false)}>Text einfügen</button>
-          <button type="button" className={reiter(vonHand)} aria-pressed={vonHand} onClick={() => setVonHand(true)}>Selbst eintragen</button>
+          <button type="button" className={reiter(vonHand)} aria-pressed={vonHand} onClick={() => {
+            // Nach einem fertigen Ergebnis beginnt hier ein neues Angebot. Zum Berichtigen gibt es dort „Angaben ändern“.
+            if (befund && fertig && !vonHand) vergiss()
+            setVonHand(true)
+          }}>Selbst eintragen</button>
         </div>
 
         {!vonHand && (
@@ -244,32 +253,12 @@ export default function SofortCheck() {
         {vonHand && (
           <div>
             {ausArtikel && !befund && <p className="text-[13px] text-ink-mid mb-3">Ihre Angaben sind schon eingetragen.</p>}
-            <Auswahl titel="Was wird angeboten?" wert={e.art} moeglich={[{ id: 'wohnung', label: 'Wohnung' }, { id: 'haus', label: 'Haus' }]} onChange={(art: Objekt) => aendere({ art })} />
-            {e.art === 'haus' && <Auswahl titel="Welche Art von Haus?" wert={e.haus} moeglich={HAUSARTEN} onChange={(haus: Hausart) => aendere({ haus })} />}
-            <div className="grid sm:grid-cols-2 gap-4 mt-4">
-              <Field label="Kaufpreis" value={e.preis} onChange={(preis) => aendere({ preis })} suffix="€" step={5000} />
-              <Field label="Wohnfläche" value={e.flaeche} onChange={(flaeche) => aendere({ flaeche })} suffix="m²" />
-              <div>
-                <label htmlFor="sc-baujahr" className="block text-[13px] font-medium text-ink-mid mb-1.5">Baujahr (falls angegeben)</label>
-                <input id="sc-baujahr" type="text" inputMode="numeric" maxLength={4} value={baujahr} onChange={(ev) => setzeBaujahr(ev.target.value)} placeholder="z. B. 1975" className="w-full border border-ink/20 rounded-lg px-3.5 py-2.5 text-sm bg-cream focus:outline-none focus:ring-2 focus:ring-green/30 focus:border-green transition-colors tabular-nums" />
-              </div>
-              <div>
-                <label htmlFor="sc-land" className="block text-[13px] font-medium text-ink-mid mb-1.5">Bundesland</label>
-                <select id="sc-land" value={e.land} onChange={(ev) => aendere({ land: ev.target.value })} className="w-full bg-cream border border-ink/15 rounded-lg px-3 py-2.5 text-sm text-ink focus:outline-none focus:border-green">
-                  {!e.land && <option value="" disabled>Bitte wählen</option>}
-                  {GREST.map((g) => <option key={g.land} value={g.land}>{g.land}</option>)}
-                </select>
-              </div>
-            </div>
-            <label className="flex items-center gap-2 mt-4 text-sm text-ink-mid">
-              <input type="checkbox" checked={e.provision > 0} onChange={(ev) => aendere({ provision: ev.target.checked ? a?.provision || MAKLER_DEFAULT : 0 })} className="w-4 h-4 accent-green" />
-              Kauf über Makler (Käuferanteil {pct(e.provision || a?.provision || MAKLER_DEFAULT)})
-            </label>
+            <Eckdatenfelder e={e} makler={a?.provision} aendere={aendere} />
 
             <h2 className="font-display text-lg font-medium text-ink mt-6 mb-1">Was steht im Exposé?</h2>
             <p className="text-[13px] text-ink-light mb-3">{befund ? 'Was wir im Text gefunden haben, ist schon angehakt.' : 'Haken Sie an, was Sie dort finden.'}</p>
             <div className="grid sm:grid-cols-2 gap-x-4 gap-y-2">
-              {punkteFuer(e.art, !!befund).filter((p) => p.id !== 'baujahr').map((p) => (
+              {punkteFuer(e.art, !!befund, e.baujahr, a?.hinweise.some((h) => h.id === 'ohnegrund')).filter((p) => p.id !== 'baujahr').map((p) => (
                 <label key={p.id} className="flex items-start gap-2 text-sm text-ink-mid">
                   <input type="checkbox" checked={da.includes(p.id)} onChange={(ev) => setDa(ev.target.checked ? [...da, p.id] : da.filter((x) => x !== p.id))} className="w-4 h-4 mt-0.5 accent-green shrink-0" />
                   {p.label}
@@ -293,7 +282,7 @@ export default function SofortCheck() {
           {a && (
             <div className="mb-4 px-1 text-sm text-ink-mid leading-relaxed" role="status">
               <span className="font-medium text-ink">{text === BEISPIEL ? 'Beispiel, frei erfunden: ' : 'Gelesen: '}</span>
-              {kurzfassung(e, a.ort)}.{' '}
+              {kurzfassung(e, ortsname)}.{' '}
               {!vonHand && <button type="button" onClick={() => { setVonHand(true); window.scrollTo({ top: 0, behavior: 'smooth' }) }} className={LINK}>Angaben ändern</button>}
             </div>
           )}
@@ -305,7 +294,8 @@ export default function SofortCheck() {
             warnzeichen={a?.hinweise}
             floskeln={a?.floskeln}
             stellen={befund?.stellen}
-            ortsname={a?.ort}
+            ortsname={ortsname}
+            provisionAngenommen={!!a && a.provision === undefined}
             onLand={(land) => aendere({ land })}
           />
         </section>

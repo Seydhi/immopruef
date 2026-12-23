@@ -226,16 +226,20 @@ export default function Datenschutz() {
           </p>
           <h3 id="browser-erweiterung" className="font-semibold text-ink mt-3 mb-1 scroll-mt-24">Browser-Erweiterung „ImmoPrüf“</h3>
           <p>
-            Unsere Browser-Erweiterung liest den sichtbaren Text und die Adresse der geöffneten Seite nur dann,
-            wenn Sie auf ihr Symbol klicken. Sie wertet beides ausschließlich auf Ihrem Gerät aus und zeigt das
-            Ergebnis an. Die Erweiterung <strong>überträgt nichts</strong> an uns oder an Dritte. Sie speichert
-            nichts, setzt keine Cookies, zählt nicht mit und verändert die geöffnete Seite nicht.
+            Unsere Browser-Erweiterung liest die geöffnete Seite nur dann, wenn Sie auf ihr Symbol klicken. Sie
+            liest den Titel, den Text und die Adresse der Seite. Zum Text gehören auch eingeklappte Abschnitte,
+            eingebettete Fenster derselben Website und was Sie mit der Maus markiert haben. Von eingebetteten
+            Fenstern anderer Websites liest sie nur die Adresse. Sie wertet alles ausschließlich auf Ihrem Gerät
+            aus und zeigt das Ergebnis an. Die Erweiterung <strong>überträgt nichts</strong> an uns oder an
+            Dritte. Sie speichert nichts, setzt keine Cookies, zählt nicht mit und verändert die geöffnete Seite
+            nicht. Wenn Sie einen Text kopieren, landet er nur in der Zwischenablage Ihres Geräts.
           </p>
           <p className="mt-1">
-            Erst wenn Sie in der Erweiterung einen Link anklicken, öffnet sich unsere Website. Der Link enthält
-            dann den Hinweis, dass Sie aus der Erweiterung kommen. Bei „Analyse starten“ und „Selbst eintragen“
-            stehen außerdem die Adresse des Angebots oder die Eckdaten hinter dem Zeichen „#“ im Link. Damit
-            füllt Ihr Browser das Formular vor. Dieser Teil des Links wird nicht an unseren Server gesendet.
+            Erst wenn Sie in der Erweiterung einen Link anklicken, öffnet sich eine andere Seite. Links zu unserer
+            Website enthalten den Hinweis, dass Sie aus der Erweiterung kommen. Bei „Analyse starten“ steht
+            außerdem die Adresse des Angebots hinter dem Zeichen „#“ im Link, in Version 1.0 bei „Selbst
+            eintragen“ stehen dort die Eckdaten. Damit füllt Ihr Browser das Formular vor. Dieser Teil des Links
+            wird nicht an unseren Server gesendet.
             Übermittelt werden die Angaben nur, wenn Sie das Bestellformular selbst absenden.
           </p>
           <p className="mt-1">

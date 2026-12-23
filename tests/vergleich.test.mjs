@@ -7,45 +7,262 @@ import * as B from './beispiele.mjs'
 // Die Preisdaten liegen als JSON vor, deshalb lädt hier Vite die Module
 const vite = await createServer({ configFile: false, server: { middlewareMode: true, ws: false }, appType: 'custom', optimizeDeps: { noDiscovery: true }, logLevel: 'error' })
 after(() => vite.close())
-const { findeStellen, sucheStelle, stellenName, stellenLand, vergleiche, ortshinweis } = await vite.ssrLoadModule('/src/lib/vergleich.ts')
+const { findeStellen, sucheStelle, stellenName, stellenLand, trefferName, vergleiche, ortshinweis } = await vite.ssrLoadModule('/src/lib/vergleich.ts')
 
+const { GEMEINDEN } = await vite.ssrLoadModule('/src/lib/gemeinden.ts')
+const { sucheRegion, voll } = await vite.ssrLoadModule('/src/lib/landkreise.ts')
+const { anfrage, eckdaten, jahrHinweis, kosten, kurzfassung, pruefeText, punkteFuer, vollstaendig, zusammenfassung } = await vite.ssrLoadModule('/src/lib/check.ts')
+
+test('Überschrift und Anschrift nennen verschiedene Orte: Beide stehen zur Wahl', () => {
+  const lage = { plz: '30159', ort: 'Hannover', land: 'Niedersachsen', kreise: [] }
+  const { ort, land, stellen } = findeStellen({ ...lage, vielleicht: ['Burgdorf'] })
+  assert.deepEqual([ort, land, ...stellen.map(stellenName)], [undefined, 'Niedersachsen', 'Hannover', 'Landkreis Wolfenbüttel', 'Region Hannover, ländliche Gemeinden'])
+  // Stadtteile, Orte weit weg und Namen, die es nicht gibt, stören nicht
+  for (const vielleicht of [['Linden'], ['Hannover-Linden'], ['Hannover'], ['Köln'], ['Traumlage'], []]) assert.deepEqual(findeStellen({ ...lage, vielleicht }).stellen.map(stellenName), ['Hannover'], vielleicht[0])
+  assert.equal(findeStellen({ ...lage, vielleicht: ['Linden'] }).ort, 'Hannover')
+})
+test('Bei zwei Orten gehört die Anschrift nicht sicher zum Angebot', async () => {
+  const lies = async (titel) => { const { angebot: a, stellen } = await pruefeText(`Einfamilienhaus in ${titel} mit Garten\nKaufpreis: 389.000 €\nWohnfläche: 135 m²\nBaujahr: 1978\nGeorgstraße 12\n30159 Hannover`); return [stellen.length, a.ort, a.plz, a.da.includes('adresse')] }
+  assert.deepEqual(await lies('Burgdorf'), [3, undefined, undefined, false], 'sonst stünde die Postleitzahl des Büros in der Nachricht an den Makler')
+  assert.deepEqual(await lies('Hannover'), [1, 'Hannover', '30159', true])
+})
+
+test('Eine kleine Gemeinde heißt wie ein Stadtteil einer Großstadt: Der Besucher wählt', () => {
+  for (const [name, stadt, kreis] of [
+    ['Eppendorf', 'Hamburg', 'Landkreis Mittelsachsen'], ['Biesdorf', 'Berlin', 'Eifelkreis Bitburg-Prüm'], ['Langenhorn', 'Hamburg', 'Kreis Nordfriesland, ohne Tourismuslagen'], ['Harburg', 'Hamburg', 'Landkreis Donau-Ries'],
+    ['Moosach', 'München', 'Landkreis Ebersberg'], ['Vaihingen', 'Stuttgart', 'Landkreis Ludwigsburg'], ['Britz', 'Berlin', 'Landkreis Barnim, ohne Umland Berlin'], ['Kaulsdorf', 'Berlin', 'Landkreis Saalfeld-Rudolstadt'], ['Höchst', 'Frankfurt am Main', 'Odenwaldkreis'],
+  ]) for (const lage of [{ ort: name }, { vielleicht: [name] }]) {
+    const { ort, stellen } = findeStellen({ kreise: [], ...lage }), da = stellen.map(stellenName)
+    assert.ok(da.includes(stadt) && da.includes(kreis), `${name}: ${da.join(' + ')}`)
+    assert.equal(ort, name, 'so heißt es dann in der Frage')
+  }
+  // Mit Postleitzahl, Bundesland oder Landkreis ist es klar
+  assert.deepEqual(wo('20249', 'Eppendorf'), ['Hamburg', 'Hamburg'])
+  assert.deepEqual(wo('09575', 'Eppendorf'), ['Sachsen', 'Landkreis Mittelsachsen'])
+  assert.deepEqual(wo(undefined, 'Harburg', { land: 'Bayern' }), ['Bayern', 'Landkreis Donau-Ries'])
+  assert.deepEqual(wo(undefined, 'Moosach', { kreise: ['Ebersberg'] }), ['Bayern', 'Landkreis Ebersberg'])
+  // „In 90 Minuten sind Sie in Hamburg“ macht aus dem Dorf keinen Stadtteil, „Hamburg“ in einer zweiten Überschrift schon
+  assert.deepEqual(wo(undefined, 'Langenhorn', { land: 'Hamburg', landUnsicher: true }), [undefined, 'Hamburg', 'Kreis Nordfriesland, ohne Tourismuslagen'])
+  assert.deepEqual(wo(undefined, undefined, { vielleicht: ['Eppendorf', 'Hamburg'] }), ['Hamburg', 'Hamburg'])
+  // Weiler zählen nicht, wenn es eine größere Gemeinde gleichen Namens gibt
+  assert.deepEqual(wo(undefined, 'Olpe'), ['Nordrhein-Westfalen', 'Olpe'], 'Olpe liegt auch in Wuppertal')
+  // Große Städte und Orte ohne Namensvetter führen weiter ohne Frage zum Ziel
+  for (const [ort, gebiet] of [['Münster', 'Münster'], ['Gifhorn', 'Landkreis Gifhorn'], ['Eggenfelden', 'Landkreis Rottal-Inn'], ['Bönningstedt', 'Kreis Pinneberg, Großraum Hamburg']]) assert.deepEqual(wo(undefined, ort).slice(1), [gebiet])
+})
+test('Suche von Hand findet auch diese Stadtteile', () => {
+  const namen = (t) => sucheStelle(t).map(trefferName)
+  assert.ok(namen('Harburg').includes('Harburg (Hamburg)') && namen('Harburg').includes('Harburg (Schwaben) (Landkreis Donau-Ries)'), namen('Harburg').join(' + '))
+  assert.ok(namen('Rheinhausen').includes('Rheinhausen (Duisburg)'), namen('Rheinhausen').join(' + '))
+})
+
+test('Bei jungen Häusern fragt niemand nach dem Alter von Heizung und Dach', () => {
+  const ids = (...x) => punkteFuer(...x).map((p) => p.id)
+  const jahr = new Date().getFullYear()
+  assert.ok(ids('haus', true, 1975).includes('heizung') && ids('haus', true).includes('dach'))
+  assert.deepEqual(ids('haus', true, jahr - 5), ['baujahr', 'energie', 'grundstueck', 'adresse'])
+  assert.ok(!ids('wohnung', false, jahr).includes('heizung'))
+  assert.ok(ids('haus', true, jahr - 11).includes('heizung'))
+})
+test('Was noch nicht gebaut ist, hat weder Energieausweis noch Heizungsalter oder Protokolle', () => {
+  const jahr = new Date().getFullYear(), punkte = (...x) => punkteFuer(...x), ids = (...x) => punkte(...x).map((p) => p.id)
+  // Hausbaufirma: Das Haus steht noch nicht, und ein Grundstück gehört nicht dazu
+  for (const baujahr of [undefined, jahr, jahr + 1]) for (const ausText of [true, false]) assert.deepEqual(ids('haus', ausText, baujahr, true), ['energie', 'baubeschreibung', 'festpreis'])
+  // Bauträger: Der Boden ist dabei
+  assert.deepEqual(ids('haus', true, jahr + 1), ['baujahr', 'energie', 'baubeschreibung', 'grundstueck', 'adresse'])
+  assert.deepEqual(ids('wohnung', false, jahr + 1), ['baujahr', 'energie', 'baubeschreibung', 'hausgeld', 'adresse'])
+  for (const p of [punkte('haus', true, undefined, true), punkte('wohnung', true, jahr + 1)]) assert.equal(p.find((x) => x.id === 'energie').label, 'Energiestandard')
+  // Ist das Haus fertig, bleibt alles wie bisher
+  for (const baujahr of [undefined, 1975, jahr - 5, jahr]) {
+    const p = punkte('haus', true, baujahr)
+    assert.equal(p.find((x) => x.id === 'energie').label, 'Energiekennwert und Effizienzklasse')
+    assert.ok(!p.some((x) => ['baubeschreibung', 'festpreis'].includes(x.id)))
+  }
+  assert.ok(ids('wohnung', true, jahr - 5).includes('protokolle'))
+  assert.match(jahrHinweis(jahr + 1), /noch nicht fertig/)
+  assert.doesNotMatch(jahrHinweis(jahr), /noch nicht fertig/)
+})
+test('Nachricht und Kurztext passen zu einem Haus, das noch niemand besichtigen kann', () => {
+  const haus = { art: 'haus', preis: 289_000, flaeche: 135, land: 'Niedersachsen', provision: 3.57 }
+  assert.match(anfrage(['A?', 'B?'], haus, 'Gifhorn'), /Vor einer Besichtigung habe ich noch einige Fragen:/)
+  assert.match(anfrage(['A?'], haus, 'Gifhorn', true), /das Haus in Gifhorn für 289\.000\u00a0€\. Vorab habe ich noch eine Frage:\n\nA\?/)
+  assert.doesNotMatch(anfrage(['A?', 'B?'], haus, 'Gifhorn', true), /Besichtigung/)
+  const text = (mehr) => zusammenfassung(haus, { auffaellig: [], fehlt: [], ...mehr })
+  assert.match(text({}), /Mit Nebenkosten/)
+  assert.doesNotMatch(text({ warnungen: ['ohnegrund'] }), /Mit Nebenkosten/)
+})
+test('Versteigerung: Gericht statt Notar, und kein Makler', () => {
+  const haus = { art: 'haus', preis: 200_000, flaeche: 120, land: 'Niedersachsen', provision: 3.57 }
+  const rund = (k) => Object.fromEntries(Object.entries(k).map(([n, w]) => [n, Math.round(w)]))
+  assert.deepEqual(rund(kosten(haus)), { grest: 10_000, notar: 4_000, makler: 7_140, neben: 21_140, gesamt: 221_140 })
+  assert.deepEqual(rund(kosten(haus, ['vermietet', 'versteigerung'])), { grest: 10_000, notar: 1_400, makler: 0, neben: 11_400, gesamt: 211_400 })
+  assert.match(zusammenfassung(haus, { auffaellig: [], fehlt: [], warnungen: ['versteigerung'] }), /Mit Nebenkosten: 211\.400/)
+})
 const wo = (plz, ort, mehr = {}) => {
   const { land, stellen } = findeStellen({ plz, ort, kreise: [], ...mehr })
   return [land, ...stellen.map(stellenName)]
 }
-test('Orte in NRW', () => {
-  assert.deepEqual(wo('48147', 'Münster'), ['Nordrhein-Westfalen', 'Münster'])
-  assert.deepEqual(wo('50823', 'Köln-Ehrenfeld'), ['Nordrhein-Westfalen', 'Köln'])
-  assert.deepEqual(wo('33790', 'Halle'), ['Nordrhein-Westfalen', 'Halle (Westf.)'])
-  assert.deepEqual(wo('45468', 'Mülheim'), ['Nordrhein-Westfalen', 'Mülheim an der Ruhr'])
-  assert.deepEqual(wo('44575', 'Castrop-Rauxel'), ['Nordrhein-Westfalen', 'Castrop-Rauxel'])
-  assert.deepEqual(wo('40227', 'Oberbilk', { land: 'Nordrhein-Westfalen' }), ['Nordrhein-Westfalen'], 'Stadtteil: Besucher muss den Ort wählen')
+test('Postleitzahl und Ort führen direkt zum Gebiet', () => {
+  for (const [plz, ort, land, gebiet] of [
+    ['48147', 'Münster', 'Nordrhein-Westfalen', 'Münster'],
+    ['50823', 'Köln-Ehrenfeld', 'Nordrhein-Westfalen', 'Köln'],
+    ['33790', 'Halle', 'Nordrhein-Westfalen', 'Halle (Westf.)'],
+    ['44575', 'Castrop-Rauxel', 'Nordrhein-Westfalen', 'Castrop-Rauxel'],
+    ['38518', 'Gifhorn', 'Niedersachsen', 'Landkreis Gifhorn'],
+    ['30880', 'Laatzen', 'Niedersachsen', 'Region Hannover, Großraum Hannover'],
+    ['69502', 'Hemsbach', 'Baden-Württemberg', 'Rhein-Neckar-Kreis'],
+    ['84095', 'Furth', 'Bayern', 'Landkreis Landshut'],
+    ['35510', 'Butzbach', 'Hessen', 'Wetteraukreis, ohne Rhein-Main-Gebiet'],
+    ['63450', 'Hanau', 'Hessen', 'Main-Kinzig-Kreis, Rhein-Main-Gebiet'],
+    ['21614', 'Buxtehude', 'Niedersachsen', 'Landkreis Stade, Großraum Hamburg'],
+    ['06108', 'Halle', 'Sachsen-Anhalt', 'Halle (Saale)'],
+    ['60311', 'Frankfurt', 'Hessen', 'Frankfurt am Main'],
+    ['15230', 'Frankfurt', 'Brandenburg', 'Frankfurt (Oder)'],
+    ['23552', 'Hansestadt Lübeck', 'Schleswig-Holstein', 'Lübeck'],
+    ['61348', 'Bad Homburg vor der Höhe', 'Hessen', 'Bad Homburg'],
+  ]) assert.deepEqual(wo(plz, ort), [land, gebiet], plz + ' ' + ort)
 })
-test('Orte im übrigen Deutschland', () => {
-  assert.deepEqual(wo('38518', 'Gifhorn'), ['Niedersachsen', 'Landkreis Gifhorn'])
-  assert.deepEqual(wo('04315', 'Leipzig'), ['Sachsen', 'Leipzig'])
-  assert.deepEqual(wo('06108', 'Halle'), ['Sachsen-Anhalt', 'Halle (Saale)'])
-  assert.deepEqual(wo('60311', 'Frankfurt'), ['Hessen', 'Frankfurt am Main'])
-  assert.deepEqual(wo('15230', 'Frankfurt'), ['Brandenburg', 'Frankfurt (Oder)'])
-  assert.deepEqual(wo('10437', 'Prenzlauer Berg', { land: 'Berlin' }), ['Berlin', 'Berlin'])
-  assert.deepEqual(wo('27568', 'Mitte', { land: 'Bremen' }), ['Bremen', 'Bremerhaven'])
-  assert.deepEqual(wo('23552', 'Hansestadt Lübeck'), ['Schleswig-Holstein', 'Lübeck'])
-  assert.deepEqual(wo('61348', 'Bad Homburg vor der Höhe'), ['Hessen', 'Bad Homburg'])
+test('Zwei Gebiete, eine Postleitzahl: Der Ortsname entscheidet', () => {
+  assert.deepEqual(wo('85570', 'Markt Schwaben'), ['Bayern', 'Landkreis Ebersberg'])
+  assert.deepEqual(wo('24113', 'Kiel'), ['Schleswig-Holstein', 'Kiel'])
+  assert.deepEqual(wo('24113', 'Molfsee'), ['Schleswig-Holstein', 'Kreis Rendsburg-Eckernförde'])
+  assert.deepEqual(wo('59969', 'Hallenberg'), ['Nordrhein-Westfalen', 'Hallenberg'])
+  assert.deepEqual(wo('59969', 'Bromskirchen'), ['Hessen', 'Landkreis Waldeck-Frankenberg'])
+  assert.deepEqual(wo('24113', undefined, { vielleicht: ['Traumhaus', 'Molfsee'] }), ['Schleswig-Holstein', 'Kreis Rendsburg-Eckernförde'], 'Name aus der Überschrift')
+  assert.deepEqual(wo('98530', undefined, { kreise: ['Hildburghausen'] }), ['Thüringen', 'Landkreis Hildburghausen'], 'Landkreis aus dem Text')
+  assert.deepEqual(wo('22145', 'Rahlstedt'), [undefined, 'Hamburg', 'Kreis Stormarn, ohne Großraum Hamburg'], 'Stadtteil: Der Besucher wählt')
+  assert.deepEqual(wo('22145', 'Rahlstedt', { land: 'Hamburg' }), ['Hamburg', 'Hamburg'])
 })
-test('Gleiche Namen in anderen Ländern werden nicht verwechselt', () => {
-  assert.deepEqual(wo('23758', 'Oldenburg'), [undefined], 'Oldenburg in Holstein ist nicht Oldenburg (Oldb)')
-  assert.deepEqual(wo('53577', 'Neustadt'), [undefined])
-  assert.deepEqual(wo('49586', 'Neuenkirchen'), [undefined])
-  assert.deepEqual(wo('64839', 'Münster', { land: 'Hessen' }), ['Hessen'])
+test('Gleicher Ortsname, andere Gegend: Die Postleitzahl entscheidet', () => {
+  assert.deepEqual(wo('23758', 'Oldenburg'), ['Schleswig-Holstein', 'Kreis Ostholstein'], 'Oldenburg in Holstein ist nicht Oldenburg (Oldb)')
+  assert.deepEqual(wo('53577', 'Neustadt'), ['Rheinland-Pfalz', 'Landkreis Neuwied'])
+  assert.deepEqual(wo('49586', 'Neuenkirchen'), ['Niedersachsen', 'Landkreis Osnabrück'])
+  assert.deepEqual(wo('64839', 'Münster'), ['Hessen', 'Landkreis Darmstadt-Dieburg, ohne Rhein-Main-Gebiet'])
+  assert.deepEqual(wo('63450', 'Hanau', { land: 'Bayern' }), ['Hessen', 'Main-Kinzig-Kreis, Rhein-Main-Gebiet'], 'Bundesland falsch gelesen')
 })
-test('Landkreis aus dem Text, mehrere Teilgebiete zur Auswahl', () => {
-  assert.deepEqual(wo('84307', 'Eggenfelden', { land: 'Bayern', kreise: ['Rottal-Inn'] }), ['Bayern', 'Landkreis Rottal-Inn'])
-  assert.deepEqual(wo('21614', 'Buxtehude', { kreise: ['Umkreis', 'Stade'] }), ['Niedersachsen', 'Landkreis Stade, Großraum Hamburg', 'Landkreis Stade, ohne Küste'])
+test('Postleitzahl ohne bekannten Ortsnamen', () => {
+  assert.deepEqual(wo('81477'), ['Bayern', 'München'])
+  assert.deepEqual(wo('40227', 'Oberbilk'), ['Nordrhein-Westfalen', 'Düsseldorf'])
+  assert.deepEqual(wo('10437', 'Prenzlauer Berg'), ['Berlin', 'Berlin'])
+  assert.deepEqual(wo('27568', 'Mitte'), ['Bremen', 'Bremerhaven'])
+  assert.deepEqual(wo('04315', 'Volkmarsdorf'), ['Sachsen', 'Leipzig'])
+  // Breddorf hat zwei Postleitzahlen, diese kennt die Liste nur für den Nachbarkreis
+  assert.deepEqual(wo('27726', 'Breddorf'), ['Niedersachsen', 'Landkreis Osterholz', 'Landkreis Rotenburg (Wümme)'])
+  // Diese Nummer gibt es nicht: Der Name muss reichen
+  assert.deepEqual(wo('38999', 'Gifhorn'), ['Niedersachsen', 'Landkreis Gifhorn'])
+  assert.deepEqual(wo('38999', 'Winkel'), [undefined])
+})
+test('Ortsname ohne Postleitzahl', () => {
+  assert.deepEqual(wo(undefined, 'Velpke'), ['Niedersachsen', 'Landkreis Helmstedt'])
+  assert.deepEqual(wo(undefined, 'Münster'), ['Nordrhein-Westfalen', 'Münster'], 'Großstadt vor kleinen Orten')
+  assert.deepEqual(wo(undefined, 'Münster', { land: 'Hessen' }), ['Hessen', 'Landkreis Darmstadt-Dieburg, ohne Rhein-Main-Gebiet'])
+  assert.deepEqual(wo(undefined, 'Hof'), ['Bayern', 'Hof'])
+  assert.deepEqual(wo(undefined, 'Mülheim an der Ruhr'), ['Nordrhein-Westfalen', 'Mülheim an der Ruhr'])
+  assert.deepEqual(wo(undefined, 'Halle'), [undefined, 'Halle (Saale)', 'Halle (Westf.)', 'Landkreis Grafschaft Bentheim', 'Landkreis Holzminden'])
+  assert.deepEqual(wo(undefined, 'Linden', { kreise: ['Dithmarschen'] }), ['Schleswig-Holstein', 'Kreis Dithmarschen'])
+  assert.deepEqual(wo(undefined, 'Eggenfelden', { land: 'Bayern', kreise: ['Rottal-Inn'] }), ['Bayern', 'Landkreis Rottal-Inn'])
+  assert.deepEqual(wo(undefined, 'Kleinkleckersdorf', { kreise: ['Rottal-Inn'] }), ['Bayern', 'Landkreis Rottal-Inn'], 'nur der Landkreis')
+  assert.deepEqual(wo(undefined, 'Berg am Laim'), ['Bayern', 'München'], 'Stadtteil von München und keine der Gemeinden namens Berg')
+  assert.deepEqual(wo(undefined, 'Berg am Wald'), [undefined], 'unbekannt und auch keine der Gemeinden namens Berg')
+  assert.deepEqual(wo(undefined, 'Neuenkirchen'), [undefined], 'zu viele, da hilft nur die Suche')
+})
+test('Verkürzte und abgekürzte Namen', () => {
+  assert.deepEqual(wo(undefined, 'Frankenthal (Pfalz)'), ['Rheinland-Pfalz', 'Frankenthal (Pfalz)'])
+  for (const n of ['Neustadt', 'Neunkirchen']) assert.deepEqual(wo(undefined, n), [undefined], 'Zu viele Orte dieses Namens, dann hilft auch kein Landkreis')
+  assert.deepEqual(wo(undefined, undefined, { kreise: ['Mühldorf'] }), ['Bayern', 'Landkreis Mühldorf am Inn'])
+  assert.deepEqual(wo(undefined, 'Linden', { kreise: ['Altenkirchen', 'Gießen'] }), ['Hessen', 'Landkreis Gießen, ohne Stadt Gießen'])
+  assert.deepEqual(wo(undefined, 'Kleinkleckersdorf', { kreise: ['Lindau'] }), ['Bayern', 'Landkreis Lindau (Bodensee)'])
+  assert.deepEqual(wo(undefined, 'St. Augustin'), ['Nordrhein-Westfalen', 'Sankt Augustin'])
+  assert.deepEqual(wo(undefined, 'Sankt Wendel'), ['Saarland', 'Landkreis St. Wendel'])
+  assert.deepEqual(wo('25335', 'Neuendorf bei Elmshorn'), ['Schleswig-Holstein', 'Kreis Steinburg'])
+  assert.deepEqual(wo(undefined, 'Frankfurt/Main'), ['Hessen', 'Frankfurt am Main'])
+})
+test('Ort nur aus der Überschrift: gilt, wenn es ihn gibt', () => {
+  assert.deepEqual(wo(undefined, undefined, { vielleicht: ['Gifhorn'] }), ['Niedersachsen', 'Landkreis Gifhorn'])
+  assert.deepEqual(wo('81477', undefined, { land: 'Bayern', kreise: ['München'], vielleicht: ['München', 'München-Obersendling', 'Kooperation'] }), ['Bayern', 'München'], 'Stadt vor Landkreis')
+  assert.deepEqual(wo(undefined, undefined, { vielleicht: ['Kooperation'] }), [undefined])
+  assert.deepEqual(wo('38518', 'Gifhorn', { vielleicht: ['Köln'] }), ['Niedersachsen', 'Landkreis Gifhorn'], 'Der gelesene Ort geht vor')
+  // Zwei verschiedene Orte in den Überschriften: Der Besucher wählt
+  assert.deepEqual(wo(undefined, undefined, { vielleicht: ['Gifhorn', 'Köln'] }), [undefined, 'Köln', 'Landkreis Gifhorn'])
+})
+test('Jede Gemeinde: vom Anzeigentext bis zum Preisgebiet', async () => {
+  const falsch = [], auswahl = []
+  for (const { n, plz: [[von]], stelle } of GEMEINDEN.filter((g) => g.plz.length)) {
+    const plz = String(von).padStart(5, '0'), soll = stellenName(stelle)
+    const { land, stellen } = await pruefeText(`Einfamilienhaus zum Kauf\nHauptstraße 5, ${plz} ${n}\nKaufpreis: 300.000 €\nWohnfläche: 120 m²`)
+    const ist = stellen.map(stellenName)
+    if (!ist.includes(soll) || land !== stellenLand(stelle)) falsch.push(`${plz} ${n}: ${ist.join(' / ')}`)
+    else if (ist.length > 1) auswahl.push(n)
+  }
+  assert.deepEqual(falsch, [])
+  // Gleicher Name, gleiche Postleitzahl, aber zwei Kreise
+  assert.ok(auswahl.length < 6, auswahl.join())
+})
+test('Suche nach Landkreisen auf der Karte', () => {
+  const liste = (s) => sucheRegion(s).map(voll)
+  for (const s of ['Landkreis Gifhorn', 'LK Gifhorn', 'Gifhorn']) assert.deepEqual(liste(s), ['Landkreis Gifhorn'], s)
+  assert.deepEqual(liste('München'), ['München', 'Landkreis München'])
+  assert.deepEqual(liste('Landkreis München'), ['Landkreis München', 'München'])
 })
 test('Suche von Hand', () => {
-  assert.equal(stellenName(sucheStelle('köln')[0]), 'Köln')
-  assert.equal(stellenName(sucheStelle('gifhorn', 'Niedersachsen')[0]), 'Landkreis Gifhorn')
-  assert.ok(sucheStelle('min', 'Bayern').every((s) => stellenLand(s) !== 'Nordrhein-Westfalen'))
+  const liste = (...x) => sucheStelle(...x).map(trefferName)
+  assert.deepEqual(liste('30880'), ['Laatzen (Region Hannover, Großraum Hannover)'])
+  assert.deepEqual(liste('50667'), ['Köln'])
+  assert.deepEqual(liste('24113'), ['Kiel', 'Molfsee (Kreis Rendsburg-Eckernförde)'])
+  assert.equal(liste('köln')[0], 'Köln')
+  assert.equal(liste('laatz')[0], 'Laatzen (Region Hannover, Großraum Hannover)')
+  assert.equal(liste('gifhorn', 'Niedersachsen')[0], 'Gifhorn (Landkreis Gifhorn)')
+  assert.ok(!liste('gifhorn').includes('Landkreis Gifhorn'), 'Stadt und gleichnamiger Landkreis führen zum selben Gebiet')
+  assert.equal(liste('rottal')[0], 'Landkreis Rottal-Inn')
+  assert.ok(liste('neuenkirchen').length === 8)
+  assert.equal(liste('neuenkirchen', 'Bayern').length, 8, 'Das Bundesland sortiert nur')
+  assert.equal(stellenLand(sucheStelle('münster', 'Hessen')[0]), 'Hessen')
+  assert.deepEqual(liste('  '), [])
+  assert.deepEqual(liste('Bad Homburg vor der Höhe'), ['Bad Homburg'])
+  assert.equal(liste('St. Augustin')[0], 'Sankt Augustin')
+  assert.equal(liste('sankt wendel')[0], 'St. Wendel (Landkreis St. Wendel)')
+  // Schon beim Tippen der Postleitzahl stehen passende Orte da
+  assert.ok(liste('3851').includes('Gifhorn (Landkreis Gifhorn)'))
+  assert.deepEqual(liste('0431'), ['Leipzig'])
+  assert.deepEqual(liste('00'), [])
+  // So wird es am ehesten eingetippt oder eingefügt
+  assert.deepEqual(liste('38518 Gifhorn'), ['Gifhorn (Landkreis Gifhorn)'])
+  assert.deepEqual(liste('Rahlstedt, 22145')[0], 'Hamburg')
+  for (const s of ['Landkreis Gifhorn', 'Kreis Gifhorn', 'LK Gifhorn']) assert.deepEqual(liste(s), ['Landkreis Gifhorn'], s)
+  assert.deepEqual(liste('Region Hannover'), ['Region Hannover, Großraum Hannover', 'Region Hannover, ländliche Gemeinden'])
+  assert.equal(liste('Kreis Kleve')[0], 'Kleve')
+  assert.ok(liste('landkreis').length)
+  assert.deepEqual(liste('Frankenthal (Pfalz)'), ['Frankenthal (Pfalz)'])
+  assert.deepEqual(liste('Gehlberg'), ['Gehlberg (Suhl)'])
+})
+
+test('Die Großstadt in der Nähe ist nicht der Ort', async () => {
+  const lage = async (text) => { const b = await pruefeText(text + '\nKaufpreis: 300.000 €\nWohnfläche: 120 m²'); return [b.land, ...b.stellen.map(stellenName)] }
+  assert.deepEqual(await lage('Einfamilienhaus zum Kauf in Bernau bei Berlin'), ['Brandenburg', 'Landkreis Barnim, Umland Berlin'])
+  assert.deepEqual(await lage('Einfamilienhaus zum Kauf in Kleinmachnow\nNur 10 Minuten bis Berlin'), ['Brandenburg', 'Landkreis Potsdam-Mittelmark, Umland Berlin'])
+  assert.deepEqual(await lage('Einfamilienhaus zum Kauf\nOrt: Wentorf bei Hamburg'), ['Schleswig-Holstein', 'Kreis Herzogtum Lauenburg, Großraum Hamburg'])
+  assert.deepEqual(await lage('Einfamilienhaus zum Kauf\nOrt: Kleinkleckersdorf\nIn 20 Minuten sind Sie in Hamburg.'), [undefined])
+  assert.deepEqual(await lage('Einfamilienhaus zum Kauf in Velpke\nUnser Büro in Bayern ist täglich besetzt.'), ['Niedersachsen', 'Landkreis Helmstedt'])
+  for (const s of ['in Kleinkleckersdorf bei Hamburg', 'in Traumlage\nNur 10 Minuten bis Berlin', 'im Grünen\nIn der Nähe von Bremen', 'im Umland Berlin']) assert.deepEqual(await lage('Einfamilienhaus zum Kauf ' + s), [undefined], s)
+  assert.deepEqual(await lage('Einfamilienhaus zum Kauf in Neuenkirchen\nMit der Bahn in die Metropole Hamburg'), [undefined], 'gibt es zu oft')
+  // Steht kein anderer Ort da, zählt die Stadt
+  assert.deepEqual(await lage('Einfamilienhaus zum Kauf in Traumlage\nMitten in Berlin'), ['Berlin', 'Berlin'])
+  assert.deepEqual(await lage('Einfamilienhaus zum Kauf in Berlin-Mahlsdorf'), ['Berlin', 'Berlin'])
+  // Das Bundesland hilft weiter, wenn es mehrere Orte dieses Namens gibt
+  assert.deepEqual(await lage('Einfamilienhaus zum Kauf in Bernau\nWohnen im schönen Brandenburg'), ['Brandenburg', 'Landkreis Barnim, Umland Berlin'])
+})
+
+test('Ortsname aus der Postleitzahl oder der Überschrift', async () => {
+  const ort = async (kopf) => (await pruefeText('Einfamilienhaus zum Kauf' + kopf + '\nKaufpreis: 300.000 €\nWohnfläche: 120 m²')).angebot.ort
+  assert.equal(await ort('\n81477'), 'München')
+  assert.equal(await ort(' in Velpke'), 'Velpke')
+  assert.equal(await ort('\n40227 Oberbilk'), 'Oberbilk', 'Gelesenes bleibt stehen')
+  assert.equal(await ort('\n25474'), undefined, 'Drei Gemeinden teilen sich die Nummer')
+  assert.equal(await ort(' in Traumlage'), undefined)
+  // Der Zusatz in der Klammer entscheidet, wenn es ihn gibt
+  assert.equal(await ort(' in Hamm (Sieg)'), 'Hamm (Sieg)')
+  assert.equal(await ort(' in Münster (Wolbeck)'), 'Münster')
+  assert.equal(await ort(' in Köln (provisionsfrei)'), 'Köln')
+  assert.equal(await ort('\nLandkreis Gifhorn'), undefined, 'Der Landkreis ist kein Ort')
 })
 
 const ganz = (text) => {
@@ -85,4 +302,66 @@ test('Neubau', () => {
   const w = vergleiche(s, { art: 'wohnung', haus: 'f', baujahr: 2020, preis: 500000, flaeche: 80 })
   assert.match(w.was, /2010 bis 2018/)
   assert.match(w.hinweis, /Neuere Gebäude/)
+})
+
+test('Ergebnis als kurzer Text zum Weiterschicken', () => {
+  const haus = { art: 'haus', haus: 'd', preis: 312_000, flaeche: 128.4, land: 'Bayern', baujahr: 1972, provision: 3.57 }
+  const text = (e, s, mehr = {}) => zusammenfassung(e, { ort: 'Eggenfelden', vergleich: s && vergleiche(s, e), auffaellig: [], fehlt: [], ...mehr }).replace(/\u00a0/g, ' ')
+  const [rottal] = findeStellen({ ort: 'Eggenfelden', kreise: ['Rottal-Inn'] }).stellen, [neuss] = findeStellen({ plz: '41460', ort: 'Neuss', kreise: [] }).stellen
+  assert.equal(text(haus, rottal, { auffaellig: ['Ölheizung oder Nachtspeicher', 'Vermietet'], fehlt: ['Genaue Adresse'], quelle: 'https://beispiel.de/haus?id=7' }), [
+    'Doppelhaushälfte, Reihenendhaus · Eggenfelden · 312.000 € · 128,4 m² · Baujahr 1972',
+    '2.430 €/m². Durchschnitt für Reihenhäuser und Doppelhaushälften: 2.250 bis 2.500 €/m² (Landkreis Rottal-Inn, 2024). Das Angebot liegt genau in diesem Bereich.',
+    'Fällt auf: Ölheizung oder Nachtspeicher, Vermietet', 'Fehlt noch: Genaue Adresse', 'Mit Nebenkosten: 340.298 €',
+    'https://beispiel.de/haus?id=7', 'Geprüft mit https://immopruef.de/kostenloser-expose-check',
+  ].join('\n'))
+  assert.match(text({ ...haus, preis: 400_000 }, rottal), /Das Angebot liegt 25 % über der oberen Grenze\./)
+  assert.match(text({ ...haus, preis: 200_000 }, rottal), /Das Angebot liegt 31 % unter der unteren Grenze\./)
+  const nrw = { ...haus, haus: 'r', land: 'Nordrhein-Westfalen' }, mitte = vergleiche(neuss, nrw).durchschnitt * haus.flaeche
+  assert.match(text({ ...nrw, preis: mitte }, neuss), /€\/m² \((?:Neuss|Rhein-Kreis Neuss), 2025\)\. Das Angebot liegt etwa beim Durchschnitt\./)
+  assert.match(text({ ...nrw, preis: mitte * 1.2 }, neuss), /Das Angebot liegt 20 % über dem Durchschnitt\./)
+  // Ohne Ort und Bundesland bleibt nur, was sicher ist
+  assert.equal(text({ ...haus, land: '' }, null, { ort: undefined }), 'Doppelhaushälfte, Reihenendhaus · 312.000 € · 128,4 m² · Baujahr 1972\n2.430 €/m²\nGeprüft mit https://immopruef.de/kostenloser-expose-check')
+})
+
+test('Was nicht im Text steht, behauptet der Check nicht', async () => {
+  const lies = async (t) => eckdaten(await pruefeText(`${t}\n48143 Münster\nKaufpreis: 345.000 €\nWohnfläche: 84 m²`))
+  const kurz = (e) => kurzfassung(e, 'Münster').replace(/\u00a0/g, ' ')
+  // Weder Wohnung noch Haus: Dann fehlt noch etwas für ein Ergebnis
+  const offen = await lies('Drei Zimmer mit Aussicht')
+  assert.equal(offen.art, undefined)
+  assert.equal(vollstaendig(offen), false)
+  assert.equal(kurz(offen), 'Münster · 345.000 € · 84 m²')
+  assert.equal(vollstaendig({ ...offen, art: 'wohnung' }), true)
+  assert.deepEqual(punkteFuer(undefined, true).map((p) => p.id), ['baujahr', 'energie', 'heizung', 'adresse'])
+  // Ein Haus, aber welches?
+  const haus = await lies('Haus zu verkaufen')
+  assert.equal(vollstaendig(haus), true)
+  assert.equal(kurz(haus), 'Haus · Münster · 345.000 € · 84 m²')
+  assert.equal(kurz(await lies('Reihenmittelhaus')), 'Reihenmittelhaus · Münster · 345.000 € · 84 m²')
+  // Verglichen wird dann mit freistehenden Häusern, das Ergebnis sagt es dazu
+  const [s] = findeStellen({ plz: '48143', ort: 'Münster', kreise: [] }).stellen
+  assert.match(vergleiche(s, haus).was, /freistehende/)
+  assert.deepEqual(vergleiche(s, haus), vergleiche(s, { ...haus, haus: 'f' }))
+})
+
+/** Oben im Text, weiter unten, Gebiet des Vergleichs. Leer: Der Besucher wählt selbst. */
+const ORTSANGABEN = [
+  ['Haus zu verkaufen\n38518 Gifhorn OT Gamsen', '', 'Gifhorn'], ['Haus zu verkaufen\n38518 Gifhorn-Gamsen', '', 'Gifhorn'], ['Haus zu verkaufen\nDE-38518 Gifhorn', '', 'Gifhorn'], ['Haus zu verkaufen\nD-38518 Gifhorn', '', 'Gifhorn'],
+  ['Haus zu verkaufen\nGifhorn (38518)', '', 'Gifhorn'], ['Haus zu verkaufen\n38518, Gifhorn', '', 'Gifhorn'], ['Haus zu verkaufen\nLage: Gifhorn', '', 'Gifhorn'],
+  ['Haus zu verkaufen\n38518 Gifhorn/Gamsen', '', 'Gifhorn'], ['Haus zu verkaufen\n38518 Gifhorn (Gamsen)', '', 'Gifhorn'], ['Haus zu verkaufen\nPLZ: 38518\nOrt: Gifhorn', '', 'Gifhorn'], ['Haus zu verkaufen\nPLZ/Ort: 38518 Gifhorn', '', 'Gifhorn'], ['Haus zu verkaufen\nPLZ\n38518\nOrt\nGifhorn', '', 'Gifhorn'],
+  ['Einfamilienhaus in Gifhorn', '', 'Gifhorn'], ['Einfamilienhaus in 38518 Gifhorn', '', 'Gifhorn'],
+  ['Einfamilienhaus in Gifhorn-Süd', '', 'Gifhorn'], ['Einfamilienhaus, Gifhorn, Niedersachsen', '', 'Gifhorn'], ['Haus kaufen in Gifhorn (Kreis)', '', 'Gifhorn'], ['Einfamilienhaus im Landkreis Gifhorn', '', 'Gifhorn'], ['Haus zu verkaufen\nLandkreis: Gifhorn', '', 'Gifhorn'], ['Haus zu verkaufen\nKreis Gifhorn', '', 'Gifhorn'],
+  ['Einfamilienhaus in Frankfurt am Main', '', 'Frankfurt'], ['Einfamilienhaus\n60313 Frankfurt', '', 'Frankfurt'], ['Einfamilienhaus\n60313 Frankfurt a.M.', '', 'Frankfurt'], ['Einfamilienhaus\n60313 Frankfurt/Main', '', 'Frankfurt'], ['Einfamilienhaus\n15230 Frankfurt (Oder)', '', 'Frankfurt (Oder)'], ['Einfamilienhaus\n15230 Frankfurt/Oder', '', 'Frankfurt (Oder)'],
+  ['Einfamilienhaus\n06108 Halle (Saale)', '', 'Halle'], ['Einfamilienhaus\n06108 Halle an der Saale', '', 'Halle'], ['Einfamilienhaus\n97209 Veitshöchheim', '', 'Würzburg'], ['Einfamilienhaus in Veitshöchheim bei Würzburg', '', 'Würzburg'], ['Einfamilienhaus\n82319 Starnberg', '', 'Starnberg'], ['Einfamilienhaus am Starnberger See', '', ''],
+  ['Einfamilienhaus\n67098 Bad Dürkheim', '', 'Dürkheim'], ['Einfamilienhaus\n67098 Dürkheim', '', 'Dürkheim'], ['Einfamilienhaus\n61348 Bad Homburg vor der Höhe', '', 'Bad Homburg'], ['Einfamilienhaus\n26121 Oldenburg (Oldb)', '', 'Oldenburg'], ['Einfamilienhaus\n26121 Oldenburg i.O.', '', 'Oldenburg'],
+  ['Einfamilienhaus\n10115 Berlin Mitte', '', 'Berlin'], ['Einfamilienhaus\n12555 Berlin-Köpenick', '', 'Berlin'], ['Einfamilienhaus\n20095 Hamburg', '', 'Hamburg'], ['Einfamilienhaus\n28195 Bremen', '', 'Bremen'], ['Einfamilienhaus\n40476 Düsseldorf-Derendorf', '', 'Düsseldorf'], ['Einfamilienhaus\n48143 Münster (Westf.)', '', 'Münster'],
+  ['Einfamilienhaus\n45127 Essen, Stadtmitte', '', 'Essen'], ['Einfamilienhaus\n59555 Lippstadt / Bad Waldliesborn', '', 'Lippstadt'], ['Einfamilienhaus\nMusterweg 5\n59555 Lippstadt', '', 'Lippstadt'], ['Einfamilienhaus\n33098 PADERBORN', '', 'Paderborn'], ['Einfamilienhaus\n53111 Bonn, Nordrhein-Westfalen', '', 'Bonn'],
+  ['Einfamilienhaus mit Garten', '\nDas Haus liegt in 38518 Gifhorn, nur 30 Minuten von Wolfsburg.', 'Gifhorn'], ['Einfamilienhaus mit Garten', '\nDas Haus liegt im schönen Gifhorn.', ''], ['Einfamilienhaus mit Garten', '\nGifhorn ist eine Kreisstadt in Niedersachsen.', ''],
+  ['Einfamilienhaus mit Garten\n38518 Gifhorn', '\nIhr Ansprechpartner\nMuster Immobilien GmbH\nBahnhofstr. 3\n30159 Hannover\nTelefon 0511 12345', 'Gifhorn'], ['Einfamilienhaus mit Garten', '\nIhr Ansprechpartner\nMuster Immobilien GmbH\nBahnhofstr. 3\n30159 Hannover\nTelefon 0511 12345', ''],
+]
+test('Ortsangaben in vielen Schreibweisen', async () => {
+  for (const [oben, unten, soll] of ORTSANGABEN) {
+    const { stellen } = await pruefeText(`${oben}\nKaufpreis: 349.000 €\nWohnfläche: 140 m²\nBaujahr: 1978${unten}`), namen = stellen.map(stellenName)
+    assert.ok(soll ? namen.length === 1 && namen[0].includes(soll) : namen.length !== 1, `${JSON.stringify(oben + unten)}: ${namen.join(', ') || 'nichts'} statt ${soll || 'Auswahl'}`)
+  }
 })

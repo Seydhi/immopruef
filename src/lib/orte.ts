@@ -8,9 +8,24 @@ export const jeQm = (n: number) => `${zahl(n)}\u00a0€/m²`
 
 const glatt = (s: string) => s.toLowerCase().replace(/ß/g, 'ss')
 const ascii = (s: string) => glatt(s).replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue')
-/** „Köln“, „koeln“ und „koln“ finden dieselbe Stadt */
-const formen = (s: string) => [ascii(s), glatt(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '')].map((x) => x.replace(/[^a-z0-9]+/g, ' ').trim())
+const GEMERKT = new Map<string, string[]>()
+/** „Köln“, „koeln“ und „koln“ finden dieselbe Stadt, „St. Augustin“ findet Sankt Augustin */
+function formen(s: string): string[] {
+  let f = GEMERKT.get(s)
+  if (!f) {
+    const worte = [ascii(s), glatt(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '')].map((x) => x.replace(/[^a-z0-9]+/g, ' ').trim())
+    GEMERKT.set(s, f = [...new Set(worte.flatMap((x) => [x, x.replace(/\bst (?=.)/g, 'sankt ')]))])
+  }
+  return f
+}
 export const kennung = (name: string) => ascii(name).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+/** Zum Vergleichen: „St. Wendel“ und „Sankt Wendel“ sind derselbe Ort */
+export const namensform = (name: string) => kennung(name).replace(/\bst-/g, 'sankt-')
+/** „Frankfurt am Main“ → „Frankfurt“ und „am Main“ */
+export const zerlegt = (n: string): [string, string] => {
+  const i = n.search(/ ?[(/]| (?:am|an|im|in|a\.|b\.|bei|ob|vorm?) /)
+  return i < 0 ? [n, ''] : [n.slice(0, i), n.slice(i)]
+}
 
 /** Beste Treffer zuerst: gleicher Name, dann gleicher Anfang, dann Wortanfang mitten im Namen */
 export function sucheName<T>(text: string, liste: T[], name: (t: T) => string, gewicht: (t: T) => number, hoechstens = 8): T[] {

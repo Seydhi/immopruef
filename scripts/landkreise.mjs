@@ -6,6 +6,8 @@
  * https://redaktion-akoga.niedersachsen.de/startseite/download/daten_der_immobilienmarktberichte/download-daten-des-immobilienmarktberichtes-201850.html
  *   daten2025.csv      Kennzahlen je Teilregion (Preisklassen, keine Einzelwerte)
  *   sub2025.geojson    Umrisse der Teilregionen, EPSG:25832
+ * Schreibt außerdem src/lib/gemeinden.json: welcher Ort und welche Postleitzahl zu welchem Gebiet gehört (gemeinden.mjs),
+ * und src/lib/stadtteile.json: Stadtteile großer Städte, die so heißen wie anderswo eine Gemeinde.
  * Verwendet werden nur Abb_4_55 (freistehende Ein- und Zweifamilienhäuser) und Abb_4_60 (Reihenhäuser und
  * Doppelhaushälften). Beide Spalten stimmen mit den gedruckten Karten überein. Abb_4_92 (gebrauchte
  * Wohnungen) weicht vom gedruckten Bericht ab und darf nicht benutzt werden.
@@ -13,6 +15,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { gemeindeliste, holeGemeinden } from './gemeinden.mjs'
 import { karte } from './karte.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -124,7 +127,8 @@ function benenne(roh, land) {
   return mitArt(s, 'Stadt')
 }
 
-const id = (x) => (/berlin/i.test(x.name) ? 'berlin' : String(Number(x.id)))
+// Berlin hat in der CSV keine lesbare Nummer („1,1e+08“). Das Umland heißt „Barnim, Ldkr.- Umland Berlin“ und zählt nicht dazu.
+const id = (x) => (/^berlin/i.test(x.name) ? 'berlin' : String(Number(x.id)))
 const zeilen = csv(readFileSync(resolve(ordner, 'daten2025.csv'), 'utf8')).filter((r) => Number(r.BERJ) === JAHR)
 const umrisse = JSON.parse(readFileSync(resolve(ordner, 'sub2025.geojson'), 'utf8')).features.map((f) => ({
   id: id({ id: f.properties.SUBKREIS_ID, name: f.properties.SUBKREISNAME }),
@@ -132,6 +136,7 @@ const umrisse = JSON.parse(readFileSync(resolve(ordner, 'sub2025.geojson'), 'utf
   ringe: (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates).flat(),
 }))
 const bild = karte(umrisse, { breite: 900, toleranz: 1000 })
+if (Object.keys(bild.flaechen).length !== zeilen.length) throw new Error(`${zeilen.length} Teilregionen, aber ${Object.keys(bild.flaechen).length} Umrisse`)
 
 const laender = [...new Set(zeilen.map((r) => r.B_Land_Name))].sort((a, b) => a.localeCompare(b, 'de'))
 const regionen = [], flaechen = [], numeriert = new Map()
@@ -159,5 +164,15 @@ regionen.sort((a, b) => a.l - b.l || a.n.localeCompare(b.n, 'de') || (a.t === 'S
 const schreibe = (datei, daten) => { const s = JSON.stringify(daten); writeFileSync(resolve(ROOT, datei), s + '\n'); console.log(datei, Math.round(s.length / 1024), 'KB') }
 schreibe('src/lib/landkreise.json', { jahr: JAHR, grenzen: KLASSEN, laender, regionen, flaechen: flaechen.map((f) => [regionen.indexOf(f.reg), f.h, f.r]) })
 schreibe('src/lib/landkreise-karte.json', { b: bild.breite, h: bild.hoehe, grenzen: bild.grenzen, flaechen: flaechen.map((f) => bild.flaechen[f.k]), mitte: flaechen.map((f) => bild.mitte[f.k]) })
+/** Wie voll() in src/lib/landkreise.ts */
+const voll = (r) => [r.t && r.t !== 'Stadt' ? `${r.t} ${r.n}` : r.n, r.teil].filter(Boolean).join(', ')
+if (new Set(regionen.map(voll)).size !== regionen.length) throw new Error('Zwei Gebiete heißen gleich')
+const ringe = new Map(umrisse.map((u) => [u.id, u.ringe]))
+const { gemeinden, stadtteile } = gemeindeliste(
+  await holeGemeinden(resolve(ordner)),
+  flaechen.map((f) => ({ name: voll(f.reg), stadt: f.reg.t === 'Stadt' ? f.reg.n : undefined, land: laender[f.reg.l], ringe: ringe.get(f.k) })),
+)
+schreibe('src/lib/gemeinden.json', gemeinden)
+schreibe('src/lib/stadtteile.json', stadtteile)
 console.log(zeilen.length, 'Teilregionen,', regionen.length, 'Regionen,', laender.length, 'Länder')
 if (process.argv[3] === 'namen') for (const l of laender) console.log('\n' + l + ': ' + regionen.filter((r) => laender[r.l] === l).map((r) => `${r.n}${r.t ? ' (' + r.t + ')' : ''}${r.teil ? ', ' + r.teil : ''}${r.f.length > 1 ? ' ×' + r.f.length : ''}`).join('; '))
