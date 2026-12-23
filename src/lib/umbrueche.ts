@@ -19,6 +19,10 @@ const NEUE_ANGABE = /^(?:ca|rd|ab|bis|von|zzgl|inkl|mtl)(?![a-zäöüß])\.? ?[\
 /** Klein geschriebene Wörter. Überschriften und Beschriftungen haben kaum welche. */
 const woerter = (zeile: string) => zeile.match(/(?<![\wäöüß-])(?!(?:ca|inkl|zzgl|mtl|qm)(?![\wäöüß]))[a-zäöüß]{2,}(?![\wäöüß-])/g)?.length ?? 0
 
+const MONAT = '(?:Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)'
+/** „zum 31. / Dezember 2025“ und „31. Dezember / 2025“ */
+const IM_DATUM = new RegExp(String.raw`(?<!\d)\d{1,2}\.\n${MONAT}(?![a-zäöüß])|(?<!\d)\d{1,2}\. ${MONAT}\n(?:19|20)\d\d(?!\d)`)
+
 /** Die Zeile davor ist voll. Geht ihr Satz in der nächsten weiter? */
 function gehtWeiter(vor: string, z: string): boolean {
   const n = woerter(vor), lang = vor.length >= 35, zahl = /^\d/.test(z)
@@ -42,7 +46,7 @@ export function ohneUmbrueche(text: string): string {
     // In eine volle Zeile hätte das nächste Wort nicht mehr gepasst
     const breite = Math.max(...zeilen.slice(Math.max(0, i - 3), i + 3).map((x) => x.length))
     const voll = !!z && breite <= 140 && vor.length >= 22 && vor.length + 1 + z.split(' ', 1)[0].length > breite * 0.8
-    aus += ((/\d$/.test(vor) && EINHEIT_VORN.test(z)) || (voll && gehtWeiter(vor, z)) ? ' ' : '\n') + z
+    aus += ((/\d$/.test(vor) && EINHEIT_VORN.test(z)) || IM_DATUM.test(`${vor.slice(-16)}\n${z.slice(0, 12)}`) || (voll && gehtWeiter(vor, z)) ? ' ' : '\n') + z
   }
   return aus
 }

@@ -102,7 +102,7 @@ export default function SofortCheck() {
       return setMeldung({
         nichts: 'In diesem Text haben wir kein Kaufangebot gefunden. Kopieren Sie am besten die ganze Seite des Angebots.',
         miete: 'Das sieht nach einem Mietangebot aus. Der Check ist für Wohnungen und Häuser, die verkauft werden.',
-        liste: 'Das ist eine Trefferliste mit mehreren Angeboten. Öffnen Sie ein Angebot und kopieren Sie dessen Text.',
+        liste: 'In diesem Text stehen mehrere Angebote. Öffnen Sie eines davon und kopieren Sie dessen Text.',
         projekt: 'Hier werden mehrere Wohnungen oder Häuser zusammen angeboten. Kopieren Sie nur den Text zu einer davon.',
         verkauft: 'Laut diesem Text ist das Objekt schon verkauft oder reserviert. Ein Preis steht nicht mehr da.',
         grundstueck: <>Hier wird ein Grundstück ohne Haus angeboten. Der Check ist für Wohnungen und Häuser, die verkauft werden. <a href="/blog/grundstueck-kaufen-worauf-achten" className={LINK}>Worauf Sie beim Kauf eines Grundstücks achten sollten</a></>,
@@ -118,7 +118,7 @@ export default function SofortCheck() {
       return zeige()
     }
     setVonHand(true)
-    if (a.preis && a.flaeche) return setMeldung('Wohnung oder Haus? Das steht nicht im Text. Bitte wählen Sie es unten aus.')
+    if (a.preis && a.flaeche) return setMeldung('Wohnung oder Haus? Das haben wir im Text nicht gefunden. Bitte wählen Sie es unten aus.')
     setMeldung(`${a.preis ? 'Die Wohnfläche' : a.flaeche ? 'Den Preis' : 'Preis und Wohnfläche'} haben wir im Text nicht gefunden. Bitte unten eintragen.`)
   }
 

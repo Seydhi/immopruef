@@ -39,7 +39,7 @@ const NOCHMAL = 'klicken Sie dort noch einmal auf ImmoPrüf.'
 const MELDUNGEN: Record<Exclude<Angebot['status'], 'angebot'>, string> = {
   nichts: `Auf dieser Seite haben wir kein Kaufangebot gefunden. Öffnen Sie eine Wohnung oder ein Haus und ${NOCHMAL}`,
   miete: 'Das sieht nach einem Mietangebot aus. Der Check ist für Wohnungen und Häuser, die verkauft werden.',
-  liste: `Das ist eine Trefferliste mit mehreren Angeboten. Öffnen Sie ein Angebot und ${NOCHMAL}`,
+  liste: `Auf dieser Seite stehen mehrere Angebote. Öffnen Sie eines davon und ${NOCHMAL}`,
   projekt: `Hier werden mehrere Wohnungen oder Häuser zusammen angeboten. Öffnen Sie eine davon und ${NOCHMAL}`,
   verkauft: 'Laut dieser Seite ist das Objekt schon verkauft oder reserviert. Ein Preis steht nicht mehr da.',
   grundstueck: 'Hier wird ein Grundstück ohne Haus angeboten. Der Check ist für Wohnungen und Häuser, die verkauft werden.',
@@ -94,10 +94,11 @@ async function lies(versuch = 0): Promise<Gelesen | Meldung> {
   }
   // Ort, Angaben und Adresse der Seite gehören dann nicht dazu
   if (anderes && befund !== ganz) return { befund, da: befund.angebot.da }
-  // Eingeklappte Texte: Was dort steht, fehlt nicht. Werte übernehmen wir daraus nicht, manchmal gehören sie zu anderen Angeboten.
+  // Eingeklappte Texte: Was dort steht, fehlt nicht. Werte gelten nur, wenn dort derselbe Kaufpreis steht.
   const versteckt = await pruefeText(teile.map((t) => t.versteckt).join('\n'))
   const da = new Set<Punkt>([...befund.angebot.da, ...ganz.angebot.da, ...versteckt.angebot.da.filter((d) => d !== 'adresse')])
-  return { befund, da: [...da], adresse: haupt.adresse }
+  const { mitReitern } = await import('../src/lib/expose')
+  return { befund: { ...befund, angebot: mitReitern(befund.angebot, versteckt.angebot) }, da: [...da], adresse: haupt.adresse }
 }
 
 const ARTEN = [{ id: 'wohnung' as const, label: 'Wohnung' }, ...HAUSARTEN.map((h) => (h.id === 'f' ? { ...h, label: 'Freistehendes Haus' } : h))]
@@ -118,9 +119,9 @@ function Ergebnis({ befund: b, da, adresse }: Gelesen) {
         <div className="bg-white border border-gold/40 rounded-xl p-4 mb-4">
           {offen ? <Eckdatenfelder e={e} makler={a.provision} spalten="grid-cols-2 gap-3" aendere={aendere} /> : (
             <>
-              {!e.art && <Auswahl titel="Was wird angeboten? Das steht nicht auf der Seite." moeglich={ARTEN} onChange={(x) => aendere(x === 'wohnung' ? { art: x } : { art: 'haus', haus: x })} />}
+              {!e.art && <Auswahl titel="Was wird angeboten? Das haben wir auf der Seite nicht gefunden." moeglich={ARTEN} onChange={(x) => aendere(x === 'wohnung' ? { art: x } : { art: 'haus', haus: x })} />}
               {(!a.preis || !a.flaeche) && <>
-              <p className="text-sm text-ink leading-relaxed mb-3">{a.preis || a.flaeche ? 'Diese Angabe steht nicht auf der Seite. Tragen Sie sie bitte ein.' : 'Diese Angaben stehen nicht auf der Seite. Tragen Sie sie bitte ein.'}</p>
+              <p className="text-sm text-ink leading-relaxed mb-3">{a.preis || a.flaeche ? 'Diese Angabe haben wir auf der Seite nicht gefunden. Tragen Sie sie bitte ein.' : 'Diese Angaben haben wir auf der Seite nicht gefunden. Tragen Sie sie bitte ein.'}</p>
               <div className="grid grid-cols-2 gap-3">
                 {!a.preis && <Field label="Kaufpreis" value={e.preis} onChange={(preis) => aendere({ preis })} suffix="€" step={5000} />}
                 {!a.flaeche && <Field label="Wohnfläche" value={e.flaeche} onChange={(flaeche) => aendere({ flaeche })} suffix="m²" />}

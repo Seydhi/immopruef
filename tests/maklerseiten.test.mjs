@@ -48,6 +48,22 @@ test('Eine Anschrift ohne Beschriftung kann die des Büros sein: Der Ort aus Üb
   assert.deepEqual(lies('Einfamilienhaus in Burgdorf', 'Objektadresse:\nGeorgstraße 12\n30159 Hannover').vielleicht, [], 'beschriftet')
   assert.deepEqual(lies('Einfamilienhaus in Burgdorf\n30159 Hannover', 'Max Muster').vielleicht, [], 'ohne Straße')
 })
+test('Öffnungszeiten stehen unter der Anschrift des Büros', () => {
+  for (const zeiten of ['Mo – Fr, 09:00 – 19:00 Uhr', 'Montag bis Freitag 9 bis 18 Uhr', 'Mo.-Do. 8.00-17.00 Uhr', 'Öffnungszeiten: nach Vereinbarung']) {
+    const a = passt(haus('Ruhige Lage') + `\nBeispielweg 71 · 48151 Münster\n${zeiten}\nLEISTUNGEN`, { plz: undefined, ort: undefined })
+    assert.ok(!a.da.includes('adresse'), zeiten)
+  }
+  passt(haus('Beispielweg 7\n38518 Gifhorn\nBesichtigung: Mo – Fr, 09:00 – 19:00 Uhr'), { plz: '38518', ort: 'Gifhorn' })
+})
+test('„Ort, Bundesland“ oben im Angebot schlägt eine Anschrift weit unten', () => {
+  const seite = (ort, lang) => `Einfamilienhaus mit Garten\n${ort}, Nordrhein-Westfalen\nKaufpreis: 300.000 €\nWohnfläche: 120 m²\n${'Die Zimmer sind hell und gut geschnitten. '.repeat(lang)}\nBeispielweg 71 · 48151 Münster\nBaufinanzierung`
+  const a = passt(seite('Ratingen', 60), { plz: undefined, ort: 'Ratingen', land: 'Nordrhein-Westfalen' })
+  assert.ok(!a.da.includes('adresse'))
+  // Dicht darunter kann es auch die Anschrift des Hauses sein: Beide stehen zur Wahl
+  passt(seite('Ratingen', 2), { plz: '48151', ort: 'Münster', vielleicht: ['Ratingen'] })
+  // Derselbe Ort: Dann hilft die Postleitzahl
+  passt(seite('Münster', 60), { plz: '48151', ort: 'Münster' })
+})
 test('Büro und Objekt im selben Ort', () => {
   passt('38518 Gifhorn, Einfamilienhaus zum Kauf\nKaufpreis: 300.000 €\nWohnfläche: 120 m²\nMuster GmbH\nBeispielweg 1\n38518 Gifhorn\nTel. 030 23125 100', { plz: '38518', ort: 'Gifhorn' })
 })
@@ -143,6 +159,28 @@ test('Nur der Anteil des Käufers zählt als Provision', () => {
     ['Für Verkäufer provisionsfrei. Käuferprovision 4,76 % inkl. MwSt.', 4.76], ['Provision: 3,57 % vom Kaufpreis, Grunderwerbsteuer 5 %', 3.57], ['Verkäuferprovision 2 %, Käuferprovision 3,57 %', 3.57],
     ['Keine Käuferprovision. 3,8 % Zins', 0], ['2,38 % Käuferprovision', 2.38], ['Innenprovision 3 %', undefined], ['Vermittlungsprovision: 3,57 %', 3.57], ['Für Verkäufer provisionsfrei', undefined],
   ]) passt(haus(t), { provision })
+})
+test('Provision als fester Betrag', () => {
+  const satz = (s) => liesExpose(haus(s)).provision
+  for (const [s, soll] of [
+    ['Käuferprovision: 3.000 € inkl. MwSt.', 1], ['Die Vermittlungsprovision 4.500,-€ inkl. gesetzlicher MwSt jeweils für Käufer und Verkäufer', 1.5], ['Provision für den Käufer in Höhe von 6.000 EUR', 2],
+    ['Courtage\n9.000,00 €', 3], ['Maklerprovision pauschal 3.000 € zzgl. MwSt.', 1.19], ['Käuferprovision 3,57 % (10.710 €)', 3.57],
+    ['Verkäuferprovision: 3.000 €', undefined], ['Gesamtprovision: 9.000 €', undefined], ['Provision\nGarage 15.000 €', undefined], ['Provision: auf Anfrage\nHausanschlüsse 12.000 €', undefined], ['Provision 90.000 €', undefined],
+  ]) assert.equal(satz(s), soll, s)
+})
+test('Mindestprovision, Honorar und kleine Preise', () => {
+  const satz = (s, preis = '45.000') => liesExpose(`Eigentumswohnung zu verkaufen\nKaufpreis: ${preis} €\nWohnfläche: 53 m²\n${s}`).provision
+  for (const [s, soll] of [
+    ['Provision\n3,57 % v. KP, min. 3570,00€', 7.9333], ['Käuferprovision 3,57 % inkl. MwSt., mindestens jedoch 2.250 € inkl. MwSt.', 5], ['Provision 3 % zzgl. MwSt., mind. 3.000 € zzgl. MwSt.', 7.9333],
+    ['Honorar\n3.000 € zzgl. MwSt.', 7.9333], ['Maklerhonorar: 3,57 % inkl. MwSt.', 3.57], ['Vermittlungsgebühr 2.250 €', 5], ['Käuferprovision: 5.400 €', 12], ['Architektenhonorar 3.000 €', undefined], ['Honorarberatung ab 900 €', undefined],
+  ]) assert.equal(satz(s), soll, s)
+  // Bei hohen Preisen gilt der Prozentsatz
+  assert.equal(satz('Provision 3,57 %, mindestens 3.570 €', '300.000'), 3.57)
+})
+test('Straße mitten im Satz', () => {
+  const da = (s) => liesExpose(haus('38518 Gifhorn') + '\n' + s).da.includes('adresse')
+  for (const s of ['Die Immobilie befindet sich am Lerchenborn 12c in Gifhorn-Süd in einem ruhigen Wohnumfeld.', 'Das Haus liegt in der Hohlen Gasse 7 in Gifhorn.']) assert.ok(da(s), s)
+  for (const s of ['Die Wohnung befindet sich im Haus 5 in der Mitte.', 'Die Wohnung befindet sich im Aufgang 3 in Gifhorn.', 'Die Schule befindet sich am Lerchenborn 12 in Gifhorn.', 'Das Haus liegt in der Nähe der Gasse in Gifhorn.']) assert.ok(!da(s), s)
 })
 test('Der Kaufpreis schlägt den Sofortkaufpreis', () => {
   passt('Doppelhaushälfte\nKaufpreis\n290.000 €\nWohnfläche\n120 m²\nOptional geht es mit einem Sofortkaufpreis von 325.000 €.\n+ Sofortkaufpreis 325.000 €', { preis: 290000 })

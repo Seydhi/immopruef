@@ -11,7 +11,7 @@ const { findeStellen, sucheStelle, stellenName, stellenLand, trefferName, vergle
 
 const { GEMEINDEN } = await vite.ssrLoadModule('/src/lib/gemeinden.ts')
 const { sucheRegion, voll } = await vite.ssrLoadModule('/src/lib/landkreise.ts')
-const { anfrage, eckdaten, jahrHinweis, kosten, kurzfassung, pruefeText, punkteFuer, vollstaendig, zusammenfassung } = await vite.ssrLoadModule('/src/lib/check.ts')
+const { anfrage, eckdaten, jahrHinweis, kosten, kurzfassung, offenePunkte, pruefeText, punkteFuer, vollstaendig, zusammenfassung } = await vite.ssrLoadModule('/src/lib/check.ts')
 
 test('Überschrift und Anschrift nennen verschiedene Orte: Beide stehen zur Wahl', () => {
   const lage = { plz: '30159', ort: 'Hannover', land: 'Niedersachsen', kreise: [] }
@@ -265,6 +265,30 @@ test('Ortsname aus der Postleitzahl oder der Überschrift', async () => {
   assert.equal(await ort('\nLandkreis Gifhorn'), undefined, 'Der Landkreis ist kein Ort')
 })
 
+test('Berlin, Hamburg und Bremen zählen nur, wo sie die Lage nennen', async () => {
+  const wo = async (s) => { const { land, stellen } = await pruefeText('Einfamilienhaus mit Garten\nKaufpreis: 349.000 €\nWohnfläche: 140 m²\nBaujahr: 1984\n' + s); return [land, ...stellen.map(stellenName)] }
+  for (const s of [
+    'Hamburg erreichen Sie in 40 Minuten.', 'In 20 Minuten sind Sie in Hamburg.', 'Die Metropole Berlin ist gut angebunden.', 'Mit dem Auto sind es 60 km, Berlin liegt also nahe.', 'Lage\nHamburg erreichen Sie in 40 Minuten.',
+    'Viele Pendler arbeiten in Hamburg.', 'Das Haus liegt im Speckgürtel. Berlin erreichen Sie mit der S-Bahn.', 'Arbeitsplätze in Bremen erreichen Sie mit dem Zug.', 'Lage: auf Anfrage\nMit dem Auto erreicht man das Berliner Zentrum in knapp 1 Stunde.\nMuster Immobilien GmbH\nBerlin\n+49 30 23125 100',
+    'Muster Immobilien\nBerlin', 'Muster Immobilien GmbH\nHamburg\n+49 40 1234567', 'Ihr Immobilienmakler in Hamburg', 'Immobilien Berlin', 'Wohnung verkaufen Hamburg', 'Unsere Standorte\nBerlin\nPotsdam', 'Amtsgericht Hamburg', 'Mitglied der Handelskammer Hamburg', 'Finanzamt Berlin',
+  ]) assert.deepEqual(await wo(s), [undefined], s)
+  for (const [s, stadt] of [
+    ['Das Haus liegt in Hamburg.', 'Hamburg'], ['Lage: Berlin', 'Berlin'], ['Ort: Hamburg', 'Hamburg'], ['Adresse: Hamburg', 'Hamburg'], ['Berlin', 'Berlin'], ['Bremen\nDas Haus liegt ruhig.', 'Bremen'], ['Berlin, Pankow', 'Berlin'], ['Hier wohnen Sie mitten in Berlin.', 'Berlin'],
+    ['Hamburg – Lokstedt: Exklusives Haus in begehrter Lage', 'Hamburg'], ['Haus in Berlin, 5 Min. zur U-Bahn', 'Berlin'], ['Das Haus in Hamburg ist 5 Minuten von der U-Bahn entfernt.', 'Hamburg'], ['Einfamilienhaus | Berlin | Garten', 'Berlin'], ['Lage\nHamburg ist eine tolle Stadt zum Leben.', 'Hamburg'],
+  ]) assert.deepEqual(await wo(s), [stadt, stadt], s)
+})
+
+test('Der Ort steht allein in einer Zeile beim Preis', async () => {
+  const gebiete = async (text) => (await pruefeText(text + '\n74 m²\n3 Zimmer\nBaujahr 1968')).stellen.map(stellenName)
+  assert.deepEqual(await gebiete('Angebote\nTeam\nKontakt\nWohnung · Kauf\n3 Zimmer mit Schwarzwaldblick\nFreiburg-Haslach\n298.000 €'), ['Freiburg im Breisgau'])
+  assert.deepEqual(await gebiete('Hamburg-Eppendorf\nEinfamilienhaus mit Garten\nKaufpreis\n298.000 €'), ['Hamburg'])
+  assert.deepEqual(await gebiete('Einfamilienhaus mit Garten\nKaufpreis: 298.000 €\nBad Harzburg'), ['Landkreis Goslar'])
+  // Diese Orte gibt es alle. Als einzelnes Wort ist es aber meist ein Knopf, eine Himmelsrichtung oder ein Raum.
+  for (const wort of ['Lage', 'Essen', 'Senden', 'Norden', 'Kalt', 'Speicher', 'Buchen', 'Hof', 'Regen']) assert.deepEqual(await gebiete(`Übersicht\n${wort}\nGrundriss\nEinfamilienhaus mit Garten\n298.000 €`), [], wort)
+  // Die Überschrift geht vor
+  assert.deepEqual(await gebiete('Bad Harzburg\nEinfamilienhaus zum Kauf in Uelzen\n298.000 €'), ['Landkreis Uelzen'])
+})
+
 const ganz = (text) => {
   const a = liesExpose(text)
   const { stellen } = findeStellen(a)
@@ -308,10 +332,10 @@ test('Ergebnis als kurzer Text zum Weiterschicken', () => {
   const haus = { art: 'haus', haus: 'd', preis: 312_000, flaeche: 128.4, land: 'Bayern', baujahr: 1972, provision: 3.57 }
   const text = (e, s, mehr = {}) => zusammenfassung(e, { ort: 'Eggenfelden', vergleich: s && vergleiche(s, e), auffaellig: [], fehlt: [], ...mehr }).replace(/\u00a0/g, ' ')
   const [rottal] = findeStellen({ ort: 'Eggenfelden', kreise: ['Rottal-Inn'] }).stellen, [neuss] = findeStellen({ plz: '41460', ort: 'Neuss', kreise: [] }).stellen
-  assert.equal(text(haus, rottal, { auffaellig: ['Ölheizung oder Nachtspeicher', 'Vermietet'], fehlt: ['Genaue Adresse'], quelle: 'https://beispiel.de/haus?id=7' }), [
-    'Doppelhaushälfte, Reihenendhaus · Eggenfelden · 312.000 € · 128,4 m² · Baujahr 1972',
+  assert.equal(text({ ...haus, bauform: 'Reihenendhaus' }, rottal, { auffaellig: ['Ölheizung', 'Vermietet'], fehlt: ['Genaue Adresse'], quelle: 'https://beispiel.de/haus?id=7' }), [
+    'Reihenendhaus · Eggenfelden · 312.000 € · 128,4 m² · Baujahr 1972',
     '2.430 €/m². Durchschnitt für Reihenhäuser und Doppelhaushälften: 2.250 bis 2.500 €/m² (Landkreis Rottal-Inn, 2024). Das Angebot liegt genau in diesem Bereich.',
-    'Fällt auf: Ölheizung oder Nachtspeicher, Vermietet', 'Fehlt noch: Genaue Adresse', 'Mit Nebenkosten: 340.298 €',
+    'Fällt auf: Ölheizung, Vermietet', 'Fehlt noch: Genaue Adresse', 'Mit Nebenkosten: 340.298 €',
     'https://beispiel.de/haus?id=7', 'Geprüft mit https://immopruef.de/kostenloser-expose-check',
   ].join('\n'))
   assert.match(text({ ...haus, preis: 400_000 }, rottal), /Das Angebot liegt 25 % über der oberen Grenze\./)
@@ -320,7 +344,29 @@ test('Ergebnis als kurzer Text zum Weiterschicken', () => {
   assert.match(text({ ...nrw, preis: mitte }, neuss), /€\/m² \((?:Neuss|Rhein-Kreis Neuss), 2025\)\. Das Angebot liegt etwa beim Durchschnitt\./)
   assert.match(text({ ...nrw, preis: mitte * 1.2 }, neuss), /Das Angebot liegt 20 % über dem Durchschnitt\./)
   // Ohne Ort und Bundesland bleibt nur, was sicher ist
-  assert.equal(text({ ...haus, land: '' }, null, { ort: undefined }), 'Doppelhaushälfte, Reihenendhaus · 312.000 € · 128,4 m² · Baujahr 1972\n2.430 €/m²\nGeprüft mit https://immopruef.de/kostenloser-expose-check')
+  assert.equal(text({ ...haus, land: '' }, null, { ort: undefined }), 'Doppelhaushälfte oder Reihenendhaus · 312.000 € · 128,4 m² · Baujahr 1972\n2.430 €/m²\nGeprüft mit https://immopruef.de/kostenloser-expose-check')
+})
+
+test('Steht nur das Alter des Dachs da, fehlt nur noch das der Fenster', () => {
+  const da = (s) => liesExpose('Einfamilienhaus mit Garten\n38518 Gifhorn\nKaufpreis: 349.000 €\nWohnfläche: 140 m²\nBaujahr: 1984\n' + s).da
+  const punkt = (gelesen) => { const p = offenePunkte(punkteFuer('haus', true, 1984), gelesen).find((x) => x.id === 'dach'); return p && [p.label, p.frage] }
+  assert.deepEqual(punkt(da('Garage')), ['Alter von Dach und Fenstern', 'Wann wurden Dach und Fenster zuletzt erneuert?'])
+  assert.deepEqual(punkt(da('Dachsanierung in 2010')), ['Alter der Fenster', 'Wann wurden die Fenster zuletzt erneuert?'])
+  assert.deepEqual(punkt(da('Neue Fenster (2015)')), ['Alter des Dachs', 'Wann wurde das Dach zuletzt erneuert?'])
+  assert.deepEqual(punkt(da('Dachfenster 2015 erneuert')), ['Alter von Dach und Fenstern', 'Wann wurden Dach und Fenster zuletzt erneuert?'])
+  assert.equal(punkt(da('Dach 2010 neu gedeckt, Fenster 2015 erneuert')), undefined)
+  // In der Erweiterung kommt ein Teil aus einem eingeklappten Abschnitt
+  assert.equal(punkt([...da('Dachsanierung in 2010'), ...da('Neue Fenster (2015)')]), undefined)
+  // Alle anderen Punkte bleiben, wie sie sind
+  assert.deepEqual(offenePunkte(punkteFuer('haus', true, 1984), ['energie', 'grundstueck']).map((p) => p.id), ['baujahr', 'heizung', 'dach', 'adresse'])
+})
+
+test('Die Zusammenfassung nennt das Haus so wie das Angebot', async () => {
+  for (const [titel, soll] of [['Reihenendhaus mit Garten', 'Reihenendhaus'], ['Reiheneckhaus mit Garten', 'Reihenendhaus'], ['Eckreihenhaus mit Garten', 'Reihenendhaus'], ['Doppelhaushälfte mit Garten', 'Doppelhaushälfte'], ['DHH mit Garten', 'Doppelhaushälfte'], ['Haushälfte mit Garten', 'Doppelhaushälfte'],
+    ['Reihenmittelhaus mit Garten', 'Reihenmittelhaus'], ['Bungalow mit Garten', 'Freistehendes Haus']]) {
+    const e = eckdaten(await pruefeText(titel + '\n38518 Gifhorn\nKaufpreis: 300.000 €\nWohnfläche: 120 m²'))
+    assert.equal(kurzfassung(e).split(' · ')[0], soll, titel)
+  }
 })
 
 test('Was nicht im Text steht, behauptet der Check nicht', async () => {

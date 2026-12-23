@@ -1,6 +1,6 @@
 // Ergebnis des kostenlosen Checks, gleich auf der Website und in der Browser-Erweiterung.
 import { useState, type ReactNode } from 'react'
-import { anfrage, imBau, jahrHinweis, kosten, ohneBoden, punkteFuer, zusammenfassung, type Eckdaten, type Pruefpunkt, type Punkt } from '../../lib/check'
+import { anfrage, imBau, jahrHinweis, kosten, offenePunkte, ohneBoden, punkteFuer, zusammenfassung, type Eckdaten, type Pruefpunkt, type Punkt } from '../../lib/check'
 import type { Warnzeichen } from '../../lib/expose'
 import type { Floskel } from '../../lib/maklersprache'
 import { GREST, eur, grestSatzFor, pct } from '../../lib/kaufnebenkosten'
@@ -89,7 +89,7 @@ function Kosten({ e, angenommen, warnungen, seite, onLand }: { e: Eckdaten; ange
         <>
           <Row label="Grunderwerbsteuer" sub={`${e.land}, ${pct(grestSatzFor(e.land))}`} value={eur(k.grest)} />
           {versteigerung ? <Row label="Gericht und Grundbuch" sub="rund 0,7 % des Gebots" value={eur(k.notar)} /> : <Row label="Notar und Grundbuch" sub="ca. 2 % des Kaufpreises" value={eur(k.notar)} />}
-          {k.makler > 0 && <Row label="Maklerprovision" sub={pct(e.provision) + (angenommen ? ', der übliche Satz. Im Angebot steht dazu nichts.' : '')} value={eur(k.makler)} />}
+          {k.makler > 0 && <Row label="Maklerprovision" sub={pct(e.provision) + (angenommen ? ', der übliche Satz. Im Angebot haben wir keinen gefunden.' : '')} value={eur(k.makler)} />}
           <Row label="Gesamtkosten des Kaufs" sub={`${versteigerung ? 'Verkehrswert' : 'Kaufpreis'} plus ${eur(k.neben)} Nebenkosten`} value={eur(k.gesamt)} strong />
         </>
       )}
@@ -170,7 +170,7 @@ export default function CheckErgebnis({ e, da, ausText = false, warnzeichen = []
 }) {
   const warnungen = warnzeichen.map((w) => w.id)
   const punkte = punkteFuer(e.art, ausText, e.baujahr, warnungen.includes('ohnegrund'))
-  const fehlt = punkte.filter((p) => !da.includes(p.id) && !(p.id === 'baujahr' && e.baujahr))
+  const fehlt = offenePunkte(punkte, e.baujahr ? [...da, 'baujahr'] : da)
   const klartext = floskeln.slice(0, 5)
   const stand = useVergleich(e, stellen, onLand)
   const text = zusammenfassung(e, {
@@ -197,6 +197,7 @@ export default function CheckErgebnis({ e, da, ausText = false, warnzeichen = []
             {warnzeichen.map((w) => (
               <li key={w.id} className="border-l-2 border-green-mid pl-3">
                 <div className="text-sm font-medium text-ink">{w.titel}</div>
+                {w.stelle && <p className="text-[13px] text-ink leading-relaxed break-words">„{w.stelle}“</p>}
                 <p className="text-[13px] text-ink-mid leading-relaxed">{w.text} <a href={`${seite}/blog/${w.artikel}`} className={LINK}>Mehr dazu</a></p>
               </li>
             ))}

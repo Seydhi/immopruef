@@ -8,6 +8,8 @@ export interface Eckdaten {
   art: Objekt
   /** Leer, wenn das Angebot nur „Haus“ sagt. Verglichen wird dann mit freistehenden Häusern. */
   haus?: Hausart
+  /** So nennt das Angebot ein Haus der Art d */
+  bauform?: Angebot['bauform']
   preis: number
   flaeche: number
   /** Leer, solange das Bundesland nicht feststeht */
@@ -27,11 +29,11 @@ export const HAUSARTEN: { id: Hausart; label: string }[] = [
   { id: 'r', label: 'Reihenmittelhaus' },
   { id: 'm', label: 'Mehrfamilienhaus' },
 ]
-const hausname = (h?: Hausart) => (!h ? 'Haus' : h === 'f' ? 'Freistehendes Haus' : HAUSARTEN.find((x) => x.id === h)!.label)
+const hausname = ({ haus: h, bauform }: Eingabe) => (!h ? 'Haus' : h === 'f' ? 'Freistehendes Haus' : h === 'd' ? bauform ?? 'Doppelhaushälfte oder Reihenendhaus' : HAUSARTEN.find((x) => x.id === h)!.label)
 
 /** „Wohnung · Essen · 209.000 € · 76 m² · Baujahr 1965“ */
 export const kurzfassung = (e: Eingabe, ort?: string) =>
-  [e.art === 'wohnung' ? 'Wohnung' : e.art && hausname(e.haus), ort, e.preis >= 1000 && eur(e.preis), e.flaeche >= 5 && `${zahl(e.flaeche)}\u00a0m²`, e.baujahr && `Baujahr ${e.baujahr}`].filter(Boolean).join(' · ')
+  [e.art === 'wohnung' ? 'Wohnung' : e.art && hausname(e), ort, e.preis >= 1000 && eur(e.preis), e.flaeche >= 5 && `${zahl(e.flaeche)}\u00a0m²`, e.baujahr && `Baujahr ${e.baujahr}`].filter(Boolean).join(' · ')
 
 /** Reicht das für ein Ergebnis? */
 export const vollstaendig = (e: Eingabe): e is Eckdaten => !!e.art && e.preis >= 1000 && e.flaeche >= 5
@@ -65,6 +67,15 @@ const BAUVERTRAG: Punkt[] = ['energie', 'baubeschreibung', 'festpreis']
 export const punkteFuer = (art: Objekt | undefined, ausText: boolean, baujahr?: number, ohneGrund = false) => PUNKTE.filter((p) =>
   (!p.nur || p.nur === art) && (p.bau ?? imBau(baujahr, ohneGrund)) === imBau(baujahr, ohneGrund) && (ohneGrund ? BAUVERTRAG.includes(p.id) : p.id !== 'festpreis')
   && !(ausText && p.id === 'fotos') && !(jung(baujahr) && (p.id === 'heizung' || p.id === 'dach')))
+
+const NUR_FENSTER = { label: 'Alter der Fenster', warum: 'Neue Fenster gehören zu den teuersten Einzelposten einer Sanierung.', frage: 'Wann wurden die Fenster zuletzt erneuert?' }
+const NUR_DACH = { label: 'Alter des Dachs', warum: 'Ein neues Dach gehört zu den teuersten Einzelposten einer Sanierung.', frage: 'Wann wurde das Dach zuletzt erneuert?' }
+/** Was im Angebot fehlt. Steht nur das Alter des Dachs da, fehlt noch das der Fenster. */
+export function offenePunkte(punkte: Pruefpunkt[], da: Punkt[]): Pruefpunkt[] {
+  const dach = da.includes('dachjahr'), fenster = da.includes('fensterjahr')
+  return punkte.filter((p) => !da.includes(p.id) && !(p.id === 'dach' && dach && fenster))
+    .map((p) => (p.id === 'dach' && (dach || fenster) ? { ...p, ...(dach ? NUR_FENSTER : NUR_DACH) } : p))
+}
 
 export const jahrHinweis = (j: number): string | null => {
   if (j < 1500 || j > 2040) return null
@@ -154,7 +165,7 @@ export const ladeVergleich = () => import('./vergleich')
 export async function pruefeText(text: string, umfeld?: Angebot): Promise<Befund> {
   const [{ liesExpose }, vergleich] = await Promise.all([import('./expose'), ladeVergleich()])
   const angebot = liesExpose(text.slice(0, 80_000))
-  if (umfeld && !angebot.art) Object.assign(angebot, { art: umfeld.art, haus: umfeld.haus })
+  if (umfeld && !angebot.art) Object.assign(angebot, { art: umfeld.art, haus: umfeld.haus, bauform: umfeld.bauform })
   if (umfeld && !angebot.plz && !angebot.ort) {
     const { plz, ort, land, landUnsicher, vielleicht, kreise } = umfeld
     Object.assign(angebot, { plz, ort, land, landUnsicher, vielleicht, kreise })
@@ -168,7 +179,7 @@ export async function pruefeText(text: string, umfeld?: Angebot): Promise<Befund
 
 /** Was im Text steht, als Eingabe für das Ergebnis. Fehlt die Provision, gilt der übliche Satz. */
 export const eckdaten = ({ angebot: a, land }: Befund): Eingabe => ({
-  art: a.art, haus: a.haus, preis: a.preis ?? 0, flaeche: a.flaeche ?? 0, land: land ?? '',
+  art: a.art, haus: a.haus, bauform: a.bauform, preis: a.preis ?? 0, flaeche: a.flaeche ?? 0, land: land ?? '',
   baujahr: a.baujahr, provision: a.provision ?? MAKLER_DEFAULT, miete: a.miete,
 })
 

@@ -7,8 +7,9 @@ import { ohneUmbrueche } from './umbrueche.ts'
 export type Objekt = 'wohnung' | 'haus'
 /** f freistehendes Haus, d Doppelhaushälfte oder Reihenendhaus, r Reihenmittelhaus, m Mehrfamilienhaus */
 export type Hausart = 'f' | 'd' | 'r' | 'm'
-export type Angabe = 'baujahr' | 'energie' | 'heizung' | 'hausgeld' | 'ruecklage' | 'protokolle' | 'grundstueck' | 'dach' | 'adresse' | 'baubeschreibung' | 'festpreis'
-export interface Warnzeichen { id: string; titel: string; text: string; artikel: string }
+export type Angabe = 'baujahr' | 'energie' | 'heizung' | 'hausgeld' | 'ruecklage' | 'protokolle' | 'grundstueck' | 'dach' | 'dachjahr' | 'fensterjahr' | 'adresse' | 'baubeschreibung' | 'festpreis'
+/** stelle: der Satz oder die Zeile aus dem Angebot */
+export interface Warnzeichen { id: string; titel: string; text: string; artikel: string; stelle?: string }
 
 export interface Angebot {
   /**
@@ -18,6 +19,8 @@ export interface Angebot {
   status: 'angebot' | 'miete' | 'liste' | 'projekt' | 'verkauft' | 'grundstueck' | 'nichts'
   art?: Objekt
   haus?: Hausart
+  /** So heißt ein Haus der Art d im Angebot */
+  bauform?: 'Doppelhaushälfte' | 'Reihenendhaus'
   preis?: number
   flaeche?: number
   grundstueck?: number
@@ -90,6 +93,8 @@ const ABKUERZUNG = /\b(ca|bj|inkl|incl|zzgl|lt|bzw|etwa|nr|str|mind|max|evtl|jh|
 /** Was seit dem letzten Satzende kam. Der Punkt in „rd. 62.000 €“ beendet keinen Satz. */
 const letzterSatz = (text: string) => text.replace(ABKUERZUNG, '$1 ').replace(/\b(rd|mwst|ust|gem|insg|ges|mtl)\. ?/gi, '$1 ').split(/\n|[.!?] /).pop()!
 const saetze = (text: string) => text.replace(ABKUERZUNG, '$1 ')
+  // „1988 kam der Anbau dazu. In diesem Zuge wurde das Dach erneuert“: Das Jahr gilt auch für den zweiten Satz
+  .replace(/(?<!\d)((?:19|20)\d\d)(?!\d)([^.!?\n\d]{0,170}[.!][ \n])In diesem (?:Zuge?|Zusammenhang|Rahmen)(?= [^.!?\n]{0,30}(?:wurden?|haben|hat|erhielt)(?![a-zäöüß]))/g, '$1$2$1')
   // „1996 saniert. Dabei wurden Dach und Fenster erneuert“: Das Jahr steht im Satz davor
   .replace(/[.!][ \n](?=(?:Dabei|Damals|Hierbei|Gleichzeitig|Zeitgleich|In diesem Zug|Im Zuge) [^.!?\n]{0,30}(?:wurden?|haben|hat|erhielt)(?![a-zäöüß]))/g, ' ')
   // „Baujahr Heizung“ und das Jahr stehen in Tabellen oft untereinander
@@ -128,7 +133,7 @@ const BESCHRIFTUNG: [RegExp, Feld, Einheit][] = [
   [/^baujahr (?:lt|laut|gemäß|gem)\.? (?:energie|e-?)ausweis$/i, 'baujahrAusweis', 'jahr'],
   [/^(?:letzte )?(?:modernisierung|sanierung)$|^modernisiert$|^baujahr (?:der )?(?:anlagentechnik|haustechnik|heizung\w*)$|^(?:anlagentechnik|haustechnik|heizung\w*) baujahr$/i, 'sonst', 'jahr'],
   [/^(?:monatliches )?(?:haus|wohn)geld(?: ?\(?(?:(?:pro|im) monat|mtl\.?|monatlich|\/ ?monat)\)?)?$/i, 'hausgeld', '€'],
-  [/^(?:instandhaltungs|erhaltungs)?rücklagen?$/i, 'ruecklage', '€'],
+  [/^(?:stand (?:der )?)?(?:instandhaltungs|erhaltungs)?rücklagen?(?:,? ?\(?(?:stand:?|zum|per|am) (?:\d{1,2}[./]){0,2}\d{4}\)?)?$/i, 'ruecklage', '€'],
   [/^(?:netto-?)?kaltmiete(?: (?:pro|im) monat| mtl\.?| monatlich)?$/i, 'miete', '€'],
   [/^(?:(?:käufer|makler)-?)?(?:provision|courtage)(?: \(?für (?:den )?käufer\)?)?$/i, 'provision', '%'],
   [/^(?:warmmiete|nebenkosten|heizkosten|kaution|(?:kauf)?preis (?:für |je |pro )?(?:den |die |einen )?(?:garage|carport|tiefgarage[a-z]*|(?:tg-|außen)?stellplatz).*)$/i, 'sonst', '€'],
@@ -161,21 +166,25 @@ interface Lesart { punkte: number; aus: [Feld, number][]; /** Zeile des zuletzt 
  * Bei Kleinanzeigen steht der Wert unter der Beschriftung, bei ImmoScout24 oben auf der Seite darüber und weiter unten
  * daneben. Es gewinnt die Lesart, bei der am meisten zusammenpasst. Jeder Wert zählt nur einmal, jeder Wechsel kostet.
  */
+const GANZER_SATZ = /^(?:\S+ ){3,}\S+[.!?]$/
 function paare(zeilen: string[]): [Feld, number][] {
   const z = zeilen.map(deute)
   const aus: [Feld, number][] = []
-  // Spalten aus einem PDF: erst alle Beschriftungen, dann alle Werte. Jeder Wert steht dann gleich weit unter seiner Beschriftung.
+  // Spalten: erst alle Beschriftungen, dann alle Werte, oder umgekehrt. Jeder Wert steht dann gleich weit unter oder über seiner Beschriftung.
   for (let i = 0; i < z.length; i++) {
     if (!z[i]?.feld) continue
     const reihe = [i]
-    for (let k = i + 1; k < i + 30 && k < z.length && z[k]?.wert === undefined; k++) if (z[k]?.feld) reihe.push(k)
-    for (let ab = 2; ab <= 30 && reihe.length > 1; ab++) {
+    // Ein ganzer Satz oder ein zweiter Kaufpreis gehört nicht mehr zur selben Spalte, sondern zum Rechner weiter unten
+    for (let k = i + 1; k < i + 30 && k < z.length && z[k]?.wert === undefined && !GANZER_SATZ.test(zeilen[k]) && !(z[k]?.feld === 'preis' && reihe.some((j) => z[j]!.feld === 'preis')); k++) if (z[k]?.feld) reihe.push(k)
+    // Es gilt der Abstand, bei dem die meisten Paare aufgehen
+    let paar: { ab: number; block: number[] } = { ab: 0, block: [i] }
+    for (let n = 4; n <= 61 && reihe.length > 1; n++) {
+      const weit = n >> 1, ab = n % 2 ? -weit : weit
       if (!passung(z[i]!, z[i + ab])) continue
-      const block = reihe.filter((k) => k < i + ab), ende = block[block.length - 1]
-      if (block.length < 2 || !block.every((k) => passung(z[k]!, z[k + ab])) || z.slice(ende + 1, ende + ab + 1).some((x) => x?.feld)) continue
-      for (const k of block) { aus.push([z[k]!.feld!, z[k + ab]!.wert!]); z[k] = z[k + ab] = null }
-      break
+      const block = reihe.filter((k) => k < i + weit), ende = block[block.length - 1]
+      if (block.length > paar.block.length && block.every((k) => passung(z[k]!, z[k + ab])) && !(ab > 0 ? z.slice(ende + 1, ende + ab + 1) : z.slice(i + ab, i)).some((x) => x?.feld)) paar = { ab, block }
     }
+    if (paar.ab) for (const k of paar.block) { aus.push([z[k]!.feld!, z[k + paar.ab]!.wert!]); z[k] = z[k + paar.ab] = null }
   }
   const mit = ({ punkte, aus, bis }: Lesart, b: Zeile, zeile: number, wechsel: number): Lesart => {
     const p = zeile === bis ? 0 : passung(b, z[zeile])
@@ -464,6 +473,29 @@ function jahrGenannt(saetze: string[], wort: RegExp, baujahr?: number): boolean 
   }))
 }
 
+/** Eine Zeile wie „Modernisierungen 2019:“, „Kernsanierung 1996/1997“ oder nur „2019“ */
+const JAHR_ALS_KOPF = /^(?=.{4,90}$)([^\d:]*)(?<!\d)((?:19[5-9]|20[0-4])\d)(?!\d)(?: ?[-–/] ?\d{2,4})?\)?([^\d:]{0,60})(:?)$/
+const ARBEITEN = /sanier|modernis|renovier|erneuer|umbau|umgebaut|maßnahme|arbeiten|investi|instand/i
+const STICHPUNKT = /^[-–•·*✓✔►▪»>+] ?(?=[^\d\s])/
+/** Unter „Modernisierungen 2019:“ gilt das Jahr für jeden Punkt der Liste */
+function unterJahr(text: string): string[] {
+  const zeilen = text.split('\n').map((z) => z.trim()).filter(Boolean), aus: string[] = []
+  zeilen.forEach((z, i) => {
+    const kopf = z.match(JAHR_ALS_KOPF)
+    if (!kopf || STICHPUNKT.test(z)) return
+    const arbeiten = ARBEITEN.test(kopf[1] + kopf[3])
+    // „Baujahr“ und „1975“ stehen oft untereinander. Dann ist das Jahr ein Wert und keine Überschrift.
+    if (!arbeiten && (!/^(?:im jahr|in)? ?$/i.test(kopf[1]) || kopf[3].trim() || (!kopf[4] && /^(?!.*\d).*(?::$|jahr|sanier|modernis|renovier|verfügbar|bezug)/i.test(zeilen[i - 1] ?? '')))) return
+    const punkte = STICHPUNKT.test(zeilen[i + 1] ?? '')
+    if (!punkte && !(arbeiten && kopf[4])) return
+    for (const p of zeilen.slice(i + 1, i + 16)) {
+      if (punkte ? !STICHPUNKT.test(p) : p.length > 60 || /[:.]/.test(p)) break
+      if (!/(?:19|20)\d\d/.test(p)) aus.push(`${kopf[2]} wurden ${p.replace(STICHPUNKT, '')}`)
+    }
+  })
+  return aus
+}
+
 const KREIS = String.raw`(?<![\wäöüß-])[A-ZÄÖÜ][\wäöüß]{1,30}(?:-[A-ZÄÖÜ]?[\wäöüß]{1,30}){0,4}(?: (?:am|an der|im|in der|a\. ?d\.) [A-ZÄÖÜ][\wäöüß]{1,30})?`
 
 /** „zzgl. MwSt.“ direkt nach dem Prozentsatz, aber nicht „inkl. MwSt. zzgl. Notar“ */
@@ -475,11 +507,20 @@ const VON_PRIVAT = new RegExp([
   String.raw`makler(?:anfragen|anrufe)?(?: sind)? (?:zwecklos|unerwünscht|nicht erwünscht|bitte nicht)`, String.raw`(?<![a-zäöüß])makler (?:ist|sind) (?:keiner?|nicht) (?:dabei|beteiligt)`,
   String.raw`(?<!(?:immobilien?|häuser|wohnungen|angebote|anzeigen|objekte) )(?<![a-zäöüß])direkt (?:vom|von den|durch (?:den|die)) eigentümer(?:in|n)?(?![a-zäöüß?]| (?:gesucht|kaufen))`, String.raw`(?<![a-zäöüß])privatverkauf(?= ?(?:$|[\n,.;!|)–-]))`,
 ].join('|'), 'i')
-function liesProvision(text: string, felder: [Feld, number][] = []): number | undefined {
+/** „Vermittlungsprovision 3.000,- €“ */
+const MINDESTENS = new RegExp(String.raw`(?<![a-zäöüß])(?:mindestens|mind\.?|min\.?)(?: jedoch| aber)?,? ${BETRAG} ?€`, 'i')
+const FESTE_PROVISION = new RegExp(String.raw`(?<![a-zäöüß-])(?!gesamt|verkäufer|innen|mindest)[\wäöüß-]{0,20}(?:provision|courtage):?(?: (?:für|des|vom|den|der|die|käufers?|erwerbers?|beträgt|ist|in|höhe|von|i\.? ?h\.? ?v\.?|pauschal[a-z]*|fest[a-z]*|einmalig[a-z]*|ca\.?|nur):?){0,6} ?${BETRAG} ?€`, 'gi')
+function liesProvision(text: string, felder: [Feld, number][] = [], preis?: number): number | undefined {
   const flach = text.replace(/\n/g, ' ').replace(/(?<=\d) ?(?:prozent|v\. ?h\.)(?![a-zäöüß])/gi, ' %')
     // „inkl. 19 % MwSt.: 3,57 %“: Der Steuersatz stört beim Lesen
     .replace(/(?<![\d.,])(?:16|19)(?:,0+)? ?% ?(?=[^%\d]{0,12}(?:mwst|mehrwertst|ust\b|umsatzst))/gi, '')
     .replace(/(?<![a-zäöüß])prov\.?-?frei(?![a-zäöüß])/gi, 'provisionsfrei').replace(/(?<![a-zäöüß])prov\.(?![a-zäöüß])/gi, 'Provision')
+    .replace(/(?<![a-zäöüß-])(?:(?:makler|vermittlungs|erfolgs)?-?honorar|(?:makler|vermittlungs)-?(?:gebühr(?:en)?|kosten|entgelt))(?![a-zäöüß-])/gi, 'Provision')
+  /** Fester Betrag samt Mehrwertsteuer. Bei kleinen Preisen ist er oft deutlich mehr als 3,57 %. */
+  const alsSatz = (m: RegExpMatchArray, ende: number) => {
+    const b = zahl(m[1]) * (OHNE_STEUER.test(flach.slice(ende, ende + 90)) ? 1.19 : 1)
+    return preis && b >= 500 && b <= Math.max(preis * 0.08, Math.min(6000, preis * 0.25)) ? Math.round((b / preis) * 1e6) / 1e4 : undefined
+  }
   const saetzeProzent = [
     ...alle(flach, /(?<![a-zäöüß-])(käufer[\wäöü-]*|(?!gesamt|verkäufer|innen)[\wäöüß-]{0,20}(?:provision|courtage)(?!sfrei))([^%€]{0,90}?)(?<![\d.,])(\d(?:[.,]\d{1,3})?) ?%(?! (?:soll)?zins)/gi)
       // Der Satz gehört zum letzten Wort davor: „provisionsfrei, Grunderwerbsteuer 5 %“
@@ -488,15 +529,21 @@ function liesProvision(text: string, felder: [Feld, number][] = []): number | un
   ]
     // „3 % zzgl. MwSt.“ sind 3,57 %
     .map((m) => {
-      const danach = flach.slice(m.index + m[0].length, m.index + m[0].length + 90), n = zahl(m[3]) * (OHNE_STEUER.test(danach) ? 1.19 : 1)
-      if (n < 4.8) return n
+      const ende = m.index + m[0].length, danach = flach.slice(ende, ende + 90), n = zahl(m[3]) * (OHNE_STEUER.test(danach) ? 1.19 : 1)
+      if (n < 4.8) return { n, ende }
       // „7,14 %, je zur Hälfte von Käufer und Verkäufer“ und „7,14 % (jeweils 3,57 %)“
       const anteil = danach.match(/^[^%]{0,40}(?<![a-zäöüß])je(?:weils)? (?:ca\.? )?(\d(?:[.,]\d{1,3})?) ?%/i)
-      return anteil ? zahl(anteil[1]) : /hälftig|zur hälfte|zu gleichen teilen/i.test(danach) ? n / 2 : n
+      return { n: anteil ? zahl(anteil[1]) : /hälftig|zur hälfte|zu gleichen teilen/i.test(danach) ? n / 2 : n, ende }
     })
-    .map((n) => Math.round(n * 1000) / 1000).filter((n) => n >= 0.5 && n <= 7.2)
-  if (saetzeProzent.length) return saetzeProzent[0]
-  return /(?<!verkäufer )(?:provisions|courtage|makler)frei|keine (?:zusätzliche )?(?:käufer|makler)?(?:provision|courtage)|ohne (?:zusätzliche )?(?:käufer|makler)?(?:provision|courtage)|(?:provision|courtage)(?: für (?:den )?käufer)?:? ?(?:nein|keine|0(?:,0+)? ?%)(?! angabe|[a-zäöüß\d])|(?<!verkäufer-?)(?:provision|courtage)[^.,;%]{0,40}? (?:fällt[^.,;%]{0,25} nicht an|entfällt)(?![a-zäöüß])/i.test(flach) || VON_PRIVAT.test(text) ? 0 : felder.find(([f, n]) => f === 'provision' && n)?.[1]
+    .map((p) => ({ ...p, n: Math.round(p.n * 1000) / 1000 })).filter(({ n }) => n >= 0.5 && n <= 7.2)
+  if (saetzeProzent.length) {
+    // „3,57 %, mindestens 3.570 €“
+    const [{ n, ende }] = saetzeProzent, m = flach.slice(ende, ende + 90).match(MINDESTENS)
+    return Math.max(n, (m && alsSatz(m, ende + m.index! + m[0].length)) ?? 0)
+  }
+  const frei = /(?<!verkäufer )(?:provisions|courtage|makler)frei|keine (?:zusätzliche )?(?:käufer|makler)?(?:provision|courtage)|ohne (?:zusätzliche )?(?:käufer|makler)?(?:provision|courtage)|(?:provision|courtage)(?: für (?:den )?käufer)?:? ?(?:nein|keine|0(?:,0+)? ?%)(?! angabe|[a-zäöüß\d])|(?<!verkäufer-?)(?:provision|courtage)[^.,;%]{0,40}? (?:fällt[^.,;%]{0,25} nicht an|entfällt)(?![a-zäöüß])/i.test(flach) || VON_PRIVAT.test(text)
+  if (frei) return 0
+  return alle(flach, FESTE_PROVISION).map((m) => alsSatz(m, m.index + m[0].length)).find((n) => n) ?? felder.find(([f, n]) => f === 'provision' && n)?.[1]
 }
 
 /** „im Jahr“, „jährlich“ und „p. a.“, aber nicht „Baujahr“, „im Jahr 2023 erhöht“ und „jährlich steigend“ */
@@ -609,7 +656,19 @@ function liesHausart(text: string): Hausart | undefined {
   return bester[1] ? bester[0] : undefined
 }
 
+const liesBauform = (text: string) => (alle(text, /reihen(?:end|eck)haus/gi).length > alle(text, /doppelhaus|haushälfte/gi).length ? 'Reihenendhaus' : 'Doppelhaushälfte')
+
 // ---------- Warnzeichen
+
+/** „ca. 74 m²“ und „3. OG“ beenden keinen Satz */
+const SATZENDE = /\n|(?<=(?:[\wäöüß€)%]{3}|\d ?[€%])[.!?]) (?=[A-ZÄÖÜ„])/g
+/** Der Satz oder die Zeile zu einer Fundstelle. So sieht jeder selbst, was im Angebot steht. */
+function textstelle(text: string, m: RegExpMatchArray): string {
+  const von = m.index! + m[0].search(/\S/), bis = m.index! + m[0].length, ab = Math.max(0, von - 300), stueck = text.slice(ab, bis + 300), enden = alle(stueck, SATZENDE)
+  const start = enden.filter((e) => e.index + e[0].length <= von - ab).pop()
+  const davor = stueck.slice(start ? start.index + start[0].length : 0, von - ab), danach = stueck.slice(bis - ab, enden.find((e) => e.index >= bis - ab)?.index)
+  return ((davor.length > 70 ? `… ${davor.slice(-70).replace(/^\S* /, '')}` : davor) + text.slice(von, bis).replace(/\s+/g, ' ') + (danach.length > 80 ? `${danach.slice(0, 80).replace(/ \S*$/, '')} …` : danach)).trim().replace(/^[-–•·*✓✔►▪»>+] /, '')
+}
 
 /** „die andere Hälfte wird vermietet“, „war zuletzt vermietet“: Heute wohnt dort kein Mieter */
 const NICHT_VERMIETET = (vor: string, nach: string) => /\b(?:war|waren|zuletzt|früher|ehemals)\b(?:(?!\bist\b)[^.!?\n])*$/i.test(vor)
@@ -667,11 +726,12 @@ const WARNZEICHEN: (Warnzeichen & { wort: RegExp; nicht?: (vor: string, nach: st
   { id: 'teileigentum', wort: /\bteileigentum\b/gi, titel: 'Teileigentum', artikel: 'teilungserklaerung-pruefen', text: 'Diese Räume sind laut Teilungserklärung nicht zum Wohnen bestimmt. Fragen Sie nach, ob Wohnen dort erlaubt ist.' },
   { id: 'umlage', wort: /sonderumlage/gi, titel: 'Sonderumlage', artikel: 'hausgeld-ruecklagen-sonderumlage', text: 'Fragen Sie, wie hoch sie ist und wer sie bezahlt: der Verkäufer oder Sie.' },
   { id: 'denkmal', wort: /denkmal(?:schutz|geschützt|objekt|immobilie)|(?<![a-zäöüß])(?:bau|einzel|kultur)denkmal/gi, titel: 'Denkmalschutz', artikel: 'denkmalschutz-immobilie-kaufen', text: 'Fenster, Dach und Fassade dürfen Sie nur mit Genehmigung ändern. Dafür gibt es Steuervorteile.' },
-  { id: 'sanierung', wort: /(?:sanierungs|renovierungs|modernisierungs|erneuerungs)(?:bedürftig|bedarf|bed\.|stau)|(?:instandhaltungs|instandsetzungs|reparatur|unterhaltungs|investitions)(?:rück)?stau|handwerkliche[ms] geschick|in die jahre gekommen|(?<![a-zäöüß])(?:bad|bäder|badezimmer|[a-zäöüß]*(?:elektrik|technik|heizung|fenster)|therme|dach|leitungen|fassade|böden|küche)(?: [a-zäöüß,]+){0,3} (?:veraltet(?! war)|(?:muss|müssen|müssten?|sollten?) (?:[^.!?\n ]+ ){0,4}(?:erneuert|ausgetauscht|getauscht|ersetzt|modernisiert|saniert|renoviert) werden)|(?<![a-zäöüß])(?:san|renov|modern)\. ?-?bed(?:ürftig|\.)|(?:(?<![a-zäöüß])(?:muss|müssen|müssten?)|(?<=[a-zäöüß,] )sollten?)(?![a-zäöüß])[^.!?\n]{0,30} (?:saniert|renoviert|modernisiert) werden|für (?:[\wäöüß-]+(?:,| und| oder) ){0,3}(?:heim|hobby)?handwerker|handwerker(?:haus|objekt| aufgepasst)|achtung[,:]? handwerker|bastler/gi, nicht: WERKSTATT, titel: 'Renovierungsbedarf', artikel: 'sanierungskosten-tabelle-2026', text: 'Das steht schon im Angebot. Holen Sie vor dem Kauf Preise von Handwerkern ein.' },
+  { id: 'sanierung', wort: /(?:sanierungs|renovierungs|modernisierungs|erneuerungs)(?:bedürftig|bedarf|bed\.|stau)|(?:instandhaltungs|instandsetzungs|reparatur|unterhaltungs|investitions)(?:rück)?stau|handwerkliche[ms] geschick|in die jahre gekommen|(?<![a-zäöüß])(?:bad|bäder|badezimmer|[a-zäöüß]*(?:elektrik|technik|heizung|fenster)|therme|dach|leitungen|fassade|böden|küche)(?: [a-zäöüß,]+){0,3} (?:veraltet(?! war)|(?:muss|müssen|müssten?|sollten?) (?:(?!nichts? )[^.!?\n ]+ ){0,8}(?:erneuert|ausgetauscht|getauscht|ersetzt|modernisiert|saniert|renoviert) werden)|(?<![a-zäöüß])(?:san|renov|modern)\. ?-?bed(?:ürftig|\.)|(?:(?<![a-zäöüß])(?:muss|müssen|müssten?)|(?<=[a-zäöüß,] )sollten?)(?![a-zäöüß])(?:(?! nichts? )[^.!?\n]){0,60} (?:saniert|renoviert|modernisiert) werden|für (?:[\wäöüß-]+(?:,| und| oder) ){0,3}(?:heim|hobby)?handwerker|handwerker(?:haus|objekt| aufgepasst)|achtung[,:]? handwerker|bastler/gi, nicht: WERKSTATT, titel: 'Renovierungsbedarf', artikel: 'sanierungskosten-tabelle-2026', text: 'Das steht schon im Angebot. Holen Sie vor dem Kauf Preise von Handwerkern ein.' },
   { id: 'feuchte', wort: /(?<!luft-?)feucht(?!raum|räume|biotop|wiese|gebiet|igkeits(?:sensor|sperre|schutz|gesteuert|geführt|geregelt|regel)|e(?:geführt|gesteuert|geregelt|sensor|schutz))|(?<![a-zäöüß])schimmel(?!frei)|wasserschaden/gi, nicht: (vor) => /\b(?:falls|wenn|sollte) [^.!?\n]{0,30}$/i.test(vor), titel: 'Feuchtigkeit oder Schimmel', artikel: 'schimmel-feuchtigkeit-hauskauf', text: 'Das Angebot erwähnt Feuchtigkeit. Klären Sie die Ursache, bevor Sie über den Preis sprechen.' },
   { id: 'asbest', wort: /asbest|eternit/gi, nicht: (vor, nach) => /asbestfreie[nrms]? $/i.test(vor) || ENTSORGT(vor, nach), titel: 'Asbest', artikel: 'asbest-im-haus-erkennen', text: 'Das Angebot nennt Asbest oder Eternit. Ausbau und Entsorgung kosten extra.' },
   { id: 'hochwasser', wort: /hochwasser|überschwemmungsgebiet/gi, nicht: (vor, nach) => /\bvor $/i.test(vor) && /^(?: [\wäöüß]+)? (?:geschützt|sicher)/i.test(nach), titel: 'Hochwasser', artikel: 'hochwasser-risiko-immobilie-pruefen', text: 'Sehen Sie sich die Gefahrenkarte an und fragen Sie nach der Versicherung gegen Naturgefahren.' },
-  { id: 'oel', wort: /öl-?(?:(?:zentral|brennwert|niedertemperatur)-?)?(?:heizung|kessel|therme|brenner|tank)|nachtspeicher|(?:energieträger|befeuerung(?:sart)?|heizung(?:sart)?|brennstoff)(?: der heizung)?(?: ist|:)?\s{1,2}(?:mit )?(?:heiz)?öl(?![a-zäöüß])|(?:zentral|etagen)heizung[,:]?\s?\(?(?:heiz)?öl(?![a-zäöüß])|(?:be|ge)heizt (?:[^.,!?\n]{0,30} )?mit (?:heiz)?öl(?![a-zäöüß])/gi, nicht: OEL_WEG, titel: 'Ölheizung oder Nachtspeicher', artikel: 'heizungsarten-vergleich-kosten', text: 'Fragen Sie nach Alter und Verbrauch. Der Tausch gehört in Ihre Rechnung.' },
+  { id: 'oel', wort: /öl-?(?:(?:zentral|brennwert|niedertemperatur)-?)?(?:heizung|kessel|therme|brenner|tank)|(?:energieträger|befeuerung(?:sart)?|heizung(?:sart)?|brennstoff)(?: der heizung)?(?: ist|:)?\s{1,2}(?:mit )?(?:heiz)?öl(?![a-zäöüß])|(?:zentral|etagen)heizung[,:]?\s?\(?(?:heiz)?öl(?![a-zäöüß])|(?:be|ge)heizt (?:[^.,!?\n]{0,30} )?mit (?:heiz)?öl(?![a-zäöüß])/gi, nicht: OEL_WEG, titel: 'Ölheizung', artikel: 'heizungsarten-vergleich-kosten', text: 'Fragen Sie nach Alter und Verbrauch. Der Tausch gehört in Ihre Rechnung.' },
+  { id: 'nachtspeicher', wort: /nachtspeicher/gi, nicht: OEL_WEG, titel: 'Nachtspeicherheizung', artikel: 'heizungsarten-vergleich-kosten', text: 'Hier wird mit Strom geheizt. Fragen Sie nach Alter und Verbrauch. Der Tausch gehört in Ihre Rechnung.' },
 ]
 const VERNEINT = /(?:\b(?:kein|keine[nrms]?|nicht|nie|niemals|ohne|un|weder|frei von|außerhalb)\b[^.,;\n]{0,14}|\bweder [^.,;\n]{1,30} noch |\bun)$/i
 /** „Vermietet: Nein“, „Sonderumlage: keine“ und „Sonderumlagen sind nicht geplant“, aber nicht „vermietet. Keine Käuferprovision“ */
@@ -679,30 +739,67 @@ const VERNEINT_DANACH = /^[a-zäöüß]*(?:(?:frei|sicher)(?:e[nrms]?)?(?![a-zä
 /** „Gibt es Schimmel?“ in den häufigen Fragen eines Maklers ist kein Hinweis */
 const FRAGE = /^[^.!?\n]*\?/
 
-const VERKAUFT = /(?:^|\n) ?(?:(?:objekt|vermarktungs)?status:? ?\n? ?(?:bereits )?|(?:aktuell|derzeit|momentan|zurzeit|bereits|schon|leider) )(?:verkauft|reserviert)(?![a-zäöüß])|(?:ist|wurde) (?:(?:bereits|schon|inzwischen|leider|aktuell|zurzeit|derzeit|momentan|erfolgreich) )+(?:verkauft|reserviert)|(?:haus|wohnung|objekt|immobilie|hälfte|villa) ist (?:verkauft|reserviert)(?![a-zäöüß])/gi
+const VERKAUFT = /(?:^|\n) ?(?:(?:(?:objekt|vermarktungs)?status|(?:kauf)?preis):? ?\n? ?(?:bereits )?|(?:aktuell|derzeit|momentan|zurzeit|bereits|schon|leider) )(?:verkauft|reserviert)(?![a-zäöüß])|(?:ist|wurde) (?:(?:bereits|schon|inzwischen|leider|aktuell|zurzeit|derzeit|momentan|erfolgreich) )+(?:verkauft|reserviert)|(?:haus|wohnung|objekt|immobilie|hälfte|villa) ist (?:verkauft|reserviert)(?![a-zäöüß])|dies(?:es (?:haus|objekt|angebot)|e (?:wohnung|immobilie)) (?:ist (?:(?:zurzeit|zur zeit|derzeit|momentan|aktuell|leider) ){0,2}nicht(?: mehr)? verfügbar|haben wir (?:(?:bereits|schon|leider|gerade|erfolgreich) ){0,2}(?:verkauft|reserviert|vermittelt))(?![a-zäöüß])/gi
 /** „Die Doppelhaushälfte nebenan ist bereits verkauft“, „Haus 1 ist schon verkauft“ und „Der zweite Stellplatz ist schon verkauft“ */
 const NICHT_DIESES = /(?<![a-zäöüß])(?:haus|wohnung|whg|hälfte|einheit|grundstück|parzelle) (?:nr\.? ?)?(?:\d{1,2}|[a-e]) $|^ ?\d{1,2} $|nebenan|nachbar|(?<![a-zäöüß])(?:andere|erste|zweite|übrige|benachbarte|weitere)[nrs]? |^ ?(?:die|der|das|eine?) (?:[a-zäöüß]+e[nrs]? )?(?:[a-zäöüß]*garage|carport|stellplatz)(?![a-zäöüß])/i
 const MENUEPUNKT = /^[a-zäöüß-]{3,20}(?: [a-zäöüß-]{2,20})?$/i
+/** „Doppelhaushälfte mit Garten – VERKAUFT“, aber nicht „75 % verkauft“ */
+const AM_ENDE = /^(.{12,}?) ?[–—|•·:,(-] ?(?:bereits |leider )?(?:verkauft|reserviert)\)?!?$/i
 /**
  * Entweder steht es im Text oder als Schild bei Titel und Bild. Schilder weiter unten gehören zu anderen Angeboten,
  * „Verkauft“ zwischen anderen Menüpunkten zählt auch nicht.
  */
-function verkauft(text: string): boolean {
-  if (alle(text, VERKAUFT).some((m) => !NICHT_DIESES.test(text.slice(Math.max(0, m.index - 80), m.index).split(/[.!?\n]/).pop()!))) return true
+function verkauft(text: string): string | undefined {
+  const satz = alle(text, VERKAUFT).find((m) => !NICHT_DIESES.test(text.slice(Math.max(0, m.index - 80), m.index).split(/[.!?\n]/).pop()!))
+  if (satz) return textstelle(text, satz)
   const erster = text.search(/\d ?(?:€|m²)/)
   const oben = text.slice(0, (erster < 0 ? 600 : erster) + 500).split('\n').map((z) => z.trim()).filter(Boolean)
-  return oben.some((z, i) => /^(?:verkauft|reserviert)(?:!?$| ?[:!•|–-] ?\S)/i.test(z)
+  return oben.find((z, i) => /^(?:verkauft|reserviert)(?:!?$| ?[:!•|–-] ?\S)/i.test(z)
     && !/^\S+ ?: ?nein/i.test(z) && (z.length > 11 || ![oben[i - 1], oben[i + 1]].every((n) => n && MENUEPUNKT.test(n))))
+    ?? oben.find((z) => TITELZEILE.test(z.match(AM_ENDE)?.[1] ?? ''))
 }
 const WEG: Warnzeichen = { id: 'verkauft', titel: 'Schon verkauft oder reserviert', artikel: 'reservierungsgebuehr-immobilie', text: 'So steht es auf der Seite. Fragen Sie nach, ob das Angebot noch zu haben ist.' }
 
+/** Ein Baudenkmal braucht keinen Energieausweis, dann fehlt er auch nicht. Die Antwort steht oft erst unter „Energieausweis“. */
+const OHNE_AUSWEIS = new RegExp([
+  String.raw`energieausweis(?:typ|art)?:?\n?[^.\n]{0,60}(?:nicht (?:erforderlich|notwendig|nötig|vorgeschrieben|benötigt)|entfällt|keine pflicht|unterliegt nicht|muss nicht (?:vorgelegt|erstellt|vorliegen))`,
+  'kein energieausweis (?:erforderlich|notwendig|nötig|vorgeschrieben|benötigt)', String.raw`(?:braucht|benötigt)[^.\n]{0,40} keinen energieausweis`,
+  'keine (?:pflicht zum energieausweis|(?:energie)?ausweispflicht)', '(?:ausweispflicht|pflicht zum energieausweis) (?:befreit|ausgenommen)', '(?:befreit|ausgenommen) von der (?:energie)?ausweispflicht',
+].join('|'), 'i')
+
+const MENUEWORT = new RegExp('^(?:' + [
+  'start(?:seite)?', 'home', 'über uns', 'unternehmen', 'team', 'karriere', 'jobs?', 'aktuelles', 'news(?:letter)?', 'blog', 'magazin', 'ratgeber', 'tipps', 'faq', 'referenzen', 'leistungen', 'services?', 'standorte',
+  'kontakt(?:formular)?', 'impressum', 'datenschutz(?:erklärung|hinweise)?', 'agb', 'suchauftrag', 'merkliste', 'login', 'anmelden', 'registrieren', '(?:bau)?finanzierung', 'hausverwaltung', 'vermietung', 'wertermittlung',
+  '(?:(?:kauf|miet|immobilien)-?)?angebote', '(?:(?:immobilien?|haus|häuser|wohnung(?:en)?|grundstücke?) ?)?(?:kaufen|mieten|verkaufen|vermieten|bewerten|bewertung|suche|s?verkauf)',
+].join('|') + ')$', 'i')
+/** „Erbpacht“ zwischen „Immobilien verkaufen“ und „Über uns“ ist ein Menüpunkt und sagt nichts über dieses Angebot */
+function imMenue(text: string, m: RegExpMatchArray): boolean {
+  const von = m.index! + m[0].search(/\S/), ab = text.lastIndexOf('\n', von) + 1, bis = text.indexOf('\n', m.index! + m[0].length), ende = bis < 0 ? text.length : bis
+  const zeile = text.slice(ab, ende).trim()
+  if (zeile.length > 60 || /[:.!?\d]/.test(zeile)) return false
+  if (zeile.split(/[ |•·»›/]+/).filter((w) => MENUEWORT.test(w)).length > 1) return true
+  if (TITELZEILE.test(zeile)) return false
+  /** Menüpunkte auf einer Seite der Zeile, bis dort etwas anderes beginnt */
+  const zaehle = (zeilen: string[]) => {
+    let n = 0
+    for (const z of zeilen.map((x) => x.trim()).filter(Boolean).slice(0, 8)) if (MENUEWORT.test(z)) n++; else if (z.length > 60 || /[€²:.!?\d]/.test(z) || TITELZEILE.test(z)) break
+    return n
+  }
+  const davor = zaehle(text.slice(Math.max(0, ab - 500), ab).split('\n').reverse()), danach = zaehle(text.slice(ende, ende + 500).split('\n'))
+  return davor > 0 && danach > 0 && davor + danach > 2
+}
+
 /** hausbau: Der Anbieter baut auf dem Grundstück des Käufers, auch wenn das nicht beim Preis steht */
 const warnzeichen = (text: string, art?: Objekt, hausbau = false): Warnzeichen[] => WARNZEICHEN
-  .filter(({ id, wort, nicht }) => (hausbau && id === 'ohnegrund') || alle(text, wort).some((m) => {
-    const vor = text.slice(Math.max(0, m.index - 45), m.index), nach = text.slice(m.index + m[0].length, m.index + 200)
-    return !VERNEINT.test(vor.slice(-45)) && !VERNEINT_DANACH.test(nach) && !FRAGE.test(nach) && !nicht?.(vor, nach, m[0])
-  }))
-  .map(({ id, titel, artikel, text: t }) => ({ id, titel, artikel, text: t }))
+  .flatMap(({ id, wort, nicht, titel, artikel, text: t }) => {
+    const treffer = alle(text, wort).filter((m) => {
+      const vor = text.slice(Math.max(0, m.index - 45), m.index), nach = text.slice(m.index + m[0].length, m.index + 200)
+      return !VERNEINT.test(vor.slice(-45)) && !VERNEINT_DANACH.test(nach) && !FRAGE.test(nach) && !nicht?.(vor, nach, m[0]) && !imMenue(text, m)
+    })
+    // „Vermietet“ unter der Überschrift „Vermietet“ sagt nichts Neues, ein ganzer Satz mehr als ein Wort aus der Tabelle
+    const stellen = treffer.map((m) => textstelle(text, m)).filter((s) => s.toLowerCase() !== titel.toLowerCase()), stelle = stellen.find((s) => /^(?=.{25}).*[.!?]$/.test(s)) ?? stellen[0]
+    return treffer.length || (hausbau && id === 'ohnegrund') ? [{ id, titel, artikel, text: t, stelle }] : []
+  })
   // Beim Erbbaurecht steht das schon in der anderen Warnung
   .filter(({ id }, _, liste) => id !== 'ohnegrund' || (art !== 'wohnung' && !liste.some((w) => w.id === 'erbbau')))
 
@@ -736,7 +833,10 @@ function unterUeberschrift(text: string, geld: Betrag[]): number {
     const davor = text.slice(0, m.index), danach = text.slice(m.index + 1, m.index + 700)
     if (!preise.some((b) => !b.spanne && b.index < m.index) && !mitFlaeche(davor)) continue
     const folgen = preise.filter((b) => b.index > m.index && b.index < m.index + 700), bekannt = (b: Betrag) => preise.some((c) => c.index < m.index && c.n === b.n)
-    if (folgen.some((b) => !bekannt(b)) || (!folgen.length && danach.split('\n').slice(1, 8).some((z) => TITELZEILE.test(z.trim()) && !davor.includes(z.trim())))) return m.index
+    const neuerTitel = danach.split('\n').slice(1, 8).some((z) => TITELZEILE.test(z.trim()) && !davor.includes(z.trim()))
+    // Derselbe Preis kommt vor. Dann verraten Überschrift und Fläche das andere Angebot.
+    const flaechen = (t: string) => alle(t, new RegExp(M2, 'g')).map((f) => zahl(f[1])), neu = flaechen(danach)[0], alt = flaechen(davor)
+    if (folgen.some((b) => !bekannt(b)) || (neuerTitel && (!folgen.length || (neu && alt.length && !alt.some((f) => Math.abs(f - neu) <= 1))))) return m.index
   }
   return text.length
 }
@@ -783,6 +883,11 @@ function istListe(text: string, geld: Betrag[]): boolean {
   const flaechen = alle(text.slice(Math.max(0, dicht[0].index - 300), dicht[dicht.length - 1].index + 300), new RegExp(M2, 'g'))
   return new Set(flaechen.map((m) => m[1])).size >= 5
 }
+/** Alte Maklerseiten zeigen mehrere Angebote mit voller Beschreibung untereinander, jedes mit „Kaufpreis“ und „Wohnfläche“ */
+function mehrereVolle(text: string): boolean {
+  const werte = (wort: string, wert: string, min: number) => new Set(alle(text, new RegExp(String.raw`(?:^|\n) ?${wort}[: \n]{1,3}(?:ca\.? )?${wert}`, 'gi')).map((m) => zahl(m[1])).filter((n) => n >= min)).size
+  return werte('(?:kauf|verkaufs|angebots)preis', `${BETRAG} ?€`, 50_000) > 2 && werte('wohnfläche', M2, 20) > 2
+}
 /** „615.000 € – 1.300.000 €“ oder „ab 315.000 €“, dazu eine Spanne bei der Fläche oder „18 Eigentumswohnungen“ */
 function istProjekt(text: string, preis: number): boolean {
   const spanne = (vorn: string) => String.raw`${vorn} ?(?:-|–|bis(?: zu)?) ?(?:ca\.? ?)?`
@@ -823,11 +928,11 @@ export function liesExpose(roh: string): Angebot {
     text = text.slice(0, anderes.ab); zeilen = inZeilen(text); felder = paare(zeilen)
     geld = geld.filter((b) => b.index < anderes.ab); preis = liesPreis(text, felder, geld)
   }
-  const satz = saetze(text)
+  const satz = saetze(text), mitJahr = [...satz, ...unterJahr(text)]
 
   const grundstueck = liesFlaeche(text, zeilen, felder, 'grund')
   const baujahr = liesBaujahr(text, felder)
-  const typen = typtext(text), art = liesArt(typen, grundstueck)
+  const typen = typtext(text), art = liesArt(typen, grundstueck), haus = art === 'haus' ? liesHausart(typen) : undefined
   const flaeche = liesFlaeche(text, zeilen, felder, 'wohnen', art) ?? (preis ? einzigeFlaeche(text, art) : undefined)
   const lage = liesLage(text)
   const weg = verkauft(text)
@@ -840,38 +945,46 @@ export function liesExpose(roh: string): Angebot {
   const hausgeld = liesHausgeld(text, felder)
   const energieklasse = text.match(/(?:[Ee]nergie|[Ee]ffizienz)?[Kk]lasse(?: ist)?[: \n]*(A\+{1,2}|[A-H])(?![\wäöüß+])/)?.[1]
   const energie = /\d ?kwh ?(?:\/|pro|je)? ?\(? ?(?:m|qm|quadratm)/i.test(text) || (!!energieklasse && /energie|effizienz|kwh/i.test(text))
-    || /energieausweis[^.\n]{0,60}(?:nicht (?:erforderlich|notwendig|nötig|vorgeschrieben|benötigt)|entfällt)|kein energieausweis (?:erforderlich|notwendig|nötig|vorgeschrieben|benötigt)|energieausweispflicht (?:befreit|ausgenommen)|keine (?:pflicht zum energieausweis|energieausweispflicht)/i.test(text)
+    || OHNE_AUSWEIS.test(text)
     // „Bedarfsausweis, 145 kWh“, „EA-V, 112 kWh“ und „Energiekennwert 145“
     || /(?:bedarfs|verbrauchs|energie)ausweis[^.\n]{0,40}\d ?kwh|(?<![\wäöüß])EA-?[BV], ?\d{2,3}(?:,\d+)? ?kwh|(?:energiekennwert|endenergie(?:bedarf|verbrauch)|(?:bedarfs|verbrauchs)kennwert)[^\d\n]{0,20}\n? ?\d{2,3}(?![\d.])/i.test(text)
-  // Die monatliche Zuführung ist nicht der Stand der Rücklage, deshalb erst ab 1.000 €
-  const ruecklage = alle(text, new RegExp(String.raw`rücklage[^€\n]{0,60}?${BETRAG} ?€|${BETRAG} ?€ (?:in der )?\w*rücklage`, 'gi')).some((m) => zahl(m[1] ?? m[2]) >= 1000) || felder.some(([f, n]) => f === 'ruecklage' && n >= 1000)
+  // Die Zuführung ist nicht der Stand der Rücklage, deshalb erst ab 1.000 €. In „Rücklage vorhanden, Kaufpreis 298.000 €“ fehlt er auch.
+  const ruecklage = alle(text, new RegExp(String.raw`(?<!zuführung (?:zur|in die|an die) [a-zäöüß]{0,20})rücklage(?:(?!preis|garage|platz|hausgeld|zuführ)[^€\n]){0,90}?${BETRAG} ?€|${BETRAG} ?€ (?:in der )?\w*rücklage`, 'gi')).some((m) => zahl(m[1] ?? m[2]) >= 1000) || felder.some(([f, n]) => f === 'ruecklage' && n >= 1000)
 
   const hinweise = warnzeichen(text, art, nurHausbau(text, grundstueck, baujahr)), ohneGrund = hinweise.some((h) => h.id === 'ohnegrund')
+  const dachjahr = jahrGenannt(mitJahr, DACH, baujahr), fensterjahr = jahrGenannt(mitJahr, /(?<!dach|keller)fenster/gi, baujahr)
   const da: Record<Angabe, boolean> = {
     baujahr: !!baujahr,
     // Vor dem Bau gibt es noch keinen Energieausweis, dann zählt der zugesagte Standard
     energie: energie || ((ohneGrund || (baujahr ?? 0) > DIESES_JAHR) && /effizienzhaus|passivhaus|(?<![a-zäöüß])(?:kfw|EH)[ -]?(?:40|55|70)(?!\d)/i.test(text)),
-    heizung: /fernwärme/i.test(text) || jahrGenannt(satz, /heizung|therme|brennwert|brenner|wärmepumpe|kessel|anlagentechnik|wärmeerzeuger/gi, baujahr),
+    heizung: /fernwärme/i.test(text) || jahrGenannt(mitJahr, /heizung|therme|brennwert|brenner|wärmepumpe|kessel|anlagentechnik|wärmeerzeuger/gi, baujahr),
     hausgeld: !!hausgeld,
     ruecklage,
     // Trocknungs- und Übergabeprotokolle sind etwas anderes
-    protokolle: /(?<![a-zäöüß])(?:(?:eigentümer|versammlungs|beschluss)[a-zäöüß]*)?protokoll|niederschrift(?:en)? (?:[a-zäöüß]+ ){1,4}[a-zäöüß]*versammlung/i.test(text),
+    protokolle: /(?<![a-zäöüß])(?:(?:eigentümer|versammlungs|beschluss)[a-zäöüß]*)?protokoll(?!ier)|niederschrift(?:en)? (?:[a-zäöüß]+ ){1,4}[a-zäöüß]*versammlung/i.test(text),
     // Gehört das Grundstück nicht dazu, fehlt auch seine Größe nicht
     grundstueck: !!grundstueck || ohneGrund,
-    dach: jahrGenannt(satz, DACH, baujahr) && jahrGenannt(satz, /fenster/gi, baujahr),
+    dach: dachjahr && fensterjahr, dachjahr, fensterjahr,
     adresse: lage.strasse,
     baubeschreibung: /(?:bau|leistungs)beschreibung/i.test(text),
     festpreis: /(?<!kein(?:e|en)? )(?:festpreis|preisgarantie)/i.test(text),
   }
   return {
-    status: statusVon(text, liste, projekt, weg, !baujahr && BAUPLATZ.test(text) && (/grundstücksart/i.test(text) || !HAUSANGABE.test(satz.filter((s) => !NUR_GEPLANT.test(s)).join('\n'))), art, preis, flaeche),
-    art, haus: art === 'haus' ? liesHausart(typen) : undefined,
+    status: statusVon(text, liste || (!projekt && mehrereVolle(text)), projekt, !!weg, !baujahr && BAUPLATZ.test(text) && (/grundstücksart/i.test(text) || !HAUSANGABE.test(satz.filter((s) => !NUR_GEPLANT.test(s)).join('\n'))), art, preis, flaeche),
+    art, haus, bauform: haus === 'd' ? liesBauform(typen) : undefined,
     preis, flaeche, grundstueck, baujahr,
     hausgeld,
-    miete: liesMiete(text, felder, preis, art), provision: liesProvision(text, felder), energieklasse,
+    miete: liesMiete(text, felder, preis, art), provision: liesProvision(text, felder, preis), energieklasse,
     plz: lage.plz, ort: lage.ort, land: lage.land, landUnsicher: lage.landUnsicher, vielleicht: lage.vielleicht, kreise: [...new Set(kreise)],
     da: (Object.keys(da) as Angabe[]).filter((k) => da[k]),
-    hinweise: weg ? [WEG, ...hinweise] : hinweise,
+    hinweise: weg ? [{ ...WEG, stelle: weg.length > 160 ? `${weg.slice(0, 150).replace(/ \S*$/, '')} …` : weg }, ...hinweise] : hinweise,
     floskeln: uebersetze(text).filter((f) => !f.warnzeichen),
   }
+}
+
+/** „Details“ und „Preise“ stecken oft in eingeklappten Reitern. Steht dort derselbe Kaufpreis, gehören die Angaben zum selben Angebot. */
+export function mitReitern(a: Angebot, reiter: Angebot): Angebot {
+  if (!a.preis || reiter.preis !== a.preis) return a
+  const { flaeche, grundstueck, baujahr, hausgeld, miete, provision } = reiter
+  return { ...a, ...Object.fromEntries(Object.entries({ flaeche, grundstueck, baujahr, hausgeld, miete, provision }).filter(([k, v]) => v !== undefined && a[k as keyof Angebot] === undefined)) }
 }

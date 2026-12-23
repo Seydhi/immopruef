@@ -40,6 +40,11 @@ test('Nummern der Anzeige sind weder Postleitzahl noch Telefon', () => {
   passt(kopf + '28699 Objekt-ID' + rest, { plz: '48143', ort: 'Münster' })
   passt(kopf + 'Gepflegt\nObjektzustand\n28699\nObjekt-ID\n151024164\nScout-ID' + rest, { plz: '48143', ort: 'Münster' })
   passt('Mehrfamilienhaus\n48291\nObjekt-ID' + rest, { plz: undefined })
+  // „in guter Lage“ am Ende der Überschrift ist keine Beschriftung für die Nummer darunter
+  for (const nummer of ['26591\nObjekt-ID\n1917\nBaujahr', '26591\nObjekt-ID\n151024164\nScout-ID', '91240\nImmobilien-Nr.\n2017\nLetzte Modernisierung'])
+    passt('48143 Münster\nZweifamilienhaus in guter Lage\n' + nummer + rest, { plz: '48143', ort: 'Münster' })
+  // Als Beschriftung zählt „Lage“ weiter
+  passt('Zweifamilienhaus mit Garten\nLage\n38518' + rest, { plz: '38518' })
 })
 
 test('Baujahr in Sätzen', () => {
@@ -63,8 +68,8 @@ const SPALTEN = [
   ['Wohnfläche', 'ca. 136 m²', { flaeche: 136 }], ['Kaufpreis', '359.000 €', { preis: 359_000 }], ['Grundstück', 'ca. 498 m²', { grundstueck: 498 }], ['Grundstücksgröße', '498 m²', { grundstueck: 498 }], ['Baujahr', '1978', { baujahr: 1978 }], ['Käuferprovision', '3,57 % inkl. MwSt.', { provision: 3.57 }], ['Provision', '3 % zzgl. MwSt.', { provision: 3.57 }],
   ['Nutzfläche', 'ca. 58 m²'], ['Zimmer', '5'], ['Anzahl Zimmer', '5'], ['Schlafzimmer', '3'], ['Badezimmer', '2'], ['Objektart', 'Einfamilienhaus'], ['Objektnummer', 'A-1207'], ['Heizungsart', 'Zentralheizung'], ['Befeuerung', 'Gas'], ['Heizung', 'Gas'], ['Garage', '1'], ['Stellplätze', '2'], ['Verfügbar ab', 'sofort'], ['Zustand', 'gepflegt'], ['Energieklasse', 'E'], ['Balkon', 'ja'],
 ]
-test('Spalten aus einem PDF: erst alle Beschriftungen, dann alle Werte', () => {
-  const block = (zeilen, rest = '') => 'Einfamilienhaus mit Garten\n59302 Oelde\n' + zeilen.map(([name]) => name).join('\n') + '\n' + zeilen.map(([, wert]) => wert).join('\n') + rest, von = (...namen) => namen.map((n) => SPALTEN.find(([name]) => name === n))
+for (const [reihenfolge, spalten] of [['erst alle Beschriftungen, dann alle Werte', [0, 1]], ['erst alle Werte, dann alle Beschriftungen', [1, 0]]]) test(`Spalten: ${reihenfolge}`, () => {
+  const block = (zeilen, rest = '') => 'Einfamilienhaus mit Garten\n59302 Oelde\n' + spalten.map((k) => zeilen.map((z) => z[k]).join('\n')).join('\n') + rest, von = (...namen) => namen.map((n) => SPALTEN.find(([name]) => name === n))
   passt(block(von('Wohnfläche', 'Grundstück', 'Heizung', 'Kaufpreis')), { flaeche: 136, grundstueck: 498, preis: 359_000 })
   passt(block(von('Grundstück', 'Wohnfläche', 'Heizung', 'Kaufpreis'), '\nBeschreibung\nDas Haus ist frei.'), { flaeche: 136, grundstueck: 498, preis: 359_000 })
   passt('Eigentumswohnung in 59302 Oelde\nWohnfläche\nBalkon\nHeizung\nKaufpreis\n76 m²\n9 m²\nGas\n199.000 €', { flaeche: 76, preis: 199_000 })
@@ -123,4 +128,13 @@ test('Kurze Beschriftungen für Grundstück und Wohnfläche', () => {
   const kopf = 'Reihenendhaus zu verkaufen\n38518 Gifhorn\n329.000 €\nKaufpreis\n'
   for (const name of ['Grundstücksfl.', 'Grundstücksfl. ca.', 'Grdst.', 'Grundst.-Fläche', 'Grund', 'Grundstücksgr.']) for (const s of [`215 m²\n${name}`, `${name}\n215 m²`]) assert.equal(liesExpose(kopf + (s.startsWith('2') ? '98 m²\nWohnfläche\n' : 'Wohnfläche\n98 m²\n') + s).grundstueck, 215, s)
   for (const name of ['Wohnfl.', 'Wfl. ca.']) for (const s of [`98 m²\n${name}`, `${name}\n98 m²`]) assert.equal(liesExpose(kopf + (s.startsWith('9') ? '215 m²\nGrundstück\n' : 'Grundstück\n215 m²\n') + s).flaeche, 98, s)
+})
+
+test('Tabelle und Finanzierungsrechner sind nie eine gemeinsame Spalte', () => {
+  const SAETZE = ['Erbaut wurde das Haus im Jahr 1950.', 'Der Garten ist nach Süden ausgerichtet.', 'Die Heizung stammt aus dem Jahr 2002.', 'Das Wohnzimmer hat Zugang zur Terrasse.', 'Schulen und Geschäfte sind nah.', 'Die Straße ist ruhig.', 'Der Keller ist trocken.', 'Das Haus ist frei.']
+  const RECHNER = ['Kaufpreis\n215.000 €\nEigenkapital\n43.000 €\nDarlehensbetrag\n189.200 €\nSollzins\n3,65 %\nTilgung\n2,00 %\nMonatliche Rate\n891 €', 'Kaufpreis\n215.000 €\nGrunderwerbsteuer\n13.975 €\nNotar und Grundbuch\n14.300 €\nGesamtkosten\n243.275 €']
+  for (const oben of ['1950\nBaujahr\n198 m²\nWohnfläche\n9\nZimmer\n215.000 €\nPreis', '1950\nBaujahr\n198 m²\nWohnfläche\n2,98 % inkl. MwSt.\nKäuferprovision\n215.000 €\nPreis', 'Baujahr\n1950\nWohnfläche\n198 m²\nZimmer\n9\nPreis\n215.000 €']) for (const rechner of RECHNER) for (let n = 0; n <= SAETZE.length; n++) {
+    const a = liesExpose(`Reihenmittelhaus mit Garten\n35510 Butzbach\n${oben}\nObjektbeschreibung\n${SAETZE.slice(0, n).join('\n')}\nFinanzierung berechnen\n${rechner}`)
+    assert.deepEqual([a.preis, a.flaeche, a.baujahr], [215000, 198, 1950], `${n} Sätze, ${oben.slice(0, 12)}`)
+  }
 })

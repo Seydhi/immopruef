@@ -1,7 +1,7 @@
 // Auf einer Seite stehen oft noch andere Angebote. Sie dürfen nichts zu dem einen beisteuern, um das es geht.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { liesExpose } from '../src/lib/expose.ts'
+import { liesExpose, mitReitern } from '../src/lib/expose.ts'
 
 const DATEN = 'Einfamilienhaus mit Garten\n31134 Hildesheim\nKaufpreis: 389.000 €\nWohnfläche: 142 m²\nGrundstück: 655 m²\n'
 const TEXT = 'Beschreibung\nDas Haus liegt in einer ruhigen Anliegerstraße. Der Garten ist nach Süden ausgerichtet und eingewachsen. Schulen und Geschäfte sind zu Fuß erreichbar.\n'
@@ -107,4 +107,33 @@ test('Neubauprojekte mit „ab“-Preisen', () => {
     'Neubau von 18 Eigentumswohnungen\n29221 Celle\nKaufpreis ab 298.000 €\nWohnfläche ab 54 m²\n2 bis 4 Zimmer', '5 Reihenhäuser im Bau\n29221 Celle\nKaufpreis: ab 419.000 €\nWohnfläche: ca. 128 m² je Haus', 'Neubauprojekt „Allerterrassen“\n29221 Celle\n18 Eigentumswohnungen\nab 298.000 €\n54 - 132 m²',
   ]) assert.equal(liesExpose(t).status, 'projekt', t)
   for (const t of ['Neubauwohnung mit Loggia\n29221 Celle\nKaufpreis: 498.000 €\nWohnfläche: 78 m²\nDie Kaufpreise im Projekt beginnen ab 329.000 €. Es entstehen 12 Wohnungen.', 'Eigentumswohnung im Haus mit 18 Wohnungen\n29221 Celle\nKaufpreis: 198.000 €\nWohnfläche: 78 m²\nFrei ab 01.03.2027']) assert.equal(liesExpose(t).status, 'angebot', t)
+})
+
+test('Mehrere volle Beschreibungen untereinander sind eine Übersicht', () => {
+  const teil = (titel, preis, flaeche) => `Objekt\n${titel}\nLagebeschreibung\nHildesheim, ruhige Seitenstraße\nWohnfläche\n${flaeche} m²\nZustand der Immobilie\nGepflegt und sofort frei. ${'Die Zimmer sind hell und gut geschnitten. '.repeat(24)}\nKaufpreis\n${preis},- Euro zzgl. 3,57 % MC\nBlick auf die Garage\n`
+  const haeuser = [['Solides Wohnhaus!!', '290.000', 295], ['Attraktives Haus.', '340.000', 180], ['Reiheneckhaus mit Keller', '95.000', 100], ['Dreifamilienhaus', '182.000', 255]]
+  assert.equal(liesExpose('Aktuelle Angebote\n' + haeuser.map((h) => teil(...h)).join('')).status, 'liste')
+  // Ein Angebot mit zwei Preisen bleibt eins
+  assert.equal(liesExpose(DATEN + TEXT + 'Kaufpreis Garage: 20.000 €\nKaufpreis mit Garage: 409.000 €').status, 'angebot')
+})
+test('Eingeklappte Reiter zählen, wenn dort derselbe Preis steht', () => {
+  const sichtbar = liesExpose('Bungalow mit Weitblick\n31134 Hildesheim\n389.000 €\n1967\n142 m²\nDetails\nPreise')
+  const reiter = (preis) => liesExpose(`Wohnfläche:\n141,5 m²\nGrundstücksfläche:\n655 m²\nBaujahr:\n1967\nKaufpreis:\n${preis} €\nKäuferprovision:\n2,38 % inkl. MwSt.\nHausgeld:\n229 €`)
+  const mit = mitReitern(sichtbar, reiter('389.000'))
+  assert.deepEqual([mit.preis, mit.flaeche, mit.grundstueck, mit.baujahr, mit.provision, mit.hausgeld], [389000, 142, 655, 1967, 2.38, 229])
+  // Anderer Preis: Das ist ein anderes Angebot
+  assert.deepEqual(mitReitern(sichtbar, reiter('219.000')), sichtbar)
+  assert.deepEqual(mitReitern(sichtbar, liesExpose('Provisionsfrei\nBaujahr: 1950')), sichtbar)
+  // Was sichtbar dasteht, gilt
+  assert.equal(mitReitern({ ...sichtbar, baujahr: 1975, provision: 0 }, reiter('389.000')).baujahr, 1975)
+  assert.equal(mitReitern({ ...sichtbar, baujahr: 1975, provision: 0 }, reiter('389.000')).provision, 0)
+})
+
+test('Ein fremdes Angebot mit genau demselben Preis', () => {
+  const eigen = 'Helle Eigentumswohnung im 2. OG\n50667 Köln\nWohnfläche: 107 m²\nKaufpreis: 302.000 €\nDie Wohnung ist gepflegt und frei.\n'
+  const a = liesExpose(eigen + 'Weitere Angebote\nGepflegte Doppelhaushälfte in ruhiger Lage\n24937 Flensburg\n302.000 €\n90 m²\nBaujahr: 1931')
+  assert.deepEqual([a.art, a.flaeche, a.plz, a.baujahr], ['wohnung', 107, '50667', undefined])
+  // Das eigene Angebot noch einmal, darunter weitere Angaben
+  const b = liesExpose(eigen + 'Alle Immobilien\nHelle Eigentumswohnung im 2. OG\n302.000 €\n107 m²\nBaujahr: 1974\nHausgeld: 310 €')
+  assert.deepEqual([b.baujahr, b.hausgeld], [1974, 310])
 })

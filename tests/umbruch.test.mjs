@@ -16,7 +16,7 @@ function umbrechen(absatz, breite, trennen) {
   }
   return [...aus, zeile].join('\n')
 }
-const gelesen = (a) => ({ ...a, floskeln: a.floskeln.map((f) => f.zitat ?? f.wort) })
+const gelesen = (a) => ({ ...a, hinweise: a.hinweise.map((h) => h.id), floskeln: a.floskeln.map((f) => f.zitat ?? f.wort) })
 
 const KOPF = 'Einfamilienhaus zu verkaufen\n38518 Gifhorn\nKaufpreis: 349.000 €\nWohnfläche: 140 m²\n'
 const VOR = 'Die Siedlung ist über viele Jahre gewachsen und liegt ruhig. Schulen und Läden erreichen Sie in kurzer Zeit. ', NACH = ' Zum Bahnhof gehen Sie nur wenige Minuten durch den kleinen Park am Ortsrand. Dort hält auch der Bus.'
@@ -29,7 +29,7 @@ const SAETZE = [
   'Ein Energieausweis ist wegen des Denkmalschutzes nicht erforderlich.', 'Die Rücklage der Gemeinschaft beläuft sich auf rund 71.300 €.', 'Das monatliche Hausgeld beträgt derzeit 285 € und enthält die Heizkosten.',
   'Jede Wohnung besitzt eine eigene Gastherme (Baujahre 2012 bis 2019), das Dach wurde 2006 erneuert.', 'Angeboten wird eine frisch renovierte 3-Zimmer-Wohnung in einem Haus mit 14 Parteien.', 'Die Instandhaltungsrücklage der Hausgemeinschaft liegt bei 48.900 €.',
   'Das Haus wurde 1996 umfassend saniert. Dabei wurden Dach, Fenster, Elektrik, Bäder und Heizung erneuert.', 'Die Gemeinschaft hat inzwischen rund 88.000 € Rücklage gebildet.', 'Die Rücklage beträgt rund € 52.300,– und wächst jedes Jahr.', 'Die Instandhaltungsrücklage der Anlage zum 31.12.2025: 88.400,00 €.',
-  'Der Keller bietet Platz für Bastler und Sammler.',
+  'Der Keller bietet Platz für Bastler und Sammler.', 'Die Rücklage der Gemeinschaft belief sich zum 31. Dezember 2025 auf 62.300 €.', 'Zum 1. Januar 2026 lag die Rücklage der Gemeinschaft bei 62.300 €.',
 ]
 
 test('Zeilenumbrüche mitten im Satz ändern nichts', () => {
@@ -40,6 +40,17 @@ test('Zeilenumbrüche mitten im Satz ändern nichts', () => {
       const text = umbrechen(VOR + satz + NACH, breite, trennen), ist = gelesen(liesExpose(KOPF + text))
       const anders = Object.keys(soll).filter((k) => JSON.stringify(soll[k]) !== JSON.stringify(ist[k]))
       if (anders.length) falsch.push(`${anders}: ${text.replace(/\n/g, ' ⏎ ')}`)
+    }
+  }
+  assert.deepEqual(falsch, [])
+})
+
+test('Die Textstelle zu einem Hinweis ist auch nach einem Umbruch der ganze Satz', () => {
+  const falsch = []
+  for (const satz of ['Der Keller ist an der Nordseite leicht feucht.', 'Im Grundbuch ist ein lebenslanges Wohnrecht für die Mutter eingetragen.', 'In der letzten Versammlung wurde über eine Sonderumlage für den neuen Aufzug gesprochen.', 'Die Wohnung im dritten Stock ist seit Mai 2019 an ein ruhiges Ehepaar vermietet.', 'Das Haus muss in den nächsten Jahren umfassend modernisiert werden.']) {
+    for (let breite = 44; breite <= 100; breite += 4) {
+      const [h] = liesExpose(KOPF + umbrechen(VOR + satz + NACH, breite)).hinweise
+      if (h?.stelle !== satz) falsch.push(`${breite}: ${h?.stelle}`)
     }
   }
   assert.deepEqual(falsch, [])
