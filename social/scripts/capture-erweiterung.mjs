@@ -1,0 +1,88 @@
+// Aufnahmen für das Video „Erweiterung“: node scripts/capture-erweiterung.mjs <demo-inserat.html> [Ordner der Erweiterung]
+// Ohne zweiten Wert gilt dist-erweiterung/chrome (vorher im Hauptordner `npm run erweiterung`). Nimmt das erfundene Beispielangebot und das echte Fenster der
+// Erweiterung auf, dazu die Lage der Stellen, die das Video zeigt. Ergebnis: public/shots/erw-*.png und src/erweiterung.json
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { createRequire } from 'node:module'
+
+const SOCIAL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), HAUPT = path.resolve(SOCIAL, '..')
+const inseratDatei = process.argv[2]
+if (!inseratDatei) throw new Error('Pfad zum Beispielangebot fehlt')
+const puppeteer = createRequire(path.join(HAUPT, 'package.json'))('puppeteer')
+const ziel = path.join(SOCIAL, 'public/shots'), DICHTE = 3, KACHEL = 700
+fs.mkdirSync(ziel, { recursive: true })
+const pause = (ms) => new Promise((r) => setTimeout(r, ms))
+
+const b = await puppeteer.launch({ headless: true, pipe: true, enableExtensions: true })
+const erw = await b.installExtension(path.resolve(process.argv[3] ?? path.join(HAUPT, 'dist-erweiterung/chrome'))), id = typeof erw === 'string' ? erw : erw.id
+
+// 1. Angebot, 600 px breit wie im gezeigten Browserfenster
+const inserat = await b.newPage()
+await inserat.setViewport({ width: 600, height: 760, deviceScaleFactor: DICHTE })
+await inserat.goto(pathToFileURL(inseratDatei).href, { waitUntil: 'load' })
+const text = await inserat.evaluate(() => document.body.innerText)
+await inserat.screenshot({ path: path.join(ziel, 'erw-inserat.png') })
+const preis = await inserat.evaluate(() => { const r = document.querySelector('.werte b').getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height } })
+
+// 2. Fenster der Erweiterung in voller Länge
+const p = await b.newPage()
+await p.setViewport({ width: 420, height: 900, deviceScaleFactor: DICHTE })
+await p.evaluateOnNewDocument((t) => {
+  globalThis.browser = {
+    action: { getUserSettings: async () => ({ isOnToolbar: true }) },
+    tabs: { query: async () => [{ id: 1, status: 'complete' }], create: async () => {} },
+    scripting: { executeScript: async () => [{ frameId: 0, result: { titel: '', text: t, auswahl: '', versteckt: '', adresse: 'https://makler.example/expose/2711', fertig: true, pdf: false } }] },
+  }
+}, text)
+await p.goto(`chrome-extension://${id}/popup.html`, { waitUntil: 'load' })
+await p.waitForFunction(() => document.querySelectorAll('h2').length >= 4, { timeout: 15000 })
+await p.evaluate(() => document.fonts.ready); await pause(600)
+const hoehe = await p.evaluate(() => document.documentElement.scrollHeight)
+const kacheln = []
+for (let y = 0, n = 0; y < hoehe; y += KACHEL, n++) {
+  const h = Math.min(KACHEL, hoehe - y), datei = `erw-fenster-${n}.png`
+  await p.screenshot({ path: path.join(ziel, datei), clip: { x: 0, y, width: 420, height: h }, captureBeyondViewport: true })
+  kacheln.push({ datei: 'shots/' + datei, y, h })
+}
+
+/** Rechteck um einen Textausschnitt, auch wenn er über mehrere Elemente oder Zeilen geht */
+const stelle = (muster) => p.evaluate((m) => {
+  const lauf = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), knoten = []
+  let alles = ''
+  while (lauf.nextNode()) { knoten.push([lauf.currentNode, alles.length]); alles += lauf.currentNode.data }
+  const t = alles.replace(/\u00a0|\u202f/g, ' '), treffer = new RegExp(m).exec(t)
+  if (!treffer) return null
+  const punkt = (i) => { const [k, ab] = knoten.findLast(([, a]) => a <= i); return [k, i - ab] }
+  const r = document.createRange(); r.setStart(...punkt(treffer.index)); const [k, o] = punkt(treffer.index + treffer[0].length - 1); r.setEnd(k, o + 1)
+  const q = r.getBoundingClientRect(); return { x: q.x, y: q.y + scrollY, w: q.width, h: q.height, text: treffer[0] }
+}, muster)
+const STELLEN = {
+  preis: 'Der Preis im Vergleich', mehr: '\\d+ % mehr', durchschnitt: '[\\d.]+ €/m² für [^,]+, \\d+ Verkäufe',
+  klartext: 'Maklersprache im Klartext', potenzial: 'Heißt oft: Hier ist viel zu tun\\. Die Kosten dafür tragen Sie\\.',
+  fehlt: '\\d von \\d wichtigen Angaben fehlen', kopieren: 'Fragen als Nachricht kopieren',
+  kosten: 'Was die Immobilie wirklich kostet', gesamt: '660\\.092 €',
+}
+const marken = {}
+for (const [name, muster] of Object.entries(STELLEN)) { marken[name] = await stelle(muster); if (!marken[name]) throw new Error('Stelle fehlt: ' + name) }
+
+// 3. Knopf nach dem Kopieren und die kopierte Nachricht
+const knopf = await p.evaluateHandle(() => [...document.querySelectorAll('button')].find((x) => /als Nachricht kopieren/.test(x.innerText)))
+const feld = await knopf.evaluate((k) => { const r = k.getBoundingClientRect(); return { x: r.x, y: r.y + scrollY, w: r.width, h: r.height } })
+await knopf.evaluate((k) => { globalThis.kopie = ''; navigator.clipboard.writeText = (x) => { globalThis.kopie = x; return Promise.resolve() }; k.click() }); await pause(250)
+const nachricht = await p.evaluate(() => globalThis.kopie)
+if (!/^Guten Tag/.test(nachricht)) throw new Error('Nachricht fehlt')
+const nachher = await knopf.evaluate((k) => { const r = k.getBoundingClientRect(); return { x: r.x, y: r.y + scrollY, w: r.width, h: r.height, text: k.innerText.trim() } })
+await p.screenshot({ path: path.join(ziel, 'erw-kopiert.png'), clip: { x: 0, y: feld.y - 6, width: 420, height: feld.h + 12 }, captureBeyondViewport: true })
+await b.close()
+
+const rund = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === 'number' ? Math.round(v * 10) / 10 : v]))
+const daten = {
+  inserat: { datei: 'shots/erw-inserat.png', w: 600, h: 760, preis: rund(preis) },
+  fenster: { w: 420, h: hoehe, kacheln, marken: Object.fromEntries(Object.entries(marken).map(([n, m]) => [n, rund(m)])), knopf: rund(feld), kopiert: { datei: 'shots/erw-kopiert.png', y: Math.round((feld.y - 6) * 10) / 10, h: Math.round((feld.h + 12) * 10) / 10 } },
+  nachricht,
+}
+fs.writeFileSync(path.join(SOCIAL, 'src/erweiterung.json'), JSON.stringify(daten, null, 1) + '\n')
+console.log(`Fenster ${hoehe} px, ${kacheln.length} Kacheln, Knopf danach: „${nachher.text}“`)
+for (const [n, m] of Object.entries(marken)) console.log(n.padEnd(12), Math.round(m.y), m.text)
+console.log(nachricht)

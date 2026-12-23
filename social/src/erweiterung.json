@@ -1,0 +1,121 @@
+{
+ "inserat": {
+  "datei": "shots/erw-inserat.png",
+  "w": 600,
+  "h": 760,
+  "preis": {
+   "x": 24,
+   "y": 493.8,
+   "w": 91.5,
+   "h": 30
+  }
+ },
+ "fenster": {
+  "w": 420,
+  "h": 3171,
+  "kacheln": [
+   {
+    "datei": "shots/erw-fenster-0.png",
+    "y": 0,
+    "h": 700
+   },
+   {
+    "datei": "shots/erw-fenster-1.png",
+    "y": 700,
+    "h": 700
+   },
+   {
+    "datei": "shots/erw-fenster-2.png",
+    "y": 1400,
+    "h": 700
+   },
+   {
+    "datei": "shots/erw-fenster-3.png",
+    "y": 2100,
+    "h": 700
+   },
+   {
+    "datei": "shots/erw-fenster-4.png",
+    "y": 2800,
+    "h": 371
+   }
+  ],
+  "marken": {
+   "preis": {
+    "x": 37,
+    "y": 277,
+    "w": 204.3,
+    "h": 27,
+    "text": "Der Preis im Vergleich"
+   },
+   "mehr": {
+    "x": 95.9,
+    "y": 472.5,
+    "w": 71.4,
+    "h": 18,
+    "text": "22 % mehr"
+   },
+   "durchschnitt": {
+    "x": 37,
+    "y": 495.3,
+    "w": 306,
+    "h": 18,
+    "text": "3.670 €/m² für Reihenmittelhäuser, 38 Verkäufe"
+   },
+   "klartext": {
+    "x": 37,
+    "y": 950.9,
+    "w": 244.2,
+    "h": 27,
+    "text": "Maklersprache im Klartext"
+   },
+   "potenzial": {
+    "x": 51,
+    "y": 1055.9,
+    "w": 313.4,
+    "h": 38.1,
+    "text": "Heißt oft: Hier ist viel zu tun. Die Kosten dafür tragen Sie."
+   },
+   "fehlt": {
+    "x": 37,
+    "y": 1259.9,
+    "w": 300.9,
+    "h": 27,
+    "text": "5 von 6 wichtigen Angaben fehlen"
+   },
+   "kopieren": {
+    "x": 58,
+    "y": 2018,
+    "w": 196,
+    "h": 18,
+    "text": "Fragen als Nachricht kopieren"
+   },
+   "kosten": {
+    "x": 37,
+    "y": 2106,
+    "w": 308.8,
+    "h": 27,
+    "text": "Was die Immobilie wirklich kostet"
+   },
+   "gesamt": {
+    "x": 301.5,
+    "y": 2326.5,
+    "w": 81.5,
+    "h": 24,
+    "text": "660.092 €"
+   }
+  },
+  "knopf": {
+   "x": 37,
+   "y": 2006,
+   "w": 238,
+   "h": 42
+  },
+  "kopiert": {
+   "datei": "shots/erw-kopiert.png",
+   "y": 2000,
+   "h": 54
+  }
+ },
+ "nachricht": "Guten Tag,\n\nich interessiere mich für das Haus in Neuss für 589.000 €. Vor einer Besichtigung habe ich noch einige Fragen:\n\n1. In welchem Jahr wurde das Gebäude errichtet, und was wurde seitdem wann modernisiert?\n2. Können Sie mir den vollständigen Energieausweis vorab schicken?\n3. Wann wurde die Heizung eingebaut und zuletzt gewartet?\n4. Wann wurden Dach und Fenster zuletzt erneuert?\n5. Wie lautet die genaue Adresse des Objekts?\n\nVielen Dank und freundliche Grüße"
+}

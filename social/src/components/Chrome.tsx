@@ -49,7 +49,7 @@ export const Caption: React.FC<{ from: number; to: number; kicker?: string; titl
       {kicker ? (
         <div style={{ display: 'inline-block', fontFamily: body, fontWeight: 700, fontSize: 30, letterSpacing: 3, textTransform: 'uppercase', color: '#fff', background: C.gold, padding: '8px 18px', borderRadius: 8, marginBottom: 22, opacity: kickIn, transform: `translateX(${(1 - kickIn) * -40}px)` }}>{kicker}</div>
       ) : null}
-      <div style={{ fontFamily: display, fontWeight: 600, fontSize: big ? 96 : 74, lineHeight: 1.08, color: C.ink }}>
+      <div style={{ fontFamily: display, fontWeight: 600, fontSize: big ? 96 : 74, lineHeight: 1.08, fontVariantNumeric: 'lining-nums', color: C.ink }}>
         {words.map((w, i) => {
           const p = spring({ frame: frame - from - i * 2, fps, config: { damping: 18, stiffness: 160 }, durationInFrames: 18 })
           return (
@@ -85,7 +85,7 @@ export const EndCard: React.FC<{ from: number; line1: string; line2: string; not
       <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 34, padding: 90 }}>
         <Img src={staticFile('logo-white.png')} style={{ width: 170, height: 170, opacity: p(6), transform: `scale(${0.7 + 0.3 * p(6)})` }} />
         <div style={{ fontFamily: display, fontSize: 92, color: '#fff', fontWeight: 600, textAlign: 'center', lineHeight: 1.1, opacity: p(10), transform: `translateY(${(1 - p(10)) * 30}px)` }}>{line1}</div>
-        <div style={{ fontFamily: body, fontSize: 40, color: C.goldLight, textAlign: 'center', opacity: p(16) }}>{line2}</div>
+        <div style={{ fontFamily: body, fontSize: 40, lineHeight: 1.5, whiteSpace: 'pre-line', color: C.goldLight, textAlign: 'center', opacity: p(16) }}>{line2}</div>
         <div style={{ marginTop: 30, fontFamily: body, fontWeight: 700, fontSize: 52, color: C.green, background: '#fff', padding: '22px 54px', borderRadius: 18, opacity: p(22), transform: `scale(${0.85 + 0.15 * p(22)})` }}>immopruef.de</div>
         <div style={{ position: 'absolute', bottom: 120, fontFamily: body, fontSize: 24, color: 'rgba(255,255,255,0.6)', textAlign: 'center', padding: '0 90px' }}>{note}</div>
       </AbsoluteFill>
