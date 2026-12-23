@@ -120,7 +120,7 @@ export default function RauchenDampfenWohnqualitaet() {
 
       <h2>Sanierung und Aufwandseinschätzung</h2>
       <p>
-        Je nach Ausgangslage unterscheiden sich die Aufwände deutlich. Die folgenden Richtwerte sind Orientierungswerte aus der Praxis — die konkreten Kosten hängen stark von Objektgröße, Zustand und regionalem Handwerkerniveau ab.
+        Je nach Ausgangslage unterscheiden sich die Aufwände deutlich. Die folgenden Werte sind grobe Schätzungen. Was es wirklich kostet, hängt stark von Größe, Zustand und den Handwerkerpreisen in der Region ab.
       </p>
 
       <h3>Geringfügige Nutzungsspuren</h3>

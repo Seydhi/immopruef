@@ -133,7 +133,7 @@ export default function ZustandFolgekosten() {
         <li><strong>Sie die Sanierung selbst organisieren können.</strong> Eigenleistung spart 30–40 % der Handwerkerkosten bei einfachen Arbeiten.</li>
         <li><strong>Fördermittel verfügbar sind.</strong> Für Dämmung und Fenster gibt es 15 % Zuschuss vom BAFA, für den Heizungstausch 30 bis 70 % von der KfW, bei niedrigem Einkommen bis zu 80 %. Beim Heizungstausch im Einfamilienhaus sind das höchstens 22.400 €. Die Einzelheiten stehen im Ratgeber <a href="/blog/energetische-sanierung-foerderung-2026">Förderung für energetische Sanierung 2026</a>.</li>
         <li><strong>Die Lage stimmt.</strong> Ein sanierungsbedürftiges Haus in Top-Lage ist langfristig wertvoller als ein gepflegtes in schlechter Lage — weil die Lage nicht veränderbar ist.</li>
-        <li><strong>Der Sanierungsumfang klar ist.</strong> Ein Gutachten für 400–1.500 € zeigt genau, was gemacht werden muss. Keine Überraschungen.</li>
+        <li><strong>Der Sanierungsumfang klar ist.</strong> Ein <a href="/blog/bausachverstaendiger-hauskauf-kosten">schriftliches Gutachten für 800–2.000 €</a> zeigt, was gemacht werden muss und was es etwa kostet.</li>
       </ul>
 
       <h2>Die Gesamtkosten-Checkliste</h2>

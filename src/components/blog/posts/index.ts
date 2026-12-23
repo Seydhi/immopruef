@@ -260,7 +260,7 @@ export const BLOG_POSTS: BlogMeta[] = [
       { question: 'Was kostet eine komplette Badsanierung?', answer: 'Baut ein Betrieb das Bad komplett um, kostet das 3.000 bis 5.000 € je m² Badfläche. Bei 5 bis 6 m² sind das 15.000 bis 30.000 €. Günstiger wird es, wenn Leitungen und Anschlüsse bleiben, wo sie sind, oder wenn Sie selbst mitarbeiten.' },
       { question: 'Was kostet eine Wärmepumpe mit Einbau?', answer: 'Eine Luft-Wasser-Wärmepumpe kostet im Einfamilienhaus meist 25.000 bis 40.000 € vor Förderung. Die Verbraucherzentrale Rheinland-Pfalz hat 160 Angebote von September 2025 bis April 2026 ausgewertet: Das günstigste lag bei 21.099 €, das teuerste bei 54.168 €, der mittlere Wert bei 34.898 €. Die KfW zahlt 30 bis 70 % Zuschuss, bei niedrigem Einkommen bis zu 80 %, gerechnet auf höchstens 28.000 €.' },
       { question: 'In welcher Reihenfolge sollte man ein Haus sanieren?', answer: 'Substanz vor Optik: erst Dach dicht und Keller trocken, dann rohbaunahe Gewerke wie Elektrik und Wasserleitungen, danach Dämmung und Fenster, erst dann die Heizung dimensionieren und ganz zum Schluss Böden und Maler. Wer die Heizung vor der Dämmung tauscht, kauft sie oft überdimensioniert.' },
-      { question: 'Wie viel Puffer sollte ich bei Sanierungskosten einplanen?', answer: 'Rechnen Sie 10 bis 20 % Reserve auf die kalkulierte Summe, bei Häusern mit Baujahr vor 1950 eher 20 bis 30 % — hinter geöffneten Wänden warten regelmäßig Überraschungen. Bei größeren Vorhaben lohnt vor dem Kauf ein Bausachverständiger (400 bis 1.500 €), der die Posten belastbar beziffert.' },
+      { question: 'Wie viel Puffer sollte ich bei Sanierungskosten einplanen?', answer: 'Rechnen Sie 10 bis 20 % Reserve auf die kalkulierte Summe, bei Häusern mit Baujahr vor 1950 eher 20 bis 30 % — hinter geöffneten Wänden warten regelmäßig Überraschungen. Bei größeren Vorhaben lohnt vor dem Kauf ein Bausachverständiger (300 bis 2.000 €), der die Posten belastbar beziffert.' },
     ],
   },
   {
@@ -746,6 +746,12 @@ export const BLOG_POSTS: BlogMeta[] = [
     title: 'Bausachverständiger beim Hauskauf: Kosten und Nutzen',
     description: 'Bausachverständiger beim Hauskauf: Was ein Baugutachter kostet (rund 300 bis 2.000 €), was er leistet und wann sich das Gutachten für Käufer lohnt.',
     date: '13. Juni 2026',
+    updated: '23. Dezember 2026',
+    quellen: [
+      { label: 'Commerzbank (Kosten eines Baugutachters)', url: 'https://www.commerzbank.de/kredit-finanzierung/wissen/baufinanzierung/die-kosten-eines-baugutachters-in-der-uebersicht/' },
+      { label: 'Dr. Klein (Gutachter beim Hauskauf)', url: 'https://www.drklein.de/gutachter-hauskauf.html' },
+      { label: 'Wohnglück (Gutachter beim Hauskauf)', url: 'https://wohnglueck.de/artikel/gutachter-hauskauf-71512' },
+    ],
     kurzantwort: 'Ein Bausachverständiger kostet beim Hauskauf je nach Umfang rund 300 bis 2.000 € (Stand 2026): Begleitung zur Besichtigung oder Kurzgutachten rund 300 bis 800 €, ein ausführliches schriftliches Gutachten etwa 800 bis 2.000 €, Stundensätze meist 100 bis 150 €. Er lohnt sich besonders bei Altbauten, sichtbarem Sanierungsstau, hohem Kaufpreis oder eigener Unsicherheit.',
     readTime: '8 Min',
     tags: ['Zustand', 'Besichtigung'],
@@ -2106,7 +2112,7 @@ export const BLOG_POSTS: BlogMeta[] = [
     description: 'Unterschätzte Nebenkosten, ignorierter Energieausweis, Kauf unter Zeitdruck: 10 typische Fehler beim Immobilienkauf — mit Folgekosten und Gegenstrategie.',
     date: '11. April 2026',
     updated: '23. Dezember 2026',
-    kurzantwort: 'Die teuersten Fehler beim Immobilienkauf sind unterschätzte Kaufnebenkosten, ein ignorierter Energieausweis, übersehener Sanierungsbedarf, ungeprüfte WEG-Unterlagen und der Verzicht auf einen Sachverständigen. Ein unsaniertes Haus Baujahr 1975 hat typischerweise 85.000 bis 160.000 € Sanierungsbedarf. Eine Kaufberatung kostet 400 bis 1.500 €. Nach dem Kauf sollten mindestens 10.000 bis 20.000 € als Rücklage bleiben.',
+    kurzantwort: 'Die teuersten Fehler beim Immobilienkauf sind unterschätzte Kaufnebenkosten, ein ignorierter Energieausweis, übersehener Sanierungsbedarf, ungeprüfte WEG-Unterlagen und der Verzicht auf einen Sachverständigen. Ein unsaniertes Haus Baujahr 1975 hat typischerweise 85.000 bis 160.000 € Sanierungsbedarf. Ein Bausachverständiger kostet 300 bis 2.000 €. Nach dem Kauf sollten mindestens 10.000 bis 20.000 € als Rücklage bleiben.',
     quellen: [
       { label: 'immowelt (Preiseinfluss der Energieeffizienzklasse)', url: 'https://www.immowelt.de/ueberuns/presse/pressemitteilungenkontakt/immoweltde/2026/gute-energiebilanz-zahlt-sich-aus-bis-zu-20-prozent-preisaufschlag-fuer-effiziente-immobilien/' },
       { label: 'BORIS-D (Bodenrichtwerte der Bundesländer)', url: 'https://www.bodenrichtwerte-boris.de/' },
@@ -2244,7 +2250,7 @@ export const BLOG_POSTS: BlogMeta[] = [
     description: 'Baujahr, Energieklasse, „saniert“ ohne Jahreszahl: 6 Exposé-Signale für versteckten Sanierungsbedarf, Schadstoff-Risiken und eine Kosten-Faustregel.',
     date: '11. April 2026',
     updated: '23. Dezember 2026',
-    kurzantwort: 'Sanierungsbedarf erkennen Sie im Exposé vor allem am Baujahr, an einer Energieeffizienzklasse D oder schlechter, an Öl- oder Gasheizungen ohne Altersangabe, an Formulierungen wie „gepflegt“ und an fehlenden Sanierungsangaben mit Jahreszahl. Ein unsaniertes Einfamilienhaus von 1950 bis 1979 kostet geschätzt 85.000 bis 160.000 € Sanierung. Ein Kaufbegleitgutachten kostet 400 bis 1.500 €.',
+    kurzantwort: 'Sanierungsbedarf erkennen Sie im Exposé vor allem am Baujahr, an einer Energieeffizienzklasse D oder schlechter, an Öl- oder Gasheizungen ohne Altersangabe, an Formulierungen wie „gepflegt“ und an fehlenden Sanierungsangaben mit Jahreszahl. Ein unsaniertes Einfamilienhaus von 1950 bis 1979 kostet geschätzt 85.000 bis 160.000 € Sanierung. Ein Bausachverständiger kostet 300 bis 2.000 €.',
     quellen: [
       { label: 'Kieler Institut für Weltwirtschaft (Energieausweis und Wohnungspreise)', url: 'https://www.ifw-kiel.de/fileadmin/Dateiverwaltung/IfW-Publications/fis-import/83fd31c8-c3c5-4dcd-a5f8-43b6808a0bfa-KPB180_GreenSignals_de.pdf' },
     ],

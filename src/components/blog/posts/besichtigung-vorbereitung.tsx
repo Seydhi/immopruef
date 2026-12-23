@@ -171,7 +171,7 @@ export default function BesichtigungVorbereitung() {
         <li><strong>Entscheiden:</strong> Zweiter Termin, Angebot oder Absage? Entscheiden Sie nicht am selben Tag.</li>
       </ol>
       <p>
-        Beim zweiten Termin kann ein Sachverständiger mitgehen. Eine Kaufberatung kostet 400 bis 1.500 €, je nach Umfang. Was danach kommt, zeigt <a href="/blog/hauskauf-ablauf-leitfaden">der komplette Hauskauf-Ablauf</a>.
+        Beim zweiten Termin kann ein Bausachverständiger mitgehen. Die <a href="/blog/bausachverstaendiger-hauskauf-kosten">Begleitung kostet rund 300 bis 800 €</a>. Was danach kommt, zeigt <a href="/blog/hauskauf-ablauf-leitfaden">der komplette Hauskauf-Ablauf</a>.
       </p>
 
       <h2>Fazit</h2>

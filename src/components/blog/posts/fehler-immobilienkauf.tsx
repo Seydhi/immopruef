@@ -93,7 +93,7 @@ export default function FehlerImmobilienkauf() {
         <li>Bäder (Lebensdauer 20–30 Jahre): 15.000–30.000 € pro Bad</li>
       </ul>
       <p>
-        Bei Altbauten vor 1980: Lassen Sie einen Bausachverständigen mit zur Besichtigung kommen (Kaufberatung 400–1.500 €). Die Investition macht sich fast immer bezahlt.
+        Bei Altbauten vor 1980: Lassen Sie einen Bausachverständigen mit zur Besichtigung kommen (rund 300–800 €). Das ist wenig im Vergleich zu einem übersehenen Schaden am Dach oder im Keller.
       </p>
 
       <h2>Fehler 6: WEG-Unterlagen nicht prüfen (bei ETW)</h2>
@@ -164,7 +164,7 @@ export default function FehlerImmobilienkauf() {
         <strong>Der Irrtum:</strong> „Einen Gutachter brauche ich nicht, das sieht doch gut aus.“
       </p>
       <p>
-        <strong>Die Realität:</strong> Ein Sachverständiger sieht Dinge, die Sie nicht sehen. Risse die auf Setzungsprobleme hindeuten. Feuchtigkeit die unter der frischen Farbe versteckt ist. Elektrik die nicht normgerecht ist. Asbest in den Eternitplatten. Eine Kaufberatung kostet 400–1.500 € — und deckt regelmäßig Mängel auf, die das Zehn- bis Zwanzigfache kosten würden.
+        <strong>Die Realität:</strong> Ein Sachverständiger sieht Dinge, die Sie nicht sehen. Risse die auf Setzungsprobleme hindeuten. Feuchtigkeit die unter der frischen Farbe versteckt ist. Elektrik die nicht normgerecht ist. Asbest in den Eternitplatten. Ein <a href="/blog/bausachverstaendiger-hauskauf-kosten">Bausachverständiger kostet je nach Umfang 300–2.000 €</a>. Ein übersehener Schaden am Dach oder im Keller kostet oft ein Vielfaches.
       </p>
       <p>
         <strong>So vermeiden Sie es:</strong> Holen Sie bei Altbauten (Baujahr vor 1990) immer einen Sachverständigen zur Zweitbesichtigung hinzu. Bei neueren Objekten ist es optional, aber empfehlenswert wenn der Kaufpreis über 300.000 € liegt. Die Kosten relativieren sich sofort, wenn auch nur ein Mangel entdeckt wird.

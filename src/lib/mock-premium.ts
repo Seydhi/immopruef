@@ -97,7 +97,7 @@ export const MOCK_PREMIUM_REPORT: PremiumReport = {
         { text: 'Finanzierungszusage der Bank einholen', wichtigkeit: 'muss', erledigt: false },
         { text: 'Kaufvertragsentwurf von Anwalt prüfen lassen', wichtigkeit: 'soll', erledigt: false },
         { text: 'Schadstoffprüfung beauftragen (Asbest, Baujahr 1965)', wichtigkeit: 'muss', erledigt: false },
-        { text: 'Ggf. Baugutachter für Zustandsbewertung (400–1.500 €)', wichtigkeit: 'soll', erledigt: false },
+        { text: 'Ggf. Bausachverständigen zur Besichtigung mitnehmen (300–800 €)', wichtigkeit: 'soll', erledigt: false },
         { text: 'Notartermin erst nach vollständiger Prüfung aller Unterlagen', wichtigkeit: 'muss', erledigt: false },
       ],
     },
@@ -109,7 +109,7 @@ export const MOCK_PREMIUM_REPORT: PremiumReport = {
     { aspekt: 'Spekulationssteuer', details: 'Bei Verkauf innerhalb von 10 Jahren (nicht eigengenutzt): Gewinn ist einkommensteuerpflichtig.', vorteil: 'Vermeidung: mehr als 10 Jahre halten oder im Verkaufsjahr und in den beiden Jahren davor selbst nutzen' },
     { aspekt: 'Grunderwerbsteuer', details: '6,0% in Berlin = 23.340 € – nicht absetzbar bei Eigennutzung. Bei Vermietung: über AfA indirekt berücksichtigt.', vorteil: 'Bei Vermietung gehört der Anteil am Gebäude zur Abschreibungsgrundlage' },
   ],
-  gutachterEmpfehlung: { empfohlen: true, grund: 'Aufgrund des Baujahrs 1965 empfehlen wir eine Schadstoffprüfung (Asbest, PAK) sowie eine Kurzbegehung durch einen Bausachverständigen. Das Gebäude fällt in die kritische Baujahresklasse für Asbest. Eine Vor-Ort-Prüfung der Bausubstanz kann versteckte Mängel aufdecken, die aus dem Inserat nicht ersichtlich sind.', geschaetzteKosten: 'Schadstoffprüfung: 300–500 € · Kaufberatung durch Sachverständige: 400–1.500 € · Gesamt: 700–2.000 €' },
+  gutachterEmpfehlung: { empfohlen: true, grund: 'Aufgrund des Baujahrs 1965 empfehlen wir eine Schadstoffprüfung (Asbest, PAK) sowie eine Kurzbegehung durch einen Bausachverständigen. Das Gebäude fällt in die kritische Baujahresklasse für Asbest. Eine Vor-Ort-Prüfung der Bausubstanz kann versteckte Mängel aufdecken, die aus dem Inserat nicht ersichtlich sind.', geschaetzteKosten: 'Schadstoffprüfung: 300–500 € · Begleitung durch Bausachverständigen: 300–800 € · Gesamt: 600–1.300 €' },
   maklerProfil: {
     name: 'Mustermann Immobilien GmbH (fiktives Beispiel)',
     art: 'gewerblich',

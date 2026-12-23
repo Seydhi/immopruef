@@ -248,3 +248,41 @@ test('Der Musterbericht verspricht keinen iSFP-Bonus für kleine Beträge', () =
   assert.ok(posten.length >= 4, `nur ${posten.length} Maßnahmen mit Förderung gefunden`)
   for (const [, kosten, foerderung] of posten) if (/iSFP/.test(foerderung)) assert.ok(spannen(kosten)[0].bis > 30_000, `${kosten}: ${foerderung}`)
 })
+
+// ---- Bausachverständiger ----
+
+test('Der Artikel zum Bausachverständigen nennt seine Quellen', () => {
+  const eintrag = lies(`${POSTS}/index.ts`).match(/slug: 'bausachverstaendiger-hauskauf-kosten'[\s\S]*?faq:/)[0]
+  for (const quelle of ['commerzbank.de', 'drklein.de', 'wohnglueck.de']) assert.match(eintrag, new RegExp(`url: 'https://[^']*${quelle}`), `${quelle} fehlt bei den Quellen`)
+})
+
+test('Ein Bausachverständiger kostet auf allen Seiten gleich viel', () => {
+  // Vorlage ist die Tabelle im Artikel bausachverstaendiger-hauskauf-kosten
+  const [begleitung, gutachten] = zeilen(lies(`${POSTS}/bausachverstaendiger-hauskauf-kosten.tsx`)).slice(0, 2).map((z) => spannen(z[1])[0])
+  assert.deepEqual([begleitung.von, begleitung.bis, gutachten.von, gutachten.bis], [300, 800, 800, 2000])
+  const erlaubt = ['300-800', '800-2000', '300-2000']
+  const falsch = []
+  for (const datei of [...seiten, 'src/lib/mock-data.ts', 'src/lib/mock-premium.ts', 'src/components/ExposePruefenLassen.tsx', 'supabase/functions/analyze/index.ts']) {
+    const text = klartext(lies(datei))
+    for (const s of spannen(text)) {
+      const davor = text.slice(Math.max(0, s.stelle - 75), s.stelle).split(/[.?!·] (?=[A-ZÄÖÜ])/).at(-1)
+      // nächstliegender Begriff vor dem Betrag entscheidet, was gemeint ist
+      const begriff = [...davor.matchAll(/Bausachverständige|Baugutachte|Kaufberatung|Kaufbegleitgutachten|Sachverständige|Verkehrswertgutachten|Vollgutachten|Ein (?:schriftliches )?Gutachten|Horizontalsperre|Schadstoff|Wohnfläche|misst|Dach/g)].at(-1)?.[0]
+      if (/^(Bausach|Baugutachte|Kaufb|Sachv|Vollgut|Ein )/.test(begriff ?? '') && !erlaubt.includes(`${s.von}-${s.bis}`)) falsch.push(`${datei}: ${s.text} ⟵ …${davor.slice(-60)}`)
+    }
+  }
+  assert.deepEqual(falsch, [])
+})
+
+test('Maler und Böden zusammen entsprechen der Tabelle', () => {
+  const [boeden, maler] = [preis('Böden').haus, preis('Malerarbeiten').haus]
+  const text = klartext(lies(`${POSTS}/kaufnebenkosten-immobilienkauf.tsx`))
+  const [wohnung, haus] = spannen(text.match(/Malerarbeiten und Bodenbeläge:(.*?)Badezimmer/)[1])
+  assert.deepEqual([haus.von, haus.bis], [boeden.von + maler.von, boeden.bis + maler.bis])
+  assert.ok(Math.abs(wohnung.von - haus.von / 2) <= 500 && Math.abs(wohnung.bis - haus.bis / 2) <= 500, 'Wohnung mit 70 m² ist die Hälfte vom Haus mit 140 m²')
+})
+
+test('Ausgedachte Rechenbeispiele stehen nicht als Fall aus der Praxis da', () => {
+  const falsch = seiten.filter((d) => /Beispiel aus (?:der|unserer) Praxis|(?:Richt|Orientierungs)werte aus (?:der|unserer) Praxis/i.test(klartext(lies(d))))
+  assert.deepEqual(falsch, [])
+})

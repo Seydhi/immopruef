@@ -19,7 +19,7 @@ export default function FliesenQualitaetsmerkmalImmobilie() {
         <li><strong>Langlebigkeit:</strong> Hochwertige Fliesen halten 30–50 Jahre, einfache oft 15–25 Jahre. Wer früher als erwartet tauschen muss, hat Material- oder Verlegefehler.</li>
         <li><strong>Reparatur schwierig:</strong> Einzelne beschädigte Fliesen lassen sich selten nahtlos ersetzen — Serien werden ausgelistet, Farbtöne weichen ab. Ein Schaden heißt oft: Gesamtfläche austauschen.</li>
         <li><strong>Sichtbarkeit:</strong> Fliesen sind nicht unter Teppich oder Laminat versteckt. Was man sieht, ist der Realzustand.</li>
-        <li><strong>Kostenintensität:</strong> Ein komplett neu zu fliesendes Bad kostet inklusive Demontage und Neuverlegung typischerweise 4.000–10.000 €, eine Großküche 3.000–7.000 €. Das ist keine Nebenposition in einer Kaufentscheidung.</li>
+        <li><strong>Kostenintensität:</strong> Ein komplett neu zu fliesendes Bad kostet inklusive Demontage und Neuverlegung typischerweise 4.000–8.000 €, ein Küchenboden mit 15 m² 2.500–5.500 €. Das ist keine Nebenposition in einer Kaufentscheidung.</li>
       </ul>
 
       <h2>Die 6 Dimensionen der Fliesen-Qualität</h2>

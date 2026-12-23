@@ -168,7 +168,7 @@ export default function SanierungsbedarfErkennen() {
         <li>Verkäufer kann keine Sanierungsbelege vorlegen</li>
       </ul>
       <p>
-        Ein Kaufbegleitgutachten kostet 400–1.500 € und dauert 2–3 Stunden vor Ort. Es deckt Mängel auf, die Sie im Exposé und bei der Besichtigung nicht sehen — und gibt Ihnen konkrete Zahlen für die Verhandlung.
+        Ein <a href="/blog/bausachverstaendiger-hauskauf-kosten">Bausachverständiger kostet je nach Umfang 300–2.000 €</a> und ist meist 2–3 Stunden vor Ort. Er erkennt Mängel, die Sie im Exposé und bei der Besichtigung nicht sehen, und nennt Ihnen Zahlen für die Verhandlung.
       </p>
 
       <h2>Fazit: Sanierungsbedarf ist kein Ausschlusskriterium</h2>

@@ -120,7 +120,7 @@ export default function NachlassKompass() {
       </div>
       <div className="text-[13px] text-ink-mid leading-relaxed mb-4">
         Die fünf Signale von oben in einen konkreten Verhandlungskorridor übersetzt. Kein Preisversprechen —
-        eine Orientierung auf Basis der Erfahrungswerte aus diesem Artikel.
+        eine Orientierung auf Basis der Spannen aus diesem Artikel.
       </div>
 
       <div className="space-y-4">

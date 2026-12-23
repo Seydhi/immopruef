@@ -83,7 +83,7 @@ export default function KaufnebenkostenImmobilienkauf() {
         Kaum eine Bestandsimmobilie ist ohne Investition bezugsfertig. Selbst bei „gut erhaltenen“ Objekten fallen häufig an:
       </p>
       <ul>
-        <li>Malerarbeiten und Bodenbeläge: 5.000–15.000 €</li>
+        <li>Malerarbeiten und Bodenbeläge: 5.500–12.000 € in einer Wohnung mit 70 m², 11.000–24.000 € in einem Haus mit 140 m²</li>
         <li>Badezimmer komplett sanieren: 15.000–30.000 € pro Bad</li>
         <li>Küche: 5.000–20.000 €</li>
         <li>Fensteraustausch: 600–1.200 € pro Fenster</li>
@@ -94,7 +94,7 @@ export default function KaufnebenkostenImmobilienkauf() {
 
       <h3>6. Gutachterkosten</h3>
       <p>
-        Ein Baugutachten vor dem Kauf kostet 400–1.500 € für eine Kaufberatung, 2.000–5.000 € für ein Vollgutachten. Das klingt nach viel — kann Ihnen aber zehntausende Euro an verdeckten Mängeln ersparen. Besonders bei Altbauten ab Baujahr 1970 und älter ist ein Sachverständiger dringend empfohlen.
+        Ein <a href="/blog/bausachverstaendiger-hauskauf-kosten">Bausachverständiger</a> kostet rund 300–800 € für die Begleitung zur Besichtigung und 800–2.000 € für ein ausführliches schriftliches Gutachten. Das klingt nach viel, kann Ihnen aber zehntausende Euro an verdeckten Mängeln ersparen. Besonders bei Häusern mit Baujahr 1970 oder älter ist ein Sachverständiger zu empfehlen.
       </p>
 
       <h3>7. Umzugskosten</h3>

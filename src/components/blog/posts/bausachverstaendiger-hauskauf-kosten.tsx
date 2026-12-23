@@ -28,6 +28,7 @@ export default function BausachverstaendigerHauskaufKosten() {
       <tr><td>Stundensatz</td><td>meist um 100 bis 150 €</td><td>einzelne Fragen oder zeitlich begrenzte Einsätze</td></tr>
       </tbody>
       </table>
+      <p>So viel nennen andere: Die Commerzbank rechnet für die Begutachtung eines Einfamilienhauses mit 300 bis 400 € und mit 70 bis 200 € je Stunde. Dr. Klein nennt 350 bis 500 € als Pauschale, meist ohne schriftliches Gutachten. Das Magazin Wohnglück setzt für ein schriftliches Kurzgutachten 800 bis 1.000 € an und für ein ausführliches Gutachten rund ein Prozent des Kaufpreises. Bei einem teuren Haus kann es also auch mehr als 2.000 € kosten. Fragen Sie vorher nach einem Festpreis.</p>
       <p>Die genaue Höhe richtet sich je nach Region, Größe und Alter des Objekts sowie nach dem gewünschten Detailgrad. Für viele Käufer ist die Begleitung zur Besichtigung ein guter Einstieg: Sie ist vergleichsweise günstig und liefert bereits eine fundierte erste Einschätzung. Ein ausführliches schriftliches Gutachten lohnt sich vor allem dann, wenn Sie eine belastbare Dokumentation für die Verhandlung oder eine größere Sanierungsentscheidung benötigen.</p>
       
       <h2>Beispielrechnung: Kosten gegen Nutzen</h2>
