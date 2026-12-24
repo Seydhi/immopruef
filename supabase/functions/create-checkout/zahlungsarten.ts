@@ -7,7 +7,8 @@
 // Lehnt Stripe diese Vorgaben ab, etwa weil PayPal dort gerade ausgeschaltet ist, öffnet sich die Kasse
 // ohne sie. So geht keine Bestellung verloren.
 
-// Ohne diese Angabe zeigt PayPal seine Anmeldeseite auf Englisch, auch in einem deutschen Browser.
+// Bittet PayPal um seine deutsche Seite. Es bleibt eine Bitte: Ein Testbrowser, der nur die Sprache und kein
+// Land meldet, bekam trotzdem Englisch (24.12.2026).
 const PAYPAL_AUF_DEUTSCH = { payment_method_options: { paypal: { preferred_locale: 'de-DE' } } }
 
 const NUR_PAYPAL = {

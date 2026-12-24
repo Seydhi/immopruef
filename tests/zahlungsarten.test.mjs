@@ -35,7 +35,7 @@ test('Ohne diese Wahl gibt es alle Zahlungsarten aus den Stripe-Einstellungen', 
   }
 })
 
-test('PayPal zeigt seine Seite auf Deutsch, von beiden Kassen aus', async () => {
+test('PayPal wird um die deutsche Seite gebeten, von beiden Kassen aus', async () => {
   for (const wahl of ['paypal', 'andere']) {
     const { anfragen, anlegen } = stripe()
     await kasseAnlegen(anlegen, GRUND, wahl)
