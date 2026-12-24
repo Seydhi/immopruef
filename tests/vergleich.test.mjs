@@ -10,8 +10,10 @@ after(() => vite.close())
 const { findeStellen, sucheStelle, stellenName, stellenLand, trefferName, vergleiche, ortshinweis } = await vite.ssrLoadModule('/src/lib/vergleich.ts')
 
 const { GEMEINDEN } = await vite.ssrLoadModule('/src/lib/gemeinden.ts')
-const { sucheRegion, voll } = await vite.ssrLoadModule('/src/lib/landkreise.ts')
-const { anfrage, eckdaten, jahrHinweis, kosten, kurzfassung, offenePunkte, pruefeText, punkteFuer, vollstaendig, zusammenfassung } = await vite.ssrLoadModule('/src/lib/check.ts')
+const { LAENDER, REGIONEN, sucheRegion, voll } = await vite.ssrLoadModule('/src/lib/landkreise.ts')
+const { KREISE } = await vite.ssrLoadModule('/src/lib/nrw.ts')
+const { inOrt } = await vite.ssrLoadModule('/src/lib/orte.ts')
+const { anfrage, eckdaten, jahrHinweis, kosten, kurzfassung, offenePunkte, pruefeText, punkteFuer, urteil, vollstaendig, zusammenfassung } = await vite.ssrLoadModule('/src/lib/check.ts')
 
 test('Überschrift und Anschrift nennen verschiedene Orte: Beide stehen zur Wahl', () => {
   const lage = { plz: '30159', ort: 'Hannover', land: 'Niedersachsen', kreise: [] }
@@ -299,19 +301,105 @@ test('Haus in Bayern gegen die Preisklasse des Landkreises', () => {
   assert.equal(v.angebot, 2430)
   assert.equal(v.wo, 'Landkreis Rottal-Inn')
   assert.equal(v.was, 'Reihenhäuser und Doppelhaushälften')
-  assert.ok(v.spanne.von >= 0 && v.durchschnitt === undefined)
+  assert.ok(v.spanne.von >= 0 && v.mittel === undefined)
   assert.equal(Math.sign(v.ab), v.spanne.bis && v.angebot > v.spanne.bis ? 1 : v.angebot < v.spanne.von ? -1 : 0)
+})
+test('„Mindestens“ stimmt auch nach dem Runden', () => {
+  // Der Durchschnitt liegt zwischen 1.500 und 2.000. Deshalb wird zur Grenze hin gerundet, nie davon weg.
+  const [gifhorn] = findeStellen({ ort: 'Gifhorn', kreise: [] }).stellen, ab = (qm) => vergleiche(gifhorn, { art: 'haus', haus: 'f', preis: qm * 100, flaeche: 100 }).ab
+  assert.deepEqual([2000, 2019, 2020, 2039, 4334, 1500, 1486, 1485, 1000].map(ab), [0, 0, 1, 1, 116, 0, 0, -1, -33])
+})
+test('Ortsangaben im Satz: „in Neuss“, „im Landkreis Gifhorn“, „in der Region Hannover“', () => {
+  for (const [wo, soll] of [['Neuss', 'in Neuss'], ['Landkreis Gifhorn', 'im Landkreis Gifhorn'], ['Kreis Borken', 'im Kreis Borken'], ['Märkischer Kreis', 'im Märkischen Kreis'], ['Rheinisch-Bergischer Kreis', 'im Rheinisch-Bergischen Kreis'],
+    ['Märkischer Kreis, ohne Iserlohn und Lüdenscheid', 'im Märkischen Kreis, ohne Iserlohn und Lüdenscheid'], ['Hochtaunuskreis', 'im Hochtaunuskreis'], ['Rhein-Kreis Neuss', 'im Rhein-Kreis Neuss'], ['Altmarkkreis Salzwedel', 'im Altmarkkreis Salzwedel'],
+    ['Region Hannover, ländliche Gemeinden', 'in der Region Hannover, ländliche Gemeinden'], ['Städteregion Aachen', 'in der Städteregion Aachen'], ['Regionalverband Saarbrücken', 'im Regionalverband Saarbrücken'], ['Kreischa', 'in Kreischa']]) assert.equal(inOrt(wo), soll)
+  for (const r of REGIONEN) assert.match(inOrt(voll(r)), r.t === 'Stadt' ? /^in (?!der )/ : /^(?:im|in der) /, voll(r))
+  for (const k of KREISE) assert.match(inOrt(k.n), k.s ? /^in (?!der )/ : /^(?:im|in der) /, k.n)
+})
+test('Das Urteil sagt in einem Satz, ob das Angebot teurer ist als üblich', () => {
+  const nichts = (t) => t.replace(/\u00a0/g, ' ')
+  for (const [v, soll] of [
+    [{ mittel: 2540, ab: 39 }, 'Das Angebot ist 39 % teurer als üblich.'],
+    [{ mittel: 2540, ab: -28 }, 'Das Angebot ist 28 % günstiger als üblich.'],
+    [{ mittel: 2540, ab: 2 }, 'Das Angebot ist etwa so teuer wie üblich.'],
+    [{ mittel: 2540, ab: 100 }, 'Das Angebot ist 100 % teurer als üblich.'],
+    [{ mittel: 2540, ab: 101 }, 'Das Angebot ist mehr als doppelt so teuer wie üblich.'],
+    // Bei einer Preisklasse steht nur fest, wie weit das Angebot mindestens weg ist
+    [{ angebot: 2600, spanne: { von: 1500, bis: 2000 }, ab: 30 }, 'Das Angebot ist mindestens 30 % teurer als üblich.'],
+    [{ angebot: 1000, spanne: { von: 1500, bis: 2000 }, ab: -33 }, 'Das Angebot ist mindestens 33 % günstiger als üblich.'],
+    [{ angebot: 1800, spanne: { von: 1500, bis: 2000 }, ab: 0 }, 'Das Angebot liegt im üblichen Bereich.'],
+    [{ angebot: 2008, spanne: { von: 1500, bis: 2000 }, ab: 0 }, 'Das Angebot liegt knapp über dem üblichen Bereich.'],
+    [{ angebot: 1485, spanne: { von: 1500, bis: 2000 }, ab: -1 }, 'Das Angebot liegt knapp unter dem üblichen Bereich.'],
+    [{ angebot: 900, spanne: { von: 0, bis: 1500 }, ab: 0 }, 'Das Angebot liegt im üblichen Bereich.'],
+    // Nach oben offen: Ob das Angebot teuer ist, weiß niemand
+    [{ angebot: 9000, spanne: { von: 3500 }, ab: 0, offen: true }, ''],
+    [{ angebot: 3000, spanne: { von: 3500 }, ab: -14 }, 'Das Angebot ist mindestens 14 % günstiger als üblich.'],
+  ]) assert.equal(nichts(urteil(v)), soll)
 })
 test('Wohnungen in NRW gegen gleiche Baujahre, wenn es sie gibt', () => {
   const { v } = ganz(B.KLEINANZEIGEN_WOHNUNG)
   assert.equal(v.wo, 'Düsseldorf')
   assert.equal(v.was, 'gebrauchte Wohnungen')
-  assert.match(v.hinweis, /alle Baujahre/)
-  assert.equal(v.ab, Math.round((v.angebot / v.durchschnitt - 1) * 100))
+  assert.match(v.hinweis, /verglichen ist mit allen Baujahren/)
+  assert.equal(v.ab, Math.round((v.angebot / v.mittel - 1) * 100))
   assert.ok(v.verkaeufe > 50)
   const { v: k } = ganz('Eigentumswohnung\n50667 Köln\nKaufpreis 300.000 €\nWohnfläche 75 m²\nBaujahr 1965')
   assert.equal(k.was, 'gebrauchte Wohnungen mit Baujahr 1950 bis 1974')
   assert.equal(k.hinweis, undefined)
+})
+// „Region Hannover, Großraum Hannover“ allein führt nicht zu einem Ort, deshalb hier über die Gebiete selbst
+const wohnung = (gebiet, baujahr, preis = 200_000, flaeche = 80) => vergleiche({ region: REGIONEN.find((r) => voll(r) === gebiet) }, { art: 'wohnung', baujahr, preis, flaeche })
+
+test('Wohnungen in Niedersachsen: mittlerer Preis nach Baujahr', () => {
+  const v = wohnung('Hannover', 1965, 250_000)
+  assert.deepEqual([v.wo, v.was, v.jahr, v.mittel, v.verkaeufe, v.median, v.angebot, v.ab, v.hinweis], ['Hannover', 'Wohnungen mit Baujahr 1950 bis 1977', 2025, 2620, 345, true, 3125, 19, undefined])
+  assert.deepEqual([1890, 1949, 1950, 1977, 1978, 1990, 1991, 2010, 2011, 2022, 2023, 2027].map((bj) => wohnung('Hannover', bj).mittel), [3370, 3370, 2620, 2620, 2810, 2810, 3180, 3180, 4930, 4930, 6710, 6710])
+  assert.deepEqual([1900, 2024].map((bj) => wohnung('Hannover', bj).was), ['Wohnungen mit Baujahr bis 1949', 'Wohnungen mit Baujahr ab 2023'])
+  // Ohne Baujahr zählt der Wert für alle gebrauchten Wohnungen
+  assert.deepEqual([wohnung('Hannover').mittel, wohnung('Hannover').was, wohnung('Hannover').hinweis], [2950, 'gebrauchte Wohnungen aller Baujahre', undefined])
+})
+test('Wohnungen in Niedersachsen: Der Wert gilt für den ganzen Landkreis und heißt auch so', () => {
+  for (const [gebiet, wo, mittel] of [['Landkreis Harburg, Großraum Hamburg', 'Landkreis Harburg', 2770], ['Landkreis Harburg, ohne Großraum Hamburg', 'Landkreis Harburg', 2770], ['Region Hannover, ländliche Gemeinden', 'Region Hannover, ohne Stadt Hannover', 2220],
+    ['Landkreis Göttingen, Altkreis Osterode am Harz', 'Landkreis Göttingen, Altkreis Osterode am Harz', 940], ['Landkreis Göttingen, Altkreis Göttingen ohne Stadt', 'Landkreis Göttingen, Altkreis Göttingen ohne Stadt', 1700],
+    ['Göttingen', 'Göttingen', 2530], ['Oldenburg', 'Oldenburg', 2820], ['Landkreis Oldenburg', 'Landkreis Oldenburg', 2430]]) {
+    const v = wohnung(gebiet)
+    assert.deepEqual([v.wo, v.mittel], [wo, mittel], gebiet)
+  }
+  for (const g of ['Landkreis Aurich, Küste', 'Landkreis Wittmund, ohne Küste', 'Landkreis Leer, Küste', 'Landkreis Friesland, Küste']) assert.match(wohnung(g).hinweis, /Auf den Inseln sind Wohnungen viel teurer/, g)
+})
+test('Wohnungen: Kein eigener Wert für das Baujahr oder sehr wenige Verkäufe werden gesagt', () => {
+  const ohne = wohnung('Landkreis Cloppenburg', 1960)
+  assert.deepEqual([ohne.mittel, ohne.was, ohne.hinweis], [2310, 'gebrauchte Wohnungen aller Baujahre', 'Für dieses Baujahr gibt es keinen eigenen Wert, verglichen ist mit allen Baujahren.'])
+  assert.match(wohnung('Göttingen', 2015).hinweis, /verglichen ist mit allen Baujahren\. Neuere Gebäude kosten meist mehr\./)
+  assert.match(wohnung('Landkreis Holzminden', 1960).hinweis, /Bei so wenigen Verkäufen ist der Wert unsicher\./)
+})
+test('Wohnungen in Sachsen-Anhalt und Berlin', () => {
+  const md = wohnung('Magdeburg', 1985, 100_000, 60)
+  assert.deepEqual([md.wo, md.was, md.jahr, md.mittel, md.verkaeufe, md.median, md.ab, md.hinweis], ['Magdeburg', 'Eigentumswohnungen aller Baujahre', 2025, 1667, 536, true, 0, undefined])
+  assert.deepEqual([wohnung('Dessau-Roßlau').jahr, wohnung('Dessau-Roßlau').mittel], [2024, 1235], 'Für 2025 nennt der Bericht dort keinen Wert')
+  assert.match(wohnung('Saalekreis', 2021).hinweis, /Neuere Gebäude kosten meist mehr\./)
+  const be = wohnung('Berlin', 1910, 441_000)
+  assert.deepEqual([be.mittel, be.verkaeufe, be.median, be.was, be.ab], [5511, undefined, undefined, 'Eigentumswohnungen vom Altbau bis zum Neubau', 0])
+  assert.match(be.hinweis, /gilt für ganz Berlin/)
+  const neu = wohnung('Berlin', new Date().getFullYear())
+  assert.deepEqual([neu.mittel, neu.was], [8108, 'neu gebaute Eigentumswohnungen'])
+})
+test('Jedes Gebiet der drei Länder hat einen Wohnungspreis, die übrigen nicht', () => {
+  const mit = new Set(['Niedersachsen', 'Sachsen-Anhalt', 'Berlin']), benutzt = new Set()
+  for (const r of REGIONEN) {
+    const v = vergleiche({ region: r }, { art: 'wohnung', preis: 200_000, flaeche: 80 })
+    if (!mit.has(LAENDER[r.l])) { assert.equal(v, null, voll(r)); continue }
+    assert.ok(v.mittel >= 700 && v.mittel <= 6000, voll(r))
+    // Der Wert darf nie für ein kleineres Gebiet stehen, als er nennt
+    assert.ok(voll(r).startsWith(v.wo.split(',')[0]), `${voll(r)} → ${v.wo}`)
+    benutzt.add(v.wo)
+  }
+  assert.equal(benutzt.size, 48 + 14 + 1)
+})
+test('Wohnungspreise nennen Quelle und Lizenz so, wie es die Ämter vorgeben', () => {
+  assert.equal(wohnung('Hannover').quelle, '© Oberer Gutachterausschuss für Grundstückswerte Niedersachsen 2026, dl-de/by-2-0 (www.govdata.de/dl-de/by-2-0), https://immobilienmarkt.niedersachsen.de')
+  assert.equal(wohnung('Magdeburg').quelle, '© GeoBasis-DE / LVermGeo ST 2026, dl-de/by-2-0 (www.govdata.de/dl-de/by-2-0)')
+  for (const g of ['Hannover', 'Magdeburg', 'Berlin']) assert.match(wohnung(g).mehr, /^https:\/\//)
 })
 test('Ohne passenden Wert bleibt der Vergleich leer', () => {
   assert.equal(ganz(B.VERMIETET).v, null, 'Wohnungen außerhalb von NRW')
@@ -343,18 +431,18 @@ test('Ergebnis als kurzer Text zum Weiterschicken', () => {
   const [rottal] = findeStellen({ ort: 'Eggenfelden', kreise: ['Rottal-Inn'] }).stellen, [neuss] = findeStellen({ plz: '41460', ort: 'Neuss', kreise: [] }).stellen
   assert.equal(text({ ...haus, bauform: 'Reihenendhaus' }, rottal, { auffaellig: ['Ölheizung', 'Vermietet'], fehlt: ['Genaue Adresse'], quelle: 'https://beispiel.de/haus?id=7' }), [
     'Reihenendhaus · Eggenfelden · 312.000 € · 128,4 m² · Baujahr 1972',
-    '2.430 €/m². Durchschnitt für Reihenhäuser und Doppelhaushälften: 2.250 bis 2.500 €/m² (Landkreis Rottal-Inn, 2024). Das Angebot liegt genau in diesem Bereich.',
+    'Dieses Angebot: 2.430 € pro m²', 'Üblich im Landkreis Rottal-Inn: 2.250 bis 2.500 € pro m² (Durchschnitt 2024 für Reihenhäuser und Doppelhaushälften)', 'Das Angebot liegt im üblichen Bereich.',
     'Fällt auf: Ölheizung, Vermietet', 'Fehlt noch: Genaue Adresse', 'Mit Nebenkosten: 340.298 €',
-    'https://beispiel.de/haus?id=7', 'Quelle für den Durchschnitt: AK OGA, Immobilienmarktbericht Deutschland 2025',
+    'https://beispiel.de/haus?id=7', 'Quelle für den üblichen Preis: AK OGA, Immobilienmarktbericht Deutschland 2025',
     'Geprüft mit https://immopruef.de/kostenloser-expose-check',
   ].join('\n'))
-  assert.match(text({ ...haus, preis: 400_000 }, rottal), /Das Angebot liegt 25 % über der oberen Grenze\./)
-  assert.match(text({ ...haus, preis: 200_000 }, rottal), /Das Angebot liegt 31 % unter der unteren Grenze\./)
-  const nrw = { ...haus, haus: 'r', land: 'Nordrhein-Westfalen' }, mitte = vergleiche(neuss, nrw).durchschnitt * haus.flaeche
-  assert.match(text({ ...nrw, preis: mitte }, neuss), /€\/m² \((?:Neuss|Rhein-Kreis Neuss), 2025\)\. Das Angebot liegt etwa beim Durchschnitt\./)
-  assert.match(text({ ...nrw, preis: mitte * 1.2 }, neuss), /Das Angebot liegt 20 % über dem Durchschnitt\./)
+  assert.match(text({ ...haus, preis: 400_000 }, rottal), /Das Angebot ist mindestens 24 % teurer als üblich\./)
+  assert.match(text({ ...haus, preis: 200_000 }, rottal), /Das Angebot ist mindestens 30 % günstiger als üblich\./)
+  const nrw = { ...haus, haus: 'r', land: 'Nordrhein-Westfalen' }, mitte = vergleiche(neuss, nrw).mittel * haus.flaeche
+  assert.match(text({ ...nrw, preis: mitte }, neuss), /Üblich (?:in Neuss|im Rhein-Kreis Neuss): \d\.\d{3} € pro m² \(Durchschnitt 2025 für Reihenmittelhäuser.*\)\nDas Angebot ist etwa so teuer wie üblich\./)
+  assert.match(text({ ...nrw, preis: mitte * 1.2 }, neuss), /Das Angebot ist 20 % teurer als üblich\./)
   // Ohne Ort und Bundesland bleibt nur, was sicher ist
-  assert.equal(text({ ...haus, land: '' }, null, { ort: undefined }), 'Doppelhaushälfte oder Reihenendhaus · 312.000 € · 128,4 m² · Baujahr 1972\n2.430 €/m²\nGeprüft mit https://immopruef.de/kostenloser-expose-check')
+  assert.equal(text({ ...haus, land: '' }, null, { ort: undefined }), 'Doppelhaushälfte oder Reihenendhaus · 312.000 € · 128,4 m² · Baujahr 1972\nDieses Angebot: 2.430 € pro m²\nGeprüft mit https://immopruef.de/kostenloser-expose-check')
 })
 
 test('Steht nur das Alter des Dachs da, fehlt nur noch das der Fenster', () => {

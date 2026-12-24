@@ -158,7 +158,11 @@ export default function SofortCheck() {
     },
     {
       question: 'Woher kommt der Preisvergleich?',
-      answer: 'Aus den Auswertungen der Gutachterausschüsse. Sie bekommen jeden notariellen Kaufvertrag. Für Nordrhein-Westfalen vergleicht der Check mit dem Durchschnitt Ihrer Gemeinde, auch bei Wohnungen und nach Baujahr. Im übrigen Deutschland gibt es Preisklassen für Häuser je Landkreis. Ortsnamen und Postleitzahlen stammen aus Wikidata, bei größeren Städten auch aus Wikipedia.',
+      answer: 'Aus den Auswertungen der Gutachterausschüsse. Sie bekommen jeden notariellen Kaufvertrag. In Nordrhein-Westfalen vergleicht der Check Häuser und Wohnungen mit dem Durchschnitt Ihrer Gemeinde, auch nach Baujahr. Im übrigen Deutschland gibt es für Häuser eine Preisspanne je Landkreis. Für Wohnungen gibt es Werte in Niedersachsen, Sachsen-Anhalt und Berlin. In den übrigen Ländern fehlen sie bisher. Ortsnamen und Postleitzahlen stammen aus Wikidata, bei größeren Städten auch aus Wikipedia.',
+    },
+    {
+      question: 'Was heißt „üblich“ beim Preisvergleich?',
+      answer: 'Der Check zeigt zwei Preise untereinander: was ein Quadratmeter in diesem Angebot kostet und was Käufer in derselben Stadt oder demselben Landkreis üblicherweise bezahlt haben. Der zweite Wert gilt für das ganze Gebiet. Er kennt weder die Straße noch den Zustand. Ein höherer Preis ist also nicht automatisch zu hoch, aber der Verkäufer sollte ihn erklären können.',
     },
     {
       question: 'Von welchen Portalen kann ich den Text einfügen?',

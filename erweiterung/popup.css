@@ -9,6 +9,7 @@ body {
   margin: 0;
   background: var(--color-cream);
   font-family: var(--font-body);
+  font-size: 1rem; /* Chrome setzt in Erweiterungen 75 % */
 }
 /* Firefox am Handy zeigt das Fenster bildschirmbreit */
 @media (pointer: coarse) {

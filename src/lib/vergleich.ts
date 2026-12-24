@@ -1,4 +1,4 @@
-// Sucht zu einem Angebot den amtlichen Vergleichspreis: in NRW je Gemeinde, sonst je Landkreis.
+// Sucht zu einem Angebot den amtlichen Vergleichspreis: in NRW je Gemeinde, sonst je Landkreis. Für Wohnungen außerhalb von NRW siehe wohnungen.ts.
 // Wird erst geladen, wenn jemand ein Ergebnis sieht. Preise und Ortsliste sind zusammen rund 300 KB groß.
 import type { Angebot, Hausart, Objekt } from './expose'
 import { GEMEINDEN, type Gemeinde, type Stelle, mitPlz } from './gemeinden'
@@ -6,6 +6,7 @@ import * as kreise from './landkreise'
 import * as nrw from './nrw'
 import { kennung, namensform, sucheName, zerlegt } from './orte'
 import { LAENDER, STADTSTAATEN, plzLaender } from './plz'
+import { wohnungspreis } from './wohnungen'
 
 export type { Stelle } from './gemeinden'
 const NRW = 'Nordrhein-Westfalen'
@@ -177,8 +178,9 @@ export interface Vergleich {
   /** „freistehende Häuser“, „gebrauchte Wohnungen mit Baujahr 1950 bis 1974“ */
   was: string
   jahr: number
-  /** NRW: genauer Durchschnitt aus n Verkäufen. Sonst: Preisklasse, in der der Durchschnitt liegt. */
-  durchschnitt?: number
+  /** Durchschnitt oder bei `median` der mittlere Preis. Fehlt er, steht in `spanne` die Preisklasse, in der der Durchschnitt liegt. */
+  mittel?: number
+  median?: boolean
   verkaeufe?: number
   spanne?: kreise.Spanne
   /** Abstand in Prozent zum Durchschnitt oder zur nächsten Grenze der Preisklasse, 0 = innerhalb */
@@ -186,6 +188,7 @@ export interface Vergleich {
   /** Preisklasse nach oben offen: Ob das Angebot teuer ist, lässt sich nicht ablesen */
   offen?: boolean
   hinweis?: string
+  /** Seite mit allen Zahlen, auf immopruef.de oder beim Amt */
   mehr: string
   /** Quellenvermerk, steht immer direkt beim Vergleich */
   quelle: string
@@ -198,7 +201,7 @@ const DIESES_JAHR = new Date().getFullYear()
 export function vergleiche(s: Stelle, { haus = 'f', ...a }: { art: Objekt; haus?: Hausart; baujahr?: number; preis: number; flaeche: number }): Vergleich | null {
   const angebot = Math.round(a.preis / a.flaeche)
   if (a.art === 'haus' && haus === 'm') return null
-  const prozent = (grenze: number) => Math.round((angebot / grenze - 1) * 100)
+  const prozent = (grenze: number, runden = Math.round) => runden(((angebot - grenze) * 100) / grenze) + 0
   const bj = a.baujahr
 
   if (s.ort) {
@@ -206,27 +209,31 @@ export function vergleiche(s: Stelle, { haus = 'f', ...a }: { art: Objekt; haus?
     const { mehrere } = nrw.ARTEN.find((x) => x.id === art)!
     const basis = { angebot, jahr: nrw.JAHR, mehr: `/immobilienpreise-nrw#${kennung(s.ort.n)}`, quelle: 'Gutachterausschüsse NRW, Grundstücksmarktdaten 2026' }
     const neu = bj && bj >= DIESES_JAHR - 1 ? nrw.neubau(s.ort.w, art) : null
-    if (neu) return { ...basis, wo: s.ort.n, was: mehrere.replace('gebrauchte', '').trim() + ' im Neubau', durchschnitt: neu[1], verkaeufe: neu[0], ab: prozent(neu[1]) }
+    if (neu) return { ...basis, wo: s.ort.n, was: mehrere.replace('gebrauchte', '').trim() + ' im Neubau', mittel: neu[1], verkaeufe: neu[0], ab: prozent(neu[1]) }
     const p = nrw.preisFuer(s.ort, art, bj ? KLASSEN.findIndex((ab) => bj >= ab) : -1)
     if (!p) return null
     return {
-      ...basis, wo: p.gebiet, was: mehrere + (p.baujahr ? ` mit Baujahr ${p.baujahr}` : ''), durchschnitt: p.qm, verkaeufe: p.n, ab: prozent(p.qm),
+      ...basis, wo: p.gebiet, was: mehrere + (p.baujahr ? ` mit Baujahr ${p.baujahr}` : ''), mittel: p.qm, verkaeufe: p.n, ab: prozent(p.qm),
       hinweis: [
         p.kreisweit && `Für ${s.ort.n} allein gibt es keinen Wert, verglichen ist mit dem ganzen Kreis.`,
-        bj && !p.baujahr && 'Für dieses Baujahr gibt es keinen eigenen Wert, der Durchschnitt umfasst alle Baujahre.',
+        bj && !p.baujahr && 'Für dieses Baujahr gibt es keinen eigenen Wert, verglichen ist mit allen Baujahren.',
         bj && bj > 2018 && p.baujahr && 'Jünger ist keine Gruppe im Bericht. Neuere Gebäude kosten meist mehr.',
         p.n < 10 && 'Bei so wenigen Verkäufen kann ein einzelnes Objekt den Durchschnitt stark verschieben.',
       ].filter(Boolean).join(' ') || undefined,
     }
   }
 
-  if (a.art === 'wohnung') return null
+  if (a.art === 'wohnung') {
+    const w = wohnungspreis(s.region, bj)
+    return w && { ...w, angebot, ab: prozent(w.mittel) }
+  }
   const art: kreise.Art = haus === 'f' ? 'h' : 'r'
   const spanne = kreise.spanne(s.region[art], art)
   if (!spanne) return null
   return {
     angebot, wo: stellenName(s), was: kreise.ARTEN.find((x) => x.id === art)!.mehrere, jahr: kreise.JAHR, spanne,
-    ab: spanne.bis && angebot > spanne.bis ? prozent(spanne.bis) : angebot < spanne.von ? prozent(spanne.von) : 0,
+    // Zur Grenze hin gerundet, damit „mindestens“ stimmt
+    ab: spanne.bis && angebot > spanne.bis ? prozent(spanne.bis, Math.trunc) : angebot < spanne.von ? prozent(spanne.von, Math.trunc) : 0,
     offen: !spanne.bis && angebot >= spanne.von,
     hinweis: bj && bj > 2018 ? 'Der Wert gilt für gebrauchte Häuser aller Baujahre. Neuere Gebäude kosten meist mehr.' : undefined,
     mehr: `/hauspreise-landkreise#${kreise.kennungVon(s.region)}`,

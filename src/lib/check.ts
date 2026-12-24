@@ -1,7 +1,7 @@
 // Was der kostenlose Check auswertet. Genutzt von /kostenloser-expose-check und von der Browser-Erweiterung.
 import type { Angabe, Angebot, Hausart, Objekt } from './expose'
 import { GRUNDBUCH_SATZ, MAKLER_DEFAULT, NOTAR_SATZ, eur, grestSatzFor } from './kaufnebenkosten'
-import { jeQm, zahl } from './orte'
+import { inOrt, zahl } from './orte'
 import type { Stelle, Vergleich } from './vergleich'
 
 export interface Eckdaten {
@@ -99,13 +99,20 @@ export function kosten({ preis, land, provision }: Pick<Eckdaten, 'preis' | 'lan
   return { grest, notar, makler, neben, gesamt: preis + neben }
 }
 
-/** „Das Angebot liegt …“. Leer, wenn der Bericht keine obere Grenze nennt. */
-export function abstand({ ab, durchschnitt, spanne, offen }: Vergleich): string {
-  const prozent = `${Math.abs(ab)}\u00a0%`
-  if (durchschnitt) return Math.abs(ab) < 3 ? 'etwa beim Durchschnitt' : `${prozent} ${ab > 0 ? 'über' : 'unter'} dem Durchschnitt`
-  if (ab > 0) return `${prozent} über ${spanne!.von ? 'der oberen Grenze' : 'dieser Grenze'}`
-  if (ab < 0) return `${prozent} unter ${spanne!.bis ? 'der unteren Grenze' : 'dieser Grenze'}`
-  return offen ? '' : 'genau in diesem Bereich'
+/** „2.540“, „2.250 bis 2.500“ oder „über 3.500“ */
+export const ueblich = ({ mittel, spanne }: Vergleich) => (mittel ? zahl(mittel) : spanne!.text.replace(/\u00a0€\/m²$/, ''))
+const PRO_QM = '\u00a0€ pro\u00a0m²'
+
+/** Ein ganzer Satz. Leer, wenn der Bericht keine obere Grenze nennt. */
+export function urteil({ angebot, ab, mittel, spanne, offen }: Vergleich): string {
+  if (offen) return ''
+  if (Math.abs(ab) < 3) {
+    if (mittel) return 'Das Angebot ist etwa so teuer wie üblich.'
+    return `Das Angebot liegt ${spanne!.bis && angebot > spanne!.bis ? 'knapp über dem' : angebot < spanne!.von ? 'knapp unter dem' : 'im'} üblichen Bereich.`
+  }
+  if (ab > 100) return 'Das Angebot ist mehr als doppelt so teuer wie üblich.'
+  // Von einer Preisklasse ist nur die Grenze bekannt, der Durchschnitt liegt irgendwo dahinter
+  return `Das Angebot ist ${mittel ? '' : 'mindestens '}${Math.abs(ab)}\u00a0% ${ab > 0 ? 'teurer' : 'günstiger'} als üblich.`
 }
 
 /** Beim Erbbaurecht und bei vielen Hausbaufirmen gehört der Boden nicht zum Preis. Der Vergleich wäre schief. */
@@ -122,15 +129,16 @@ export function zusammenfassung(e: Eckdaten, { ort, vergleich: v, auffaellig, fe
   /** Ohne Grundstück lassen sich die Nebenkosten nicht ausrechnen, bei einer Versteigerung sind es andere */
   warnungen?: string[]
 }): string {
-  const lage = v && abstand(v)
   return [
     kurzfassung(e, ort),
-    jeQm(Math.round(e.preis / e.flaeche)) + (v ? `. Durchschnitt für ${v.was}: ${v.durchschnitt ? jeQm(v.durchschnitt) : v.spanne!.text} (${v.wo}, ${v.jahr}).` : '') + (lage ? ` Das Angebot liegt ${lage}.` : ''),
+    `Dieses Angebot: ${zahl(Math.round(e.preis / e.flaeche))}${PRO_QM}`,
+    v && `Üblich ${inOrt(v.wo)}: ${ueblich(v)}${PRO_QM} (${v.median ? 'mittlerer Preis' : 'Durchschnitt'} ${v.jahr} für ${v.was})`,
+    v && urteil(v),
     auffaellig.length > 0 && `Fällt auf: ${auffaellig.join(', ')}`,
     fehlt.length > 0 && `Fehlt noch: ${fehlt.join(', ')}`,
     e.land && !warnungen.includes('ohnegrund') && `Mit Nebenkosten: ${eur(kosten(e, warnungen).gesamt)}`,
     quelle,
-    v && `Quelle für den Durchschnitt: ${v.quelle}`,
+    v && `Quelle für den üblichen Preis: ${v.quelle}`,
     'Geprüft mit https://immopruef.de/kostenloser-expose-check',
   ].filter(Boolean).join('\n')
 }

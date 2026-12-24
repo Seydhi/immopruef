@@ -1,71 +1,79 @@
-import { useState } from 'react'
-import { type Eckdaten, abstand, kaufpreisfaktor, ohneBoden } from '../../lib/check'
+import { type ReactNode, useState } from 'react'
+import { type Eckdaten, kaufpreisfaktor, ohneBoden, ueblich, urteil } from '../../lib/check'
 import { eur } from '../../lib/kaufnebenkosten'
 import type { Stelle, Vergleich } from '../../lib/vergleich'
-import { jeQm, zahl } from '../../lib/orte'
+import { inOrt, zahl } from '../../lib/orte'
 import Ortssuche from '../Ortssuche'
 import type { Vergleichsstand } from './useVergleich'
 
 const LINK = 'text-green hover:text-green-mid underline underline-offset-2'
 
-/** Durchschnitt oder Preisklasse als Balken, das Angebot als Punkt darauf */
-function Skala({ v }: { v: Vergleich }) {
-  const von = v.durchschnitt ?? v.spanne!.von, bis = v.durchschnitt ?? v.spanne!.bis ?? von * 1.6
-  const links = Math.min(v.angebot, von || bis) * 0.72, rechts = Math.max(v.angebot, bis) * 1.12
-  const x = (n: number) => Math.min(100, Math.max(0, ((n - links) / (rechts - links)) * 100))
-  const mitte = (n: number) => ({ left: `clamp(4.2rem, ${x(n)}%, calc(100% - 4.2rem))` })
-  const name = v.durchschnitt ? `Durchschnitt ${zahl(v.durchschnitt)}` : `Durchschnitt ${v.spanne!.text.replace(/\u00a0€\/m²/, '')}`
+/** Name, Preis und Balken. Alle Balken beginnen bei null und haben denselben Maßstab, sonst stimmt das Bild nicht. */
+function Zeile({ name, zusatz, wert, leer, balken }: { name: string; zusatz?: string; wert?: string; leer?: string; balken?: ReactNode }) {
   return (
-    <div className="relative h-[86px] mt-4 text-[12px] tabular-nums" aria-hidden="true">
-      <div className="absolute top-0 -translate-x-1/2 font-semibold text-ink whitespace-nowrap" style={mitte(v.angebot)}>Angebot {zahl(v.angebot)}</div>
-      <div className="absolute inset-x-0 top-[38px] h-2 rounded-full bg-ink/10" />
-      <div className="absolute top-[34px] h-4 rounded-sm bg-green-mid" style={{ left: `calc(${x(von)}% - 2px)`, width: v.durchschnitt ? 4 : `calc(${x(bis) - x(von)}% + 4px)` }} />
-      <div className="absolute top-[32px] w-5 h-5 -translate-x-1/2 rounded-full bg-gold border-[3px] border-white shadow" style={{ left: `${x(v.angebot)}%` }} />
-      <div className="absolute top-[62px] -translate-x-1/2 text-ink-mid whitespace-nowrap" style={mitte((von + bis) / 2)}>{name}</div>
+    <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+      <dt className="text-sm text-ink">{name}{zusatz && <span className="text-ink-mid"> {zusatz}</span>}</dt>
+      <dd className="ml-auto text-right text-ink-mid text-[13px] whitespace-nowrap">
+        {wert ? <><strong className="text-lg font-semibold text-ink tabular-nums">{wert}&nbsp;€</strong> pro&nbsp;m²</> : leer}
+      </dd>
+      {balken && <dd className="w-full h-2.5 mt-1 flex rounded-full overflow-hidden bg-ink/5" aria-hidden="true">{balken}</dd>}
     </div>
   )
 }
 
-const klasse = ({ spanne }: Vergleich) => (spanne!.bis && spanne!.von ? `zwischen ${spanne!.text.replace(' bis ', ' und ')}` : spanne!.text)
+/** Der Preis des Angebots, direkt darunter was in der Gegend üblich ist */
+function Preise({ e, v, ort, leer, ohne }: { e: Eckdaten; v: Vergleich | null; ort: string; leer: string; ohne: boolean }) {
+  const angebot = Math.round(e.preis / e.flaeche)
+  const unten = v ? v.mittel ?? v.spanne!.von : 0
+  // Nach oben offen: Der Balken läuft aus, weil der Bericht kein Ende nennt
+  const oben = v ? v.mittel ?? v.spanne!.bis ?? Math.max(unten * 1.3, angebot) : 0
+  const breite = (n: number) => ({ width: `${(n / Math.max(angebot, oben)) * 100}%` })
+  const mitBalken = !!v && !ohne
+  return (
+    <dl className="space-y-3">
+      <Zeile name="Dieses Angebot" zusatz={ohne ? '(ohne Boden)' : undefined} wert={zahl(angebot)} balken={mitBalken && <div className="bg-gold" style={breite(angebot)} />} />
+      <Zeile
+        name={`Üblich ${ort}`} zusatz={ohne && v ? '(mit Boden)' : undefined} wert={v ? ueblich(v) : undefined} leer={leer}
+        balken={mitBalken && (
+          <>
+            <div className="bg-green-mid" style={breite(unten)} />
+            <div className={v.mittel || v.spanne!.bis ? 'bg-green-mid/45' : 'bg-gradient-to-r from-green-mid/60 to-transparent'} style={breite(oben - unten)} />
+          </>
+        )}
+      />
+    </dl>
+  )
+}
 
-/** Im Durchschnitt steckt der Boden, im Angebot nicht. Ein Abstand in Prozent wäre dann falsch. */
-function OhneBoden({ v }: { v: Vergleich }) {
+function Erklaerung({ v }: { v: Vergleich }) {
+  if (v.median) return <>Üblich heißt: Das war {v.jahr} der mittlere Preis für {v.was}. Die Hälfte der {zahl(v.verkaeufe!)} Käufer hat weniger bezahlt, die Hälfte mehr.</>
+  if (v.mittel) return <>Üblich heißt: So viel haben Käufer {v.jahr} im Durchschnitt für {v.was} bezahlt{v.verkaeufe && ` (${zahl(v.verkaeufe)} ${v.verkaeufe === 1 ? 'Verkauf' : 'Verkäufe'})`}.</>
+  const { von, bis } = v.spanne!
   return (
     <>
-      <p className="text-sm text-ink-mid leading-relaxed mt-2">
-        {v.durchschnitt ? <>Der Durchschnitt für {v.was} in {v.wo} lag {v.jahr} bei {jeQm(v.durchschnitt)}.</> : <>Der Durchschnitt für {v.was} liegt hier {klasse(v)} ({v.wo}, {v.jahr}).</>}
-      </p>
-      <p className="text-sm text-ink-mid leading-relaxed mt-2">Darin ist der Boden enthalten, hier zahlen Sie ihn extra. Direkt vergleichen lassen sich die beiden Preise deshalb nicht.</p>
+      Üblich heißt: {bis ? (von ? 'In diesem Bereich' : 'Unter diesem Wert') : 'Über diesem Wert'} lag {v.jahr} der Durchschnitt für {v.was}.{' '}
+      {bis ? 'Genauer nennt ihn der Bericht nicht.' : `Eine obere Grenze nennt der Bericht nicht.${v.offen ? ' Ob das Angebot teuer ist, lässt sich daran also nicht ablesen.' : ''}`}
     </>
   )
 }
 
 function Urteil({ v, e }: { v: Vergleich; e: Eckdaten }) {
-  const { ab, durchschnitt } = v
-  const stark = (t: string) => <strong className="text-ink">{t}</strong>
-  const summe = (qm: number) => eur(Math.round((qm * e.flaeche) / 1000) * 1000)
+  const { ab, mittel, spanne } = v, weit = Math.abs(ab) >= 3
+  const summe = (qm: number) => Math.round((qm * e.flaeche) / 1000) * 1000
+  const zumUeblichen = mittel ? `rund ${eur(summe(mittel))}` : spanne!.von && spanne!.bis ? `${zahl(summe(spanne!.von))} bis ${eur(summe(spanne!.bis))}` : ''
   return (
     <>
-      <p className="text-sm text-ink-mid leading-relaxed mt-1">
-        {durchschnitt ? (
-          <>
-            {Math.abs(ab) < 3 ? 'Das entspricht dem Durchschnitt' : <>Das sind {stark(`${Math.abs(ab)}\u00a0% ${ab > 0 ? 'mehr' : 'weniger'}`)} als der Durchschnitt</>}{' '}
-            in {v.wo}: {jeQm(durchschnitt)} für {v.was}, {zahl(v.verkaeufe!)} {v.verkaeufe === 1 ? 'Verkauf' : 'Verkäufe'} im Jahr {v.jahr}.
-          </>
-        ) : (
-          <>
-            Der Durchschnitt für {v.was} liegt hier {klasse(v)} ({v.wo}, {v.jahr}).{' '}
-            {abstand(v) && <>Das Angebot liegt {stark(abstand(v))}.</>}
-            {v.offen && 'Eine obere Grenze nennt der Bericht nicht. Ob das Angebot teuer ist, lässt sich daran also nicht ablesen.'}
-          </>
-        )}{' '}
-        {durchschnitt && Math.abs(ab) >= 3 && `Zum Durchschnitt gerechnet kosten ${zahl(e.flaeche)}\u00a0m² rund ${summe(durchschnitt)}.`}
+      {!v.offen && <p className="font-semibold text-ink mt-4">{urteil(v)}</p>}
+      <p className={`text-sm text-ink-mid leading-relaxed ${v.offen ? 'mt-3' : 'mt-1'}`}>
+        <Erklaerung v={v} />{weit && zumUeblichen && ` Zum üblichen Preis würden ${zahl(e.flaeche)}\u00a0m² ${zumUeblichen} kosten, hier sind es ${eur(e.preis)}.`}
       </p>
-      <p className="text-sm text-ink-mid leading-relaxed mt-2">
-        {ab > 15 && `Eine gute Lage, ${e.art === 'haus' ? 'ein großes Grundstück' : 'eine gehobene Ausstattung'} oder eine frische Sanierung können das erklären. Lassen Sie sich den Grund zeigen. Fehlt er, haben Sie einen Ansatz für die Preisverhandlung.`}
-        {ab < -15 && 'Ein niedriger Preis hat oft einen Grund. Fragen Sie nach Sanierungsbedarf, Mietverträgen, Erbbaurecht und Einträgen im Grundbuch.'}
-        {ab >= -15 && ab <= 15 && !v.offen && 'Der Preis liegt im üblichen Rahmen. Jetzt entscheiden Zustand und genaue Lage.'}
-      </p>
+      {!v.offen && (
+        <p className="text-sm text-ink-mid leading-relaxed mt-2">
+          {ab > 15 ? `Eine gute Lage, ${e.art === 'haus' ? 'ein großes Grundstück' : 'eine gehobene Ausstattung'} oder eine frische Sanierung können das erklären. Lassen Sie sich den Grund zeigen. Fehlt er, haben Sie einen Ansatz für die Preisverhandlung.`
+            : ab < -15 ? 'Ein niedriger Preis hat oft einen Grund. Fragen Sie nach Sanierungsbedarf, Mietverträgen, Erbbaurecht und Einträgen im Grundbuch.'
+            : `${weit ? 'So ein Abstand ist nicht ungewöhnlich. ' : ''}Jetzt entscheiden Zustand und genaue Lage.`}
+        </p>
+      )}
       {v.hinweis && <p className="text-[13px] text-ink-mid leading-relaxed mt-2">{v.hinweis}</p>}
     </>
   )
@@ -93,16 +101,26 @@ export default function PreisImVergleich({ e, stand, stellen, ortsname, warnunge
   const orte = m && gewaehlt && m.ortshinweis(gewaehlt, e.art, e.haus)
   const faktor = e.miete ? kaufpreisfaktor(e.preis, e.miete) : null
   const zumOrt = suchen || (!gewaehlt && stellen.length < 2)
+  const ohne = ohneBoden(warnungen)
 
   return (
     <div className="bg-white border border-gold/40 rounded-xl p-5 shadow-sm">
-      <h2 className="font-display text-xl font-semibold text-ink mb-2">Der Preis im Vergleich</h2>
-      <div className="text-[13px] text-ink-mid">Das Angebot kostet je m² Wohnfläche</div>
-      <div className="font-display text-2xl font-semibold text-ink tabular-nums">{jeQm(Math.round(e.preis / e.flaeche))}</div>
+      <h2 className="font-display text-xl font-semibold text-ink mb-3">Der Preis im Vergleich</h2>
+      <Preise
+        e={e} v={v} ohne={ohne}
+        ort={v ? inOrt(v.wo) : m && gewaehlt ? inOrt(m.stellenName(gewaehlt)) : 'in der Gegend'}
+        leer={!m ? '…' : gewaehlt ? 'kein Vergleichswert' : 'erst den Ort wählen'}
+      />
 
-      {v && (ohneBoden(warnungen) ? <OhneBoden v={v} /> : <><Skala v={v} /><Urteil v={v} e={e} /></>)}
+      {v && !ohne && <Urteil v={v} e={e} />}
+      {v && ohne && (
+        // Ein Abstand in Prozent wäre falsch
+        <p className="text-sm text-ink-mid leading-relaxed mt-3">
+          Im üblichen Preis ist der Boden enthalten, hier zahlen Sie ihn extra. Direkt vergleichen lassen sich die beiden Preise deshalb nicht. <Erklaerung v={v} />
+        </p>
+      )}
       {m && gewaehlt && !v && (
-        <p className="text-sm text-ink-mid leading-relaxed mt-2">
+        <p className="text-sm text-ink-mid leading-relaxed mt-3">
           {orte ? <>{orte.text} {orte.url && <a href={orte.url} target="_blank" rel="noopener noreferrer" className={LINK}>Zur Meldung der Stadt</a>}</>
             : e.art === 'haus' && e.haus === 'm' ? 'Für Mehrfamilienhäuser gibt es hier keinen Vergleichswert. Bei ihnen zählt die Miete.'
             : e.art === 'wohnung' && !gewaehlt.ort ? <>Für Wohnungen in dieser Region gibt es hier keinen amtlichen Vergleichspreis. So schätzen Sie den Preis selbst ein: <a href={`${seite}/blog/quadratmeterpreis-bewerten`} className={LINK}>Quadratmeterpreis bewerten</a>.</>
@@ -144,7 +162,7 @@ export default function PreisImVergleich({ e, stand, stellen, ortsname, warnunge
       )}
 
       <p className="text-[12px] text-ink-light leading-relaxed mt-3">
-        {v && <>Grundlage sind notarielle Kaufverträge, keine Angebotspreise. Quelle: {v.quelle}. <a href={seite + v.mehr} className={LINK}>Alle Zahlen</a></>}
+        {v && <>Grundlage sind notarielle Kaufverträge, keine Angebotspreise. Quelle: {v.quelle}. <a {...(v.mehr.startsWith('/') ? { href: seite + v.mehr } : { href: v.mehr, target: '_blank', rel: 'noopener noreferrer' })} className={LINK}>Alle Zahlen</a></>}
         {gewaehlt && !suchen && <>{v && ' · '}<button type="button" onClick={() => setSuchen(true)} className={LINK}>Anderen Ort wählen</button></>}
       </p>
     </div>
