@@ -23,6 +23,8 @@ const DEFAULT_IMAGE = 'https://immopruef.de/og-image.png'
 export const ORG_ID = `${SITE_URL}/#organization`
 export const WEBSITE_ID = `${SITE_URL}/#website`
 export const FOUNDER_ID = `${SITE_URL}/ueber-uns#seydhan-cakmak`
+/** Einzige Stelle für die LinkedIn-Adresse des Gründers */
+export const FOUNDER_LINKEDIN = 'https://www.linkedin.com/in/seydhan-cakmak-270313230/'
 
 const SEITENTYPEN = ['WebPage', 'AboutPage', 'CollectionPage', 'ContactPage', 'BlogPosting', 'Article']
 
@@ -256,7 +258,7 @@ export function organizationSchema(): object {
       '@id': FOUNDER_ID,
       name: 'Seydhan Cakmak',
       url: `${SITE_URL}/ueber-uns`,
-      sameAs: ['https://www.linkedin.com/in/seydhan-cakmak'],
+      sameAs: [FOUNDER_LINKEDIN],
     },
     address: {
       '@type': 'PostalAddress',

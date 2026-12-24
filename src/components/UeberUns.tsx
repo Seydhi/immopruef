@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useSEO, breadcrumbSchema, FOUNDER_ID, ORG_ID } from '../lib/useSEO'
+import { useSEO, breadcrumbSchema, FOUNDER_ID, FOUNDER_LINKEDIN, ORG_ID } from '../lib/useSEO'
 
 export default function UeberUns() {
   const [photoOk, setPhotoOk] = useState(true)
@@ -49,7 +49,7 @@ export default function UeberUns() {
         image: 'https://immopruef.de/team/seydhan-cakmak.jpg',
         description: 'Gründer von ImmoPrüf, Wirtschaftsinformatiker und Immobilien-Enthusiast.',
         knowsAbout: ['Immobilienkauf', 'Immobilienanalyse', 'Immobilienfinanzierung', 'Wirtschaftsinformatik'],
-        sameAs: ['https://www.linkedin.com/in/seydhan-cakmak'],
+        sameAs: [FOUNDER_LINKEDIN],
       },
       {
         '@context': 'https://schema.org',
@@ -156,7 +156,7 @@ export default function UeberUns() {
               </p>
               <div className="flex flex-wrap gap-x-4 gap-y-1 mt-1.5">
                 <a href="mailto:info@immopruef.de" className="text-green hover:text-green-mid underline text-[12px]">info@immopruef.de</a>
-                <a href="https://www.linkedin.com/in/seydhan-cakmak" target="_blank" rel="noopener noreferrer" className="text-green hover:text-green-mid underline text-[12px]">LinkedIn-Profil</a>
+                <a href={FOUNDER_LINKEDIN} target="_blank" rel="noopener noreferrer" className="text-green hover:text-green-mid underline text-[12px]">LinkedIn-Profil</a>
               </div>
             </div>
           </div>

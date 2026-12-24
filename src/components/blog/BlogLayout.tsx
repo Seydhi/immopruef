@@ -4,7 +4,7 @@ import verwandte from './verwandte.json'
 import { kategorieForTags } from './kategorien'
 import AiImage from './AiImage'
 import ArtikelCheck from './ArtikelCheck'
-import { useSEO, articleSchema, breadcrumbSchema, faqSchema, FOUNDER_ID } from '../../lib/useSEO'
+import { useSEO, articleSchema, breadcrumbSchema, faqSchema, FOUNDER_ID, FOUNDER_LINKEDIN } from '../../lib/useSEO'
 import { track } from '../../lib/track'
 import { ARTIKEL_MIT_RECHNER } from '../../lib/artikelrechner'
 import { germanDateToIso } from '../../lib/datum'
@@ -19,7 +19,7 @@ const AUTHOR_PERSON = {
   jobTitle: 'Gründer & Inhaber',
   url: 'https://immopruef.de/ueber-uns',
   worksFor: { '@type': 'Organization', name: 'ImmoPrüf', url: 'https://immopruef.de' },
-  sameAs: ['https://www.linkedin.com/in/seydhan-cakmak'],
+  sameAs: [FOUNDER_LINKEDIN],
 }
 
 export interface BlogMeta {
