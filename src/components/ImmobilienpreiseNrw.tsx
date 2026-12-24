@@ -5,7 +5,7 @@ import {
   ARTEN, BAUJAHRE, HINWEISE, JAHR, KREISE, LAND, ORTE, RANGLISTE, STUFEN,
   baujahre, gesamt, neubau, ortMitKennung, preisFuer, stufe, sucheOrt, type Art, type Ort,
 } from '../lib/nrw'
-import { jeQm, kennung, zahl } from '../lib/orte'
+import { inOrt, jeQm, kennung, zahl } from '../lib/orte'
 import { STAND_PREISE } from '../lib/quellen'
 import { zahlMitEinheit } from '../lib/text'
 import { track } from '../lib/track'
@@ -86,7 +86,7 @@ function Vergleich({ ort, art, setArt, preis, setPreis, flaeche, setFlaeche }: {
   const a = ARTEN.find((x) => x.id === art)!
   const p = ort ? preisFuer(ort, art, klasse) : null
   const ab = p ? Math.round((angebot / p.qm - 1) * 100) : 0
-  const wo = p && `in ${p.gebiet}`
+  const wo = p && inOrt(p.gebiet)
   return (
     <div className="mt-6 pt-5 border-t border-ink/10">
       <h3 className="font-display text-lg font-semibold text-ink mb-3">Angebot vergleichen</h3>

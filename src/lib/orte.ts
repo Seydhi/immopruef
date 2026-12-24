@@ -5,6 +5,9 @@ export const FARBEN = ['#92beaa', '#76a791', '#5a9078', '#417861', '#2e604c', '#
 
 export const zahl = (n: number) => n.toLocaleString('de-DE')
 export const jeQm = (n: number) => `${zahl(n)}\u00a0€/m²`
+/** „in Neuss“, „im Landkreis Gifhorn“, „im Märkischen Kreis“, „in der Region Hannover“ */
+export const inOrt = (wo: string) =>
+  /^(?:Städter|R)egion /.test(wo) ? `in der ${wo}` : /kreis\b|^Regionalverband /i.test(wo) ? `im ${wo.replace(/er Kreis\b/, 'en Kreis')}` : `in ${wo}`
 
 const glatt = (s: string) => s.toLowerCase().replace(/ß/g, 'ss')
 const ascii = (s: string) => glatt(s).replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue')
