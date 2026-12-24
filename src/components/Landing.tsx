@@ -11,6 +11,8 @@ import UrlInputGroup from './UrlInputGroup'
 import Zahlungsart from './Zahlungsart'
 import HeroSection from './landing/HeroSection'
 import { track } from '../lib/track'
+import { WEG, fehlendes, type Hindernis } from '../lib/bestellweg'
+import { useBestellweg, weg } from '../lib/useBestellweg'
 import FeatureGrid from './landing/FeatureGrid'
 import AnalysisPreview from './landing/AnalysisPreview'
 import FAQ, { FAQS } from './landing/FAQ'
@@ -96,10 +98,15 @@ export default function Landing() {
   const [loading, setLoading] = useState(false)
   // „Zurück“ im Browser zeigt die Seite so, wie man sie verlassen hat, also mit gesperrtem Knopf.
   useEffect(() => {
-    const wiederDa = (e: PageTransitionEvent) => { if (e.persisted) setLoading(false) }
+    if (!loading) return
+    const wiederDa = (e: PageTransitionEvent) => {
+      if (!e.persisted) return
+      setLoading(false)
+      weg.zurueck()
+    }
     window.addEventListener('pageshow', wiederDa)
     return () => window.removeEventListener('pageshow', wiederDa)
-  }, [])
+  }, [loading])
   const [globalError, setGlobalError] = useState('')
   // Zählt Klicks auf „Bestellen“ mit unvollständigem Formular: springt dann zum ersten offenen Feld.
   const [versuche, setVersuche] = useState(0)
@@ -133,6 +140,23 @@ export default function Landing() {
   const validateEmail = (value: string): boolean => {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
   }
+
+  // Wie weit kommt jemand, und woran hakt es? Gezählt wird nur der Schritt, nie die Eingabe (lib/bestellweg.ts).
+  const links = urls.slice(0, urlCount)
+  const angaben = {
+    inserat: inputMode === 'upload' ? (files.length > 0 ? 'upload' as const : null)
+      : links.every(isValidPropertyUrl) ? (hasIs24 ? 'is24' as const : 'link' as const) : null,
+    email: validateEmail(email.trim()),
+    zustimmung: agbAccepted && widerrufAccepted,
+  }
+  useBestellweg(formRef, angaben, perPfeil || vorher !== null)
+  // Einen Link, den wir nicht lesen können, meldet das Formular erst beim Klick auf „Bestellen“. Manche gehen vorher.
+  const fremderLink = inputMode === 'link' ? links.find((u) => u.trim() && !isValidPropertyUrl(u)) : undefined
+  useEffect(() => {
+    if (!fremderLink) return
+    const t = setTimeout(() => weg.hindernis('fremder-link'), 3000) // erst wenn niemand mehr tippt
+    return () => clearTimeout(t)
+  }, [fremderLink])
 
   const validate = (): boolean => {
     const newErrors: string[] = []
@@ -189,12 +213,14 @@ export default function Landing() {
     setGlobalError('')
     if (!validate()) {
       setVersuche((v) => v + 1)
-      track('bestellung_unvollstaendig')
+      track('bestellung_unvollstaendig', WEG)
+      fehlendes(angaben, { inserat: links.some((u) => u.trim()), email: email.trim() !== '' }).forEach(weg.hindernis)
       return
     }
-    track('bestellung_geklickt')
+    if (angaben.inserat) weg.geklickt(angaben.inserat)
 
     setLoading(true)
+    let scheitertAn: Hindernis = 'kasse-gescheitert'
     try {
       const consents = {
         agbAccepted,
@@ -206,19 +232,23 @@ export default function Landing() {
       if (inputMode === 'upload') {
         // Erst Dateien in den Storage laden, dann Checkout mit den Pfaden starten
         setUploading(true)
+        scheitertAn = 'hochladen-gescheitert'
         let paths: string[]
         try {
           paths = await uploadExposeFiles(files)
         } finally {
           setUploading(false)
         }
+        scheitertAn = 'kasse-gescheitert'
         checkoutUrl = await startCheckout([], options, pkg, email.trim(), consents, zahlungsart, paths)
       } else {
         checkoutUrl = await startCheckout(urls.slice(0, urlCount).map(normalizePropertyUrl), options, pkg, email.trim(), consents, zahlungsart)
       }
       formularMerken({ paket: pkg, links: urls, eingabe: inputMode, email, eigenkapital, haushaltsnetto, nutzung, zahlungsart })
+      if (angaben.inserat) weg.kasse(angaben.inserat, zahlungsart)
       window.location.href = checkoutUrl
     } catch (err) {
+      weg.hindernis(scheitertAn)
       setGlobalError(err instanceof Error && err.message && !err.message.startsWith('HTTP')
         ? err.message
         : 'Verbindungsfehler. Bitte erneut versuchen.')
@@ -270,7 +300,7 @@ export default function Landing() {
         </p>
       </div>
 
-      <div ref={formRef} id="analyse-form" onFocusCapture={(e) => { if (e.target instanceof HTMLInputElement) track('formular_gestartet') }} className="scroll-mt-20 bg-white border border-ink/20 rounded-xl p-6 shadow-sm">
+      <div ref={formRef} id="analyse-form" className="scroll-mt-20 bg-white border border-ink/20 rounded-xl p-6 shadow-sm">
         {urlCount === 1 && (
           <div className="mb-4 grid grid-cols-2 gap-1 bg-cream border border-ink/15 rounded-lg p-1" role="tablist" aria-label="Eingabeart">
             <button
@@ -299,7 +329,7 @@ export default function Landing() {
         )}
 
         {inputMode === 'upload' && urlCount === 1 ? (
-          <ExposeUploadInput files={files} onChange={setFiles} error={fileError} />
+          <ExposeUploadInput files={files} onChange={setFiles} error={fileError} onAbgelehnt={() => weg.hindernis('datei-abgelehnt')} />
         ) : (
           <UrlInputGroup
             urls={urls}

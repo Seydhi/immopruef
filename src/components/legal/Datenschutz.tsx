@@ -1,4 +1,5 @@
 import { useSEO } from '../../lib/useSEO'
+import ZaehlungSchalter from './ZaehlungSchalter'
 
 export default function Datenschutz() {
   useSEO({
@@ -223,17 +224,30 @@ export default function Datenschutz() {
           </p>
           <h3 className="font-semibold text-ink mt-3 mb-1">Anonyme Reichweitenzählung</h3>
           <p>
-            Wir zählen, wie oft unsere Seiten aufgerufen und bestimmte Schaltflächen genutzt werden.
-            Gespeichert werden ausschließlich <strong>Tagessummen</strong> je Seite, je Schaltfläche und
-            je verweisender Website (nur die Domain, z.B. „google.com“, oder der Hinweis, dass ein Klick aus
+            Wir zählen, wie oft unsere Seiten aufgerufen und bestimmte Schaltflächen genutzt werden. Beim
+            Bestellformular und beim kostenlosen Check zählen wir außerdem, bis zu welchem Schritt Besucher
+            kommen und woran es hakt. Dazu gehört, ob jemand länger als zehn Sekunden auf der Startseite
+            bleibt, ob ein Angebot als Link von ImmoScout24, als anderer Link oder als Datei angegeben wurde,
+            welche Zahlungsart gewählt wurde und welche Hinweise erschienen
+            sind. <strong>Was Sie eintragen, übermittelt die Zählung nicht.</strong>
+          </p>
+          <p className="mt-1">
+            Gespeichert werden ausschließlich <strong>Tagessummen</strong> je Seite, je Schaltfläche, je Schritt
+            und je verweisender Website (nur die Domain, z.B. „google.com“, oder der Hinweis, dass ein Klick aus
             unserer Browser-Erweiterung kam). Wir speichern dabei keine
-            IP-Adresse, keine Kennung und keine Angaben zu Ihrem Gerät, setzen kein Cookie und legen
-            nichts auf Ihrem Gerät ab. Ein Rückschluss auf einzelne Personen ist aus diesen Summen nicht
+            IP-Adresse, keine Kennung und keine Angaben zu Ihrem Gerät, setzen kein Cookie und legen für die
+            Zählung nichts auf Ihrem Gerät ab. Ein Rückschluss auf einzelne Personen ist aus diesen Summen nicht
             möglich. Bei der Übertragung wird Ihre IP-Adresse technisch bedingt verarbeitet, sie wird von uns
             nicht mit der Zählung gespeichert. Die Zählung läuft über unsere Datenbank bei Supabase
             (siehe Abschnitt 4). Rechtsgrundlage ist unser berechtigtes Interesse an der Verbesserung
             des Angebots (Art. 6 Abs. 1 lit. f DSGVO).
           </p>
+          <p id="nicht-mitzaehlen" className="mt-1 scroll-mt-24">
+            Sie möchten nicht mitgezählt werden? Dann schalten Sie die Zählung hier für diesen Browser aus. Er
+            merkt sich das mit einem Eintrag, bis Sie die Zählung wieder einschalten oder die Daten dieser
+            Website löschen. Der Eintrag ist nötig, damit Ihr Wunsch gilt (§ 25 Abs. 2 Nr. 2 TDDDG).
+          </p>
+          <ZaehlungSchalter />
           <h3 id="browser-erweiterung" className="font-semibold text-ink mt-3 mb-1 scroll-mt-24">Browser-Erweiterung „ImmoPrüf“</h3>
           <p>
             Unsere Browser-Erweiterung liest die geöffnete Seite nur dann, wenn Sie auf ihr Symbol klicken. Sie

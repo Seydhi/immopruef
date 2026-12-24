@@ -12,7 +12,10 @@ import { FaqSection, type FaqItem } from './calcUi'
 
 // Kostenloser Sofort-Check: Lesen und Rechnen laufen ausschließlich im Browser, keine KI, keine Übertragung.
 
-const PFAD_TEXT = '/kostenloser-expose-check/text'
+const SEITE = '/kostenloser-expose-check'
+const PFAD_TEXT = `${SEITE}/text`
+/** Zählt, was jemanden aufhält, nie den eingefügten Text */
+const hindernis = (grund: string) => track('hindernis', `${SEITE}/${grund}`)
 const CHROME_STORE = 'https://chromewebstore.google.com/detail/immopr%C3%BCf-immobilienangebo/onbghbohkmigfpogknafiedpcpcgfkhp'
 /** Frei erfunden, damit man den Check ohne eigenes Angebot ausprobieren kann */
 const BEISPIEL = `Vermietete Eigentumswohnung mit Balkon
@@ -83,8 +86,10 @@ export default function SofortCheck() {
 
   async function lies(roh: string) {
     vergiss()
+    if (roh !== BEISPIEL) track('check_gestartet')
     const link = nurLink(roh)
     if (link) {
+      hindernis('nur-link')
       setMeldung(
         <>
           Das ist nur der Link. Der kostenlose Check braucht den Text: Öffnen Sie das Angebot, kopieren Sie die ganze Seite und fügen Sie sie hier ein.{' '}
@@ -96,7 +101,10 @@ export default function SofortCheck() {
     setLiest(true)
     const b = await pruefeText(roh).catch(() => null)
     setLiest(false)
-    if (!b) return setMeldung('Das hat nicht geklappt. Bitte laden Sie die Seite neu und versuchen Sie es noch einmal.')
+    if (!b) {
+      hindernis('lesen-gescheitert')
+      return setMeldung('Das hat nicht geklappt. Bitte laden Sie die Seite neu und versuchen Sie es noch einmal.')
+    }
     const { angebot: a } = b
     if (a.status !== 'angebot') {
       track('check_ergebnis', `${PFAD_TEXT}-${a.status}`)
@@ -115,9 +123,10 @@ export default function SofortCheck() {
     const neu = eckdaten(b)
     setE(neu)
     if (vollstaendig(neu)) {
-      track('check_ergebnis', roh === BEISPIEL ? '/kostenloser-expose-check/beispiel' : PFAD_TEXT)
+      track('check_ergebnis', roh === BEISPIEL ? `${SEITE}/beispiel` : PFAD_TEXT)
       return zeige()
     }
+    hindernis('angabe-fehlt')
     setVonHand(true)
     if (a.preis && a.flaeche) return setMeldung('Wohnung oder Haus? Das haben wir im Text nicht gefunden. Bitte wählen Sie es unten aus.')
     setMeldung(`${a.preis ? 'Die Wohnfläche' : a.flaeche ? 'Den Preis' : 'Preis und Wohnfläche'} haben wir im Text nicht gefunden. Bitte unten eintragen.`)
@@ -125,12 +134,14 @@ export default function SofortCheck() {
 
   async function ausZwischenablage() {
     if (text.trim()) return lies(text)
+    track('check_gestartet')
     try {
       const t = await navigator.clipboard.readText()
       if (!t.trim()) throw new Error('leer')
       setText(t)
       await lies(t)
     } catch {
+      hindernis('zwischenablage')
       feld.current?.focus()
       setMeldung('Fügen Sie den Text bitte selbst ein: am Computer mit Strg + V, am Handy lange in das Feld tippen und „Einfügen“ wählen.')
     }
@@ -226,7 +237,7 @@ export default function SofortCheck() {
         </p>
       </header>
 
-      <section className="bg-white border border-ink/15 rounded-xl p-5 shadow-sm">
+      <section onFocusCapture={(ev) => { if (ev.target.matches('input, textarea, select')) track('check_gestartet') }} className="bg-white border border-ink/15 rounded-xl p-5 shadow-sm">
         <div className="flex flex-wrap gap-2 mb-4" role="group" aria-label="So möchten Sie prüfen">
           <button type="button" className={reiter(!vonHand)} aria-pressed={!vonHand} onClick={() => setVonHand(false)}>Text einfügen</button>
           <button type="button" className={reiter(vonHand)} aria-pressed={vonHand} onClick={() => {
@@ -291,7 +302,7 @@ export default function SofortCheck() {
             <button
               type="button"
               disabled={!vollstaendig(e)}
-              onClick={() => { setMeldung(null); track('check_ergebnis'); zeige() }}
+              onClick={() => { setMeldung(null); track('check_gestartet'); track('check_ergebnis'); zeige() }}
               className="mt-6 w-full bg-green text-cream px-6 py-3.5 rounded-lg font-medium hover:bg-green-mid transition-colors disabled:opacity-50"
             >
               Kostenloses Ergebnis anzeigen

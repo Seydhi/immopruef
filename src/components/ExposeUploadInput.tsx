@@ -6,6 +6,8 @@ interface ExposeUploadInputProps {
   files: File[]
   onChange: (files: File[]) => void
   error: string
+  /** Auswahl passt nicht: falsches Format, zu groß oder zu viele */
+  onAbgelehnt?: () => void
 }
 
 // Regeln (identisch zum Backend): 1 Exposé-PDF ODER bis zu 8 Fotos, max. 20 MB pro Datei.
@@ -28,7 +30,7 @@ function formatSize(bytes: number): string {
   return `${Math.max(1, Math.round(bytes / 1024))} KB`
 }
 
-export default function ExposeUploadInput({ files, onChange, error }: ExposeUploadInputProps) {
+export default function ExposeUploadInput({ files, onChange, error, onAbgelehnt }: ExposeUploadInputProps) {
   const inputRef = useRef<HTMLInputElement>(null)
   const [localError, setLocalError] = useState('')
   const [dragOver, setDragOver] = useState(false)
@@ -37,7 +39,8 @@ export default function ExposeUploadInput({ files, onChange, error }: ExposeUplo
     const next = [...files, ...Array.from(incoming)]
     const err = validateSelection(next)
     setLocalError(err)
-    if (!err) onChange(next)
+    if (err) onAbgelehnt?.()
+    else onChange(next)
   }
 
   const removeFile = (index: number) => {

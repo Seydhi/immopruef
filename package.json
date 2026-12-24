@@ -11,6 +11,7 @@
     "sitemap": "node scripts/verwandte.mjs && node scripts/sitemap.mjs",
     "lastmod": "node scripts/lastmod.mjs",
     "stats": "node scripts/stats.mjs",
+    "absprung": "node scripts/absprung.mjs",
     "indexnow": "node scripts/indexnow.mjs",
     "checklisten": "node scripts/checklisten.mjs",
     "erweiterung": "node scripts/erweiterung.mjs",

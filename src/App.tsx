@@ -267,7 +267,6 @@ export default function App() {
       const params = new URLSearchParams(window.location.search)
       if (initial && params.has('payment')) {
         if (params.get('payment') === 'cancelled') {
-          track('zahlung_zurueck')
           const eingabe = gemerktesFormular()?.eingabe // das Formular zeigt sie wieder an (Landing.tsx)
           const weiter = { link: ' Ihre Angaben stehen noch im Formular.', upload: ' Bitte wählen Sie Ihre Dateien noch einmal aus.' }
           setToast({ message: `Zahlung abgebrochen. Es wurde nichts berechnet.${eingabe ? weiter[eingabe] : ''}`, variant: 'neutral' })
