@@ -122,3 +122,12 @@ test('Zwangsversteigerung: kein Notar, kein Makler, Antworten stehen im Gutachte
   assert.match(t, /Gutachten/)
   assert.doesNotMatch(t, /Notar|Maklerprovision|Frage an den|Fragen als Nachricht kopieren/)
 })
+
+test('Haus auf einer Insel: kein Urteil, sondern der Grund', () => {
+  const t = karte('25980 Sylt', { ...HAUS, preis: 1_900_000, flaeche: 150, baujahr: 1978 })
+  assert.match(t, /Dieses Angebot 12\.667 € pro m² Üblich auf Sylt kein Vergleichswert Der amtliche Wert gilt hier für Insel und Festland zusammen\. Für Häuser auf Sylt passt er deshalb nicht\. So schätzen Sie den Preis selbst ein: Quadratmeterpreis/)
+  assert.doesNotMatch(t, URTEIL)
+  const wohnung = karte('Norderney', { ...WOHNUNG, baujahr: 1985 })
+  assert.match(wohnung, /Üblich auf Norderney kein Vergleichswert Für Wohnungen in dieser Region gibt es hier keinen amtlichen Vergleichspreis\./)
+  assert.doesNotMatch(wohnung, URTEIL)
+})

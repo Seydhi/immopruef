@@ -5,9 +5,16 @@ export const FARBEN = ['#92beaa', '#76a791', '#5a9078', '#417861', '#2e604c', '#
 
 export const zahl = (n: number) => n.toLocaleString('de-DE')
 export const jeQm = (n: number) => `${zahl(n)}\u00a0€/m²`
-/** „in Neuss“, „im Landkreis Gifhorn“, „im Märkischen Kreis“, „in der Region Hannover“ */
+/** Inseln ohne Brücke, nach Postleitzahl. Im amtlichen Bericht steckt fast jede mit Festland in einem Wert. */
+export const INSELN: Record<number, string> = {
+  18565: 'Hiddensee', 25849: 'Pellworm', 25859: 'Hooge', 25863: 'Langeneß', 25869: 'Gröde', 25938: 'Föhr', 25946: 'Amrum',
+  25980: 'Sylt', 25992: 'Sylt', 25996: 'Sylt', 25997: 'Sylt', 25998: 'Sylt', 26465: 'Langeoog', 26474: 'Spiekeroog',
+  26486: 'Wangerooge', 26548: 'Norderney', 26571: 'Juist', 26579: 'Baltrum', 26757: 'Borkum', 27498: 'Helgoland',
+}
+const AUF = new Set(Object.values(INSELN))
+/** „in Neuss“, „auf Sylt“, „im Landkreis Gifhorn“, „im Märkischen Kreis“, „in der Region Hannover“ */
 export const inOrt = (wo: string) =>
-  /^(?:Städter|R)egion /.test(wo) ? `in der ${wo}` : /kreis\b|^Regionalverband /i.test(wo) ? `im ${wo.replace(/er Kreis\b/, 'en Kreis')}` : `in ${wo}`
+  AUF.has(wo) ? `auf ${wo}` : /^(?:Städter|R)egion /.test(wo) ? `in der ${wo}` : /kreis\b|^Regionalverband /i.test(wo) ? `im ${wo.replace(/er Kreis\b/, 'en Kreis')}` : `in ${wo}`
 
 const glatt = (s: string) => s.toLowerCase().replace(/ß/g, 'ss')
 const ascii = (s: string) => glatt(s).replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue')

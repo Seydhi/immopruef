@@ -3,10 +3,10 @@ import roh from './gemeinden.json'
 import stadtteile from './stadtteile.json'
 import * as kreise from './landkreise'
 import * as nrw from './nrw'
-import { namensform, zerlegt } from './orte'
+import { INSELN, namensform, zerlegt } from './orte'
 
-/** Gebiet in den Preisdaten: in NRW eine Gemeinde, sonst eine Stadt oder ein Landkreis */
-export type Stelle = ({ ort: nrw.Ort; region?: undefined } | { region: kreise.Region; ort?: undefined }) & { gemeinde?: string }
+/** Gebiet in den Preisdaten: in NRW eine Gemeinde, sonst eine Stadt oder ein Landkreis. Liegt der Ort auf einer Insel, steht sie dabei. */
+export type Stelle = ({ ort: nrw.Ort; region?: undefined; insel?: undefined } | { region: kreise.Region; ort?: undefined; insel?: string }) & { gemeinde?: string }
 
 export interface Gemeinde {
   n: string
@@ -31,6 +31,16 @@ const ZIELE = new Map<string, Stelle>([
   ...kreise.REGIONEN.map((region) => [kreise.voll(region), { region }] as [string, Stelle]),
 ])
 
+/** Alle Orte einer Insel teilen sich eine Stelle: „Nieblum“ und „Wyk auf Föhr“ → Föhr */
+const INSELSTELLEN = new Map<string, Stelle>()
+const INSEL_PLZ = Object.entries(INSELN).map(([plz, name]) => [Number(plz), name] as const)
+function aufInsel(stelle: Stelle, von: number, bis: number): Stelle {
+  const insel = INSEL_PLZ.find(([plz]) => von <= plz && bis >= plz)?.[1]
+  if (!insel || !stelle.region) return stelle
+  if (!INSELSTELLEN.has(insel)) INSELSTELLEN.set(insel, { region: stelle.region, insel })
+  return INSELSTELLEN.get(insel)!
+}
+
 /** „38518Gifhorn|6Sassenburg“: Vor jedem Namen steht der Abstand zur vorigen Nummer, „10115-4084“ ist ein Bereich */
 function lies([ziel, text]: [string, string]): Gemeinde[] {
   const stelle = ZIELE.get(ziel)!, aus = new Map<string, Gemeinde>()
@@ -42,7 +52,7 @@ function lies([ziel, text]: [string, string]): Gemeinde[] {
     von += Number(weiter)
     for (const n of stelle.ort ? [stelle.ort.n] : namen.split(',')) {
       if (!aus.has(n)) {
-        const g = eintrag(n, stelle)
+        const g = eintrag(n, aufInsel(stelle, von, von + Number(laenge ?? 0)))
         g.stadt = stelle.ort ? !!nrw.KREISE[stelle.ort.k].s : !!eigene && namensform(zerlegt(eigene)[0]) === g.stamm
         if (g.stadt && eigene) g.k.push(namensform(eigene))
         aus.set(n, g)

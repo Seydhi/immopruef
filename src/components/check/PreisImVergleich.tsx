@@ -102,6 +102,7 @@ export default function PreisImVergleich({ e, stand, stellen, ortsname, warnunge
   const faktor = e.miete ? kaufpreisfaktor(e.preis, e.miete) : null
   const zumOrt = suchen || (!gewaehlt && stellen.length < 2)
   const ohne = ohneBoden(warnungen)
+  const selbst = <>So schätzen Sie den Preis selbst ein: <a href={`${seite}/blog/quadratmeterpreis-bewerten`} className={LINK}>Quadratmeterpreis bewerten</a>.</>
 
   return (
     <div className="bg-white border border-gold/40 rounded-xl p-5 shadow-sm">
@@ -121,9 +122,9 @@ export default function PreisImVergleich({ e, stand, stellen, ortsname, warnunge
       )}
       {m && gewaehlt && !v && (
         <p className="text-sm text-ink-mid leading-relaxed mt-3">
-          {orte ? <>{orte.text} {orte.url && <a href={orte.url} target="_blank" rel="noopener noreferrer" className={LINK}>Zur Meldung der Stadt</a>}</>
+          {orte ? <>{orte.text} {orte.url ? <a href={orte.url} target="_blank" rel="noopener noreferrer" className={LINK}>Zur Meldung der Stadt</a> : selbst}</>
             : e.art === 'haus' && e.haus === 'm' ? 'Für Mehrfamilienhäuser gibt es hier keinen Vergleichswert. Bei ihnen zählt die Miete.'
-            : e.art === 'wohnung' && !gewaehlt.ort ? <>Für Wohnungen in dieser Region gibt es hier keinen amtlichen Vergleichspreis. So schätzen Sie den Preis selbst ein: <a href={`${seite}/blog/quadratmeterpreis-bewerten`} className={LINK}>Quadratmeterpreis bewerten</a>.</>
+            : e.art === 'wohnung' && !gewaehlt.ort ? <>Für Wohnungen in dieser Region gibt es hier keinen amtlichen Vergleichspreis. {selbst}</>
             : 'Für diese Region liegt kein Wert vor, weil dort zu wenig verkauft wurde.'}
         </p>
       )}

@@ -10,9 +10,9 @@ after(() => vite.close())
 const { findeStellen, sucheStelle, stellenName, stellenLand, trefferName, vergleiche, ortshinweis } = await vite.ssrLoadModule('/src/lib/vergleich.ts')
 
 const { GEMEINDEN } = await vite.ssrLoadModule('/src/lib/gemeinden.ts')
-const { LAENDER, REGIONEN, sucheRegion, voll } = await vite.ssrLoadModule('/src/lib/landkreise.ts')
+const { LAENDER, REGIONEN, inselhinweis, sucheRegion, voll } = await vite.ssrLoadModule('/src/lib/landkreise.ts')
 const { KREISE } = await vite.ssrLoadModule('/src/lib/nrw.ts')
-const { inOrt } = await vite.ssrLoadModule('/src/lib/orte.ts')
+const { INSELN, inOrt } = await vite.ssrLoadModule('/src/lib/orte.ts')
 const { anfrage, eckdaten, jahrHinweis, kosten, kurzfassung, offenePunkte, pruefeText, punkteFuer, urteil, vollstaendig, zusammenfassung } = await vite.ssrLoadModule('/src/lib/check.ts')
 
 test('Überschrift und Anschrift nennen verschiedene Orte: Beide stehen zur Wahl', () => {
@@ -508,4 +508,66 @@ test('Ortsangaben in vielen Schreibweisen', async () => {
     const { stellen } = await pruefeText(`${oben}\nKaufpreis: 349.000 €\nWohnfläche: 140 m²\nBaujahr: 1978${unten}`), namen = stellen.map(stellenName)
     assert.ok(soll ? namen.length === 1 && namen[0].includes(soll) : namen.length !== 1, `${JSON.stringify(oben + unten)}: ${namen.join(', ') || 'nichts'} statt ${soll || 'Auswahl'}`)
   }
+})
+
+// ---------- Inseln
+
+const beiPlz = (plz, ort) => findeStellen({ plz, ort, kreise: [] }).stellen
+const HAUS_AM_MEER = { art: 'haus', haus: 'f', preis: 1_900_000, flaeche: 150 }
+test('Jede Insel steckt unter ihrer Postleitzahl in der Ortsliste', () => {
+  const hat = (g, plz) => g.plz.some(([von, bis]) => von <= Number(plz) && bis >= Number(plz))
+  for (const [plz, insel] of Object.entries(INSELN)) {
+    const orte = GEMEINDEN.filter((g) => hat(g, plz))
+    assert.ok(orte.length && orte.every((g) => g.stelle.insel === insel), `${plz} ${insel}: ${orte.map((g) => g.n).join(', ')}`)
+    assert.equal(inOrt(insel), `auf ${insel}`)
+  }
+  for (const g of GEMEINDEN) if (g.stelle.insel) assert.ok(Object.keys(INSELN).some((plz) => hat(g, plz)), `${g.n} liegt auf dem Festland`)
+})
+test('Häuser auf Inseln: Ein Wert, in dem auch das Festland steckt, taugt nicht zum Vergleich', () => {
+  for (const [plz, ort, insel] of [
+    ['25980', 'Sylt', 'Sylt'], ['25980', 'Westerland', 'Sylt'], ['25999', 'Kampen', 'Sylt'], ['25938', 'Nieblum', 'Föhr'], ['25938', undefined, 'Föhr'], ['25946', 'Nebel', 'Amrum'], ['25849', 'Pellworm', 'Pellworm'],
+    ['26548', 'Norderney', 'Norderney'], ['26571', 'Juist', 'Juist'], ['26465', 'Langeoog', 'Langeoog'], ['26486', 'Wangerooge', 'Wangerooge'], ['27498', 'Helgoland', 'Helgoland'], ['18565', 'Vitte', 'Hiddensee'],
+  ]) {
+    const [s, ...rest] = beiPlz(plz, ort)
+    assert.deepEqual([stellenName(s), rest.length], [insel, 0], `${plz} ${ort}`)
+    for (const haus of ['f', 'd', 'r']) {
+      assert.equal(vergleiche(s, { ...HAUS_AM_MEER, haus }), null, insel)
+      assert.equal(ortshinweis(s, 'haus', haus).text, `Der amtliche Wert gilt hier für Insel und Festland zusammen. Für Häuser auf ${insel} passt er deshalb nicht.`)
+    }
+    // Warum es für Wohnungen und Mehrfamilienhäuser keinen Wert gibt, sagt die Karte schon
+    assert.equal(vergleiche(s, { art: 'wohnung', preis: 500_000, flaeche: 50, baujahr: 1985 }), null, insel)
+    assert.deepEqual([ortshinweis(s, 'wohnung'), ortshinweis(s, 'haus', 'm')], [undefined, undefined])
+  }
+})
+test('Borkum hat einen eigenen Wert, der ist aber zu wacklig', () => {
+  const [s] = beiPlz('26757', 'Borkum')
+  assert.equal(vergleiche(s, HAUS_AM_MEER), null)
+  assert.match(ortshinweis(s, 'haus', 'f').text, /^Auf Borkum werden nur wenige Häuser verkauft/)
+  assert.equal(vergleiche(s, { art: 'wohnung', preis: 500_000, flaeche: 50 }), null, 'der Wert für Wohnungen gilt für den ganzen Landkreis Leer')
+})
+test('Festland neben teuren Inseln: ohne Wert, wenn die Inseln ihn prägen, sonst mit Hinweis', () => {
+  for (const [plz, ort, inseln] of [['25826', 'Sankt Peter-Ording', 'Sylt, Föhr und Amrum'], ['26427', 'Esens', 'Langeoog und Spiekeroog']]) {
+    const [s] = beiPlz(plz, ort)
+    for (const haus of ['f', 'r']) {
+      assert.equal(vergleiche(s, { ...HAUS_AM_MEER, haus }), null, ort)
+      assert.equal(ortshinweis(s, 'haus', haus).text, `Im amtlichen Wert stecken hier auch Häuser auf ${inseln}. Für das Festland passt er deshalb nicht.`)
+    }
+  }
+  for (const [plz, ort, inseln] of [['26506', 'Norden', 'Norderney, Juist und Baltrum'], ['26434', 'Wangerland', 'Wangerooge']]) {
+    const [s] = beiPlz(plz, ort), v = vergleiche(s, { ...HAUS_AM_MEER, preis: 300_000 })
+    assert.ok(v.spanne, ort)
+    assert.equal(v.hinweis, `Im Wert stecken auch Häuser auf ${inseln}. Dort ist es viel teurer.`)
+    assert.equal(ortshinweis(s, 'haus', 'f'), undefined)
+  }
+  // Wohnungen in Esens behalten den Wert des ganzen Landkreises
+  assert.ok(vergleiche(beiPlz('26427', 'Esens')[0], { art: 'wohnung', preis: 200_000, flaeche: 70 }).mittel)
+  // Sonst ändert sich nirgends etwas
+  const ohne = REGIONEN.filter((r) => LAENDER[r.l] !== 'Nordrhein-Westfalen' && r.h[0] >= 0 && !vergleiche({ region: r }, HAUS_AM_MEER)).map(voll)
+  assert.deepEqual(ohne.sort(), ['Kreis Nordfriesland, Tourismuslagen', 'Landkreis Wittmund, Küste'])
+  assert.deepEqual(REGIONEN.filter(inselhinweis).map(voll).sort(), ['Kreis Nordfriesland, Tourismuslagen', 'Landkreis Aurich, Küste', 'Landkreis Friesland, Küste', 'Landkreis Wittmund, Küste'])
+})
+test('Suche von Hand: Die Insel steht mit ihrem Namen da und nicht mit dem Gebiet aus dem Bericht', () => {
+  const erste = (t) => trefferName(sucheStelle(t)[0])
+  assert.deepEqual(['Sylt', 'Norderney', 'Nieblum', 'Borkum'].map(erste), ['Sylt', 'Norderney', 'Nieblum (Föhr)', 'Borkum'])
+  assert.ok(sucheStelle('25938').every((s) => stellenName(s) === 'Föhr'))
 })

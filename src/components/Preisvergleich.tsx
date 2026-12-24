@@ -1,5 +1,5 @@
 // Vergleicht den Preis je m² eines Angebots mit dem, was Käufer in der Region bezahlt haben.
-import { ARTEN, spanne, type Art, type Region } from '../lib/landkreise'
+import { ARTEN, inselhinweis, spanne, type Art, type Region } from '../lib/landkreise'
 import { jeQm } from '../lib/orte'
 import { Auswahl, Ergebnis } from './blog/artikelCheckTeile'
 import { Field } from './calcUi'
@@ -40,6 +40,7 @@ export default function Preisvergleich({ region, art, setArt, preis, setPreis, f
           {drueber && 'Das kann an einer guten Lage, einem großen Grundstück oder einer frischen Sanierung liegen. Lassen Sie sich den Grund zeigen. Fehlt er, haben Sie einen Ansatz für die Preisverhandlung.'}
           {drunter && 'Ein niedriger Preis hat oft einen Grund. Fragen Sie nach Sanierungsbedarf, Erbbaurecht, bestehenden Mietverträgen und Einträgen im Grundbuch.'}
           {!drueber && !drunter && 'Prüfen Sie jetzt Zustand und genaue Lage. Innerhalb eines Landkreises liegen zwischen Kreisstadt und Dorf oft große Unterschiede.'}
+          {inselhinweis(region) && ` ${inselhinweis(region)}`}
         </p>
       )}
     </>

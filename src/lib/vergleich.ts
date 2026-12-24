@@ -10,7 +10,7 @@ import { wohnungspreis } from './wohnungen'
 
 export type { Stelle } from './gemeinden'
 const NRW = 'Nordrhein-Westfalen'
-export const stellenName = (s: Stelle) => (s.ort ? s.ort.n : kreise.voll(s.region))
+export const stellenName = (s: Stelle) => (s.ort ? s.ort.n : s.insel ?? kreise.voll(s.region))
 export const stellenLand = (s: Stelle) => (s.ort ? NRW : kreise.LAENDER[s.region.l])
 
 // ---------- Ort finden
@@ -134,7 +134,7 @@ export function findeStellen(lage: Lage): { ort?: string; land?: string; stellen
 
 /** Außerhalb von NRW steht der Ort mit seinem Kreis da: „Laatzen (Region Hannover, Großraum Hannover)“ */
 export const trefferName = (s: Stelle) => (s.gemeinde ? `${s.gemeinde} (${stellenName(s)})` : stellenName(s))
-const alsTreffer = ({ n, stelle, stadt }: Gemeinde): Stelle => (stadt || stelle.ort?.n === n ? stelle : { ...stelle, gemeinde: n })
+const alsTreffer = ({ n, stelle, stadt }: Gemeinde): Stelle => (stadt || stellenName(stelle) === n ? stelle : { ...stelle, gemeinde: n })
 /** Große Orte stehen weiter oben. Außerhalb von NRW zeigt die Zahl der Postleitzahlen, wie groß ein Ort ist. */
 const gewicht = ({ stelle, stadt, plz }: Gemeinde) => (stadt ? 1e6 : 0) + (stelle.ort && plz.length ? nrw.verkaeufe(stelle.ort) : plz.reduce((n, [von, bis]) => n + bis - von + 1, 0))
 
@@ -194,6 +194,9 @@ export interface Vergleich {
   quelle: string
 }
 
+/** Hier prägen die Inseln den Wert so stark, dass er auch für Sankt Peter-Ording oder Esens nicht passt */
+const INSELN_UEBERWIEGEN = ['Kreis Nordfriesland, Tourismuslagen', 'Landkreis Wittmund, Küste']
+
 /** Untergrenzen der Baujahresklassen, Reihenfolge wie in nrw.BAUJAHRE */
 const KLASSEN = [2010, 1995, 1975, 1950, 1920, 0]
 const DIESES_JAHR = new Date().getFullYear()
@@ -223,26 +226,37 @@ export function vergleiche(s: Stelle, { haus = 'f', ...a }: { art: Objekt; haus?
     }
   }
 
+  if (s.insel) return null
   if (a.art === 'wohnung') {
     const w = wohnungspreis(s.region, bj)
     return w && { ...w, angebot, ab: prozent(w.mittel) }
   }
   const art: kreise.Art = haus === 'f' ? 'h' : 'r'
   const spanne = kreise.spanne(s.region[art], art)
-  if (!spanne) return null
+  if (!spanne || INSELN_UEBERWIEGEN.includes(kreise.voll(s.region))) return null
   return {
     angebot, wo: stellenName(s), was: kreise.ARTEN.find((x) => x.id === art)!.mehrere, jahr: kreise.JAHR, spanne,
     // Zur Grenze hin gerundet, damit „mindestens“ stimmt
     ab: spanne.bis && angebot > spanne.bis ? prozent(spanne.bis, Math.trunc) : angebot < spanne.von ? prozent(spanne.von, Math.trunc) : 0,
     offen: !spanne.bis && angebot >= spanne.von,
-    hinweis: bj && bj > 2018 ? 'Der Wert gilt für gebrauchte Häuser aller Baujahre. Neuere Gebäude kosten meist mehr.' : undefined,
+    hinweis: [kreise.inselhinweis(s.region), bj && bj > 2018 && 'Der Wert gilt für gebrauchte Häuser aller Baujahre. Neuere Gebäude kosten meist mehr.'].filter(Boolean).join(' ') || undefined,
     mehr: `/hauspreise-landkreise#${kreise.kennungVon(s.region)}`,
     quelle: 'AK OGA, Immobilienmarktbericht Deutschland 2025', // Wortlaut gibt die Redaktion vor
   }
 }
 
-/** Dortmund: Der Wert fehlt in den Landesdaten, die Stadt nennt selbst einen */
-export const ortshinweis = (s: Stelle, art: Objekt, haus: Hausart = 'f') => {
-  const h = s.ort && nrw.HINWEISE[s.ort.i]
-  return h && h.arten.includes(art === 'wohnung' ? 'w' : (haus as nrw.Art)) ? h : undefined
+/**
+ * Warum ein Wert fehlt oder was an ihm besonders ist. Dortmund: Er fehlt in den Landesdaten, die Stadt nennt selbst einen.
+ * Inseln: Der Wert eines Gebiets, zu dem auch Festland gehört, macht aus jedem Angebot auf Sylt ein viel zu teures.
+ */
+export function ortshinweis(s: Stelle, art: Objekt, haus: Hausart = 'f'): { text: string; url?: string } | undefined {
+  if (s.ort) {
+    const h = nrw.HINWEISE[s.ort.i]
+    return h?.arten.includes(art === 'wohnung' ? 'w' : (haus as nrw.Art)) ? h : undefined
+  }
+  if (art === 'wohnung' || haus === 'm') return undefined
+  if (s.insel === 'Borkum') return { text: 'Auf Borkum werden nur wenige Häuser verkauft, deshalb schwankt der amtliche Wert von Jahr zu Jahr stark. Zum Vergleich taugt er nicht.' }
+  if (s.insel) return { text: `Der amtliche Wert gilt hier für Insel und Festland zusammen. Für Häuser auf ${s.insel} passt er deshalb nicht.` }
+  const gebiet = kreise.voll(s.region)
+  return INSELN_UEBERWIEGEN.includes(gebiet) ? { text: `Im amtlichen Wert stecken hier auch Häuser auf ${kreise.INSELN_IM_WERT[gebiet]}. Für das Festland passt er deshalb nicht.` } : undefined
 }

@@ -41,6 +41,18 @@ export const regionMitKennung = (k: string) => {
   return i < 0 ? null : i
 }
 
+/** Gebiete, in deren Wert teure Inseln und günstigeres Festland zusammenstecken */
+export const INSELN_IM_WERT: Record<string, string> = {
+  'Landkreis Aurich, Küste': 'Norderney, Juist und Baltrum',
+  'Landkreis Friesland, Küste': 'Wangerooge',
+  'Landkreis Wittmund, Küste': 'Langeoog und Spiekeroog',
+  'Kreis Nordfriesland, Tourismuslagen': 'Sylt, Föhr und Amrum',
+}
+export const inselhinweis = (r: Region) => {
+  const inseln = INSELN_IM_WERT[voll(r)]
+  return inseln && `Im Wert stecken auch Häuser auf ${inseln}. Dort ist es viel teurer.`
+}
+
 /** Gefunden wird auch das Teilgebiet („Umland Berlin“), aber nicht, was ausdrücklich fehlt („ohne Stadt Fulda“) */
 export const suchname = (r: Region) => (r.teil && !/^ohne|ohne /.test(r.teil) ? `${r.n} ${r.teil}` : r.n)
 /** „LK Gifhorn“, „Kreis Gifhorn“ → „Gifhorn“ */
