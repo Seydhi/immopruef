@@ -211,6 +211,16 @@ export default function Datenschutz() {
             notwendige Cookies gesetzt, die für die Funktionalität der Website erforderlich sind
             (z.B. Stripe Checkout).
           </p>
+          <h3 className="font-semibold text-ink mt-3 mb-1">Speicher in Ihrem Browser</h3>
+          <p>
+            Damit Ihre Bestellung nicht verloren geht, legt diese Website zwei Dinge in Ihrem Browser ab.
+            Wenn Sie zur Bezahlseite gehen, sind das Ihre Angaben aus dem Bestellformular. Kehren Sie ohne
+            Zahlung zurück, stehen sie noch im Formular. Diese Angaben werden nach der Zahlung gelöscht, sonst
+            mit dem Schließen des Tabs. Nach der Zahlung ist es die Nummer Ihrer Bestellung, die wir
+            höchstens sechs Stunden lang nutzen. So sehen Sie den Stand Ihrer Analyse auch dann, wenn Sie das
+            Fenster zwischendurch schließen. Beides ist für Ihre Bestellung technisch notwendig
+            (§ 25 Abs. 2 Nr. 2 TDDDG). Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung).
+          </p>
           <h3 className="font-semibold text-ink mt-3 mb-1">Anonyme Reichweitenzählung</h3>
           <p>
             Wir zählen, wie oft unsere Seiten aufgerufen und bestimmte Schaltflächen genutzt werden.

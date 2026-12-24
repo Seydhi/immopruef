@@ -4,6 +4,7 @@
 import { serve } from 'https://deno.land/std@0.177.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import Stripe from 'https://esm.sh/stripe@17?target=deno'
+import { kasseAnlegen } from './zahlungsarten.ts'
 
 // ═══════════════════════════════════════════════════════════════
 // CORS — restricted to known origins (prevents CSRF + budget abuse via random sites)
@@ -171,7 +172,7 @@ serve(async (req) => {
       return jsonResponse({ error: limit.reason }, 429, origin)
     }
 
-    const { urls, files, options: rawOptions, package: pkg, email, consents } = await req.json()
+    const { urls, files, options: rawOptions, package: pkg, email, consents, zahlungsart } = await req.json()
 
     // Optionen bereinigen: nur bekannte Felder, Käuferangaben nur in plausiblen Grenzen.
     // (Landet 1:1 in analyses.options und in den Stripe-Metadaten — max. 500 Zeichen.)
@@ -263,7 +264,7 @@ serve(async (req) => {
     const priceId = Deno.env.get(PRICE_ENV[pkg])!
     const appUrl = Deno.env.get('APP_URL') || 'https://immopruef.de'
 
-    const session = await stripe.checkout.sessions.create({
+    const session = await kasseAnlegen((angaben) => stripe.checkout.sessions.create(angaben), {
       mode: 'payment',
       line_items: [{ price: priceId, quantity: 1 }],
       customer_email: cleanEmail || undefined,
@@ -279,7 +280,7 @@ serve(async (req) => {
       },
       success_url: `${appUrl}?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${appUrl}?payment=cancelled`,
-    })
+    }, zahlungsart)
 
     const { data: order, error: orderErr } = await supabase
       .from('orders')

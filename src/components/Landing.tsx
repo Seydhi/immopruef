@@ -3,10 +3,12 @@ import type { Package } from '../lib/types'
 import { PACKAGE_CONFIG } from '../lib/types'
 import { isValidPropertyUrl, normalizePropertyUrl } from '../lib/validation'
 import { startCheckout, uploadExposeFiles } from '../lib/api'
+import { formularMerken, gemerktesFormular, vonDerKasseZurueck, type Zahlungsart as Wahl } from '../lib/bestellformular'
 import ExposeUploadInput from './ExposeUploadInput'
 import { useSEO, organizationSchema, webSiteSchema, productSchema, faqSchema } from '../lib/useSEO'
 import PricingToggle from './PricingToggle'
 import UrlInputGroup from './UrlInputGroup'
+import Zahlungsart from './Zahlungsart'
 import HeroSection from './landing/HeroSection'
 import { track } from '../lib/track'
 import FeatureGrid from './landing/FeatureGrid'
@@ -45,19 +47,35 @@ export default function Landing() {
       return () => clearTimeout(t)
     }
   }, [])
-  const [pkg, setPkg] = useState<Package>(() => (window.location.hash === '#analyse-premium' ? 'premium' : 'single'))
-  const [urls, setUrls] = useState<string[]>(() => [linkAusAdresse()])
+  // Zurück von der Bezahlseite: Die Eingaben von eben stehen wieder im Formular. Ihr Pfeil führt an den Anfang
+  // der Seite, deshalb der Sprung zur Zahlungsart. Nach „Zurück“ im Browser steht die Seite schon richtig.
+  const [perPfeil] = useState(() => vonDerKasseZurueck(window.location.search))
+  const [vorher] = useState(() => {
+    const [aufruf] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
+    return vonDerKasseZurueck(window.location.search, aufruf?.type) ? gemerktesFormular() : null
+  })
+  const zahlungRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!perPfeil || !vorher) return
+    const t = setTimeout(() => (vorher.eingabe === 'upload'
+      ? formRef.current?.scrollIntoView({ block: 'start' }) // die Dateien muss man neu auswählen
+      : zahlungRef.current?.scrollIntoView({ block: 'center' })), 150)
+    return () => clearTimeout(t)
+  }, [perPfeil, vorher])
+  const [zahlungsart, setZahlungsart] = useState<Wahl>(vorher?.zahlungsart ?? 'andere')
+  const [pkg, setPkg] = useState<Package>(() => vorher?.paket ?? (window.location.hash === '#analyse-premium' ? 'premium' : 'single'))
+  const [urls, setUrls] = useState<string[]>(() => vorher?.links ?? [linkAusAdresse()])
   const [errors, setErrors] = useState<string[]>([])
   // Eingabeweg: Portal-Link oder hochgeladenes Exposé (PDF/Fotos) — Upload nur bei 1-Objekt-Paketen
-  const [inputMode, setInputMode] = useState<'link' | 'upload'>(() => (window.location.hash === '#analyse-upload' ? 'upload' : 'link'))
+  const [inputMode, setInputMode] = useState<'link' | 'upload'>(() => vorher?.eingabe ?? (window.location.hash === '#analyse-upload' ? 'upload' : 'link'))
   const [files, setFiles] = useState<File[]>([])
   const [fileError, setFileError] = useState('')
   const [uploading, setUploading] = useState(false)
   // Optionale Käuferangaben → persönliches Szenario + Stresstest auf echter Basis
-  const [eigenkapital, setEigenkapital] = useState('')
-  const [haushaltsnetto, setHaushaltsnetto] = useState('')
-  const [nutzung, setNutzung] = useState<'' | 'selbstnutzung' | 'vermietung'>('')
-  const [showKaeufer, setShowKaeufer] = useState(false)
+  const [eigenkapital, setEigenkapital] = useState(vorher?.eigenkapital ?? '')
+  const [haushaltsnetto, setHaushaltsnetto] = useState(vorher?.haushaltsnetto ?? '')
+  const [nutzung, setNutzung] = useState<'' | 'selbstnutzung' | 'vermietung'>(vorher?.nutzung ?? '')
+  const [showKaeufer, setShowKaeufer] = useState(Boolean(eigenkapital || haushaltsnetto || nutzung))
   const parseEuro = (s: string): number | null => {
     const n = parseFloat(s.replace(/[^\d,]/g, '').replace(',', '.'))
     return Number.isFinite(n) && n > 0 ? Math.round(n) : null
@@ -70,12 +88,18 @@ export default function Landing() {
     haushaltsnetto: parseEuro(haushaltsnetto),
     nutzung: nutzung || null,
   }
-  const [email, setEmail] = useState('')
+  const [email, setEmail] = useState(vorher?.email ?? '')
   const [emailError, setEmailError] = useState('')
   const [agbAccepted, setAgbAccepted] = useState(false)
   const [widerrufAccepted, setWiderrufAccepted] = useState(false)
   const [consentError, setConsentError] = useState('')
   const [loading, setLoading] = useState(false)
+  // „Zurück“ im Browser zeigt die Seite so, wie man sie verlassen hat, also mit gesperrtem Knopf.
+  useEffect(() => {
+    const wiederDa = (e: PageTransitionEvent) => { if (e.persisted) setLoading(false) }
+    window.addEventListener('pageshow', wiederDa)
+    return () => window.removeEventListener('pageshow', wiederDa)
+  }, [])
   const [globalError, setGlobalError] = useState('')
   // Zählt Klicks auf „Bestellen“ mit unvollständigem Formular: springt dann zum ersten offenen Feld.
   const [versuche, setVersuche] = useState(0)
@@ -188,10 +212,11 @@ export default function Landing() {
         } finally {
           setUploading(false)
         }
-        checkoutUrl = await startCheckout([], options, pkg, email.trim(), consents, paths)
+        checkoutUrl = await startCheckout([], options, pkg, email.trim(), consents, zahlungsart, paths)
       } else {
-        checkoutUrl = await startCheckout(urls.slice(0, urlCount).map(normalizePropertyUrl), options, pkg, email.trim(), consents)
+        checkoutUrl = await startCheckout(urls.slice(0, urlCount).map(normalizePropertyUrl), options, pkg, email.trim(), consents, zahlungsart)
       }
+      formularMerken({ paket: pkg, links: urls, eingabe: inputMode, email, eigenkapital, haushaltsnetto, nutzung, zahlungsart })
       window.location.href = checkoutUrl
     } catch (err) {
       setGlobalError(err instanceof Error && err.message && !err.message.startsWith('HTTP')
@@ -383,6 +408,10 @@ export default function Landing() {
           )}
         </div>
 
+        <div ref={zahlungRef} className="mt-5">
+          <Zahlungsart wahl={zahlungsart} onChange={setZahlungsart} />
+        </div>
+
         {globalError && (
           <div className="mt-4 bg-red-50 border border-red-200 rounded-lg px-4 py-3 text-red-800 text-[13px]">
             {globalError}
@@ -439,7 +468,7 @@ export default function Landing() {
           type="button"
           onClick={handleSubmit}
           disabled={loading}
-          className="mt-4 w-full bg-green text-cream py-3 rounded-lg font-medium text-sm flex items-center justify-center gap-2 transition-colors hover:bg-green-mid active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed"
+          className={`mt-4 w-full bg-green text-cream py-3 ${pkg === 'single' ? '' : 'px-4 text-balance'} rounded-lg font-medium text-sm flex items-center justify-center gap-2 transition-colors hover:bg-green-mid active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed`}
         >
           {loading ? (
             <>
@@ -455,7 +484,7 @@ export default function Landing() {
         </button>
 
         <p className="text-[12px] text-ink-mid text-center mt-3">
-          Einmalzahlung per PayPal, Klarna, Karte oder Apple Pay. Kein Abo, kein Konto.
+          Einmalzahlung. Kein Abo, kein Konto.
         </p>
         <p className="text-[11px] text-ink-light text-center mt-2">
           Mit Ihrer Bestellung erklären Sie sich mit unserer{' '}

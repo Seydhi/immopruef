@@ -5,3 +5,7 @@ project_id = "nhziphgjgodwttypmqgy"
 # Die Sicherheit wird durch die HMAC-Signatur-Verifikation in der Function selbst gewaehrleistet.
 [functions.stripe-webhook]
 verify_jwt = false
+
+# So läuft create-checkout auf dem Server. Ohne diese Zeile schaltet „functions deploy“ die JWT-Prüfung ein.
+[functions.create-checkout]
+verify_jwt = false

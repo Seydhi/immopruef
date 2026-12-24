@@ -28,7 +28,7 @@ export default function Toast({ message, variant, onDismiss, duration = 5000 }: 
 
   return (
     <div
-      className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-lg border text-sm font-medium shadow-md transition-opacity duration-300 ${
+      className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 w-max max-w-[calc(100vw-2rem)] px-5 py-3 rounded-lg border text-sm font-medium shadow-md transition-opacity duration-300 ${
         visible ? 'opacity-100' : 'opacity-0'
       } ${VARIANT_STYLES[variant]}`}
     >

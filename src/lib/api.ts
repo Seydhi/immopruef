@@ -1,5 +1,6 @@
 import type { AnalysisOptions, OrderResult, Analysis, Package } from './types'
 import * as mockApi from './mock-api'
+import type { Zahlungsart } from './bestellformular'
 import { eingerichtet, getSupabaseFunctionUrl, hochladen, rpc } from './supabase'
 
 const USE_MOCKS = import.meta.env.VITE_USE_MOCKS === 'true'
@@ -26,6 +27,7 @@ export async function startCheckout(
   pkg: Package,
   email: string,
   consents: CheckoutConsents,
+  zahlungsart: Zahlungsart,
   files: string[] = []
 ): Promise<string> {
   if (USE_MOCKS) return mockApi.startCheckout(urls, options, pkg)
@@ -33,7 +35,7 @@ export async function startCheckout(
   const res = await fetch(getSupabaseFunctionUrl('create-checkout'), {
     method: 'POST',
     headers: getHeaders(),
-    body: JSON.stringify({ urls, files, options, package: pkg, email, consents }),
+    body: JSON.stringify({ urls, files, options, package: pkg, email, consents, zahlungsart }),
   })
 
   if (!res.ok) {

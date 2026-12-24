@@ -7,6 +7,7 @@ import Toast from './components/Toast'
 import ErrorBoundary from './components/ErrorBoundary'
 import { track } from './lib/track'
 import { seite } from './lib/seite'
+import { formularVergessen, gemerktesFormular } from './lib/bestellformular'
 import { ohneSchraegstrich, seiteZu, type Seite } from './seiten'
 
 // Der Bericht ist das größte Stück der App. Er lädt, während der Kunde wartet.
@@ -267,7 +268,9 @@ export default function App() {
       if (initial && params.has('payment')) {
         if (params.get('payment') === 'cancelled') {
           track('zahlung_zurueck')
-          setToast({ message: 'Zahlung abgebrochen. Es wurde nichts berechnet.', variant: 'neutral' })
+          const eingabe = gemerktesFormular()?.eingabe // das Formular zeigt sie wieder an (Landing.tsx)
+          const weiter = { link: ' Ihre Angaben stehen noch im Formular.', upload: ' Bitte wählen Sie Ihre Dateien noch einmal aus.' }
+          setToast({ message: `Zahlung abgebrochen. Es wurde nichts berechnet.${eingabe ? weiter[eingabe] : ''}`, variant: 'neutral' })
         }
         // Nur diesen Parameter entfernen. session_id / result bleiben in der URL, damit
         // Neuladen, Lesezeichen und der Link aus der Ergebnis-Mail funktionieren.
@@ -279,6 +282,7 @@ export default function App() {
       const sessionId = params.get('session_id')
       const resultToken = params.get('result')
       if (sessionId && SESSION_ID_RE.test(sessionId)) {
+        formularVergessen() // die Bestellung ist bezahlt
         const v = viewRef.current
         if (!initial && (v.type === 'loading' || v.type === 'results') && v.sessionId === sessionId) return
         startPolling(sessionId)
