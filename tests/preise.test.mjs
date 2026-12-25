@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { PAKETE, euro, euroGenau } from '../supabase/functions/_shared/preise.ts'
 import { position } from '../supabase/functions/create-checkout/position.ts'
-import { PACKAGE_CONFIG, PREIS } from '../src/lib/preise.ts'
+import { ANGEBOTE, PACKAGE_CONFIG, PREIS } from '../src/lib/preise.ts'
 
 const NBSP = '\u00a0'
 const lies = (datei) => readFileSync(new URL('../' + datei, import.meta.url), 'utf8')
@@ -11,6 +11,7 @@ const lies = (datei) => readFileSync(new URL('../' + datei, import.meta.url), 'u
 test('Drei Pakete: eine Analyse 9 €, drei Analysen 19 €, Premium-Report 39 €', () => {
   assert.deepEqual(Object.entries(PAKETE).map(([name, p]) => [name, p.cent, p.objekte]), [['single', 900, 1], ['triple', 1900, 3], ['premium', 3900, 1]])
   assert.deepEqual(PREIS, { einzel: `9${NBSP}€`, dreier: `19${NBSP}€`, premium: `39${NBSP}€` })
+  assert.deepEqual(ANGEBOTE.map((a) => [a.name, a.price, a.priceCurrency]), [['1 Analyse', '9.00', 'EUR'], ['3 Analysen', '19.00', 'EUR'], ['Premium-Report', '39.00', 'EUR']])
 })
 
 test('Beträge stehen in deutscher Schreibweise', () => {
@@ -59,6 +60,12 @@ test('Wo der Preis als Zahl steht, ist es der aktuelle', () => {
     assert.deepEqual([...new Set(ab)], [zahl(PAKETE.single.cent)], datei)
     for (const p of premium) assert.equal(p, zahl(PAKETE.premium.cent), datei)
   }
+  // Volle Beträge unter 100 € sind in diesen beiden Dateien immer unsere eigenen Preise.
+  const unsere = Object.values(PAKETE).map((p) => zahl(p.cent))
+  for (const datei of ['index.html', 'public/llms.txt']) {
+    const fremd = [...lies(datei).matchAll(/(?<![\d.,])(\d{1,2})[- \u00a0]€/g)].map((m) => m[1]).filter((b) => !unsere.includes(b))
+    assert.deepEqual(fremd, [], datei)
+  }
 })
 
 test('Alle anderen Texte holen den Preis aus src/lib/preise.ts', () => {
@@ -71,6 +78,7 @@ test('Alle anderen Texte holen den Preis aus src/lib/preise.ts', () => {
     new RegExp(`(?:Premium|Quick-Check|Report|Analyse|ImmoPrüf|Paket)[^.\\n]{0,60}${BETRAG}`),
     new RegExp(`(?:^|>|\\. )\\s*${BETRAG}\\.?\\s*(?:<|$)`), // der Betrag steht allein in einem Feld oder am Ende
     /\b(?:9|19|39|79)-€-/,
+    /\bprice: '[1-9]/, // strukturierte Daten
   ]
   const funde = dateien.flatMap((d) => lies(d).split('\n').flatMap((zeile, i) => (fest.some((r) => r.test(zeile)) ? [`${d}:${i + 1}`] : [])))
   assert.deepEqual(funde, [], 'Preis nicht als Zahl schreiben, sondern PREIS aus src/lib/preise.ts nehmen')

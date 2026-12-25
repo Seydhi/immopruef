@@ -1,5 +1,5 @@
 import { useSEO, breadcrumbSchema, faqSchema } from '../lib/useSEO'
-import { PREIS } from '../lib/preise'
+import { ANGEBOTE, PREIS } from '../lib/preise'
 import { zahlMitEinheit } from '../lib/text'
 
 // Landingpage für das Ziel-Keyword „Exposé prüfen lassen“ (transaktionale Suchintention).
@@ -73,10 +73,7 @@ export default function ExposePruefenLassen() {
         areaServed: 'DE',
         description:
           'Unabhängige Prüfung von Immobilien-Exposés für Kaufinteressenten: Preisplausibilität, Kaufnebenkosten, Risiken, Energie, Standort und Finanzierungsszenarien — aus Portal-Link oder PDF-Upload.',
-        offers: [
-          { '@type': 'Offer', name: 'Quick-Check', price: '19.00', priceCurrency: 'EUR', url: 'https://immopruef.de/expose-pruefen-lassen' },
-          { '@type': 'Offer', name: 'Premium Kaufentscheidungs-Report', price: '79.00', priceCurrency: 'EUR', url: 'https://immopruef.de/expose-pruefen-lassen' },
-        ],
+        offers: ANGEBOTE.map((angebot) => ({ ...angebot, url: 'https://immopruef.de/expose-pruefen-lassen' })),
       },
       faqSchema(FAQ_ITEMS),
       breadcrumbSchema([

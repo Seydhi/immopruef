@@ -11,7 +11,6 @@ export const PREIS = {
 
 interface PaketAnzeige {
   label: string
-  cent: number
   urls: number
   price: string
   /** nur bei mehreren Objekten */
@@ -24,7 +23,6 @@ function anzeige(paket: PaketName, label: string): PaketAnzeige {
   const mehrere = objekte > 1
   return {
     label,
-    cent,
     urls: objekte,
     price: euroGenau(cent),
     jeAnalyse: mehrere ? euroGenau(cent / objekte) : null,
@@ -38,3 +36,11 @@ export const PACKAGE_CONFIG: Record<PaketName, PaketAnzeige> = {
   triple: anzeige('triple', '3 Analysen'),
   premium: anzeige('premium', 'Premium-Report'),
 }
+
+/** Für Suchmaschinen (schema.org) */
+export const ANGEBOTE = (Object.keys(PAKETE) as PaketName[]).map((paket) => ({
+  '@type': 'Offer',
+  name: PACKAGE_CONFIG[paket].label,
+  price: (PAKETE[paket].cent / 100).toFixed(2),
+  priceCurrency: 'EUR',
+}))

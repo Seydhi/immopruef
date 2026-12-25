@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import seitenstand from '../../scripts/lastmod.json'
 import { mitternacht } from './datum'
-import { PACKAGE_CONFIG } from './preise'
+import { ANGEBOTE } from './preise'
 
 export interface SEOMeta {
   title: string
@@ -310,11 +310,8 @@ export function productSchema(): object {
     returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
   }
 
-  const offers = Object.values(PACKAGE_CONFIG).map(({ label, cent }) => ({
-    '@type': 'Offer',
-    name: label,
-    price: (cent / 100).toFixed(2),
-    priceCurrency: 'EUR',
+  const offers = ANGEBOTE.map((angebot) => ({
+    ...angebot,
     availability: 'https://schema.org/InStock',
     url: SITE_URL,
     shippingDetails,
