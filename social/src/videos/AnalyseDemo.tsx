@@ -103,7 +103,7 @@ export const AnalyseDemo: React.FC = () => {
       <Caption from={555} to={635} kicker="3 · Risiken" title="Was fehlt im Exposé?" sub="Offene Punkte und Fragen für die Besichtigung." />
       <Caption from={655} to={725} kicker="4 · Verhandeln" title="Fertiges Makleranschreiben" sub="Mit Argumenten für den Preis." />
       <Footnote text="Beispiel-Analyse mit fiktiven Daten" from={262} to={730} />
-      <EndCard from={730} line1="Ihr Exposé prüfen" line2="Ersteinschätzung ab 19 € · Ergebnis per E-Mail" />
+      <EndCard from={730} line1="Ihr Exposé prüfen" line2="Ersteinschätzung ab 9 € · Ergebnis per E-Mail" />
       <Progress />
     </AbsoluteFill>
   )

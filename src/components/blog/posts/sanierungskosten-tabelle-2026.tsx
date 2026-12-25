@@ -1,3 +1,5 @@
+import { PREIS } from '../../../lib/preise'
+
 export default function SanierungskostenTabelle2026() {
   return (
     <>
@@ -96,7 +98,7 @@ export default function SanierungskostenTabelle2026() {
 
       <h2>Fazit</h2>
       <p>Die großen Posten beim gebrauchten Haus sind Dach, Fassade, Heizung, Bad und Elektrik. Jeder davon kostet schnell 15.000 € und mehr, eine Kernsanierung 1.000 bis 2.000 € je m². Rechnen Sie das vor dem Kauf durch, nicht danach.</p>
-      <p><strong>ImmoPrüf</strong> macht das für ein konkretes Haus: Sie schicken den Link zum Exposé oder das PDF und bekommen eine Einschätzung zu Zustand, Folgekosten, Nebenkosten und Verhandlung, ab 19 €. Jede Schätzung ist als solche gekennzeichnet. <a href="/expose-pruefen-lassen">Jetzt Exposé prüfen lassen</a>.</p>
+      <p><strong>ImmoPrüf</strong> macht das für ein konkretes Haus: Sie schicken den Link zum Exposé oder das PDF und bekommen eine Einschätzung zu Zustand, Folgekosten, Nebenkosten und Verhandlung, ab {PREIS.einzel}. Jede Schätzung ist als solche gekennzeichnet. <a href="/expose-pruefen-lassen">Jetzt Exposé prüfen lassen</a>.</p>
     </>
   )
 }

@@ -1,3 +1,5 @@
+import { PREIS } from '../../../lib/preise'
+
 export default function KostenloseImmobilienbewertungSerioes() {
   return (
     <>
@@ -82,7 +84,7 @@ export default function KostenloseImmobilienbewertungSerioes() {
 
       <h2>Fazit</h2>
       <p>Fangen Sie beim Gutachterausschuss an. Seine Rechner nutzen echte Kaufpreise, wollen keine Telefonnummer und kosten nichts oder wenig. Ziehen Sie dann ab, was am Haus zu tun ist.</p>
-      <p>Sie haben schon ein konkretes Angebot? ImmoPrüf liest das Exposé, vergleicht den Preis mit Quellen aus dem Internet und rechnet Nebenkosten, Sanierung und Monatsrate aus: <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab 19 €. Ihre Daten gehen an keinen Makler.</p>
+      <p>Sie haben schon ein konkretes Angebot? ImmoPrüf liest das Exposé, vergleicht den Preis mit Quellen aus dem Internet und rechnet Nebenkosten, Sanierung und Monatsrate aus: <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab {PREIS.einzel}. Ihre Daten gehen an keinen Makler.</p>
     </>
   )
 }

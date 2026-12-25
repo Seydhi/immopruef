@@ -22,7 +22,7 @@ export const CHECK = [
   ['seite', 'Kostenlosen Check geöffnet', 'Nur gelesen, nichts eingefügt', checkSeite],
   ['check_gestartet', 'Etwas eingefügt oder eingetragen', 'Angefangen, aber kein Ergebnis bekommen', checkSeite],
   ['check_ergebnis', 'Ergebnis gesehen', 'Ergebnis gesehen, aber nicht weiter zur Analyse', (z) => checkSeite(z) || z.path === `${CHECK_SEITE}/text`],
-  ['check_zur_analyse', 'Weiter zur Analyse ab 19 €', '', checkSeite],
+  ['check_zur_analyse', 'Weiter zur bezahlten Analyse', '', checkSeite],
 ].map(([name, titel, ende, pfad]) => ({ name, titel, ende, passt: (z) => z.name === name && pfad(z) }))
 
 const summe = (zeilen, passt) => zeilen.reduce((s, z) => (passt(z) ? s + z.n : s), 0)

@@ -1,3 +1,5 @@
+import { PREIS } from '../../../lib/preise'
+
 export default function NebenkostenLaufendeKosten() {
   return (
     <>
@@ -110,7 +112,7 @@ export default function NebenkostenLaufendeKosten() {
         <li>Bei einer Wohnung: Wirtschaftsplan, letzte Jahresabrechnung und Vermögensbericht. Sie zeigen auch, ob eine <a href="/blog/hausgeld-ruecklagen-sonderumlage">Sonderumlage</a> droht.</li>
       </ul>
       <p>Nicht verwechseln: Grunderwerbsteuer, Notar, Grundbuch und Makler zahlen Sie nur einmal beim Kauf. Diese Posten stehen unter <a href="/blog/kaufnebenkosten-immobilienkauf">Kaufnebenkosten</a>.</p>
-      <p><strong>ImmoPrüf</strong> sucht im Exposé nach Hausgeld, Heizung und Energieausweis, rechnet die monatlichen Kosten aus und nennt, was fehlt. Mehr dazu unter <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a> (ab 19 €).</p>
+      <p><strong>ImmoPrüf</strong> sucht im Exposé nach Hausgeld, Heizung und Energieausweis, rechnet die monatlichen Kosten aus und nennt, was fehlt. Mehr dazu unter <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a> (ab {PREIS.einzel}).</p>
     </>
   )
 }

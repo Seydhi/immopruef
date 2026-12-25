@@ -1,3 +1,5 @@
+import { PREIS } from '../../../lib/preise'
+
 export default function ImmobilienkaufMitFamilie() {
   return (
     <>
@@ -85,7 +87,7 @@ export default function ImmobilienkaufMitFamilie() {
 
       <h2>Fazit</h2>
       <p>Rechnen Sie zuerst die Elternzeit durch, klären Sie dann die Förderung und fragen Sie bei der Gemeinde nach Kita und Schule. Erst danach lohnt sich der Blick auf Garten und Küche. Und unterschreiben Sie nichts, bevor der KfW-Antrag gestellt ist.</p>
-      <p>Ob ein bestimmtes Haus zum Preis und zu Ihrem Budget passt, prüft ImmoPrüf anhand der Anzeige: mit Gesamtkosten, Risiken und Fragen für die Besichtigung. <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab 19 €.</p>
+      <p>Ob ein bestimmtes Haus zum Preis und zu Ihrem Budget passt, prüft ImmoPrüf anhand der Anzeige: mit Gesamtkosten, Risiken und Fragen für die Besichtigung. <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab {PREIS.einzel}.</p>
     </>
   )
 }

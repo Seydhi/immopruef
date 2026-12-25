@@ -5,6 +5,7 @@
 //   node scripts/make-floskel-videos.mjs --format=reel --outdir=pfad [--only=3] [--from=6]
 //   --format=reel  9:16, 1080×1920 (Reel, TikTok, Shorts) · --format=feed  4:5, 1080×1350
 import puppeteer from 'puppeteer'
+import { PAKETE, euro } from '../supabase/functions/_shared/preise.ts'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
 import { mkdirSync } from 'node:fs'
@@ -69,7 +70,7 @@ const html = (ep) => `<!doctype html><html><head><meta charset="utf-8">
   <div id="outro" class="abs">
     <div class="serif" style="font-size:52px">Immo<span class="gold">Prüf</span></div>
     <div style="font-size:24px;font-weight:700;margin-top:16px">Exposé prüfen lassen</div>
-    <div class="gold" style="font-size:21px;font-weight:700;margin-top:8px">ab 19 € · immopruef.de</div>
+    <div class="gold" style="font-size:21px;font-weight:700;margin-top:8px">ab ${euro(PAKETE.single.cent)} · immopruef.de</div>
     <div style="font-size:15px;opacity:.8;margin-top:24px;line-height:1.5">Alle 50 Floskeln im Ratgeber.<br>Für Käufer. Keine Makler-Leads.</div>
   </div>
 <script>

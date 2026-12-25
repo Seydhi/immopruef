@@ -6,6 +6,7 @@
 //   --format=reel  9:16, 1080×1920 (Instagram Reel, TikTok, YouTube Short)
 //   --format=feed  4:5,  1080×1350 (Facebook-/Instagram-Feed)
 import puppeteer from 'puppeteer'
+import { PAKETE, euro } from '../supabase/functions/_shared/preise.ts'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
 
@@ -193,7 +194,7 @@ if (PDF) {
 }
 await hold(1.5)
 
-setCaption('Einmalig ab 19 € · kein Abo')
+setCaption(`Einmalig ab ${euro(PAKETE.single.cent)} · kein Abo`)
 const cta = await page.evaluateHandle((s) => [...document.querySelectorAll(`${s} button`)].find((b) => /Kostenpflichtig bestellen/.test(b.textContent)), F)
 const ctaTop = await cta.evaluate((el) => el.getBoundingClientRect().top + window.scrollY)
 await scrollTo(ctaTop - H * 0.62, 0.8)
@@ -246,7 +247,7 @@ ov.badge = ''
 await card(
   `<div class="a serif" style="--d:0;font-size:54px;font-weight:600">Immo<span class="gold">Prüf</span></div>
    <div class="a" style="--d:.12;font-size:25px;font-weight:700;margin-top:18px">Exposé prüfen lassen</div>
-   <div class="a gold" style="--d:.22;font-size:22px;font-weight:700;margin-top:10px">ab 19 € · immopruef.de</div>
+   <div class="a gold" style="--d:.22;font-size:22px;font-weight:700;margin-top:10px">ab ${euro(PAKETE.single.cent)} · immopruef.de</div>
    <div class="a" style="--d:.34;font-size:16px;opacity:.8;margin-top:26px;line-height:1.5">Für Käufer. Keine Makler-Leads.<br>Keine Werbeanrufe.</div>`,
   3.2,
 )

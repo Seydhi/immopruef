@@ -17,7 +17,7 @@ export const FbCover: React.FC = () => (
     <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 18 }}>
       <div style={{ fontFamily: body, fontWeight: 700, fontSize: 26, letterSpacing: 4, textTransform: 'uppercase', color: '#fff', background: C.gold, padding: '8px 20px', borderRadius: 8 }}>Für alle Immobilienkäufer</div>
       <div style={{ fontFamily: display, fontWeight: 600, fontSize: 84, color: C.green, textAlign: 'center', lineHeight: 1.08 }}>Immobilienangebote besser einordnen</div>
-      <div style={{ fontFamily: body, fontSize: 36, color: C.inkMid, textAlign: 'center' }}>Exposé prüfen lassen · Preis, Nebenkosten, Risiken · ab 19 €</div>
+      <div style={{ fontFamily: body, fontSize: 36, color: C.inkMid, textAlign: 'center' }}>Exposé prüfen lassen · Preis, Nebenkosten, Risiken · ab 9 €</div>
       <div style={{ marginTop: 10, fontFamily: body, fontWeight: 700, fontSize: 38, color: '#fff', background: C.green, padding: '14px 40px', borderRadius: 14 }}>immopruef.de</div>
     </AbsoluteFill>
   </AbsoluteFill>

@@ -1,4 +1,5 @@
 import { useSEO, breadcrumbSchema } from '../lib/useSEO'
+import { PREIS } from '../lib/preise'
 import { MOCK_ANALYSIS_RESULT } from '../lib/mock-data'
 import { MOCK_PREMIUM_REPORT } from '../lib/mock-premium'
 import AnalysisResult from './AnalysisResult'
@@ -23,8 +24,8 @@ export default function BeispielAnalyse({ variant }: { variant: 'standard' | 'pr
       ? 'Beispiel: Premium-Kaufentscheidungs-Report (Muster)'
       : 'Beispiel: Immobilien-Analyse ansehen (Muster)',
     description: isPremium
-      ? 'Premium-Report als Muster: Wertermittlung nach 3 Verfahren, Marktband, Mietrendite, Maklerprofil und Stärken-Schwächen-Analyse. So sieht das 79-€-Ergebnis aus.'
-      : 'Vollständige Beispiel-Analyse als Muster: Preisbewertung, Kaufnebenkosten, Standort-Score, Risiken und 3 Finanzierungs-Szenarien — so sieht das Ergebnis ab 19 € aus.',
+      ? `Premium-Report als Muster: Wertermittlung nach 3 Verfahren, Marktband, Mietrendite, Maklerprofil und Stärken-Schwächen-Analyse. So sieht das Ergebnis für ${PREIS.premium} aus.`
+      : `Vollständige Beispiel-Analyse als Muster: Preisbewertung, Kaufnebenkosten, Standort-Score, Risiken und 3 Finanzierungs-Szenarien — so sieht das Ergebnis ab ${PREIS.einzel} aus.`,
     canonical: url,
     type: 'website',
     jsonLd: [
@@ -50,7 +51,7 @@ export default function BeispielAnalyse({ variant }: { variant: 'standard' | 'pr
           href={formular}
           className="no-print bg-green text-cream text-[13px] font-medium px-4 py-2 rounded-lg hover:bg-green-mid transition-colors whitespace-nowrap"
         >
-          {isPremium ? 'Eigenen Report starten — 79 €' : 'Eigene Analyse starten — ab 19 €'}
+          {isPremium ? `Eigenen Report starten — ${PREIS.premium}` : `Eigene Analyse starten — ab ${PREIS.einzel}`}
         </a>
       </div>
 
@@ -60,7 +61,7 @@ export default function BeispielAnalyse({ variant }: { variant: 'standard' | 'pr
         Marktwerte sind mit Quellen verlinkt, Schätzungen ausdrücklich als solche gekennzeichnet.
         {isPremium && ' Der Premium-Report enthält zusätzlich Wertermittlung nach drei Verfahren, Marktband mit Preistrend, Mietrendite-Detail und Maklerprofil.'}{' '}
         <a href={isPremium ? '/beispiel-analyse' : '/beispiel-premium-report'} className="text-green underline decoration-green/30 hover:decoration-green transition-colors">
-          {isPremium ? 'Zum Vergleich: Beispiel der Standard-Analyse ab 19 €' : 'Zum Vergleich: Beispiel des Premium-Reports für 79 €'}
+          {isPremium ? `Zum Vergleich: Beispiel der Standard-Analyse ab ${PREIS.einzel}` : `Zum Vergleich: Beispiel des Premium-Reports für ${PREIS.premium}`}
         </a>
       </p>
 
@@ -75,7 +76,7 @@ export default function BeispielAnalyse({ variant }: { variant: 'standard' | 'pr
         <h2 className="font-display text-xl font-medium mb-2">Überzeugt? Prüfen Sie Ihr eigenes Objekt.</h2>
         <p className="text-cream/70 text-sm mb-4">
           Exposé-Link einfügen oder PDF hochladen. Der Bericht ist meist innerhalb von 30 Minuten fertig, im Browser und per E-Mail.
-          {isPremium ? ' Premium-Report: 79 €.' : ' Ab 19 € pro Analyse.'}
+          {isPremium ? ` Der Premium-Report kostet ${PREIS.premium}.` : ` Eine Analyse kostet ${PREIS.einzel}, drei kosten zusammen ${PREIS.dreier}.`}
         </p>
         <a
           href={formular}

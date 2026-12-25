@@ -1,3 +1,5 @@
+import { PREIS } from '../../../lib/preise'
+
 export default function VerkehrswertKaufpreisUnterschied() {
   return (
     <>
@@ -73,7 +75,7 @@ export default function VerkehrswertKaufpreisUnterschied() {
         <li>Zustand vor Ort prüfen lassen. Ein <a href="/blog/bausachverstaendiger-hauskauf-kosten">Bausachverständiger</a> kostet für die Begleitung 300 bis 800 €.</li>
         <li>Bei Eigentümern nachfragen, ob es schon ein Gutachten gibt. Achten Sie auf das Datum, denn der Wert gilt nur für den Stichtag.</li>
       </ol>
-      <p><strong>ImmoPrüf</strong> hilft beim ersten Punkt. Sie können Ihr <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a> und bekommen ab 19 € eine Einschätzung zu Preis, Kosten und Risiken. Ein Verkehrswertgutachten ist das nicht.</p>
+      <p><strong>ImmoPrüf</strong> hilft beim ersten Punkt. Sie können Ihr <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a> und bekommen ab {PREIS.einzel} eine Einschätzung zu Preis, Kosten und Risiken. Ein Verkehrswertgutachten ist das nicht.</p>
     </>
   )
 }

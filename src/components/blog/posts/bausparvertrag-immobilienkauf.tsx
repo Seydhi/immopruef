@@ -1,3 +1,5 @@
+import { PREIS } from '../../../lib/preise'
+
 export default function BausparvertragImmobilienkauf() {
   return (
     <>
@@ -84,7 +86,7 @@ export default function BausparvertragImmobilienkauf() {
 
       <h2>Fazit</h2>
       <p>Ein neuer Bausparvertrag lohnt sich nur, wenn die Bauzinsen deutlich steigen oder die Prämie den Ausschlag gibt. Ein alter Vertrag mit niedrigem Darlehenszins ist dagegen heute viel wert. Familien sollten vorher prüfen, ob sie einen <a href="/blog/kfw-wohneigentum-familien-2026">KfW-Kredit für Familien</a> bekommen, der ist noch viel günstiger. Den gesamten Weg zum Kredit zeigt der <a href="/blog/baufinanzierung-leitfaden">Leitfaden Baufinanzierung</a>.</p>
-      <p>Haben Sie schon ein Objekt im Blick? ImmoPrüf wertet das Exposé aus und zeigt Preis, Nebenkosten, Sanierungsbedarf und Finanzierung in einem Bericht: <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab 19 €.</p>
+      <p>Haben Sie schon ein Objekt im Blick? ImmoPrüf wertet das Exposé aus und zeigt Preis, Nebenkosten, Sanierungsbedarf und Finanzierung in einem Bericht: <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab {PREIS.einzel}.</p>
     </>
   )
 }

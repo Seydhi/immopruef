@@ -1,3 +1,5 @@
+import { PREIS } from '../../../lib/preise'
+
 export default function PreissenkungPortalDeuten() {
   return (
     <>
@@ -54,7 +56,7 @@ export default function PreissenkungPortalDeuten() {
 
       <h2>Fazit</h2>
       <p>Eine Preissenkung ist kein Kaufsignal, sondern ein Informationssignal: Der Markt hat den Erstpreis abgelehnt, Ihre Verhandlungsposition ist stärker geworden. Nutzen Sie das — aber bestimmen Sie den fairen Wert selbst und prüfen Sie bei mehreren Senkungen oder langer Standzeit besonders sorgfältig, warum das Objekt so schwer verkäuflich ist.</p>
-      <p>Genau diese unabhängige Einordnung liefert <strong>ImmoPrüf</strong>: Preisbewertung mit regionalen Vergleichswerten und Quellenangaben, Kaufpreisfaktor, Risiko- und Zustandshinweise sowie Verhandlungsansätze — aus dem Exposé-Link oder PDF, ab 19 €. So wissen Sie, ob der gesenkte Preis wirklich fair ist oder immer noch zu hoch. <a href="/expose-pruefen-lassen">Jetzt Exposé prüfen lassen</a>.</p>
+      <p>Genau diese unabhängige Einordnung liefert <strong>ImmoPrüf</strong>: Preisbewertung mit regionalen Vergleichswerten und Quellenangaben, Kaufpreisfaktor, Risiko- und Zustandshinweise sowie Verhandlungsansätze — aus dem Exposé-Link oder PDF, ab {PREIS.einzel}. So wissen Sie, ob der gesenkte Preis wirklich fair ist oder immer noch zu hoch. <a href="/expose-pruefen-lassen">Jetzt Exposé prüfen lassen</a>.</p>
     </>
   )
 }

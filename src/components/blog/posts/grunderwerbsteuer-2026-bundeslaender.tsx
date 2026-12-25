@@ -1,3 +1,4 @@
+import { PREIS } from '../../../lib/preise'
 import { pct } from '../../../lib/kaufnebenkosten'
 import { REGIO } from '../../../lib/regional'
 
@@ -75,7 +76,7 @@ export default function Grunderwerbsteuer2026Bundeslaender() {
 
       <h2>Welche Nebenkosten kommen noch dazu?</h2>
       <p>Notar und Grundbuch kosten zusammen rund 2 % vom Kaufpreis. Dafür gilt ein Bundesgesetz, deshalb macht das Bundesland hier kaum einen Unterschied. Ist ein Makler beteiligt, zahlen Käufer häufig 3,57 %. Insgesamt sind es 5,5 bis 8,5 % ohne Makler und 9 bis 12 % mit Makler. Was hinter den einzelnen Posten steckt, lesen Sie unter <a href="/blog/kaufnebenkosten-immobilienkauf">Kaufnebenkosten beim Immobilienkauf</a>.</p>
-      <p>Ob der Kaufpreis selbst passt, ist eine andere Frage. Mit <strong>ImmoPrüf</strong> können Sie Ihr <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>. Sie bekommen ab 19 € eine Einschätzung zu Preis, Kosten und Risiken, mit den Nebenkosten für das richtige Bundesland.</p>
+      <p>Ob der Kaufpreis selbst passt, ist eine andere Frage. Mit <strong>ImmoPrüf</strong> können Sie Ihr <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>. Sie bekommen ab {PREIS.einzel} eine Einschätzung zu Preis, Kosten und Risiken, mit den Nebenkosten für das richtige Bundesland.</p>
     </>
   )
 }

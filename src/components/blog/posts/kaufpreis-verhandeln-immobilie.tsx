@@ -1,3 +1,4 @@
+import { PREIS } from '../../../lib/preise'
 import NachlassKompass from '../NachlassKompass'
 
 export default function KaufpreisVerhandelnImmobilie() {
@@ -117,7 +118,7 @@ export default function KaufpreisVerhandelnImmobilie() {
 
       <h2>Fazit: Wer rechnet, verhandelt besser</h2>
       <p>Erfolgreiche Preisverhandlung ist keine Frage des Verhandlungsgeschicks, sondern der Vorbereitung: fairen Wert bestimmen, Schwächen dokumentieren, Limit festlegen, mit Belegen argumentieren. Bei Wohnungen liegt der bezahlte Preis im Schnitt 5,8 Prozent unter dem Angebotspreis. Dieser Spielraum gehört dem Käufer, der ihn begründen kann.</p>
-      <p>Genau diese Vorbereitung liefert <strong>ImmoPrüf</strong>: Aus dem Exposé-Link oder PDF erhalten Sie eine strukturierte Ersteinschätzung mit Preisbewertung im Marktvergleich, vollständigen Kaufnebenkosten, Risiko- und Sanierungshinweisen, Finanzierungs-Szenarien — und konkreten Verhandlungstipps samt fertigem Makleranschreiben. So gehen Sie mit Zahlen statt Bauchgefühl in die Verhandlung. Wenn Sie das Exposé vorab prüfen lassen möchten: <a href="/expose-pruefen-lassen">Exposé prüfen lassen ab 19 €</a>.</p>
+      <p>Genau diese Vorbereitung liefert <strong>ImmoPrüf</strong>: Aus dem Exposé-Link oder PDF erhalten Sie eine strukturierte Ersteinschätzung mit Preisbewertung im Marktvergleich, vollständigen Kaufnebenkosten, Risiko- und Sanierungshinweisen, Finanzierungs-Szenarien — und konkreten Verhandlungstipps samt fertigem Makleranschreiben. So gehen Sie mit Zahlen statt Bauchgefühl in die Verhandlung. Wenn Sie das Exposé vorab prüfen lassen möchten: <a href="/expose-pruefen-lassen">Exposé prüfen lassen ab {PREIS.einzel}</a>.</p>
     </>
   )
 }

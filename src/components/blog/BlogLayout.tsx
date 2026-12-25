@@ -7,6 +7,7 @@ import ArtikelCheck from './ArtikelCheck'
 import { useSEO, articleSchema, breadcrumbSchema, faqSchema, FOUNDER_ID, FOUNDER_LINKEDIN } from '../../lib/useSEO'
 import { track } from '../../lib/track'
 import { ARTIKEL_MIT_RECHNER } from '../../lib/artikelrechner'
+import { PREIS } from '../../lib/preise'
 import { germanDateToIso } from '../../lib/datum'
 import { zahlMitEinheit } from '../../lib/text'
 
@@ -437,7 +438,7 @@ export default function BlogLayout({ meta, rechner, children }: BlogLayoutProps)
             href="/expose-pruefen-lassen"
             className="inline-block border border-cream/50 text-cream font-medium text-sm px-6 py-2.5 rounded-lg hover:bg-cream/10 transition-colors"
           >
-            Exposé prüfen lassen ab 19 €
+            Exposé prüfen lassen ab {PREIS.einzel}
           </a>
         </div>
         <a href="/beispiel-analyse" className="inline-block mt-4 text-cream/80 text-[13px] underline hover:text-cream transition-colors">

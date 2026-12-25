@@ -1,3 +1,5 @@
+import { PREIS } from '../../../lib/preise'
+
 export { default as Rechner } from '../ArtikelCheckPreis'
 
 export default function AngebotspreisFair() {
@@ -114,7 +116,7 @@ export default function AngebotspreisFair() {
         <li>Machen Sie ein Angebot mit Begründung. Wie das geht, zeigt <a href="/blog/kaufpreis-verhandeln-immobilie">Kaufpreis verhandeln</a>.</li>
         <li>Bleibt der Verkäufer beim Preis, suchen Sie weiter. Ein zu hoher Preis macht oft auch die Finanzierung schwerer, denn die Bank rechnet mit <a href="/blog/verkehrswert-kaufpreis-unterschied">ihrem eigenen Wert</a>.</li>
       </ol>
-      <p>Sie wollen das nicht selbst rechnen? Bei <strong>ImmoPrüf</strong> können Sie das <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>. Sie schicken den Link oder das PDF und bekommen ab 19 € eine Einschätzung zu Preis, Lage, Kosten und Risiken. Ein Gutachten ersetzt das nicht.</p>
+      <p>Sie wollen das nicht selbst rechnen? Bei <strong>ImmoPrüf</strong> können Sie das <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>. Sie schicken den Link oder das PDF und bekommen ab {PREIS.einzel} eine Einschätzung zu Preis, Lage, Kosten und Risiken. Ein Gutachten ersetzt das nicht.</p>
     </>
   )
 }

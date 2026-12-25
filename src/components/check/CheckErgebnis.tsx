@@ -4,6 +4,7 @@ import { anfrage, imBau, jahrHinweis, kosten, offenePunkte, ohneBoden, punkteFue
 import type { Warnzeichen } from '../../lib/expose'
 import type { Floskel } from '../../lib/maklersprache'
 import { GREST, eur, grestSatzFor, pct } from '../../lib/kaufnebenkosten'
+import { PREIS } from '../../lib/preise'
 import { track } from '../../lib/track'
 import type { Stelle } from '../../lib/vergleich'
 import { Field, Row } from '../calcUi'
@@ -227,7 +228,8 @@ export default function CheckErgebnis({ e, da, ausText = false, warnzeichen = []
         </p>
         <div className="flex flex-wrap gap-3">
           <a href={`${seite}/#${bestellung}`} onClick={() => track('check_zur_analyse')} className="inline-block bg-cream text-green font-medium text-sm px-6 py-3 rounded-lg hover:bg-cream/90 transition-colors">
-            Analyse starten, ab 19&nbsp;€
+            {/* In der Erweiterung ohne Preis: Dort laufen alte Fassungen noch lange weiter. */}
+            {seite ? 'Analyse starten' : `Analyse starten, ab ${PREIS.einzel}`}
           </a>
           <a href={`${seite}/beispiel-analyse`} className="inline-block border border-cream/40 text-cream text-sm px-6 py-3 rounded-lg hover:bg-cream/10 transition-colors">
             Beispiel ansehen

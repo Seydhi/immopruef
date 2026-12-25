@@ -1,3 +1,5 @@
+import { PREIS } from '../../../lib/preise'
+
 export default function HochwasserRisikoImmobiliePruefen() {
   return (
     <>
@@ -72,7 +74,7 @@ export default function HochwasserRisikoImmobiliePruefen() {
 
       <h2>Fazit</h2>
       <p>Die Prüfung kostet nichts und dauert nicht lange: Hochwasser-Check, zwei Karten, ein Anruf beim Versicherer. In Klasse 1 und 2 ist der Schutz meist bezahlbar. Ab Klasse 3 gehört der höhere Beitrag in die Preisverhandlung.</p>
-      <p>ImmoPrüf hilft beim Rest: Sie können das <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab 19 €. Der Bericht ordnet Preis, Nebenkosten und Risiken ein. Hinweise zu Hochwasser und Lärm stehen im Standort-Dossier des Premium-Reports. Das Angebot eines Versicherers ersetzt das nicht.</p>
+      <p>ImmoPrüf hilft beim Rest: Sie können das <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab {PREIS.einzel}. Der Bericht ordnet Preis, Nebenkosten und Risiken ein. Hinweise zu Hochwasser und Lärm stehen im Standort-Dossier des Premium-Reports. Das Angebot eines Versicherers ersetzt das nicht.</p>
     </>
   )
 }

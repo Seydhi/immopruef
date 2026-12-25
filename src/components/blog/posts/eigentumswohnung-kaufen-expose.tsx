@@ -1,3 +1,5 @@
+import { PREIS } from '../../../lib/preise'
+
 export { default as Rechner } from '../ArtikelCheckWohnung'
 
 const HAMBURG = 'https://hamburg-business.com/_Resources/Persistent/f/5/0/b/f50b6eabc5d2c2115fe7b0fce20a69973b42ed7d/d-immobilienmarktbericht-2025-data.pdf'
@@ -60,7 +62,7 @@ export default function EigentumswohnungKaufenExpose() {
       <p>Fragen Sie den Verkäufer oder den Makler. Jeder Eigentümer darf alle Unterlagen der Verwaltung einsehen (<a href="https://www.gesetze-im-internet.de/woeigg/__18.html" target="_blank" rel="noopener noreferrer">§ 18 Abs. 4 WEG</a>). Der Verkäufer kommt also an alles heran. Gibt er Protokolle oder Vermögensbericht nicht heraus, fragen Sie nach dem Grund. Unterschreiben Sie erst, wenn Sie alles gelesen haben.</p>
       <p>Welche Papiere es noch gibt und wer sie hat, steht in <a href="/blog/unterlagen-vor-immobilienkauf">Unterlagen beim Immobilienkauf</a>. Wohnt noch jemand in der Wohnung, lesen Sie vorher <a href="/blog/vermietete-wohnung-kaufen">Vermietete Wohnung kaufen</a>. Dort geht es um den üblichen Abschlag und darum, wann Sie einziehen können.</p>
 
-      <p><strong>ImmoPrüf</strong> liest das Exposé einer Wohnung für Sie aus, vergleicht den Preis mit der Lage, ordnet das Hausgeld ein und schreibt die offenen Fragen an den Verkäufer auf. Mehr dazu unter <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a> (ab 19 €). Eine Rechtsberatung ersetzt das nicht.</p>
+      <p><strong>ImmoPrüf</strong> liest das Exposé einer Wohnung für Sie aus, vergleicht den Preis mit der Lage, ordnet das Hausgeld ein und schreibt die offenen Fragen an den Verkäufer auf. Mehr dazu unter <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a> (ab {PREIS.einzel}). Eine Rechtsberatung ersetzt das nicht.</p>
     </>
   )
 }

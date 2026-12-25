@@ -4,6 +4,7 @@ import { useSEO, faqSchema, breadcrumbSchema } from '../lib/useSEO'
 import { type Befund, type Eingabe, type Punkt, eckdaten, kurzfassung, nurLink, pruefeText, punkteFuer, vollstaendig } from '../lib/check'
 import type { Objekt } from '../lib/expose'
 import { GREST, MAKLER_DEFAULT } from '../lib/kaufnebenkosten'
+import { PREIS } from '../lib/preise'
 import { track } from '../lib/track'
 import { isValidPropertyUrl } from '../lib/validation'
 import CheckErgebnis from './check/CheckErgebnis'
@@ -93,7 +94,7 @@ export default function SofortCheck() {
       setMeldung(
         <>
           Das ist nur der Link. Der kostenlose Check braucht den Text: Öffnen Sie das Angebot, kopieren Sie die ganze Seite und fügen Sie sie hier ein.{' '}
-          {isValidPropertyUrl(link) && <>Die Analyse ab 19&nbsp;€ liest den Link selbst: <a href={`/#angebot=${encodeURIComponent(link)}`} onClick={() => track('check_zur_analyse')} className={LINK}>mit diesem Link starten</a>.</>}
+          {isValidPropertyUrl(link) && <>Die Analyse ab {PREIS.einzel} liest den Link selbst: <a href={`/#angebot=${encodeURIComponent(link)}`} onClick={() => track('check_zur_analyse')} className={LINK}>mit diesem Link starten</a>.</>}
         </>,
       )
       return
@@ -178,7 +179,7 @@ export default function SofortCheck() {
     },
     {
       question: 'Was ist der Unterschied zur kostenpflichtigen Analyse?',
-      answer: 'Der Sofort-Check liest nur die Eckdaten und vergleicht sie mit Durchschnittswerten. Die Analyse ab 19 € wertet das ganze Exposé aus, vergleicht den Preis mit regionalen Daten aus dem Internet, bewertet Standort, Energie und Risiken und erstellt ein Anschreiben für die Preisverhandlung.',
+      answer: `Der Sofort-Check liest nur die Eckdaten und vergleicht sie mit Durchschnittswerten. Die Analyse ab ${PREIS.einzel} wertet das ganze Exposé aus, vergleicht den Preis mit regionalen Daten aus dem Internet, bewertet Standort, Energie und Risiken und erstellt ein Anschreiben für die Preisverhandlung.`,
     },
     {
       question: 'Werden meine Eingaben gespeichert?',

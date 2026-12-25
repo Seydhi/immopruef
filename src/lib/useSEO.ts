@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import seitenstand from '../../scripts/lastmod.json'
 import { mitternacht } from './datum'
+import { PACKAGE_CONFIG } from './preise'
 
 export interface SEOMeta {
   title: string
@@ -309,16 +310,16 @@ export function productSchema(): object {
     returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
   }
 
-  const makeOffer = (name: string, price: string) => ({
+  const offers = Object.values(PACKAGE_CONFIG).map(({ label, cent }) => ({
     '@type': 'Offer',
-    name,
-    price,
+    name: label,
+    price: (cent / 100).toFixed(2),
     priceCurrency: 'EUR',
     availability: 'https://schema.org/InStock',
     url: SITE_URL,
     shippingDetails,
     hasMerchantReturnPolicy: returnPolicy,
-  })
+  }))
 
   return {
     '@context': 'https://schema.org',
@@ -327,12 +328,7 @@ export function productSchema(): object {
     description: 'KI-gestützte Analyse einer Immobilie aus dem Exposé — Preisbewertung, Standort, Finanzierung, Risiken in einem Report.',
     image: DEFAULT_IMAGE,
     brand: { '@type': 'Brand', name: SITE_NAME },
-    offers: [
-      makeOffer('1 Analyse', '19.00'),
-      makeOffer('2 Analysen', '29.00'),
-      makeOffer('3 Analysen', '34.00'),
-      makeOffer('Premium-Report', '79.00'),
-    ],
+    offers,
   }
 }
 

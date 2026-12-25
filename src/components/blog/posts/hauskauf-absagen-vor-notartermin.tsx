@@ -1,3 +1,5 @@
+import { PREIS } from '../../../lib/preise'
+
 export default function HauskaufAbsagenVorNotartermin() {
   return (
     <>
@@ -92,7 +94,7 @@ export default function HauskaufAbsagenVorNotartermin() {
 
       <h2>Fazit</h2>
       <p>Einen Notartermin zu verschieben kostet in der Regel nichts. Wer ganz absagt, zahlt vor allem den Entwurf, wenn er ihn beauftragt hat. Verschieben ist deshalb fast immer besser, als unsicher zu unterschreiben.</p>
-      <p>Damit es gar nicht erst so weit kommt: <strong>ImmoPrüf</strong> liefert vor der Zusage eine strukturierte Ersteinschätzung mit Preis, Kaufnebenkosten, Risiken und Finanzierung, aus dem Exposé-Link oder PDF, ab 19 €. <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a></p>
+      <p>Damit es gar nicht erst so weit kommt: <strong>ImmoPrüf</strong> liefert vor der Zusage eine strukturierte Ersteinschätzung mit Preis, Kaufnebenkosten, Risiken und Finanzierung, aus dem Exposé-Link oder PDF, ab {PREIS.einzel}. <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a></p>
     </>
   )
 }

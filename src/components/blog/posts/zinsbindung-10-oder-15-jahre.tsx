@@ -1,3 +1,5 @@
+import { PREIS } from '../../../lib/preise'
+
 export default function Zinsbindung10Oder15Jahre() {
   return (
     <>
@@ -91,7 +93,7 @@ export default function Zinsbindung10Oder15Jahre() {
 
       <h2>Fazit</h2>
       <p>Lassen Sie sich zwei Zinssätze geben und rechnen Sie den Grenzzins aus. Bis 0,2 Punkte Aufschlag sind 15 Jahre eine günstige Versicherung. Ab 0,3 Punkten nehmen Sie eher 10 Jahre und stecken den Unterschied in die Tilgung.</p>
-      <p>Vor dem Kredit steht die Frage, ob die Immobilie ihren Preis wert ist. ImmoPrüf wertet Ihr Exposé aus und zeigt Preis, Nebenkosten, Risiken und Finanzierung in einem Bericht: <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab 19 €.</p>
+      <p>Vor dem Kredit steht die Frage, ob die Immobilie ihren Preis wert ist. ImmoPrüf wertet Ihr Exposé aus und zeigt Preis, Nebenkosten, Risiken und Finanzierung in einem Bericht: <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab {PREIS.einzel}.</p>
     </>
   )
 }

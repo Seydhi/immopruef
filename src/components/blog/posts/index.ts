@@ -146,7 +146,7 @@ export const BLOG_POSTS: BlogMeta[] = [
     description: 'Sechs Wege von 0 bis 5.000 €: amtlicher Rechner, Portal, ChatGPT, KI-Prüfung, Bausachverständiger und Gutachten. Was Sie bekommen und wann es sich lohnt.',
     date: '13. Juli 2026',
     updated: '23. Dezember 2026',
-    kurzantwort: 'Für den ersten Eindruck reicht ein amtlicher Preisrechner für 0 bis 31 €. Ob ein Angebot fair ist und was noch dazukommt, zeigt eine Prüfung des Exposés ab 19 €. Den Zustand beurteilt ein Bausachverständiger vor Ort für 300 bis 2.000 €. Ein Verkehrswertgutachten für 2.000 bis 5.000 € brauchen Sie nur, wenn der Wert bewiesen werden muss.',
+    kurzantwort: 'Für den ersten Eindruck reicht ein amtlicher Preisrechner für 0 bis 31 €. Ob ein Angebot fair ist und was noch dazukommt, zeigt eine Prüfung des Exposés ab 9 €. Den Zustand beurteilt ein Bausachverständiger vor Ort für 300 bis 2.000 €. Ein Verkehrswertgutachten für 2.000 bis 5.000 € brauchen Sie nur, wenn der Wert bewiesen werden muss.',
     quellen: [
       { label: 'Baugesetzbuch: Verkehrswert (§ 194 BauGB)', url: 'https://www.gesetze-im-internet.de/bbaug/__194.html' },
       { label: 'Land Hessen: Immobilien-Preis-Kalkulator', url: 'https://hvbg.hessen.de/immobilienwertermittlung/immobilien-preis-kalkulator' },

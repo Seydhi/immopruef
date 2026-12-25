@@ -1,3 +1,5 @@
+import { PREIS } from '../../../lib/preise'
+
 export default function ImmobilienbewertungVergleich() {
   return (
     <>
@@ -12,7 +14,7 @@ export default function ImmobilienbewertungVergleich() {
                 <tr role="row"><td role="cell">Amtlicher Preisrechner</td><td role="cell" data-label="Kosten">0 bis 31 €</td><td role="cell" data-label="Das bekommen Sie">mittlerer Preis aus echten Kaufverträgen, nur in einigen Ländern</td><td role="cell" data-label="Gut für">das erste Preisgefühl</td></tr>
                 <tr role="row"><td role="cell">Gratis-Rechner von Portal oder Makler</td><td role="cell" data-label="Kosten">0 €, oft gegen Ihre Kontaktdaten</td><td role="cell" data-label="Das bekommen Sie">eine Preisspanne aus Lage, Größe und Baujahr</td><td role="cell" data-label="Gut für">Eigentümer, die verkaufen wollen</td></tr>
                 <tr role="row"><td role="cell">ChatGPT und andere Chatbots</td><td role="cell" data-label="Kosten">kostenlos oder Abo</td><td role="cell" data-label="Das bekommen Sie">Zusammenfassung, Lücken und Fragen zum Exposé</td><td role="cell" data-label="Gut für">Textarbeit, nicht für Preise</td></tr>
-                <tr role="row"><td role="cell">Prüfung des Exposés mit KI (unser Angebot)</td><td role="cell" data-label="Kosten">ab 19 €</td><td role="cell" data-label="Das bekommen Sie">Bericht zu Preis, Kosten, Risiken und Finanzierung, mit Quellen</td><td role="cell" data-label="Gut für">Angebote, die Sie ernsthaft interessieren</td></tr>
+                <tr role="row"><td role="cell">Prüfung des Exposés mit KI (unser Angebot)</td><td role="cell" data-label="Kosten">ab {PREIS.einzel}</td><td role="cell" data-label="Das bekommen Sie">Bericht zu Preis, Kosten, Risiken und Finanzierung, mit Quellen</td><td role="cell" data-label="Gut für">Angebote, die Sie ernsthaft interessieren</td></tr>
                 <tr role="row"><td role="cell">Bausachverständiger</td><td role="cell" data-label="Kosten">300 bis 2.000 €</td><td role="cell" data-label="Das bekommen Sie">Urteil über Dach, Keller, Feuchte und Schäden vor Ort</td><td role="cell" data-label="Gut für">den Favoriten</td></tr>
                 <tr role="row"><td role="cell">Verkehrswertgutachten</td><td role="cell" data-label="Kosten">meist 2.000 bis 5.000 €</td><td role="cell" data-label="Das bekommen Sie">ein begründeter Wert, der vor Gericht und beim Finanzamt zählt</td><td role="cell" data-label="Gut für">Erbe, Scheidung, Steuer</td></tr>
               </tbody>
@@ -56,7 +58,7 @@ export default function ImmobilienbewertungVergleich() {
       <h2>In dieser Reihenfolge sparen Sie Geld</h2>
       <ol>
       <li><strong>Alle Angebote:</strong> mit amtlichen Preisen und dem kostenlosen Check aussortieren. Das kostet nichts.</li>
-      <li><strong>Die zwei oder drei besten:</strong> das Exposé prüfen lassen, ab 19 € je Objekt.</li>
+      <li><strong>Die zwei oder drei besten:</strong> das Exposé prüfen lassen, {PREIS.einzel} für eines, {PREIS.dreier} für drei.</li>
       <li><strong>Der Favorit:</strong> mit einem Sachverständigen besichtigen, 300 bis 800 € für die Begleitung. Geben Sie ihm die offenen Punkte vorher mit.</li>
       </ol>
       <p>Zusammen sind das meist unter 1.000 €. Eine beschlossene Sonderumlage oder ein neues Dach kann ein Vielfaches kosten.</p>
@@ -66,7 +68,7 @@ export default function ImmobilienbewertungVergleich() {
 
       <h2>Fazit</h2>
       <p>Die beste Bewertung ist die, die zu Ihrer Frage passt. Beginnen Sie mit amtlichen Preisen, prüfen Sie dann das Exposé und geben Sie Geld für den Sachverständigen erst beim Favoriten aus.</p>
-      <p>Bereit für den zweiten Schritt? Link oder PDF genügt: <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab 19 €.</p>
+      <p>Bereit für den zweiten Schritt? Link oder PDF genügt: <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab {PREIS.einzel}.</p>
     </>
   )
 }

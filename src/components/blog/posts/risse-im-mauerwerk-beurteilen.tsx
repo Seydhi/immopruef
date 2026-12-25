@@ -1,3 +1,5 @@
+import { PREIS } from '../../../lib/preise'
+
 export default function RisseImMauerwerkBeurteilen() {
   return (
     <>
@@ -88,7 +90,7 @@ export default function RisseImMauerwerkBeurteilen() {
 
       <h2>Fazit</h2>
       <p>Messen Sie den Riss, sehen Sie sich den Verlauf an und fragen Sie, ob er wächst. Unter 5 mm und unverändert ist er meist ein Thema für den Maler. Alles andere klären Sie, bevor Sie zum Notar gehen, denn eine Reparatur am Fundament kann den Preisvorteil schnell auffressen.</p>
-      <p>Schon das Exposé gibt Hinweise auf Baujahr, Anbauten und Sanierungen. ImmoPrüf wertet es aus und nennt Ihnen die Risiken und Fragen für die Besichtigung: <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab 19 €.</p>
+      <p>Schon das Exposé gibt Hinweise auf Baujahr, Anbauten und Sanierungen. ImmoPrüf wertet es aus und nennt Ihnen die Risiken und Fragen für die Besichtigung: <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab {PREIS.einzel}.</p>
     </>
   )
 }

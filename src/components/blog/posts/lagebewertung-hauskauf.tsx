@@ -1,3 +1,5 @@
+import { PREIS } from '../../../lib/preise'
+
 export { default as Rechner } from '../ArtikelCheckLage'
 
 export default function LagebewertungHauskauf() {
@@ -83,7 +85,7 @@ export default function LagebewertungHauskauf() {
       <h2>Was die Lage für den Preis bedeutet</h2>
       <p>Wie viel die Lage ausmacht, zeigen die <a href="/immobilienpreise-nrw">amtlichen Kaufpreise für Nordrhein-Westfalen</a>: Ein gebrauchtes freistehendes Haus kostete 2025 in Düsseldorf im Schnitt 5.995 € je Quadratmeter, im Kreis Höxter 1.323 €. Für andere Regionen gibt es die <a href="/hauspreise-landkreise">Hauspreise nach Landkreis</a>, für die einzelne Straße den <a href="/bodenrichtwerte">Bodenrichtwert</a>.</p>
       <p>Haben die Karten etwas Auffälliges gezeigt, nehmen Sie den Ausdruck mit in die <a href="/blog/kaufpreis-verhandeln-immobilie">Preisverhandlung</a>. Mit einer amtlichen Karte lässt sich besser verhandeln als mit einem Gefühl.</p>
-      <p><strong>ImmoPrüf</strong> wertet das Exposé aus und schreibt Ihnen auf, welche Angaben zu Lage, Preis und Zustand fehlen und was Sie den Makler fragen sollten. Mehr dazu unter <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a> (ab 19 €).</p>
+      <p><strong>ImmoPrüf</strong> wertet das Exposé aus und schreibt Ihnen auf, welche Angaben zu Lage, Preis und Zustand fehlen und was Sie den Makler fragen sollten. Mehr dazu unter <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a> (ab {PREIS.einzel}).</p>
     </>
   )
 }

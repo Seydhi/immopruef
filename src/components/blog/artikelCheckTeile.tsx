@@ -1,5 +1,6 @@
 // Gemeinsame Bausteine der kleinen Rechner und Textvorlagen in den Ratgeberartikeln.
 import { useId, useState, type ReactNode } from 'react'
+import { PREIS } from '../../lib/preise'
 import { track } from '../../lib/track'
 
 /** Werte stehen hinter dem #, werden also nie an den Server übertragen. */
@@ -159,7 +160,7 @@ export function Rahmen({ titel, einleitung, children, frage, werte = {} }: {
               onClick={() => track('artikel_zur_analyse')}
               className="text-sm text-green underline underline-offset-2 hover:text-green-mid"
             >
-              Exposé auswerten lassen, ab 19&nbsp;€
+              Exposé auswerten lassen, ab {PREIS.einzel}
             </a>
           </div>
         </div>

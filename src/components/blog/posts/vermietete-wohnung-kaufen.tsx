@@ -1,3 +1,4 @@
+import { PREIS } from '../../../lib/preise'
 import { eur } from '../../../lib/kaufnebenkosten'
 import { SPERRFRISTEN, SPERRFRIST_GESETZ, preisMitMieter } from '../../../lib/vermietet'
 import { prozent, tausend } from '../artikelCheckHilfen'
@@ -97,7 +98,7 @@ export default function VermieteteWohnungKaufen() {
         <li><strong>Sie wollen selbst einziehen:</strong> Ohne Sperrfrist kann der Abschlag ein guter Grund für die vermietete Wohnung sein. Bei zehn Jahren Sperrfrist ist eine freie Wohnung meist die bessere Wahl. Planen Sie immer damit, dass der Auszug länger dauert.</li>
         <li><strong>Sie wollen vermieten:</strong> Dann zählt, ob die Miete Kosten und Kredit trägt. Das rechnen Sie in <a href="/blog/wohnung-kaufen-vermieten-kapitalanlage">Wohnung kaufen und vermieten</a> durch. Ob der Preis zur Miete passt, zeigt der <a href="/blog/kaufpreisfaktor-mietrendite">Kaufpreisfaktor</a>.</li>
       </ul>
-      <p><strong>ImmoPrüf</strong> vergleicht den Preis eines Angebots mit der Lage, rechnet Nebenkosten und Monatsrate aus und schreibt die offenen Fragen an den Verkäufer auf. Mehr dazu unter <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a> (ab 19 €). Eine Rechtsberatung ersetzt das nicht.</p>
+      <p><strong>ImmoPrüf</strong> vergleicht den Preis eines Angebots mit der Lage, rechnet Nebenkosten und Monatsrate aus und schreibt die offenen Fragen an den Verkäufer auf. Mehr dazu unter <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a> (ab {PREIS.einzel}). Eine Rechtsberatung ersetzt das nicht.</p>
     </>
   )
 }

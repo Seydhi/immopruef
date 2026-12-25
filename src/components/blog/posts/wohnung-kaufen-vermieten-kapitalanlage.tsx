@@ -1,3 +1,5 @@
+import { PREIS } from '../../../lib/preise'
+
 export default function WohnungKaufenVermietenKapitalanlage() {
   return (
     <>
@@ -96,7 +98,7 @@ export default function WohnungKaufenVermietenKapitalanlage() {
         <li><strong>Gemeinschaft:</strong> Lesen Sie die Protokolle der Eigentümerversammlungen und den Vermögensbericht. Steht eine große Reparatur an und fehlt das Geld, droht eine <a href="/blog/hausgeld-ruecklagen-sonderumlage">Sonderumlage</a>.</li>
         <li><strong>Reserve:</strong> Legen Sie mehrere Monatsraten zurück. Bleibt die Miete aus, läuft der Kredit weiter.</li>
       </ol>
-      <p><strong>ImmoPrüf</strong> rechnet Ihnen für ein konkretes Angebot aus, ob der Preis zur Lage passt, was der Kauf insgesamt kostet und welche Fragen offen sind. Mehr dazu unter <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a> (ab 19 €). Eine Steuerberatung ersetzt das nicht.</p>
+      <p><strong>ImmoPrüf</strong> rechnet Ihnen für ein konkretes Angebot aus, ob der Preis zur Lage passt, was der Kauf insgesamt kostet und welche Fragen offen sind. Mehr dazu unter <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a> (ab {PREIS.einzel}). Eine Steuerberatung ersetzt das nicht.</p>
     </>
   )
 }

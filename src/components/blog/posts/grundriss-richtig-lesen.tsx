@@ -1,3 +1,5 @@
+import { PREIS } from '../../../lib/preise'
+
 export default function GrundrissRichtigLesen() {
   return (
     <>
@@ -289,7 +291,7 @@ export default function GrundrissRichtigLesen() {
         Fotos zeigen wie eine Immobilie aussieht. Der Grundriss zeigt wie sie funktioniert. Ein charmantes Altbau-Foto kann einen unpraktischen Grundriss mit Durchgangszimmern und 25 % Flurfläche verbergen. Umgekehrt kann ein nüchtern wirkender Neubau-Grundriss einen perfekt durchdachten Wohnalltag ermöglichen. Nehmen Sie sich 5 Minuten für den Grundriss — es lohnt sich.
       </p>
       <p>
-        Ob die Fläche zum Preis passt, zeigt ImmoPrüf: Wir lesen Wohnfläche, Zimmerzahl und Objekttyp aus dem Exposé, vergleichen den Preis mit dem Markt und nennen die offenen Fragen für die Besichtigung. <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab 19 €.
+        Ob die Fläche zum Preis passt, zeigt ImmoPrüf: Wir lesen Wohnfläche, Zimmerzahl und Objekttyp aus dem Exposé, vergleichen den Preis mit dem Markt und nennen die offenen Fragen für die Besichtigung. <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab {PREIS.einzel}.
       </p>
     </>
   )

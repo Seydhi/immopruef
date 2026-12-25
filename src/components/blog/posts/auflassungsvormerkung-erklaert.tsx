@@ -1,3 +1,5 @@
+import { PREIS } from '../../../lib/preise'
+
 export default function AuflassungsvormerkungErklaert() {
   return (
     <>
@@ -69,7 +71,7 @@ export default function AuflassungsvormerkungErklaert() {
 
       <h2>Fazit</h2>
       <p>Die Auflassungsvormerkung ist der günstigste Schutz im ganzen Kauf. Zahlen Sie erst, wenn sie eingetragen ist und die Fälligkeitsmitteilung vorliegt. Den gesamten Weg vom Angebot bis zum Schlüssel zeigt <a href="/blog/hauskauf-ablauf-leitfaden">Hauskauf: Ablauf Schritt für Schritt</a>, zum Abhaken gibt es die <a href="/blog/hauskauf-checkliste-2026">Checkliste für den Hauskauf</a>.</p>
-      <p>Ob Preis und Zustand stimmen, klären Sie besser vor dem Notartermin. ImmoPrüf wertet Ihr Exposé aus und nennt Risiken, Gesamtkosten und offene Fragen: <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab 19 €.</p>
+      <p>Ob Preis und Zustand stimmen, klären Sie besser vor dem Notartermin. ImmoPrüf wertet Ihr Exposé aus und nennt Risiken, Gesamtkosten und offene Fragen: <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab {PREIS.einzel}.</p>
     </>
   )
 }

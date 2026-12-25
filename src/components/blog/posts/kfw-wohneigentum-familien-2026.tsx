@@ -1,3 +1,5 @@
+import { PREIS } from '../../../lib/preise'
+
 export default function KfwWohneigentumFamilien2026() {
   return (
     <>
@@ -103,7 +105,7 @@ export default function KfwWohneigentumFamilien2026() {
 
       <h2>Fazit</h2>
       <p>Für Familien im Neubau ist der KfW-Kredit 300 der günstigste Baustein der ganzen Finanzierung. Prüfen Sie zuerst Ihr zu versteuerndes Einkommen, dann den Hausstandard, und unterschreiben Sie nichts vor dem Antrag. Wie sich der Kredit in die Gesamtfinanzierung einfügt, zeigt der <a href="/blog/baufinanzierung-leitfaden">Leitfaden Baufinanzierung</a>.</p>
-      <p>Welche Energieklasse Ihr Wunschhaus hat und was eine Sanierung kosten würde, zeigt ImmoPrüf anhand des Exposés: <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab 19 €.</p>
+      <p>Welche Energieklasse Ihr Wunschhaus hat und was eine Sanierung kosten würde, zeigt ImmoPrüf anhand des Exposés: <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab {PREIS.einzel}.</p>
     </>
   )
 }

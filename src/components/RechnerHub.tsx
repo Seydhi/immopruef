@@ -1,4 +1,5 @@
 import { useSEO, breadcrumbSchema, faqSchema } from '../lib/useSEO'
+import { PREIS } from '../lib/preise'
 import { FaqSection, type FaqItem } from './calcUi'
 
 interface Tool { href: string; name: string; desc: string }
@@ -49,7 +50,7 @@ const faqs: FaqItem[] = [
   },
   {
     question: 'Was ist der Unterschied zwischen den Rechnern und einer ImmoPrüf-Analyse?',
-    answer: 'Die Rechner rechnen mit Zahlen, die Sie selbst eingeben. Die ImmoPrüf-Analyse prüft ein konkretes Objekt: Aus dem Exposé-Link oder PDF entsteht eine Ersteinschätzung zu Preis, Standort, Kaufnebenkosten, Risiken und Finanzierung. Sie kostet ab 19 Euro, der Premium-Report 79 Euro.',
+    answer: `Die Rechner rechnen mit Zahlen, die Sie selbst eingeben. Die ImmoPrüf-Analyse prüft ein konkretes Objekt: Aus dem Exposé-Link oder PDF entsteht eine Ersteinschätzung zu Preis, Standort, Kaufnebenkosten, Risiken und Finanzierung. Sie kostet ab ${PREIS.einzel}, der Premium-Report ${PREIS.premium}.`,
   },
 ]
 

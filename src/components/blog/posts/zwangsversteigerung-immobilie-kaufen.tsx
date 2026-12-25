@@ -1,3 +1,5 @@
+import { PREIS } from '../../../lib/preise'
+
 export default function ZwangsversteigerungImmobilieKaufen() {
   return (
     <>
@@ -87,7 +89,7 @@ export default function ZwangsversteigerungImmobilieKaufen() {
 
       <h2>Fazit</h2>
       <p>Eine Zwangsversteigerung spart Nebenkosten, im Beispiel rund 11.500 €. Das lohnt sich nur, wenn Sie das Gutachten verstehen, den Kredit schon haben und Geld für unbekannte Schäden zurücklegen. Sind Sie unsicher, ist ein normaler Kauf mit Besichtigung der ruhigere Weg.</p>
-      <p>Steht das Objekt auch im freien Verkauf, oder haben Sie ein ähnliches Angebot in der Nähe? Mit ImmoPrüf können Sie das <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab 19 €. Sie sehen dann, ob der Preis zum Markt passt und welche Risiken im Inserat stehen. Ein Verkehrswertgutachten ersetzt das nicht.</p>
+      <p>Steht das Objekt auch im freien Verkauf, oder haben Sie ein ähnliches Angebot in der Nähe? Mit ImmoPrüf können Sie das <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab {PREIS.einzel}. Sie sehen dann, ob der Preis zum Markt passt und welche Risiken im Inserat stehen. Ein Verkehrswertgutachten ersetzt das nicht.</p>
     </>
   )
 }

@@ -1,3 +1,5 @@
+import { PREIS } from '../../../lib/preise'
+
 export default function GrundbuchLesen() {
   return (
     <>
@@ -111,7 +113,7 @@ export default function GrundbuchLesen() {
 
       <h2>Wann stehen Sie selbst im Grundbuch?</h2>
       <p>Eigentümer werden Sie erst mit der Eintragung in Abteilung 1 (<a href="https://www.gesetze-im-internet.de/bgb/__873.html" target="_blank" rel="noopener noreferrer">§ 873 BGB</a>), nicht schon mit der Unterschrift beim Notar. Vorher muss das Finanzamt bestätigen, dass steuerlich nichts dagegenspricht (<a href="https://www.gesetze-im-internet.de/grestg_1983/__22.html" target="_blank" rel="noopener noreferrer">§ 22 GrEStG</a>). Bis dahin sichert Sie die <a href="/blog/auflassungsvormerkung-erklaert">Auflassungsvormerkung</a> ab. Alle Schritte in der richtigen Reihenfolge zeigt der <a href="/blog/hauskauf-ablauf-leitfaden">Ablauf beim Hauskauf</a>.</p>
-      <p>Den Grundbuchauszug prüft der Notar, nicht <strong>ImmoPrüf</strong>. Wir lesen das Inserat: Ist der Preis fair, was kommt an Nebenkosten dazu, welche Angaben fehlen? Dafür können Sie Ihr <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab 19 €.</p>
+      <p>Den Grundbuchauszug prüft der Notar, nicht <strong>ImmoPrüf</strong>. Wir lesen das Inserat: Ist der Preis fair, was kommt an Nebenkosten dazu, welche Angaben fehlen? Dafür können Sie Ihr <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab {PREIS.einzel}.</p>
     </>
   )
 }

@@ -1,3 +1,5 @@
+import { PREIS } from '../../../lib/preise'
+
 export default function BodenrichtwertVerstehenAbfragen() {
   return (
     <>
@@ -91,7 +93,7 @@ export default function BodenrichtwertVerstehenAbfragen() {
       
       <h2>Fazit</h2>
       <p>Der Bodenrichtwert ist eine kostenlose, amtliche Orientierung für den reinen Grundstückswert je Quadratmeter, ermittelt von den Gutachterausschüssen und mindestens alle zwei Jahre zum 1. Januar neu ermittelt. Sie fragen ihn über die BORIS-Portale der Länder oder bundesweit über BORIS-D ab. Mit der Rechnung Bodenrichtwert mal Fläche plausibilisieren Sie den Grundstücksanteil am Kaufpreis, sollten den Wert aber als Durchschnitt für die Zone verstehen, nicht als Preis der Immobilie.</p>
-      <p>Die Links zu den amtlichen Karten aller Bundesländer stehen auf unserer Seite <a href="/bodenrichtwerte">Bodenrichtwerte abfragen</a>. Haben Sie schon ein Angebot gefunden, können Sie bei ImmoPrüf das <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab 19 €. Der Bericht vergleicht den Preis mit dem Markt und nennt Risiken und Nebenkosten.</p>
+      <p>Die Links zu den amtlichen Karten aller Bundesländer stehen auf unserer Seite <a href="/bodenrichtwerte">Bodenrichtwerte abfragen</a>. Haben Sie schon ein Angebot gefunden, können Sie bei ImmoPrüf das <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab {PREIS.einzel}. Der Bericht vergleicht den Preis mit dem Markt und nennt Risiken und Nebenkosten.</p>
     </>
   )
 }

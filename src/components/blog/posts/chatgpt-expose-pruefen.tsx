@@ -1,3 +1,5 @@
+import { PREIS } from '../../../lib/preise'
+
 export default function ChatgptExposePruefen() {
   return (
     <>
@@ -70,7 +72,7 @@ export default function ChatgptExposePruefen() {
 
       <h2>Fazit</h2>
       <p>Für den ersten Blick ist ChatGPT ein guter Helfer: Eckdaten, Lücken, Fragen. Bei Preis, Kosten und Lage prüfen Sie nach. Was kostenlose Bewertungen im Netz taugen, lesen Sie unter <a href="/blog/kostenlose-immobilienbewertung-serioes">Kostenlose Immobilienbewertung</a>.</p>
-      <p>Soll jemand die Prüfung für Sie übernehmen? ImmoPrüf wertet das Exposé aus und liefert Preis, Gesamtkosten, Risiken und Fragen in einem Bericht: <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab 19 €.</p>
+      <p>Soll jemand die Prüfung für Sie übernehmen? ImmoPrüf wertet das Exposé aus und liefert Preis, Gesamtkosten, Risiken und Fragen in einem Bericht: <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab {PREIS.einzel}.</p>
     </>
   )
 }

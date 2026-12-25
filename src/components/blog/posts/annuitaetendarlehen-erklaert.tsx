@@ -1,3 +1,5 @@
+import { PREIS } from '../../../lib/preise'
+
 export default function AnnuitaetendarlehenErklaert() {
   return (
     <>
@@ -90,7 +92,7 @@ export default function AnnuitaetendarlehenErklaert() {
         </tbody>
       </table>
       <p>Wie Sie die Finanzierung insgesamt aufbauen, steht im <a href="/blog/baufinanzierung-leitfaden">Leitfaden zur Baufinanzierung</a>. Vergessen Sie dabei die <a href="/blog/nebenkosten-laufende-kosten">laufenden Kosten</a> nicht. Sie kommen zur Rate dazu.</p>
-      <p><strong>ImmoPrüf</strong> rechnet zu einem konkreten Exposé die Monatsrate, die Kaufnebenkosten und die laufenden Kosten aus und zeigt, ob der Preis zur Lage passt. Mehr dazu unter <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a> (ab 19 €).</p>
+      <p><strong>ImmoPrüf</strong> rechnet zu einem konkreten Exposé die Monatsrate, die Kaufnebenkosten und die laufenden Kosten aus und zeigt, ob der Preis zur Lage passt. Mehr dazu unter <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a> (ab {PREIS.einzel}).</p>
     </>
   )
 }

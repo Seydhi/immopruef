@@ -1,3 +1,5 @@
+import { PREIS } from '../../../lib/preise'
+
 export default function VorkaufsrechtGemeindeMilieuschutz() {
   return (
     <>
@@ -80,7 +82,7 @@ export default function VorkaufsrechtGemeindeMilieuschutz() {
         <li>Fragen Sie im Sanierungsgebiet nach dem Ausgleichsbetrag.</li>
         <li>Planen Sie einen Umbau, dann fragen Sie vor der Unterschrift, ob er genehmigt würde. Lassen Sie sich die Antwort schriftlich geben.</li>
       </ol>
-      <p>Im Exposé steht davon meist nichts. <strong>ImmoPrüf</strong> wertet das Angebot aus und schreibt Ihnen auf, welche Fragen zu Lage, Preis und Risiken offen sind. Mehr dazu unter <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a> (ab 19 €). Die Auskunft der Gemeinde ersetzt das nicht. Wie Sie Lärm, Hochwasser und Internet an der Adresse prüfen, steht unter <a href="/blog/lagebewertung-hauskauf">Lage einer Immobilie prüfen</a>.</p>
+      <p>Im Exposé steht davon meist nichts. <strong>ImmoPrüf</strong> wertet das Angebot aus und schreibt Ihnen auf, welche Fragen zu Lage, Preis und Risiken offen sind. Mehr dazu unter <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a> (ab {PREIS.einzel}). Die Auskunft der Gemeinde ersetzt das nicht. Wie Sie Lärm, Hochwasser und Internet an der Adresse prüfen, steht unter <a href="/blog/lagebewertung-hauskauf">Lage einer Immobilie prüfen</a>.</p>
     </>
   )
 }

@@ -6,6 +6,7 @@ import {
   baujahre, gesamt, neubau, ortMitKennung, preisFuer, stufe, sucheOrt, type Art, type Ort,
 } from '../lib/nrw'
 import { inOrt, jeQm, kennung, zahl } from '../lib/orte'
+import { PREIS } from '../lib/preise'
 import { STAND_PREISE } from '../lib/quellen'
 import { zahlMitEinheit } from '../lib/text'
 import { track } from '../lib/track'
@@ -504,7 +505,7 @@ export default function ImmobilienpreiseNrw() {
       <div className="mt-8 bg-green text-cream rounded-xl p-6 text-center">
         <h2 className="font-display text-xl font-medium mb-2">Ein Angebot in NRW im Blick?</h2>
         <p className="text-cream/80 text-sm mb-4">
-          ImmoPrüf prüft das Exposé: Preis, fehlende Angaben, Sanierungskosten und Finanzierung. Ab 19&nbsp;€, meist in rund 30&nbsp;Minuten.
+          ImmoPrüf prüft das Exposé: Preis, fehlende Angaben, Sanierungskosten und Finanzierung. Ab {PREIS.einzel}, meist in rund 30&nbsp;Minuten.
         </p>
         <a
           href="/expose-pruefen-lassen"

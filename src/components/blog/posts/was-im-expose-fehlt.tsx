@@ -1,3 +1,5 @@
+import { PREIS } from '../../../lib/preise'
+
 export default function WasImExposeFehlt() {
   return (
     <>
@@ -80,7 +82,7 @@ export default function WasImExposeFehlt() {
 
       <h2>Fazit</h2>
       <p>Was fehlt, ist oft wichtiger als das, was dasteht. Mit zehn gezielten Fragen klären Sie vor der Besichtigung, ob sich der Weg lohnt, und haben später Argumente für den Preis.</p>
-      <p>ImmoPrüf liest das Exposé für Sie, listet die fehlenden Angaben auf und schreibt die passenden Fragen gleich dazu: <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab 19 €.</p>
+      <p>ImmoPrüf liest das Exposé für Sie, listet die fehlenden Angaben auf und schreibt die passenden Fragen gleich dazu: <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab {PREIS.einzel}.</p>
     </>
   )
 }

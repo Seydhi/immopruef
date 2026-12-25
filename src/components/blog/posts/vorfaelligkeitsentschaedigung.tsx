@@ -1,3 +1,5 @@
+import { PREIS } from '../../../lib/preise'
+
 export default function Vorfaelligkeitsentschaedigung() {
   return (
     <>
@@ -82,7 +84,7 @@ export default function Vorfaelligkeitsentschaedigung() {
 
       <h2>Fazit</h2>
       <p>Vergleichen Sie zuerst Ihren Vertragszins mit der Pfandbriefrendite. Liegt er darunter, sollte die Bank nichts verlangen. Liegt er darüber, schätzen Sie die Obergrenze mit dem Rechner oben und lassen die Abrechnung prüfen, bevor Sie zahlen.</p>
-      <p>Sie verkaufen, um etwas Neues zu kaufen? ImmoPrüf wertet das Exposé der neuen Immobilie aus und zeigt Preis, Nebenkosten, Risiken und Finanzierung: <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab 19 €.</p>
+      <p>Sie verkaufen, um etwas Neues zu kaufen? ImmoPrüf wertet das Exposé der neuen Immobilie aus und zeigt Preis, Nebenkosten, Risiken und Finanzierung: <a href="/expose-pruefen-lassen">Exposé prüfen lassen</a>, ab {PREIS.einzel}.</p>
     </>
   )
 }
