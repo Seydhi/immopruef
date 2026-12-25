@@ -22,10 +22,11 @@ import { fileURLToPath } from 'node:url'
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const C = 'src/components/'
 const L = 'src/components/legal/'
+const PREISE = 'supabase/functions/_shared/preise.ts'
 
 export const QUELLEN = {
-  '/': [C + 'Landing.tsx', C + 'landing'],
-  '/expose-pruefen-lassen': [C + 'ExposePruefenLassen.tsx'],
+  '/': [C + 'Landing.tsx', C + 'landing', PREISE],
+  '/expose-pruefen-lassen': [C + 'ExposePruefenLassen.tsx', PREISE],
   '/kostenloser-expose-check': [C + 'SofortCheck.tsx', C + 'check', 'src/lib/check.ts'],
   '/beispiel-analyse': [C + 'BeispielAnalyse.tsx', 'src/lib/mock-data.ts'],
   '/beispiel-premium-report': [C + 'BeispielAnalyse.tsx', 'src/lib/mock-premium.ts'],

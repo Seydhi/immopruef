@@ -4,6 +4,8 @@
 import { serve } from 'https://deno.land/std@0.177.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import Stripe from 'https://esm.sh/stripe@17?target=deno'
+import { PAKETE, type PaketName } from '../_shared/preise.ts'
+import { position } from './position.ts'
 import { kasseAnlegen } from './zahlungsarten.ts'
 
 // ═══════════════════════════════════════════════════════════════
@@ -134,14 +136,6 @@ function nanoid(size = 12): string {
   return id
 }
 
-const PACKAGE_URL_COUNT: Record<string, number> = { single: 1, double: 2, triple: 3, premium: 1 }
-const PRICE_ENV: Record<string, string> = {
-  single: 'STRIPE_PRICE_SINGLE',
-  double: 'STRIPE_PRICE_DOUBLE',
-  triple: 'STRIPE_PRICE_TRIPLE',
-  premium: 'STRIPE_PRICE_PREMIUM',
-}
-
 // ═══════════════════════════════════════════════════════════════
 // Main Handler
 // ═══════════════════════════════════════════════════════════════
@@ -191,10 +185,11 @@ serve(async (req) => {
     }
 
     // Validate package
-    const expectedCount = PACKAGE_URL_COUNT[pkg]
-    if (!expectedCount) {
+    if (typeof pkg !== 'string' || !Object.hasOwn(PAKETE, pkg)) {
       return jsonResponse({ error: 'Ungültiges Paket' }, 400, origin)
     }
+    const paket = pkg as PaketName
+    const expectedCount = PAKETE[paket].objekte
 
     // Eingabe: Portal-URLs ODER hochgeladene Dateien (PDF/Fotos, gleicher Preis).
     // Datei-Upload gilt für 1-Objekt-Pakete (single/premium): 1 PDF oder bis zu 8 Fotos.
@@ -261,12 +256,11 @@ serve(async (req) => {
 
     // Stripe
     const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY')!)
-    const priceId = Deno.env.get(PRICE_ENV[pkg])!
     const appUrl = Deno.env.get('APP_URL') || 'https://immopruef.de'
 
     const session = await kasseAnlegen((angaben) => stripe.checkout.sessions.create(angaben), {
       mode: 'payment',
-      line_items: [{ price: priceId, quantity: 1 }],
+      line_items: [position(paket)],
       customer_email: cleanEmail || undefined,
       metadata: {
         urls: JSON.stringify(fileList.length > 0 ? [] : urls),

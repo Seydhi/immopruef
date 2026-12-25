@@ -358,7 +358,7 @@ Ehrlich: 2.000 in M6 ist oberes Ende; konservativer Basisfall M7–9.
 - **Echte Bedrohung:** Gratis-AVMs mit Funnel (Check24, Interhyp, Hypofriend, ImmoScout24-
   KäuferPlus 24,99–39,99 €/M) + DIY-ChatGPT.
 - **Messaging-Formel:** „Die fehlende Mitte — unabhängiger Kaufpreis- und Risiko-Check in
-  Minuten für 19–79 €: gründlicher als jede Gratis-Schätzung, 20× günstiger und schneller als
+  Minuten für 9 bis 39 €: gründlicher als jede Gratis-Schätzung, 20× günstiger und schneller als
   ein Gutachter, verlässlicher als ChatGPT (jede Zahl nachrechenbar, jede Quelle verlinkt)."
 - **Anti-Lead-USP offensiv nutzen:** Scoperty scheiterte 2022 mit Lead-Verkauf (Trustpilot 1,7);
   Homeday/McMakler-Bewertungen führen zu Makler-Anrufen. → „Sie bezahlen uns. Deshalb arbeiten

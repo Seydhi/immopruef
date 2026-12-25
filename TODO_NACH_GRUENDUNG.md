@@ -125,9 +125,9 @@ supabase functions deploy create-checkout
 Ohne diesen Test kein Launch. ~15 Min + Anthropic-Kosten ~5 $.
 
 - [ ] Echten ImmoScout-Link besorgen (keine Mock-URL)
-- [ ] Auf immopruef.de (PROD): Premium-Paket (79 €) wählen
+- [ ] Auf immopruef.de (PROD): Premium-Paket (39 €) wählen
 - [ ] Beide Zustimmungs-Checkboxen setzen
-- [ ] Button „Kostenpflichtig bestellen — Premium-Report (79 €)" klicken
+- [ ] Button „Kostenpflichtig bestellen — Premium-Report (39 €)" klicken
 - [ ] Bei Stripe mit **eigener Kreditkarte** bezahlen
 - [ ] Warten: Landing → Stripe → Webhook → Supabase → Claude → Resend → Permalink
 - [ ] Prüfen: Kommt die Bestätigungs-E-Mail an?

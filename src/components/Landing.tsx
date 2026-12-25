@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect } from 'react'
 import type { Package } from '../lib/types'
-import { PACKAGE_CONFIG } from '../lib/types'
+import { PACKAGE_CONFIG, PREIS } from '../lib/preise'
 import { isValidPropertyUrl, normalizePropertyUrl } from '../lib/validation'
 import { startCheckout, uploadExposeFiles } from '../lib/api'
 import { formularMerken, gemerktesFormular, vonDerKasseZurueck, type Zahlungsart as Wahl } from '../lib/bestellformular'
@@ -27,8 +27,8 @@ function linkAusAdresse(): string {
 
 export default function Landing() {
   useSEO({
-    title: 'ImmoPrüf: Immobilie vor dem Kauf prüfen, ab 19 €',
-    description: 'Immobilie vor dem Kauf prüfen lassen: Preisvergleich, Nebenkosten, Risiken und Verhandlungsschreiben aus Link oder PDF. Ab 19 €, Sofort-Check kostenlos.',
+    title: `ImmoPrüf: Immobilie vor dem Kauf prüfen, ab ${PREIS.einzel}`,
+    description: `Immobilie vor dem Kauf prüfen lassen: Preisvergleich, Nebenkosten, Risiken und Verhandlungsschreiben aus Link oder PDF. Ab ${PREIS.einzel}, Sofort-Check kostenlos.`,
     canonical: 'https://immopruef.de/',
     type: 'website',
     jsonLd: [
@@ -130,7 +130,7 @@ export default function Landing() {
       return updated.slice(0, newCount)
     })
     setErrors([])
-    // Vergleichspakete (2/3 Objekte) laufen ausschließlich über Links
+    // Das Dreierpaket läuft ausschließlich über Links
     if (newCount > 1) {
       setInputMode('link')
       setFileError('')

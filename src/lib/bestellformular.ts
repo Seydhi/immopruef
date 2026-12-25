@@ -2,7 +2,8 @@
 // zum Beispiel um eine andere Zahlungsart zu wählen, muss nichts neu eintippen.
 // Der Speicher gehört zum Browser-Tab und ist weg, sobald man ihn schließt (Datenschutzerklärung, Abschnitt 8).
 // Die beiden Zustimmungen gehören nicht dazu, die gibt man vor jeder Bestellung neu.
-import { PACKAGE_CONFIG, type Package } from './types.ts'
+import { PACKAGE_CONFIG } from './preise.ts'
+import type { Package } from './types.ts'
 
 export type Zahlungsart = 'paypal' | 'andere'
 

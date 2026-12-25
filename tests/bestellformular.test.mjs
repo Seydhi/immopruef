@@ -3,8 +3,8 @@ import assert from 'node:assert/strict'
 import { formularMerken, formularVergessen, gemerktesFormular, vonDerKasseZurueck } from '../src/lib/bestellformular.ts'
 
 const EINGABEN = {
-  paket: 'double',
-  links: ['https://www.immowelt.de/expose/a', 'https://www.immowelt.de/expose/b'],
+  paket: 'triple',
+  links: ['https://www.immowelt.de/expose/a', 'https://www.immowelt.de/expose/b', 'https://www.immowelt.de/expose/c'],
   eingabe: 'link',
   email: 'test@example.com',
   eigenkapital: '60.000',
@@ -45,7 +45,7 @@ test('Unlesbarer oder fremder Inhalt wird übergangen', () => {
   const probe = tab()
   formularMerken(EINGABEN, probe)
   const [schluessel] = probe.schluessel()
-  for (const inhalt of ['{', 'null', '7', '[]', '{}', '{"paket":"gold"}']) assert.equal(gemerktesFormular(tab({ [schluessel]: inhalt })), null, inhalt)
+  for (const inhalt of ['{', 'null', '7', '[]', '{}', '{"paket":"gold"}', '{"paket":"double"}']) assert.equal(gemerktesFormular(tab({ [schluessel]: inhalt })), null, inhalt)
   const halb = gemerktesFormular(tab({ [schluessel]: JSON.stringify({ paket: 'premium', links: 'x', eingabe: 5, email: {}, nutzung: 'abriss', zahlungsart: 'bar' }) }))
   assert.deepEqual(halb, { paket: 'premium', links: [''], eingabe: 'link', email: '', eigenkapital: '', haushaltsnetto: '', nutzung: '', zahlungsart: 'andere' })
 })

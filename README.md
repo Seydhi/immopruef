@@ -27,7 +27,7 @@ Die App läuft standardmäßig im **Mock-Modus** (`VITE_USE_MOCKS=true`). Alle A
 - Edge Functions deployen: `supabase functions deploy`
 
 ### 2. Stripe einrichten
-- Drei Produkte/Preise erstellen: 19€ (Single), 29€ (Double), 34€ (Triple)
+- Produkte und Preise nicht in Stripe anlegen: Die Kasse bekommt sie bei jeder Bestellung mit, siehe `supabase/functions/_shared/preise.ts`
 - Webhook erstellen auf `https://<supabase-url>/functions/v1/stripe-webhook`
 - Event: `checkout.session.completed`
 
@@ -50,9 +50,6 @@ Supabase Edge Functions (Dashboard > Settings > Edge Functions):
 ANTHROPIC_API_KEY=sk-ant-...
 STRIPE_SECRET_KEY=sk_live_...
 STRIPE_WEBHOOK_SECRET=whsec_...
-STRIPE_PRICE_SINGLE=price_...
-STRIPE_PRICE_DOUBLE=price_...
-STRIPE_PRICE_TRIPLE=price_...
 RESEND_API_KEY=re_...
 EMAIL_FROM=noreply@immoanalyse.de
 APP_URL=https://immoanalyse.de
@@ -68,6 +65,8 @@ npm run build
 
 | Paket | Preis | Analysen | Pro Stück |
 |-------|-------|----------|-----------|
-| Single | 19,00 € | 1 | 19,00 € |
-| Double | 29,00 € | 2 | 14,50 € |
-| Triple | 34,00 € | 3 | 11,33 € |
+| Quick-Check | 9,00 € | 1 | 9,00 € |
+| Quick-Check, drei Objekte | 19,00 € | 3 | 6,33 € |
+| Premium-Report | 39,00 € | 1 | 39,00 € |
+
+Festgelegt in `supabase/functions/_shared/preise.ts`. Dort steht auch, wie man sie ändert.

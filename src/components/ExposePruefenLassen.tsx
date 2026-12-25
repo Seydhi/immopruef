@@ -1,4 +1,5 @@
 import { useSEO, breadcrumbSchema, faqSchema } from '../lib/useSEO'
+import { PREIS } from '../lib/preise'
 import { zahlMitEinheit } from '../lib/text'
 
 // Landingpage für das Ziel-Keyword „Exposé prüfen lassen“ (transaktionale Suchintention).
@@ -19,7 +20,7 @@ const PRUEF_PUNKTE = [
 const FAQ_ITEMS = [
   {
     question: 'Was kostet es, ein Exposé prüfen zu lassen?',
-    answer: 'Bei ImmoPrüf kostet die vollständige Exposé-Prüfung 19 € (Quick-Check) oder 79 € (Premium-Report mit Wertermittlung nach drei Verfahren und Standort-Dossier). Zum Vergleich: Ein Bausachverständiger kostet für Besichtigungsbegleitung oder Kurzgutachten rund 300 bis 800 €, für ein ausführliches schriftliches Gutachten etwa 800 bis 2.000 €.',
+    answer: `Bei ImmoPrüf kostet die vollständige Exposé-Prüfung ${PREIS.einzel} (Quick-Check, drei Analysen zusammen ${PREIS.dreier}) oder ${PREIS.premium} (Premium-Report mit Wertermittlung nach drei Verfahren und Standort-Dossier). Zum Vergleich: Ein Bausachverständiger kostet für Besichtigungsbegleitung oder Kurzgutachten rund 300 bis 800 €, für ein ausführliches schriftliches Gutachten etwa 800 bis 2.000 €.`,
   },
   {
     question: 'Wie schnell bekomme ich das Ergebnis?',
@@ -50,15 +51,15 @@ const FAQ_ITEMS = [
 const VERGLEICH = [
   { methode: 'Selbst prüfen', kosten: '0 €', dauer: 'Mehrere Stunden', staerke: 'Kostenlos, Lerneffekt', grenze: 'Vergleichswerte und Vollständigkeit schwer einzuschätzen' },
   { methode: 'ChatGPT & Co.', kosten: '0–23 €/Monat', dauer: 'Minuten', staerke: 'Schnell, flexibel', grenze: 'Rechenfehler und erfundene Marktwerte möglich — jede Zahl muss selbst geprüft werden' },
-  { methode: 'ImmoPrüf', kosten: '19–79 € einmalig', dauer: 'ca. 30 Minuten', staerke: 'Käuferseitig, nachgerechnete Finanzen, Quellenangaben, Schätzwerte markiert', grenze: 'Keine Vor-Ort-Begehung — ersetzt kein Gutachten' },
+  { methode: 'ImmoPrüf', kosten: `${PREIS.einzel} bis ${PREIS.premium} einmalig`, dauer: 'ca. 30 Minuten', staerke: 'Käuferseitig, nachgerechnete Finanzen, Quellenangaben, Schätzwerte markiert', grenze: 'Keine Vor-Ort-Begehung — ersetzt kein Gutachten' },
   { methode: 'Gutachter / Kaufberatung', kosten: 'ca. 300–2.000 €', dauer: 'Tage bis Wochen', staerke: 'Vor-Ort-Prüfung, gerichtsfest (Vollgutachten)', grenze: 'Teuer und langsam — für die Vorauswahl mehrerer Objekte unpraktisch' },
 ]
 
 export default function ExposePruefenLassen() {
   useSEO({
-    title: 'Exposé prüfen lassen: unabhängiger Check ab 19 €',
+    title: `Exposé prüfen lassen: unabhängiger Check ab ${PREIS.einzel}`,
     description:
-      'Immobilien-Exposé prüfen lassen ab 19 €: Preis, Kaufnebenkosten, Warnsignale und Finanzierung — käuferseitig, ohne Makler-Leads. Ergebnis per E-Mail.',
+      `Immobilien-Exposé prüfen lassen ab ${PREIS.einzel}: Preis, Kaufnebenkosten, Warnsignale und Finanzierung — käuferseitig, ohne Makler-Leads. Ergebnis per E-Mail.`,
     canonical: 'https://immopruef.de/expose-pruefen-lassen',
     type: 'website',
     author: true,
@@ -96,7 +97,7 @@ export default function ExposePruefenLassen() {
           Wer ein Immobilien-Exposé prüfen lassen will, bekommt bei ImmoPrüf meist innerhalb von 30 Minuten eine
           strukturierte Ersteinschätzung: Preisplausibilität mit regionalen Vergleichswerten, vollständige
           Kaufnebenkosten, Warnsignale, Energie- und Standortanalyse sowie drei Finanzierungsszenarien —
-          ab 19 €, käuferseitig und ohne Weitergabe Ihrer Daten an Makler.
+          ab {PREIS.einzel}, käuferseitig und ohne Weitergabe Ihrer Daten an Makler.
         </p>
       </header>
 
@@ -116,7 +117,7 @@ export default function ExposePruefenLassen() {
           <div className="mb-4 sm:mb-0">
             <div className="font-display text-lg font-medium mb-1">Exposé jetzt prüfen lassen</div>
             <p className="text-cream/75 text-[13px] leading-relaxed">
-              Link zum Inserat einfügen oder Exposé-PDF hochladen — Report ab 19 €, meist innerhalb von 30 Minuten per E-Mail.
+              Link zum Inserat einfügen oder Exposé-PDF hochladen — Report ab {PREIS.einzel}, meist innerhalb von 30 Minuten per E-Mail.
             </p>
           </div>
           <a
@@ -181,11 +182,11 @@ export default function ExposePruefenLassen() {
         <div className="grid sm:grid-cols-2 gap-3">
           <a href="/beispiel-analyse" className="bg-white border border-ink/10 hover:border-green/40 rounded-xl p-5 transition-colors">
             <span className="block font-display text-lg font-medium text-green mb-1">Beispiel Quick-Check →</span>
-            <span className="block text-[12.5px] text-ink-mid leading-relaxed">Preisbewertung, Kaufnebenkosten, Standort, Risiken, drei Finanzierungs-Szenarien und Makleranschreiben. Ab 19 €.</span>
+            <span className="block text-[12.5px] text-ink-mid leading-relaxed">Preisbewertung, Kaufnebenkosten, Standort, Risiken, drei Finanzierungs-Szenarien und Makleranschreiben. Ab {PREIS.einzel}.</span>
           </a>
           <a href="/beispiel-premium-report" className="bg-white border-2 border-green/30 hover:border-green/60 rounded-xl p-5 transition-colors">
             <span className="block font-display text-lg font-medium text-green mb-1">Beispiel Premium-Report →</span>
-            <span className="block text-[12.5px] text-ink-mid leading-relaxed">Zusätzlich Wertermittlung nach drei Verfahren, Marktband mit Preistrend, Mietrendite und Maklerprofil. 79 €.</span>
+            <span className="block text-[12.5px] text-ink-mid leading-relaxed">Zusätzlich Wertermittlung nach drei Verfahren, Marktband mit Preistrend, Mietrendite und Maklerprofil. {PREIS.premium}.</span>
           </a>
         </div>
       </section>
@@ -249,16 +250,16 @@ export default function ExposePruefenLassen() {
         <div className="grid sm:grid-cols-2 gap-3">
           <div className="bg-white border border-ink/10 rounded-xl p-5">
             <div className="font-display text-lg font-medium text-ink mb-1">Quick-Check</div>
-            <div className="font-display text-3xl font-semibold text-green mb-2">19 €</div>
+            <div className="font-display text-3xl font-semibold text-green mb-2">{PREIS.einzel}</div>
             <p className="text-[12.5px] text-ink-mid leading-relaxed mb-3">
               Vollständige Analyse mit allen 8 Prüfbereichen, Verhandlungstipps und Makleranschreiben.
-              Auch als 2er- (29 €) und 3er-Paket (34 €) zum Vergleichen mehrerer Objekte.
+              Drei Analysen zum Vergleichen kosten zusammen {PREIS.dreier}.
             </p>
             <a href="/#analyse-form" className="text-green text-sm font-medium hover:text-green-mid transition-colors">Jetzt starten →</a>
           </div>
           <div className="bg-white border-2 border-green/30 rounded-xl p-5 ring-1 ring-green/10">
             <div className="font-display text-lg font-medium text-ink mb-1">Premium Kaufentscheidungs-Report</div>
-            <div className="font-display text-3xl font-semibold text-green mb-2">79 €</div>
+            <div className="font-display text-3xl font-semibold text-green mb-2">{PREIS.premium}</div>
             <p className="text-[12.5px] text-ink-mid leading-relaxed mb-3">
               Zusätzlich: indikative Wertermittlung nach drei Verfahren, Standort-Dossier (Hochwasser, Lärm,
               B-Plan), 30-Jahres-Vermögensvergleich, Vor-Kauf-Checkliste, PDF-Export.

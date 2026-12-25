@@ -3,6 +3,7 @@
 
 import { serve } from 'https://deno.land/std@0.177.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { euroGenau } from '../_shared/preise.ts'
 import { renderInvoicePdf, splitGross, toBase64, PACKAGE_NAMES } from './invoice.ts'
 
 // ═══════════════════════════════════════════════════════════════
@@ -201,16 +202,12 @@ serve(async (req) => {
 
           const packageNames: Record<string, string> = {
             single: '1 Immobilie · Quick-Check',
-            double: '2 Immobilien · Quick-Check Duo',
+            double: '2 Immobilien · Quick-Check Duo', // bis 25.12.2026 im Angebot
             triple: '3 Immobilien · Quick-Check Triple',
             premium: '1 Immobilie · Kaufentscheidungs-Report',
           }
-          const packagePrices: Record<string, string> = {
-            single: '19,00 €',
-            double: '29,00 €',
-            triple: '34,00 €',
-            premium: '79,00 €',
-          }
+          // Was bezahlt wurde, nicht was das Paket heute kostet: Eine Kasse bleibt nach einer Preisänderung noch offen.
+          const betrag = typeof session.amount_total === 'number' ? euroGenau(session.amount_total) : '—'
 
           // Get analyses URLs for this order
           const { data: orderAnalyses } = await supabase
@@ -351,7 +348,7 @@ serve(async (req) => {
           </tr>
           <tr>
             <td style="font-size:14px;color:#333;padding:4px 0;">Betrag</td>
-            <td style="font-size:14px;color:#1a6b3c;padding:4px 0;text-align:right;font-weight:600;">${packagePrices[pkg] || '—'}</td>
+            <td style="font-size:14px;color:#1a6b3c;padding:4px 0;text-align:right;font-weight:600;">${betrag}</td>
           </tr>
         </table>
       </div>

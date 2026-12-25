@@ -414,22 +414,4 @@ export interface OrderResult {
   analyses: Analysis[]
 }
 
-export type Package = 'single' | 'double' | 'triple' | 'premium'
-
-export interface PackageConfig {
-  urls: number
-  price: string
-  priceNum: number
-  perUnit: string
-  saving: string | null
-  label: string
-  description: string
-  isPremium?: boolean
-}
-
-export const PACKAGE_CONFIG: Record<Package, PackageConfig> = {
-  single: { urls: 1, price: '19,00 \u20ac', priceNum: 19, perUnit: '19,00 \u20ac', saving: null, label: '1 Analyse', description: 'Quick-Check' },
-  double: { urls: 2, price: '29,00 \u20ac', priceNum: 29, perUnit: '14,50 \u20ac', saving: '24%', label: '2 Analysen', description: 'Vergleich' },
-  triple: { urls: 3, price: '34,00 \u20ac', priceNum: 34, perUnit: '11,33 \u20ac', saving: '40%', label: '3 Analysen', description: 'Bestpreis' },
-  premium: { urls: 1, price: '79,00 \u20ac', priceNum: 79, perUnit: '79,00 \u20ac', saving: null, label: 'Premium-Report', description: 'Umfassender Report', isPremium: true },
-}
+export type { PaketName as Package } from '../../supabase/functions/_shared/preise.ts'

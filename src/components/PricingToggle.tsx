@@ -1,12 +1,12 @@
 import type { Package } from '../lib/types'
-import { PACKAGE_CONFIG } from '../lib/types'
+import { PACKAGE_CONFIG } from '../lib/preise'
 
 interface PricingToggleProps {
   selected: Package
   onChange: (pkg: Package) => void
 }
 
-const QUICK_PACKAGES: Package[] = ['single', 'double', 'triple']
+const QUICK_PACKAGES: Package[] = ['single', 'triple']
 
 export default function PricingToggle({ selected, onChange }: PricingToggleProps) {
   const isPremiumSelected = selected === 'premium'
@@ -16,7 +16,7 @@ export default function PricingToggle({ selected, onChange }: PricingToggleProps
       {/* Quick-Check Pakete */}
       <div>
         <div className="text-[10px] text-ink-light font-medium tracking-wider uppercase mb-2">Quick-Check</div>
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-2 gap-2">
           {QUICK_PACKAGES.map((pkg) => {
             const config = PACKAGE_CONFIG[pkg]
             const isActive = selected === pkg
@@ -34,7 +34,7 @@ export default function PricingToggle({ selected, onChange }: PricingToggleProps
               >
                 <div>{config.label}</div>
                 <div className={`text-xs mt-0.5 ${isActive ? 'text-cream/70' : 'text-ink-light'}`}>
-                  {config.price}
+                  {config.price}{config.jeAnalyse && ` · je ${config.jeAnalyse}`}
                 </div>
                 {config.saving && (
                   <span className="absolute -top-2 -right-1.5 bg-gold text-ink text-[10px] font-medium px-1.5 py-0.5 rounded-full">
@@ -82,7 +82,7 @@ export default function PricingToggle({ selected, onChange }: PricingToggleProps
           </div>
           <div className="text-right shrink-0">
             <div className={`font-display text-xl font-medium ${isPremiumSelected ? 'text-amber-900' : 'text-ink'}`}>
-              79,00 €
+              {PACKAGE_CONFIG.premium.price}
             </div>
             <div className={`text-[10px] leading-tight ${isPremiumSelected ? 'text-amber-700' : 'text-ink-light'}`}>
               Ersteinschätzung<br />inkl. PDF-Export

@@ -369,7 +369,7 @@ PFLICHT-HINWEISE:
 
 const SYSTEM_PROMPT_PREMIUM_ADDITION = `
 
-PREMIUM-REPORT — PFLICHT! Das JSON MUSS ein "premiumReport"-Objekt enthalten. Dieses Objekt ist der Hauptgrund warum der Kunde 79€ bezahlt hat. Es muss UMFASSEND und DETAILLIERT sein.
+PREMIUM-REPORT — PFLICHT! Das JSON MUSS ein "premiumReport"-Objekt enthalten. Dieses Objekt ist der Hauptgrund, warum der Kunde den Premium-Report gekauft hat. Es muss UMFASSEND und DETAILLIERT sein.
 
 {
   "premiumReport": {
@@ -519,7 +519,7 @@ PREMIUM-PFLICHT — NEUE MODULE (Stufe 1 + 2)
 TONALITÄT: BERATER-STIL — narrativ, handlungsorientiert, persönlich. Verwende "Sie" statt "der Käufer".
 KEINE akademischen Floskeln, keine ImmoWertV-Paragraphen in den neuen Modulen. Schreibe wie ein erfahrener Makler-Coach.
 
-🚨 OBERSTE PFLICHT — KEINE LEEREN FELDER: Der Kunde zahlt 79€. Jedes Feld in jedem Premium-Modul MUSS einen sinnvollen Wert haben — entweder echte Daten oder einen plausibilisierten Regionsdurchschnitt mit "(regionaler Schätzwert — nicht direkt nachweisbar)" Kennzeichnung. Leere Strings, "—" alleine ohne Kontext, oder leere Arrays sind VERBOTEN. Ausnahmen siehe unten (Persönlichkeitsrechte bei Makler-Bewertungen).
+🚨 OBERSTE PFLICHT — KEINE LEEREN FELDER: Der Kunde bezahlt genau für diese Module. Jedes Feld in jedem Premium-Modul MUSS einen sinnvollen Wert haben — entweder echte Daten oder einen plausibilisierten Regionsdurchschnitt mit "(regionaler Schätzwert — nicht direkt nachweisbar)" Kennzeichnung. Leere Strings, "—" alleine ohne Kontext, oder leere Arrays sind VERBOTEN. Ausnahmen siehe unten (Persönlichkeitsrechte bei Makler-Bewertungen).
 
 DATEN-FÜLLUNGS-HIERARCHIE (gilt für ALLE Markt-/Preis-/Renditedaten):
   1. STUFE — Echte lokale Daten aus Web-Recherche (z.B. Mietspiegel der Stadt)
@@ -596,7 +596,7 @@ DATEN-FÜLLUNGS-HIERARCHIE (gilt für ALLE Markt-/Preis-/Renditedaten):
 
 ALLE NEUEN MODULE SIND PFLICHT. Wenn ein Modul wegen Datenlage unmöglich ist, IMMER den entsprechenden Fallback einsetzen — niemals Modul weglassen.
 
-DAS premiumReport-Objekt MUSS im JSON enthalten sein. Es ist NICHT optional. Der Kunde hat 79€ dafür bezahlt.`
+DAS premiumReport-Objekt MUSS im JSON enthalten sein. Es ist NICHT optional. Der Kunde hat dafür bezahlt.`
 
 // ═══════════════════════════════════════════════════════════════
 // AI Provider Switch

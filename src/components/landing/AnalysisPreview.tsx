@@ -2,6 +2,8 @@
 // indexierbaren Beispiel-Seiten (/beispiel-analyse, /beispiel-premium-report).
 // Früher ein Modal; echte URLs sind teilbar, crawlbar und per Back-Button nutzbar.
 
+import { PREIS } from '../../lib/preise'
+
 export default function AnalysisPreview() {
   return (
     <section className="py-10">
@@ -22,7 +24,7 @@ export default function AnalysisPreview() {
           <div className="flex items-center gap-2 mb-3">
             <span className="text-2xl" aria-hidden="true">📋</span>
             <span className="font-display text-xl font-medium text-ink">Standard</span>
-            <span className="ml-auto bg-green/10 text-green text-[10px] font-bold px-2 py-0.5 rounded-full tracking-wider uppercase">ab 19 €</span>
+            <span className="ml-auto bg-green/10 text-green text-[10px] font-bold px-2 py-0.5 rounded-full tracking-wider uppercase">ab {PREIS.einzel}</span>
           </div>
           <p className="text-sm text-ink-mid leading-relaxed mb-4 flex-1">
             Vollständige Analyse mit Preisbewertung, Energie-Check, Standortanalyse, Finanzierung, Risiken und mehr.
@@ -50,7 +52,7 @@ export default function AnalysisPreview() {
           <div className="flex items-center gap-2 mb-3">
             <span className="text-2xl" aria-hidden="true">💎</span>
             <span className="font-display text-xl font-medium text-amber-900">Premium</span>
-            <span className="ml-auto bg-gold text-ink text-[10px] font-bold px-2 py-0.5 rounded-full tracking-wider uppercase">79 €</span>
+            <span className="ml-auto bg-gold text-ink text-[10px] font-bold px-2 py-0.5 rounded-full tracking-wider uppercase">{PREIS.premium}</span>
           </div>
           <p className="text-sm text-amber-900/80 leading-relaxed mb-4 flex-1">
             Alles aus Standard <strong>plus</strong> 13 Premium-Kapitel, darunter Standort-Dossier, Vor-Kauf-Checkliste und 30-Jahres-Vergleich.

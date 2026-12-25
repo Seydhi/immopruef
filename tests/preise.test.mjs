@@ -1,0 +1,77 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync, readdirSync } from 'node:fs'
+import { PAKETE, euro, euroGenau } from '../supabase/functions/_shared/preise.ts'
+import { position } from '../supabase/functions/create-checkout/position.ts'
+import { PACKAGE_CONFIG, PREIS } from '../src/lib/preise.ts'
+
+const NBSP = '\u00a0'
+const lies = (datei) => readFileSync(new URL('../' + datei, import.meta.url), 'utf8')
+
+test('Drei Pakete: eine Analyse 9 €, drei Analysen 19 €, Premium-Report 39 €', () => {
+  assert.deepEqual(Object.entries(PAKETE).map(([name, p]) => [name, p.cent, p.objekte]), [['single', 900, 1], ['triple', 1900, 3], ['premium', 3900, 1]])
+  assert.deepEqual(PREIS, { einzel: `9${NBSP}€`, dreier: `19${NBSP}€`, premium: `39${NBSP}€` })
+})
+
+test('Beträge stehen in deutscher Schreibweise', () => {
+  assert.equal(euro(900), `9${NBSP}€`)
+  assert.equal(euro(1250), `12,50${NBSP}€`)
+  assert.equal(euroGenau(900), `9,00${NBSP}€`)
+  assert.equal(euroGenau(1900 / 3), `6,33${NBSP}€`)
+})
+
+test('Das Bestellformular zeigt genau den Preis, den die Kasse verlangt', () => {
+  assert.deepEqual(Object.keys(PACKAGE_CONFIG), Object.keys(PAKETE))
+  for (const [name, { cent, objekte }] of Object.entries(PAKETE)) {
+    assert.equal(PACKAGE_CONFIG[name].price, euroGenau(cent), name)
+    assert.equal(PACKAGE_CONFIG[name].urls, objekte, name)
+    const { price_data, quantity } = position(name)
+    assert.deepEqual([price_data.currency, price_data.unit_amount, quantity], ['eur', cent, 1], name)
+  }
+})
+
+test('Das Dreierpaket nennt den Preis je Analyse, die Ersparnis ist nie aufgerundet', () => {
+  assert.equal(PACKAGE_CONFIG.triple.jeAnalyse, `6,33${NBSP}€`)
+  assert.equal(PACKAGE_CONFIG.triple.saving, '29%') // 8 von 27 € sind 29,6 %
+  for (const name of ['single', 'premium']) assert.deepEqual([PACKAGE_CONFIG[name].jeAnalyse, PACKAGE_CONFIG[name].saving], [null, null], name)
+})
+
+test('Die Bezahlseite sagt, wie viele Immobilien es sind, und verspricht nicht zu viel', () => {
+  for (const name of Object.keys(PAKETE)) {
+    const { name: titel, description } = position(name).price_data.product_data
+    assert.match(titel, name === 'triple' ? /^ImmoPrüf .*3 Immobilien$/ : /^ImmoPrüf .*1 Immobilie$/, name)
+    assert.match(description, /KI.*ersetzt kein/, name)
+    // Diese Aussagen standen früher in Stripe und stimmten nicht: Es gibt keine Karten und kein Gutachten.
+    assert.doesNotMatch(titel + description, /professionell|karten|günstiger|\d ?%|€/i, name)
+  }
+})
+
+/** Nur diese Dateien führen keinen Code aus oder werden als Text gelesen. Dort steht der Preis als Zahl. */
+const FEST = ['index.html', 'public/llms.txt', 'src/components/blog/posts/index.ts']
+
+test('Wo der Preis als Zahl steht, ist es der aktuelle', () => {
+  const zahl = (cent) => String(cent / 100)
+  for (const datei of FEST) {
+    const text = lies(datei)
+    const ab = [...text.matchAll(/\bab (\d+)[ \u00a0]€/gi)].map((m) => m[1])
+    const premium = [...text.matchAll(/Premium-Report (\d+)[ \u00a0]€/g)].map((m) => m[1])
+    assert.ok(ab.length > 0, `${datei} nennt keinen Preis mehr: dann hier aus der Liste nehmen`)
+    assert.deepEqual([...new Set(ab)], [zahl(PAKETE.single.cent)], datei)
+    for (const p of premium) assert.equal(p, zahl(PAKETE.premium.cent), datei)
+  }
+})
+
+test('Alle anderen Texte holen den Preis aus src/lib/preise.ts', () => {
+  const dateien = ['src', 'erweiterung'].flatMap((ordner) => readdirSync(new URL('../' + ordner, import.meta.url), { recursive: true })
+    .map((d) => `${ordner}/${String(d).replaceAll('\\', '/')}`)).filter((d) => /\.tsx?$/.test(d) && !FEST.includes(d))
+  assert.ok(dateien.length > 100)
+  const BETRAG = '\\b(?:9|19|29|34|39|79)(?:,00)?(?: |\u00a0|&nbsp;|-)?(?:€|Euro)' // auch die Preise bis 25.12.2026
+  const fest = [
+    new RegExp(`\\bab(?: |\u00a0|&nbsp;)${BETRAG}`, 'i'),
+    new RegExp(`(?:Premium|Quick-Check|Report|Analyse|ImmoPrüf|Paket)[^.\\n]{0,60}${BETRAG}`),
+    new RegExp(`(?:^|>|\\. )\\s*${BETRAG}\\.?\\s*(?:<|$)`), // der Betrag steht allein in einem Feld oder am Ende
+    /\b(?:9|19|39|79)-€-/,
+  ]
+  const funde = dateien.flatMap((d) => lies(d).split('\n').flatMap((zeile, i) => (fest.some((r) => r.test(zeile)) ? [`${d}:${i + 1}`] : [])))
+  assert.deepEqual(funde, [], 'Preis nicht als Zahl schreiben, sondern PREIS aus src/lib/preise.ts nehmen')
+})
