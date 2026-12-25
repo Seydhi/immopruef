@@ -40,7 +40,7 @@ export default function AGB() {
             (2) Die Analyse umfasst je nach gewähltem Paket:
           </p>
           <ul className="list-disc pl-5 space-y-1 mt-1">
-            <li><strong>Quick-Check (1 oder 3 Immobilien):</strong> Preisbewertung, Gesamtkosten-Rechner, Energie-Analyse, Modernisierungs-Check, Standortanalyse, Risikobewertung, Finanzierungs-Check, Verhandlungstipps, Makleranschreiben</li>
+            <li><strong>Quick-Check (1, 2 oder 3 Immobilien):</strong> Preisbewertung, Gesamtkosten-Rechner, Energie-Analyse, Modernisierungs-Check, Standortanalyse, Risikobewertung, Finanzierungs-Check, Verhandlungstipps, Makleranschreiben</li>
             <li><strong>Kaufentscheidungs-Report (Premium):</strong> Alle Quick-Check-Inhalte plus indikative Wert-Einschätzung (angelehnt an ImmoWertV-Verfahren, ersetzt kein Verkehrswertgutachten), Standort-Dossier, 30-Jahres-Modellrechnung Kaufen vs. Mieten, Vor-Kauf-Checkliste und steuerliche Hinweise</li>
           </ul>
           <p className="mt-2">

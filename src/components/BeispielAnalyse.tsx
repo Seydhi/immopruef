@@ -76,7 +76,7 @@ export default function BeispielAnalyse({ variant }: { variant: 'standard' | 'pr
         <h2 className="font-display text-xl font-medium mb-2">Überzeugt? Prüfen Sie Ihr eigenes Objekt.</h2>
         <p className="text-cream/70 text-sm mb-4">
           Exposé-Link einfügen oder PDF hochladen. Der Bericht ist meist innerhalb von 30 Minuten fertig, im Browser und per E-Mail.
-          {isPremium ? ` Der Premium-Report kostet ${PREIS.premium}.` : ` Eine Analyse kostet ${PREIS.einzel}, drei kosten zusammen ${PREIS.dreier}.`}
+          {isPremium ? ` Der Premium-Report kostet ${PREIS.premium}.` : ` Eine Analyse kostet ${PREIS.einzel}, zwei kosten zusammen ${PREIS.zweier}, drei ${PREIS.dreier}.`}
         </p>
         <a
           href={formular}

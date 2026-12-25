@@ -8,7 +8,7 @@ export const FAQS = [
   },
   {
     q: 'Was kostet eine Immobilienanalyse?',
-    a: `Bei ImmoPrüf kostet eine Immobilienanalyse ${PREIS.einzel}. Drei Analysen kosten zusammen ${PREIS.dreier}, der Premium-Report ${PREIS.premium}. Das sind Endpreise, einmalig und ohne Abo. Der Exposé-Check für den ersten Überblick ist kostenlos.`,
+    a: `Bei ImmoPrüf kostet eine Immobilienanalyse ${PREIS.einzel}. Zwei Analysen kosten zusammen ${PREIS.zweier}, drei ${PREIS.dreier}. Der Premium-Report kostet ${PREIS.premium}. Das sind Endpreise, einmalig und ohne Abo. Der Exposé-Check für den ersten Überblick ist kostenlos.`,
   },
   {
     q: 'Welche Immobilienportale werden unterstützt?',

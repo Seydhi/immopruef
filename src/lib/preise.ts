@@ -5,6 +5,7 @@ import { PAKETE, euro, euroGenau, type PaketName } from '../../supabase/function
 /** Für Texte, zum Beispiel „ab {PREIS.einzel}“ */
 export const PREIS = {
   einzel: euro(PAKETE.single.cent),
+  zweier: euro(PAKETE.double.cent),
   dreier: euro(PAKETE.triple.cent),
   premium: euro(PAKETE.premium.cent),
 }
@@ -33,6 +34,7 @@ function anzeige(paket: PaketName, label: string): PaketAnzeige {
 
 export const PACKAGE_CONFIG: Record<PaketName, PaketAnzeige> = {
   single: anzeige('single', '1 Analyse'),
+  double: anzeige('double', '2 Analysen'),
   triple: anzeige('triple', '3 Analysen'),
   premium: anzeige('premium', 'Premium-Report'),
 }

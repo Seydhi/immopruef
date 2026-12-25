@@ -8,10 +8,15 @@ import { ANGEBOTE, PACKAGE_CONFIG, PREIS } from '../src/lib/preise.ts'
 const NBSP = '\u00a0'
 const lies = (datei) => readFileSync(new URL('../' + datei, import.meta.url), 'utf8')
 
-test('Drei Pakete: eine Analyse 9 €, drei Analysen 19 €, Premium-Report 39 €', () => {
-  assert.deepEqual(Object.entries(PAKETE).map(([name, p]) => [name, p.cent, p.objekte]), [['single', 900, 1], ['triple', 1900, 3], ['premium', 3900, 1]])
-  assert.deepEqual(PREIS, { einzel: `9${NBSP}€`, dreier: `19${NBSP}€`, premium: `39${NBSP}€` })
-  assert.deepEqual(ANGEBOTE.map((a) => [a.name, a.price, a.priceCurrency]), [['1 Analyse', '9.00', 'EUR'], ['3 Analysen', '19.00', 'EUR'], ['Premium-Report', '39.00', 'EUR']])
+test('Vier Pakete: eine Analyse 9 €, zwei 14 €, drei 19 €, Premium-Report 39 €', () => {
+  assert.deepEqual(Object.entries(PAKETE).map(([name, p]) => [name, p.cent, p.objekte]), [['single', 900, 1], ['double', 1400, 2], ['triple', 1900, 3], ['premium', 3900, 1]])
+  assert.deepEqual(PREIS, { einzel: `9${NBSP}€`, zweier: `14${NBSP}€`, dreier: `19${NBSP}€`, premium: `39${NBSP}€` })
+  assert.deepEqual(ANGEBOTE.map((a) => [a.name, a.price, a.priceCurrency]), [['1 Analyse', '9.00', 'EUR'], ['2 Analysen', '14.00', 'EUR'], ['3 Analysen', '19.00', 'EUR'], ['Premium-Report', '39.00', 'EUR']])
+})
+
+test('Im Paket ist jede Analyse günstiger als im nächstkleineren', () => {
+  const je = ['single', 'double', 'triple'].map((name) => PAKETE[name].cent / PAKETE[name].objekte)
+  assert.ok(je[0] > je[1] && je[1] > je[2], je.join(' > '))
 })
 
 test('Beträge stehen in deutscher Schreibweise', () => {
@@ -31,20 +36,34 @@ test('Das Bestellformular zeigt genau den Preis, den die Kasse verlangt', () => 
   }
 })
 
-test('Das Dreierpaket nennt den Preis je Analyse, die Ersparnis ist nie aufgerundet', () => {
+test('Die Pakete nennen den Preis je Analyse, die Ersparnis ist nie aufgerundet', () => {
+  assert.equal(PACKAGE_CONFIG.double.jeAnalyse, `7,00${NBSP}€`)
+  assert.equal(PACKAGE_CONFIG.double.saving, '22%') // 4 von 18 € sind 22,2 %
   assert.equal(PACKAGE_CONFIG.triple.jeAnalyse, `6,33${NBSP}€`)
   assert.equal(PACKAGE_CONFIG.triple.saving, '29%') // 8 von 27 € sind 29,6 %
   for (const name of ['single', 'premium']) assert.deepEqual([PACKAGE_CONFIG[name].jeAnalyse, PACKAGE_CONFIG[name].saving], [null, null], name)
 })
 
 test('Die Bezahlseite sagt, wie viele Immobilien es sind, und verspricht nicht zu viel', () => {
-  for (const name of Object.keys(PAKETE)) {
+  for (const [name, { objekte }] of Object.entries(PAKETE)) {
     const { name: titel, description } = position(name).price_data.product_data
-    assert.match(titel, name === 'triple' ? /^ImmoPrüf .*3 Immobilien$/ : /^ImmoPrüf .*1 Immobilie$/, name)
+    assert.match(titel, new RegExp(`^ImmoPrüf .* ${objekte} ${objekte > 1 ? 'Immobilien' : 'Immobilie'}$`), name)
     assert.match(description, /KI.*ersetzt kein/, name)
     // Diese Aussagen standen früher in Stripe und stimmten nicht: Es gibt keine Karten und kein Gutachten.
     assert.doesNotMatch(titel + description, /professionell|karten|günstiger|\d ?%|€/i, name)
   }
+})
+
+test('Rechnung, Bestellmail und AGB kennen jedes Paket', () => {
+  // Fehlt ein Name, schreibt die Rechnung ohne Fehlermeldung „1 Objekt“.
+  const zeile = (datei, name) => lies(datei).match(new RegExp(`^ +${name}: '(.+)',`, 'm'))?.[1] ?? ''
+  for (const [name, { objekte }] of Object.entries(PAKETE)) {
+    assert.match(zeile('supabase/functions/stripe-webhook/invoice.ts', name), new RegExp(`\\(${objekte} Objekte?\\)$`), name)
+    assert.match(zeile('supabase/functions/stripe-webhook/index.ts', name), new RegExp(`^${objekte} Immobilien? · `), name)
+  }
+  const groessen = Object.values(PAKETE).slice(0, -1).map((p) => p.objekte)
+  const aufzaehlung = groessen.slice(0, -1).join(', ') + ' oder ' + groessen.at(-1)
+  assert.ok(lies('src/components/legal/AGB.tsx').includes(`Quick-Check (${aufzaehlung} Immobilien)`), aufzaehlung)
 })
 
 /** Nur diese Dateien führen keinen Code aus oder werden als Text gelesen. Dort steht der Preis als Zahl. */
@@ -72,16 +91,26 @@ test('Alle anderen Texte holen den Preis aus src/lib/preise.ts', () => {
   const dateien = ['src', 'erweiterung'].flatMap((ordner) => readdirSync(new URL('../' + ordner, import.meta.url), { recursive: true })
     .map((d) => `${ordner}/${String(d).replaceAll('\\', '/')}`)).filter((d) => /\.tsx?$/.test(d) && !FEST.includes(d))
   assert.ok(dateien.length > 100)
-  const BETRAG = '\\b(?:9|19|29|34|39|79)(?:,00)?(?: |\u00a0|&nbsp;|-)?(?:€|Euro)' // auch die Preise bis 25.12.2026
+  const BETRAG = '\\b(?:9|14|19|29|34|39|79)(?:,00)?(?: |\u00a0|&nbsp;|-)?(?:€|Euro)' // auch die Preise bis 25.12.2026
   const fest = [
     new RegExp(`\\bab(?: |\u00a0|&nbsp;)${BETRAG}`, 'i'),
     new RegExp(`(?:Premium|Quick-Check|Report|Analyse|ImmoPrüf|Paket)[^.\\n]{0,60}${BETRAG}`),
-    new RegExp(`(?:^|>|\\. )\\s*${BETRAG}\\.?\\s*(?:<|$)`), // der Betrag steht allein in einem Feld oder am Ende
-    /\b(?:9|19|39|79)-€-/,
+    // Der Betrag steht allein in einem Feld oder am Ende. Ohne 14 €, so viel kostet in einem Artikel die Grundsteuer im Monat.
+    new RegExp(`(?:^|>|\\. )\\s*${BETRAG.replace('|14', '')}\\.?\\s*(?:<|$)`),
+    /\b(?:9|14|19|39|79)-€-/,
     /\bprice: '[1-9]/, // strukturierte Daten
   ]
   const funde = dateien.flatMap((d) => lies(d).split('\n').flatMap((zeile, i) => (fest.some((r) => r.test(zeile)) ? [`${d}:${i + 1}`] : [])))
   assert.deepEqual(funde, [], 'Preis nicht als Zahl schreiben, sondern PREIS aus src/lib/preise.ts nehmen')
+})
+
+test('Wo der Preis für drei Analysen steht, steht auch der für zwei', () => {
+  const zaehle = (text, preis) => text.split(`PREIS.${preis}`).length - 1
+  const dateien = readdirSync(new URL('../src', import.meta.url), { recursive: true }).map((d) => 'src/' + String(d).replaceAll('\\', '/')).filter((d) => d.endsWith('.tsx'))
+  const mitDreier = dateien.filter((d) => zaehle(lies(d), 'dreier') > 0)
+  assert.ok(mitDreier.length >= 5, mitDreier.join())
+  for (const d of mitDreier) assert.equal(zaehle(lies(d), 'zweier'), zaehle(lies(d), 'dreier'), d)
+  assert.match(lies('public/llms.txt'), new RegExp(`zwei Analysen kosten zusammen ${PAKETE.double.cent / 100} €, drei ${PAKETE.triple.cent / 100} €`))
 })
 
 test('Die Preisseite ist von jeder Seite aus zu finden', () => {

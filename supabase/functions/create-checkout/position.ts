@@ -12,6 +12,10 @@ const TEXTE: Record<PaketName, { name: string; description: string }> = {
     name: 'ImmoPrüf Quick-Check, 1 Immobilie',
     description: `Bericht per E-Mail: ${QUICK_CHECK} ${HINWEIS}`,
   },
+  double: {
+    name: 'ImmoPrüf Quick-Check, 2 Immobilien',
+    description: `Zwei Berichte per E-Mail, jeder mit: ${QUICK_CHECK} ${HINWEIS}`,
+  },
   triple: {
     name: 'ImmoPrüf Quick-Check, 3 Immobilien',
     description: `Drei Berichte per E-Mail, jeder mit: ${QUICK_CHECK} ${HINWEIS}`,

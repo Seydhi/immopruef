@@ -1,3 +1,5 @@
+import { PREIS } from '../../../lib/preise'
+
 export default function ImmobilienVergleichen() {
   return (
     <>
@@ -241,7 +243,7 @@ export default function ImmobilienVergleichen() {
         Ein guter Immobilienvergleich berücksichtigt den Kaufpreis, die Nebenkosten, den Sanierungsbedarf, die laufenden Kosten und die Lage — nicht nur die Zahl im Exposé. Wer alle Faktoren in eine Tabelle bringt, erkennt schnell, welches Objekt wirklich am besten zum eigenen Budget und Lebensstil passt.
       </p>
       <p>
-        <strong>ImmoPrüf</strong> erstellt diese Vergleichsgrundlage automatisch. Mit dem Duo- oder Triple-Paket analysieren Sie 2 oder 3 Immobilien parallel — mit identischer Methodik und vergleichbaren Kennzahlen. Gesamtinvestition, monatliche Belastung, Standort-Scores und Risikobewertung nebeneinander. So vergleichen Sie datenbasiert statt nach Bauchgefühl.
+        Einen Teil der Arbeit nimmt Ihnen <strong>ImmoPrüf</strong> ab: Sie bekommen für jede Immobilie einen gleich aufgebauten Bericht mit Gesamtkosten, Monatsrate, Standort und Risiken. Viele Werte daraus passen direkt in die Tabelle oben. <a href="/preise">Zwei Analysen kosten zusammen {PREIS.zweier}, drei {PREIS.dreier}</a>.
       </p>
     </>
   )

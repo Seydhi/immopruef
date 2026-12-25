@@ -202,7 +202,7 @@ serve(async (req) => {
 
           const packageNames: Record<string, string> = {
             single: '1 Immobilie · Quick-Check',
-            double: '2 Immobilien · Quick-Check Duo', // bis 25.12.2026 im Angebot
+            double: '2 Immobilien · Quick-Check Duo',
             triple: '3 Immobilien · Quick-Check Triple',
             premium: '1 Immobilie · Kaufentscheidungs-Report',
           }

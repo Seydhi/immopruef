@@ -5,10 +5,10 @@
 // als Zahl steht. Das Vorschaubild für geteilte Links baut `node scripts/og-bild.mjs` neu.
 //
 // Reihenfolge beim Veröffentlichen: Die Kasse darf nie mehr verlangen, als die Website anzeigt.
-//   Preis gesenkt: zuerst die Funktionen create-checkout und stripe-webhook, dann die Website.
-//   Preis erhöht:  zuerst die Website, dann die Funktionen.
+//   Preis gesenkt oder neues Paket: zuerst die Funktionen create-checkout und stripe-webhook, dann die Website.
+//   Preis erhöht: zuerst die Website, dann die Funktionen.
 
-export type PaketName = 'single' | 'triple' | 'premium'
+export type PaketName = 'single' | 'double' | 'triple' | 'premium'
 
 export interface Paket {
   /** Endpreis in Cent, die Umsatzsteuer ist enthalten */
@@ -18,6 +18,7 @@ export interface Paket {
 
 export const PAKETE: Record<PaketName, Paket> = {
   single: { cent: 900, objekte: 1 },
+  double: { cent: 1400, objekte: 2 },
   triple: { cent: 1900, objekte: 3 },
   premium: { cent: 3900, objekte: 1 },
 }

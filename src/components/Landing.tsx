@@ -130,7 +130,7 @@ export default function Landing() {
       return updated.slice(0, newCount)
     })
     setErrors([])
-    // Das Dreierpaket läuft ausschließlich über Links
+    // Mehrere Immobilien gehen ausschließlich über Links
     if (newCount > 1) {
       setInputMode('link')
       setFileError('')

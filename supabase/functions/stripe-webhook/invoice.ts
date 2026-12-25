@@ -19,7 +19,7 @@ export const SELLER = {
 
 export const PACKAGE_NAMES: Record<string, string> = {
   single: 'ImmoPrüf Quick-Check — KI-gestützte Immobilienanalyse (1 Objekt)',
-  double: 'ImmoPrüf Vergleich — KI-gestützte Immobilienanalysen (2 Objekte)',
+  double: 'ImmoPrüf Quick-Check — KI-gestützte Immobilienanalysen (2 Objekte)',
   triple: 'ImmoPrüf Quick-Check — KI-gestützte Immobilienanalysen (3 Objekte)',
   premium: 'ImmoPrüf Premium-Kaufentscheidungs-Report (1 Objekt)',
 }

@@ -20,7 +20,7 @@ const PRUEF_PUNKTE = [
 const FAQ_ITEMS = [
   {
     question: 'Was kostet es, ein Exposé prüfen zu lassen?',
-    answer: `Bei ImmoPrüf kostet die vollständige Exposé-Prüfung ${PREIS.einzel} (Quick-Check, drei Analysen zusammen ${PREIS.dreier}) oder ${PREIS.premium} (Premium-Report mit Wertermittlung nach drei Verfahren und Standort-Dossier). Zum Vergleich: Ein Bausachverständiger kostet für Besichtigungsbegleitung oder Kurzgutachten rund 300 bis 800 €, für ein ausführliches schriftliches Gutachten etwa 800 bis 2.000 €.`,
+    answer: `Bei ImmoPrüf kostet die vollständige Exposé-Prüfung ${PREIS.einzel} (Quick-Check, zwei Analysen zusammen ${PREIS.zweier}, drei ${PREIS.dreier}) oder ${PREIS.premium} (Premium-Report mit Wertermittlung nach drei Verfahren und Standort-Dossier). Zum Vergleich: Ein Bausachverständiger kostet für Besichtigungsbegleitung oder Kurzgutachten rund 300 bis 800 €, für ein ausführliches schriftliches Gutachten etwa 800 bis 2.000 €.`,
   },
   {
     question: 'Wie schnell bekomme ich das Ergebnis?',
@@ -250,7 +250,7 @@ export default function ExposePruefenLassen() {
             <div className="font-display text-3xl font-semibold text-green mb-2">{PREIS.einzel}</div>
             <p className="text-[12.5px] text-ink-mid leading-relaxed mb-3">
               Vollständige Analyse mit allen 8 Prüfbereichen, Verhandlungstipps und Makleranschreiben.
-              Drei Analysen zum Vergleichen kosten zusammen {PREIS.dreier}.
+              Zwei Analysen kosten zusammen {PREIS.zweier}, drei {PREIS.dreier}.
             </p>
             <a href="/#analyse-form" className="text-green text-sm font-medium hover:text-green-mid transition-colors">Jetzt starten →</a>
           </div>

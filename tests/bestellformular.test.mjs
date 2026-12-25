@@ -27,6 +27,13 @@ test('Nach dem Rückweg von der Kasse sind die Eingaben wieder da', () => {
   assert.deepEqual(gemerktesFormular(t), EINGABEN)
 })
 
+test('Auch das Zweierpaket kommt mit seinen zwei Links zurück', () => {
+  const t = tab()
+  const zwei = { ...EINGABEN, paket: 'double', links: EINGABEN.links.slice(0, 2) }
+  formularMerken(zwei, t)
+  assert.deepEqual(gemerktesFormular(t), zwei)
+})
+
 test('Zustimmungen werden nicht gemerkt, die gibt man vor jeder Bestellung neu', () => {
   const t = tab()
   formularMerken({ ...EINGABEN, agbAccepted: true, widerrufAccepted: true }, t)
@@ -45,7 +52,7 @@ test('Unlesbarer oder fremder Inhalt wird übergangen', () => {
   const probe = tab()
   formularMerken(EINGABEN, probe)
   const [schluessel] = probe.schluessel()
-  for (const inhalt of ['{', 'null', '7', '[]', '{}', '{"paket":"gold"}', '{"paket":"double"}']) assert.equal(gemerktesFormular(tab({ [schluessel]: inhalt })), null, inhalt)
+  for (const inhalt of ['{', 'null', '7', '[]', '{}', '{"paket":"gold"}']) assert.equal(gemerktesFormular(tab({ [schluessel]: inhalt })), null, inhalt)
   const halb = gemerktesFormular(tab({ [schluessel]: JSON.stringify({ paket: 'premium', links: 'x', eingabe: 5, email: {}, nutzung: 'abriss', zahlungsart: 'bar' }) }))
   assert.deepEqual(halb, { paket: 'premium', links: [''], eingabe: 'link', email: '', eigenkapital: '', haushaltsnetto: '', nutzung: '', zahlungsart: 'andere' })
 })

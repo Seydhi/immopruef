@@ -6,7 +6,7 @@ interface PricingToggleProps {
   onChange: (pkg: Package) => void
 }
 
-const QUICK_PACKAGES: Package[] = ['single', 'triple']
+const QUICK_PACKAGES = (Object.keys(PACKAGE_CONFIG) as Package[]).filter((pkg) => pkg !== 'premium')
 
 export default function PricingToggle({ selected, onChange }: PricingToggleProps) {
   const isPremiumSelected = selected === 'premium'
@@ -16,7 +16,7 @@ export default function PricingToggle({ selected, onChange }: PricingToggleProps
       {/* Quick-Check Pakete */}
       <div>
         <div className="text-[10px] text-ink-light font-medium tracking-wider uppercase mb-2">Quick-Check</div>
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-3 gap-2">
           {QUICK_PACKAGES.map((pkg) => {
             const config = PACKAGE_CONFIG[pkg]
             const isActive = selected === pkg
@@ -26,7 +26,7 @@ export default function PricingToggle({ selected, onChange }: PricingToggleProps
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => onChange(pkg)}
-                className={`relative min-w-0 py-2.5 px-1.5 sm:px-3 rounded-lg border text-sm font-medium transition-all ${
+                className={`relative min-w-0 py-2.5 px-0.5 min-[23.4rem]:px-1 sm:px-3 rounded-lg border text-[12.5px] min-[23.4rem]:text-sm whitespace-nowrap font-medium transition-all ${
                   isActive
                     ? 'bg-green text-cream border-green'
                     : 'bg-white text-ink-mid border-ink/12 hover:border-ink/25'
@@ -34,7 +34,8 @@ export default function PricingToggle({ selected, onChange }: PricingToggleProps
               >
                 <div>{config.label}</div>
                 <div className={`text-xs mt-0.5 ${isActive ? 'text-cream/70' : 'text-ink-light'}`}>
-                  {config.price}{config.jeAnalyse && ` · je ${config.jeAnalyse}`}
+                  {config.price}
+                  {config.jeAnalyse && <span className="block sm:inline"><span className="hidden sm:inline"> · </span>je {config.jeAnalyse}</span>}
                 </div>
                 {config.saving && (
                   <span className="absolute -top-2 -right-1.5 bg-gold text-ink text-[10px] font-medium px-1.5 py-0.5 rounded-full">
@@ -69,7 +70,7 @@ export default function PricingToggle({ selected, onChange }: PricingToggleProps
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-base">📋</span>
-              <span className={`font-display text-[15px] sm:text-base font-medium ${isPremiumSelected ? 'text-amber-900' : 'text-ink'}`}>
+              <span className={`font-display text-[15px] sm:text-base font-medium hyphens-auto min-w-0 ${isPremiumSelected ? 'text-amber-900' : 'text-ink'}`}>
                 Kaufentscheidungs-Report
               </span>
               <span className="bg-gold text-ink text-[9px] font-bold px-2 py-0.5 rounded-full tracking-wider uppercase">

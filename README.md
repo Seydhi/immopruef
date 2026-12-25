@@ -66,6 +66,7 @@ npm run build
 | Paket | Preis | Analysen | Pro Stück |
 |-------|-------|----------|-----------|
 | Quick-Check | 9,00 € | 1 | 9,00 € |
+| Quick-Check, zwei Objekte | 14,00 € | 2 | 7,00 € |
 | Quick-Check, drei Objekte | 19,00 € | 3 | 6,33 € |
 | Premium-Report | 39,00 € | 1 | 39,00 € |
 

@@ -1,5 +1,5 @@
 import { useSEO, breadcrumbSchema, faqSchema } from '../lib/useSEO'
-import { ANGEBOTE, PACKAGE_CONFIG, PREIS } from '../lib/preise'
+import { ANGEBOTE, PREIS } from '../lib/preise'
 import { STAND_ANBIETER } from '../lib/quellen'
 import { FaqSection, type FaqItem } from './calcUi'
 
@@ -29,7 +29,7 @@ const KARTEN: Karte[] = [
   {
     name: 'Quick-Check',
     preis: PREIS.einzel,
-    zusatz: `drei Immobilien ${PREIS.dreier}, also je ${PACKAGE_CONFIG.triple.jeAnalyse}`,
+    zusatz: `zwei Immobilien ${PREIS.zweier}, drei ${PREIS.dreier}`,
     gutFuer: 'Bevor Sie besichtigen oder verhandeln',
     punkte: [
       'Preisvergleich mit Quellen',
@@ -85,7 +85,7 @@ const FAQS: FaqItem[] = [
   },
   {
     question: 'Kommen noch Kosten dazu?',
-    answer: 'Nein, es sind Endpreise. Ob Sie einen Link einfügen oder das Exposé als PDF hochladen, macht beim Preis keinen Unterschied. Nur das Paket mit drei Immobilien geht ausschließlich mit Links.',
+    answer: 'Nein, es sind Endpreise. Ob Sie einen Link einfügen oder das Exposé als PDF hochladen, macht beim Preis keinen Unterschied. Nur die Pakete mit zwei oder drei Immobilien gehen ausschließlich mit Links.',
   },
   {
     question: 'Wie kann ich bezahlen?',
@@ -102,7 +102,7 @@ const spalte = 'px-4 py-2.5'
 export default function Preise() {
   useSEO({
     title: `Immobilienanalyse ab ${PREIS.einzel}: Preise im Überblick`,
-    description: `Was kostet eine Immobilienanalyse? Bei ImmoPrüf ${PREIS.einzel} für eine Immobilie, ${PREIS.dreier} für drei, ${PREIS.premium} für den Premium-Report. Ohne Abo. Exposé-Check kostenlos.`,
+    description: `Was kostet eine Immobilienanalyse? Bei ImmoPrüf ${PREIS.einzel} für eine Immobilie, ${PREIS.zweier} für zwei, ${PREIS.dreier} für drei, Premium-Report ${PREIS.premium}. Ohne Abo, Exposé-Check kostenlos.`,
     canonical: SEITE,
     type: 'website',
     author: true,
@@ -135,9 +135,9 @@ export default function Preise() {
           Was kostet eine Immobilienanalyse?
         </h1>
         <p className="text-ink-mid text-[15px] leading-relaxed">
-          Eine Immobilienanalyse kostet bei ImmoPrüf {PREIS.einzel}. Drei Analysen kosten zusammen {PREIS.dreier}, der
-          ausführliche Premium-Report {PREIS.premium}. Sie zahlen einmal, ohne Abo und ohne Konto. Der Exposé-Check für den
-          ersten Überblick ist kostenlos.
+          Eine Immobilienanalyse kostet bei ImmoPrüf {PREIS.einzel}. Zwei Analysen kosten zusammen {PREIS.zweier}, drei{' '}
+          {PREIS.dreier}. Der ausführliche Premium-Report kostet {PREIS.premium}. Sie zahlen einmal, ohne Abo und ohne
+          Konto. Der Exposé-Check für den ersten Überblick ist kostenlos.
         </p>
       </header>
 
