@@ -44,6 +44,7 @@ const FUSS: [string, string][] = [
   ['/kostenloser-expose-check', 'Kostenloser Exposé-Check'],
   ['/kostenloser-expose-check#chrome-erweiterung', 'Erweiterung für Chrome'],
   ['/expose-pruefen-lassen', 'Exposé prüfen lassen'],
+  ['/preise', 'Preise'],
   ['/blog', 'Blog'],
   ['/rechner', 'Rechner'],
   ['/blog/grunderwerbsteuer-2026-bundeslaender', 'Grunderwerbsteuer nach Bundesland'],

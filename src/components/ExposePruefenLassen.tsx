@@ -264,6 +264,10 @@ export default function ExposePruefenLassen() {
             <a href="/#analyse-premium" className="text-green text-sm font-medium hover:text-green-mid transition-colors">Jetzt starten →</a>
           </div>
         </div>
+        <p className="text-[13px] text-ink-mid leading-relaxed mt-3">
+          Was wo enthalten ist und was andere Wege kosten, steht unter{' '}
+          <a href="/preise" className="text-green underline decoration-green/30 hover:decoration-green transition-colors">Preise für eine Immobilienanalyse</a>.
+        </p>
       </section>
 
       {/* FAQ — sichtbar UND als Schema */}

@@ -28,3 +28,13 @@ test('Die Erweiterung ist von jeder Seite aus zu finden', () => {
   // Der Abschnitt führt zu unserer Erweiterung im Store, nicht zu irgendeiner
   assert.match(lies('components/SofortCheck.tsx'), /chromewebstore\.google\.com\/detail\/[^'"`]*\/onbghbohkmigfpogknafiedpcpcgfkhp/)
 })
+
+test('Jede feste Seite wird ausgeliefert und steht in der Sitemap', () => {
+  // Fehlt eine Seite in scripts/lastmod.mjs, gibt es sie nur nach dem Laden der App: Suchmaschinen sehen sie nie.
+  const wurzel = (datei) => readFileSync(join(SRC, '..', datei), 'utf8')
+  const feste = [...lies('seiten.ts').match(/const FESTE[\s\S]*?\n\}/)[0].matchAll(/^ {2}'(\/[^']*)':/gm)].map(([, pfad]) => pfad).filter((p) => p !== '/blog')
+  const quellen = [...wurzel('scripts/lastmod.mjs').matchAll(/^ {2}'(\/[^']*)': \[/gm)].map(([, pfad]) => pfad)
+  assert.ok(feste.length > 20)
+  assert.deepEqual(quellen.toSorted(), feste.toSorted())
+  assert.deepEqual(Object.keys(JSON.parse(wurzel('scripts/lastmod.json'))).toSorted(), feste.toSorted(), 'npm run lastmod ausführen')
+})

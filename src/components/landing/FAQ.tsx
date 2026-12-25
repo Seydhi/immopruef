@@ -1,9 +1,14 @@
 import { useState } from 'react'
+import { PREIS } from '../../lib/preise'
 
 export const FAQS = [
   {
     q: 'Was analysiert ImmoPrüf genau?',
     a: 'Jede Analyse umfasst: Preisbewertung mit Marktvergleich, vollständige Kaufnebenkosten-Berechnung, Energie-Analyse mit Fördermittel-Check, Modernisierungs-Check mit Sanierungsfahrplan, Standortanalyse (ÖPNV, Schulen, Ärzte, Demografie), Risikobewertung mit Red Flags, Finanzierungs-Check mit 3 Szenarien und Stresstest, Verhandlungstipps und ein direkt nutzbares Makleranschreiben.',
+  },
+  {
+    q: 'Was kostet eine Immobilienanalyse?',
+    a: `Bei ImmoPrüf kostet eine Immobilienanalyse ${PREIS.einzel}. Drei Analysen kosten zusammen ${PREIS.dreier}, der Premium-Report ${PREIS.premium}. Das sind Endpreise, einmalig und ohne Abo. Der Exposé-Check für den ersten Überblick ist kostenlos.`,
   },
   {
     q: 'Welche Immobilienportale werden unterstützt?',

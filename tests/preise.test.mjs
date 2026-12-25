@@ -83,3 +83,17 @@ test('Alle anderen Texte holen den Preis aus src/lib/preise.ts', () => {
   const funde = dateien.flatMap((d) => lies(d).split('\n').flatMap((zeile, i) => (fest.some((r) => r.test(zeile)) ? [`${d}:${i + 1}`] : [])))
   assert.deepEqual(funde, [], 'Preis nicht als Zahl schreiben, sondern PREIS aus src/lib/preise.ts nehmen')
 })
+
+test('Die Preisseite ist von jeder Seite aus zu finden', () => {
+  assert.match(lies('src/App.tsx').match(/const FUSS[\s\S]*?\n\]/)[0], /'\/preise'/)
+  assert.match(lies('src/components/Header.tsx'), /'\/preise'/)
+  assert.match(lies('public/llms.txt'), /\(https:\/\/immopruef\.de\/preise\)/)
+})
+
+test('„Immobilienanalyse“ und Preis stehen zusammen in einem Satz', () => {
+  // Die KI-Antwort von Brave nennt bei „günstige Immobilienanalyse“ Anbieter, bei denen beides zusammensteht
+  // (nachgesehen am 25.12.2026). Die Suche von Brave nutzt auch Claude.
+  assert.match(lies('src/components/Landing.tsx'), /description: `[^`]*Immobilienanalyse[^.`]*\$\{PREIS\.einzel\}/)
+  assert.match(lies('src/components/Preise.tsx'), /title: `Immobilienanalyse ab \$\{PREIS\.einzel\}/)
+  assert.match(lies('public/llms.txt'), new RegExp(`Immobilienanalyse kostet ${PAKETE.single.cent / 100} €`))
+})

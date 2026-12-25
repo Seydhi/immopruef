@@ -27,6 +27,7 @@ const PREISE = 'supabase/functions/_shared/preise.ts'
 export const QUELLEN = {
   '/': [C + 'Landing.tsx', C + 'landing', PREISE],
   '/expose-pruefen-lassen': [C + 'ExposePruefenLassen.tsx', PREISE],
+  '/preise': [C + 'Preise.tsx', PREISE],
   '/kostenloser-expose-check': [C + 'SofortCheck.tsx', C + 'check', 'src/lib/check.ts'],
   '/beispiel-analyse': [C + 'BeispielAnalyse.tsx', 'src/lib/mock-data.ts'],
   '/beispiel-premium-report': [C + 'BeispielAnalyse.tsx', 'src/lib/mock-premium.ts'],
@@ -53,11 +54,12 @@ export const QUELLEN = {
 
 const text = (datei) => readFileSync(resolve(ROOT, datei), 'utf8')
 const [, standIso] = text('src/lib/quellen.ts').match(/STAND_ISO = '(\d{4}-\d{2}-\d{2})'/)
-const [, standPreise] = text('src/lib/quellen.ts').match(/STAND_PREISE: Stand = \{ iso: '(\d{4}-\d{2}-\d{2})'/)
+const eigeneStaende = Object.fromEntries([...text('src/lib/quellen.ts').matchAll(/const (STAND_\w+): Stand = \{ iso: '(\d{4}-\d{2}-\d{2})'/g)].map(([, name, iso]) => [name, iso]))
 /** Das sichtbare „Zuletzt geprüft" der Seite, leer ohne diese Zeile */
 function geprueft(datei) {
   if (!datei.endsWith('.tsx') || !text(datei).includes('<FaqSection')) return ''
-  return text(datei).includes('stand={STAND_PREISE}') ? standPreise : standIso
+  const eigener = text(datei).match(/stand=\{(STAND_\w+)\}/)?.[1]
+  return eigener ? eigeneStaende[eigener] : standIso
 }
 
 const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).trim()

@@ -58,7 +58,7 @@ export default function ImmobilienbewertungVergleich() {
       <h2>In dieser Reihenfolge sparen Sie Geld</h2>
       <ol>
       <li><strong>Alle Angebote:</strong> mit amtlichen Preisen und dem kostenlosen Check aussortieren. Das kostet nichts.</li>
-      <li><strong>Die zwei oder drei besten:</strong> das Exposé prüfen lassen, {PREIS.einzel} für eines, {PREIS.dreier} für drei.</li>
+      <li><strong>Die zwei oder drei besten:</strong> das Exposé prüfen lassen, <a href="/preise">{PREIS.einzel} für eines, {PREIS.dreier} für drei</a>.</li>
       <li><strong>Der Favorit:</strong> mit einem Sachverständigen besichtigen, 300 bis 800 € für die Begleitung. Geben Sie ihm die offenen Punkte vorher mit.</li>
       </ol>
       <p>Zusammen sind das meist unter 1.000 €. Eine beschlossene Sonderumlage oder ein neues Dach kann ein Vielfaches kosten.</p>

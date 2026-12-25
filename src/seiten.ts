@@ -18,6 +18,7 @@ const FESTE: Record<string, Seite> = {
   '/': seite(() => import('./components/Landing')),
   '/kostenloser-expose-check': seite(() => import('./components/SofortCheck')),
   '/expose-pruefen-lassen': seite(() => import('./components/ExposePruefenLassen')),
+  '/preise': seite(() => import('./components/Preise')),
   '/beispiel-analyse': beispiel('standard'),
   '/beispiel-premium-report': beispiel('premium'),
   '/rechner': seite(() => import('./components/RechnerHub')),

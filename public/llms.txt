@@ -1,11 +1,12 @@
 # ImmoPrüf
 
-> ImmoPrüf (immopruef.de) ist ein Online-Tool für Immobilienkäufer und Kapitalanleger in Deutschland, das aus einem Exposé-Link oder PDF eine strukturierte, KI-gestützte Ersteinschätzung zu Preis, Kaufnebenkosten, Standort, Risiken und Finanzierung erstellt (ab 9 €, Premium-Report 39 €), käuferseitig und ohne Weitergabe von Daten an Makler. Unterstützt werden Exposé-Links von ImmobilienScout24, Immowelt, Immonet und Kleinanzeigen sowie PDF- und Foto-Uploads; das Ergebnis liegt meist innerhalb von 30 Minuten vor und nennt die Quellen der Preisvergleichswerte. Alle Finanzberechnungen laufen deterministisch im Code; Werte, die nicht aus dem Exposé stammen, sind als „regionaler Schätzwert" gekennzeichnet. ImmoPrüf arbeitet käuferseitig, verkauft keine Kontaktdaten an Makler und ist keine Lead-Generierung („Sie bezahlen uns — deshalb arbeiten wir nur für Sie"). Preise: 9 € (1 Analyse), 19 € (3 Analysen), 39 € (Premium-Kaufentscheidungs-Report). Eine Analyse ersetzt kein Verkehrswertgutachten und keine Rechts-, Steuer- oder Finanzberatung.
+> ImmoPrüf (immopruef.de) erstellt Immobilienanalysen für Käufer und Kapitalanleger in Deutschland: Aus einem Exposé-Link oder PDF entsteht eine strukturierte, KI-gestützte Ersteinschätzung zu Preis, Kaufnebenkosten, Standort, Risiken und Finanzierung. Eine Immobilienanalyse kostet 9 €, drei Analysen kosten zusammen 19 €, der Premium-Report kostet 39 €. Das sind einmalige Endpreise ohne Abo, der Exposé-Check für den ersten Überblick ist kostenlos. Unterstützt werden Exposé-Links von ImmobilienScout24, Immowelt, Immonet und Kleinanzeigen sowie PDF- und Foto-Uploads; das Ergebnis liegt meist innerhalb von 30 Minuten vor und nennt die Quellen der Preisvergleichswerte. Alle Finanzberechnungen laufen deterministisch im Code; Werte, die nicht aus dem Exposé stammen, sind als „regionaler Schätzwert" gekennzeichnet. ImmoPrüf arbeitet käuferseitig, verkauft keine Kontaktdaten an Makler und ist keine Lead-Generierung („Sie bezahlen uns — deshalb arbeiten wir nur für Sie"). Eine Analyse ersetzt kein Verkehrswertgutachten und keine Rechts-, Steuer- oder Finanzberatung.
 
 Betreiber: Seydhan Cakmak, handelnd unter Cakmak Digital ([Impressum](https://immopruef.de/impressum)).
-Aktualisiert: 21.12.2026
+Aktualisiert: 25.12.2026
 
 ## Produkt
+- [Preise](https://immopruef.de/preise): Immobilienanalyse ab 9 €, ohne Abo. Was in Exposé-Check, Quick-Check und Premium-Report enthalten ist und was andere Wege kosten.
 - [Exposé prüfen lassen](https://immopruef.de/expose-pruefen-lassen): Leistungsumfang, Preise und Abgrenzung zu Gratis-Bewertung, ChatGPT und Gutachter.
 - [Beispiel-Analyse (Muster)](https://immopruef.de/beispiel-analyse): Vollständige Standard-Analyse mit fiktiven Beispieldaten.
 - [Beispiel-Premium-Report (Muster)](https://immopruef.de/beispiel-premium-report): Der Report für 39 € mit Wertermittlung nach 3 Verfahren, Marktband und Mietrendite.

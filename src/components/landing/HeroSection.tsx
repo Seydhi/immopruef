@@ -47,10 +47,11 @@ export default function HeroSection({ onCta }: HeroSectionProps) {
       {/* Definitionssatz: eine in sich geschlossene Aussage darüber, was ImmoPrüf ist
           (für Leser und für KI-Suchsysteme zitierbar). Bewusst klein und unter dem CTA. */}
       <p className="text-ink-light text-[13px] max-w-2xl mx-auto mt-6 leading-relaxed">
-        ImmoPrüf (immopruef.de) ist ein Online-Tool für Immobilienkäufer und Kapitalanleger in Deutschland, das aus einem
-        Exposé-Link oder PDF eine strukturierte, KI-gestützte Ersteinschätzung zu Preis, Kaufnebenkosten, Standort,
-        Risiken und Finanzierung erstellt (ab {PREIS.einzel}, Premium-Report {PREIS.premium}), käuferseitig und ohne Weitergabe von Daten
-        an Makler.
+        ImmoPrüf (immopruef.de) erstellt Immobilienanalysen für Käufer und Kapitalanleger in Deutschland: Aus einem
+        Exposé-Link oder PDF entsteht eine KI-gestützte Ersteinschätzung zu Preis, Kaufnebenkosten, Standort, Risiken und
+        Finanzierung. Eine Immobilienanalyse kostet {PREIS.einzel}, drei kosten {PREIS.dreier}, der Premium-Report {PREIS.premium}, ohne Abo.
+        ImmoPrüf arbeitet nur für Käufer und gibt keine Daten an Makler weiter.{' '}
+        <a href="/preise" className="underline underline-offset-2 hover:text-ink-mid">Alle Preise</a>
       </p>
     </section>
   )

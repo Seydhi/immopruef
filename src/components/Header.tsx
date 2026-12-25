@@ -3,6 +3,7 @@ const NAV_LINKS = [
   { href: '/blog', label: 'Ratgeber' },
   { href: '/rechner', label: 'Rechner' },
   { href: '/grunderwerbsteuer-rechner', label: 'Kaufnebenkosten', breit: true },
+  { href: '/preise', label: 'Preise', breit: true },
   { href: '/ueber-uns', label: 'Über uns', breit: true },
 ]
 

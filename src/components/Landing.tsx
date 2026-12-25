@@ -28,7 +28,7 @@ function linkAusAdresse(): string {
 export default function Landing() {
   useSEO({
     title: `ImmoPrüf: Immobilie vor dem Kauf prüfen, ab ${PREIS.einzel}`,
-    description: `Immobilie vor dem Kauf prüfen lassen: Preisvergleich, Nebenkosten, Risiken und Verhandlungsschreiben aus Link oder PDF. Ab ${PREIS.einzel}, Sofort-Check kostenlos.`,
+    description: `Immobilienanalyse vor dem Kauf ab ${PREIS.einzel}: Preisvergleich, Nebenkosten, Risiken und Verhandlungsschreiben aus Link oder PDF. Ohne Abo, Exposé-Check kostenlos.`,
     canonical: 'https://immopruef.de/',
     type: 'website',
     jsonLd: [

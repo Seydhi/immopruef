@@ -5,6 +5,8 @@ export const STAND_TEXT = '13. Dezember 2026'
 /** Seiten, deren Zahlen an einem anderen Tag geprüft wurden, geben ihren eigenen Stand mit */
 export interface Stand { iso: string; text: string }
 export const STAND_PREISE: Stand = { iso: '2026-12-21', text: '21. Dezember 2026' }
+/** Preise anderer Anbieter, nachgesehen für die Seite /preise */
+export const STAND_ANBIETER: Stand = { iso: '2026-12-25', text: '25. Dezember 2026' }
 
 export interface Quelle { label: string; url: string }
 
