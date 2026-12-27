@@ -93,14 +93,14 @@ const spiele = (schlag, ab, n, db, { hall = 0.5, auf = 0 } = {}) => {
 
 // ---------- Stimme: jeder Satz landet auf seinem Text im Bild
 
-const klick = T.knopf + AB.klick, rot = (i) => T.klartext + i * FLOSKEL + SCHRIFT - 3
+const klick = T.knopf + AB.klick, rot = (i) => T.klartext + FLOSKEL[i] + SCHRIFT - 3
 /** Satz, erstes Bild, spätestes Ende, wahlweise dB lauter oder leiser. Passt ein Satz nicht, wird er leicht beschleunigt. */
 const gesprochen = [], SAETZE = [
-  ['Für das hier?', T.bad + 14, T.bad + 48], ['Aha.', T.bad + 50, T.knopf + 3, 2], ['Bitte nicht klicken.', T.knopf + 5, klick - 3],
-  ['Der Handwerker sind Sie.', rot(0), rot(1) - 1], ['Viel zu tun.', rot(1), rot(2) - 3, 3], ['Ohrstöpsel mitbringen?', rot(2), rot(3) - 3], ['Bitte nicht nachrechnen.', rot(3) - 10, T.preis + 1],
-  ['Zu spät.', T.preis + 5, T.preis + AB.teurer + 2, 1.5], ['43 Prozent teurer.', T.preis + AB.teurer + 3, T.eimer + 6, -1.5], ['Der Eimer ist inklusive.', T.eimer + 10, T.fehlt - 13],
-  ['Und was fehlt?', T.fehlt + 2, T.fehlt + AB.ups - 6], ['Ups.', T.fehlt + AB.ups + 2, T.fragen - 3, 1.5], ['Viel Spaß beim Antworten!', T.fragen + AB.antworten - 2, T.ende],
-  ['Okay.', T.ende + 1, T.ende + 19, 2], ['Jetzt dürfen Sie klicken.', T.ende + 21, T.ende + AB.endklick],
+  ['Für das hier?', T.bad + 12, T.bad + 46], ['Aha.', T.bad + 54, T.knopf - 3, 2], ['Bitte nicht klicken.', T.knopf + 6, klick - 3],
+  ['Der Handwerker sind Sie.', rot(0) - 3, rot(1) - 10], ['Viel zu tun.', rot(1), rot(2) - 10, 3], ['Ohrstöpsel mitbringen?', rot(2), rot(3) - 12], ['Bitte nicht nachrechnen.', rot(3) - 2, T.preis - 4],
+  ['Zu spät.', T.preis + 6, T.preis + AB.teurer - 3, 1.5], ['43 Prozent teurer.', T.preis + AB.teurer + 6, T.eimer, -1.5], ['Der Eimer ist inklusive.', T.eimer + 10, T.fehlt - 13],
+  ['Und was fehlt?', T.fehlt + 2, T.fehlt + AB.ups - 6], ['Ups.', T.fehlt + AB.ups + 2, T.fragen - 3, 1.5], ['Viel Spaß beim Antworten!', T.fragen + AB.antworten - 2, T.ende - 8],
+  ['Okay.', T.ende + 1, T.ende + 19, 2], ['Jetzt dürfen Sie klicken.', T.ende + AB.duerfen + 5, T.ende + AB.endklick - 3],
 ]
 const sprich = async () => {
   const klang = 'highpass=f=85,equalizer=f=260:t=q:w=1:g=-2,equalizer=f=3600:t=q:w=0.9:g=3,acompressor=threshold=-22dB:ratio=3:attack=4:release=90,deesser=i=0.3'
@@ -142,7 +142,7 @@ effekt(klick + 2, 'einschlag', 3, { hall: 0.3 })
 effekt(klick + 12, 'wusch', 0, { spitzeAuf: true })
 // Rotstift: jede Floskel landet, wird gestrichen und übersetzt
 for (let i = 0; i < 4; i++) {
-  const b = T.klartext + i * FLOSKEL
+  const b = T.klartext + FLOSKEL[i]
   effekt(b, 'stempel', 0, { duck: 3 })
   effekt(b + STRICH, 'filzstift', stimmdatei ? -1 : 2, { lage: 0.2, tempo: [1, 1.06, 0.95, 1.1][i], duck: 4 })
   effekt(b + SCHRIFT, 'kritzeln', stimmdatei ? -5 : -2, { lage: -0.2, tempo: [1, 0.95, 1.07, 1][i], dauer: 0.45 })
@@ -177,7 +177,7 @@ if (musikdatei) {
   musik = { k, start: (einsatz / dehnung) * R, v: 0.16 / (mittel(huelle(k, 400)) + 1e-9) }
   console.log(`Musik: ${bpm.toFixed(1)} Schläge je Minute, auf ${(1800 / SCHLAG).toFixed(1)} gezogen (${((dehnung - 1) * 100).toFixed(1)} %), Einsatz bei ${einsatz.toFixed(2)} s`)
   const schlag = (bild) => bild / SCHLAG
-  spiele(0, -6, schlag(klick), 3, { hall: 0 })                             // Vorspiel bis zum Klick
+  spiele(0, -1 - schlag(klick), schlag(klick), 3, { hall: 0 })                             // Vorspiel bis zum Klick
   spiele(schlag(klick), -1, schlag(T.eimer - klick), 0)                    // Auftakt auf dem Klick, voller Beat ab der ersten Floskel, Schluss beim Eimer
   spiele(schlag(T.fehlt), 12, 10, 0)                                       // zurück bis zum Schlussschlag vor „Jetzt dürfen Sie klicken“
 } else console.log('Ohne Musik gemischt, keine Datei namens', musikname)

@@ -188,15 +188,15 @@ const Klartext: React.FC = () => {
   const hoch = SICHT.h / (920 / fenster.w)
   const roll = folge(frame, FLOSKELN.flatMap(({ stelle }, i): [number, number][] => {
     const r = stelle.y + stelle.h / 2 - hoch / 2
-    return i ? [[i * FLOSKEL - 1, FLOSKELN[i - 1].stelle.y + FLOSKELN[i - 1].stelle.h / 2 - hoch / 2], [i * FLOSKEL + 8, r]] : [[0, r]]
+    return i ? [[FLOSKEL[i] - 1, FLOSKELN[i - 1].stelle.y + FLOSKELN[i - 1].stelle.h / 2 - hoch / 2], [FLOSKEL[i] + 8, r]] : [[0, r]]
   }))
   return (
-    <Nacht wackelt={FLOSKELN.map((_, i) => Math.round(i * FLOSKEL))}>
+    <Nacht wackelt={FLOSKEL.slice(0, 4)}>
       <Etikett style={{ left: 80, top: 214 }}>Im Exposé steht</Etikett>
       {FLOSKELN.map(({ steht, heisst, gross = 112 }, i) => {
         const zeilen = steht.split('\n').length
         return (
-          <Sequence key={steht} from={i * FLOSKEL} durationInFrames={FLOSKEL} layout="none">
+          <Sequence key={steht} from={FLOSKEL[i]} durationInFrames={FLOSKEL[i + 1] - FLOSKEL[i]} layout="none">
             <Zettel ab={0} text={steht} groesse={72} strich={STRICH} style={{ position: 'absolute', left: 76, top: 274 }} />
             <Rotstift ab={SCHRIFT} text={heisst} tempo={5} groesse={zeilen > 1 ? 104 : gross} style={{ position: 'absolute', left: 86, top: zeilen > 1 ? 494 : 436 }} />
           </Sequence>
@@ -204,7 +204,7 @@ const Klartext: React.FC = () => {
       })}
       <Etikett style={{ left: 80, top: 800 }}>ImmoPrüf übersetzt</Etikett>
       <Fenster y={SICHT.y} h={SICHT.h} roll={roll}>
-        {(s) => FLOSKELN.map(({ steht, stelle }, i) => <Highlight key={steht} box={stelle} from={i * FLOSKEL + 10} to={(i + 1) * FLOSKEL - 4} scale={s} pad={9} />)}
+        {(s) => FLOSKELN.map(({ steht, stelle }, i) => <Highlight key={steht} box={stelle} from={FLOSKEL[i] + 10} to={FLOSKEL[i + 1] - 4} scale={s} pad={9} />)}
       </Fenster>
     </Nacht>
   )
@@ -293,19 +293,19 @@ const Ende: React.FC = () => {
     <AbsoluteFill style={{ background: C.green, overflow: 'hidden' }}>
       <div style={{ position: 'absolute', right: -260, top: 420, width: 1100, height: 1100, borderRadius: '50%', background: 'radial-gradient(circle, rgba(212,184,122,.28), rgba(212,184,122,0) 70%)' }} />
       <Rums ab={0} style={{ position: 'absolute', left: 80, top: 214 }}><Rotstift ab={-99} text="Okay." groesse={150} farbe={C.goldLight} /></Rums>
-      <Rums ab={11} style={{ ...titel, top: 412, fontSize: 136, letterSpacing: -3.5 }}>{'Jetzt dürfen\nSie klicken.'}</Rums>
-      <div style={{ position: 'absolute', left: 80, top: 790, display: 'flex', alignItems: 'center', gap: 44, opacity: p(20), transform: `translateY(${(1 - p(20)) * 40}px)` }}>
+      <Rums ab={AB.duerfen} style={{ ...titel, top: 412, fontSize: 136, letterSpacing: -3.5 }}>{'Jetzt dürfen\nSie klicken.'}</Rums>
+      <div style={{ position: 'absolute', left: 80, top: 790, display: 'flex', alignItems: 'center', gap: 44, opacity: p(29), transform: `translateY(${(1 - p(29)) * 40}px)` }}>
         <div style={{ position: 'relative', width: 230, height: 230, borderRadius: 52, background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: `0 0 0 ${puls * 44}px rgba(212,184,122,${0.5 * (1 - puls)}), 0 26px 60px rgba(0,0,0,.35)`, transform: `scale(${druck})` }}>
           <Img src={staticFile('logo-c.png')} style={{ width: 164, height: 164 }} />
-          <Zeiger x={folge(frame, [[26, 420], [AB.endklick - 2, 138]])} y={folge(frame, [[26, 330], [AB.endklick - 2, 132]])} klick={AB.endklick} von={26} bis={999} scale={0.62} />
+          <Zeiger x={folge(frame, [[36, 420], [AB.endklick - 2, 138]])} y={folge(frame, [[36, 330], [AB.endklick - 2, 132]])} klick={AB.endklick} von={36} bis={999} scale={0.62} />
         </div>
         <div style={{ color: '#fff', fontFamily: body, fontWeight: 700, fontSize: 62, lineHeight: 1.14, letterSpacing: -1 }}>ImmoPrüf<br />für Chrome<div style={{ fontWeight: 500, fontSize: 38, letterSpacing: 0, color: C.goldLight, marginTop: 12 }}>Kostenlos, ohne Anmeldung</div></div>
       </div>
-      <div style={{ position: 'absolute', left: 80, top: 1110, opacity: p(28), transform: `translateY(${(1 - p(28)) * 30}px)` }}>
+      <div style={{ position: 'absolute', left: 80, top: 1110, opacity: p(37), transform: `translateY(${(1 - p(37)) * 30}px)` }}>
         <div style={{ width: 'fit-content', fontFamily: body, fontWeight: 700, fontSize: 70, letterSpacing: -1, color: C.green, background: '#fff', padding: '22px 48px 26px', borderRadius: 22 }}>immopruef.de</div>
         <div style={{ fontFamily: body, fontSize: 38, lineHeight: 1.4, color: '#fff', marginTop: 26 }}>Am Handy: Exposé-Text dort einfügen.</div>
       </div>
-      <div style={{ position: 'absolute', left: 80, right: 150, top: 1420, fontFamily: body, fontSize: 25, lineHeight: 1.45, color: 'rgba(255,255,255,.72)', opacity: p(28) }}>Angebot frei erfunden. Vergleichswert: Durchschnitt aus 250 Verkäufen von Reihenmittelhäusern in Köln 2025, Gutachterausschüsse NRW. Kein Gutachten. Chrome ist eine Marke von Google LLC.</div>
+      <div style={{ position: 'absolute', left: 80, right: 150, top: 1420, fontFamily: body, fontSize: 25, lineHeight: 1.45, color: 'rgba(255,255,255,.72)', opacity: p(37) }}>Angebot frei erfunden. Vergleichswert: Durchschnitt aus 250 Verkäufen von Reihenmittelhäusern in Köln 2025, Gutachterausschüsse NRW. Kein Gutachten. Chrome ist eine Marke von Google LLC.</div>
     </AbsoluteFill>
   )
 }
