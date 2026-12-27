@@ -379,7 +379,7 @@ export default function SofortCheck() {
             width={1360}
             height={1000}
             loading="lazy"
-            alt="Fenster der ImmoPrüf-Erweiterung neben einem Beispielangebot: 4.462 € je m², 22 % mehr als der Durchschnitt in Neuss"
+            alt="Fenster der ImmoPrüf-Erweiterung neben einem Beispielangebot: Dieses Angebot 4.462 € pro m², üblich in Neuss 3.670 € pro m²"
             className="w-full h-auto rounded-xl border border-ink/15"
           />
           <figcaption className="mt-1.5 text-[12px] text-ink-light">Beispiel mit frei erfundenem Angebot</figcaption>
