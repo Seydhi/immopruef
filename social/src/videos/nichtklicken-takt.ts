@@ -1,4 +1,4 @@
-// Takt des Reels „Bitte nicht klicken“: Bild (NichtKlicken.tsx) und Ton (scripts/ton-nichtklicken.mjs) richten sich beide danach.
+// Takt des Reels „Bitte nicht klicken“: Bild (NichtKlicken.tsx) und Ton (scripts/ton-mischen.mjs) richten sich beide danach.
 // 80 Schläge je Minute, bei 30 Bildern je Sekunde also 22,5 Bilder je Schlag.
 export const SCHLAG = 22.5
 

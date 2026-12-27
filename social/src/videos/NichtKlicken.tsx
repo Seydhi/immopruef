@@ -12,7 +12,7 @@ import aufnahme from '../nichtklicken.json'
 // Das Angebot ist erfunden (public/expose/floskelhaus.html). Preise, Erklärungen und Lücken zeigt das echte Fenster
 // der Erweiterung dazu. Der Rotstift fasst sie nur frecher zusammen. Vor dem Rendern einmal ausführen:
 //   node scripts/capture-erweiterung.mjs public/expose/floskelhaus.html ../dist-erweiterung/chrome nichtklicken
-//   node scripts/ton-nichtklicken.mjs
+//   node scripts/ton-mischen.mjs public/ton/roh public/ton/nicht-klicken.wav musik-a public/ton/stimmen/julian.mp3   (Klänge und Stimme: scripts/ton-klaenge.json)
 
 const stift = loadFont('normal', { weights: ['400'], subsets: ['latin'] }).fontFamily
 const NACHT = '#0f1f19', ROT = '#ff5440'
