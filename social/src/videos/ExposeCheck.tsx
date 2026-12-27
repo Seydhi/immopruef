@@ -51,7 +51,7 @@ export const ExposeCheck: React.FC = () => {
       <Caption from={445} to={615} kicker="Warnsignal 3 / 3" title="„Charme vergangener Jahrzehnte“" sub="Heißt oft: Das Bad ist alt. Komplett neu kostet es meist 12.000 bis 20.000 €." />
       <Caption from={632} to={690} title="Das prüft ImmoPrüf für Sie." sub="Link oder PDF einfügen, Ersteinschätzung per E-Mail." />
       <Footnote text="Beispiel-Exposé · Adresse, Anbieter und Angaben frei erfunden" from={30} to={690} />
-      <EndCard from={690} line1="Exposé prüfen lassen" line2="Ersteinschätzung ab 19 € · Ergebnis per E-Mail" />
+      <EndCard from={690} line1="Exposé prüfen lassen" line2="Ersteinschätzung ab 9 € · Ergebnis per E-Mail" />
       <Progress />
     </AbsoluteFill>
   )
