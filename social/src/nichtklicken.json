@@ -1,0 +1,121 @@
+{
+ "inserat": {
+  "datei": "shots/nk-inserat.png",
+  "w": 600,
+  "h": 880,
+  "preis": {
+   "x": 24,
+   "y": 552.8,
+   "w": 164.6,
+   "h": 37.8
+  }
+ },
+ "fenster": {
+  "w": 420,
+  "h": 3343,
+  "kacheln": [
+   {
+    "datei": "shots/nk-fenster-0.png",
+    "y": 0,
+    "h": 700
+   },
+   {
+    "datei": "shots/nk-fenster-1.png",
+    "y": 700,
+    "h": 700
+   },
+   {
+    "datei": "shots/nk-fenster-2.png",
+    "y": 1400,
+    "h": 700
+   },
+   {
+    "datei": "shots/nk-fenster-3.png",
+    "y": 2100,
+    "h": 700
+   },
+   {
+    "datei": "shots/nk-fenster-4.png",
+    "y": 2800,
+    "h": 543
+   }
+  ],
+  "marken": {
+   "preis": {
+    "x": 37,
+    "y": 277,
+    "w": 204.3,
+    "h": 27,
+    "text": "Der Preis im Vergleich"
+   },
+   "mehr": {
+    "x": 162.3,
+    "y": 430,
+    "w": 166.2,
+    "h": 21,
+    "text": "43 % teurer als üblich"
+   },
+   "handwerker": {
+    "x": 51,
+    "y": 816.5,
+    "w": 332,
+    "h": 80.3,
+    "text": "Renovierungsbedarf„Ideal für Handwerker.“Das steht schon im Angebot. Holen Sie vor dem Kauf Preise von Handwerkern ein."
+   },
+   "potenzial": {
+    "x": 51,
+    "y": 1040.9,
+    "w": 313.4,
+    "h": 59.1,
+    "text": "„viel Potenzial“Heißt oft: Hier ist viel zu tun. Die Kosten dafür tragen Sie."
+   },
+   "charme": {
+    "x": 51,
+    "y": 1115.1,
+    "w": 313.4,
+    "h": 59.1,
+    "text": "„Charme der 70er Jahre“Heißt oft: Vieles ist noch original. Planen Sie Geld für Erneuerungen ein."
+   },
+   "lage": {
+    "x": 51,
+    "y": 1263.6,
+    "w": 308.4,
+    "h": 59.1,
+    "text": "„verkehrsgünstiger Lage“Kann eine laute Straße oder Bahnstrecke bedeuten. Fahren Sie zu verschiedenen Zeiten hin."
+   },
+   "schnell": {
+    "x": 51,
+    "y": 1337.9,
+    "w": 310.7,
+    "h": 59.1,
+    "text": "„für Schnellentschlossene“Das soll Druck machen. Nehmen Sie sich Zeit für die Unterlagen."
+   },
+   "fehlt": {
+    "x": 37,
+    "y": 1488.6,
+    "w": 300.9,
+    "h": 27,
+    "text": "5 von 6 wichtigen Angaben fehlen"
+   },
+   "kopieren": {
+    "x": 58,
+    "y": 2246.8,
+    "w": 196,
+    "h": 18,
+    "text": "Fragen als Nachricht kopieren"
+   }
+  },
+  "knopf": {
+   "x": 37,
+   "y": 2234.8,
+   "w": 238,
+   "h": 42
+  },
+  "kopiert": {
+   "datei": "shots/nk-kopiert.png",
+   "y": 2228.8,
+   "h": 54
+  }
+ },
+ "nachricht": "Guten Tag,\n\nich interessiere mich für das Haus in Köln für 749.000 €. Vor einer Besichtigung habe ich noch einige Fragen:\n\n1. In welchem Jahr wurde das Gebäude errichtet, und was wurde seitdem wann modernisiert?\n2. Können Sie mir den vollständigen Energieausweis vorab schicken?\n3. Wann wurde die Heizung eingebaut und zuletzt gewartet?\n4. Wann wurden Dach und Fenster zuletzt erneuert?\n5. Wie lautet die genaue Adresse des Objekts?\n\nVielen Dank und freundliche Grüße"
+}

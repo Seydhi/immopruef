@@ -18,10 +18,10 @@ const T = { klick: 84, preis: 136, klartext: 262, fehlt: 372, fragen: 452, koste
 const LEISTE = 52, FENSTER = { x: 164, y: LEISTE + 4, w: 420, h: 600 }, SYMBOL = { x: 566, y: LEISTE / 2 }
 const GRUND = SCREEN.w / inserat.w
 const weich = Easing.bezier(0.65, 0, 0.35, 1)
-const grenzen = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const
+export const grenzen = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const
 
 /** Wert zwischen Stützstellen, weich angefahren und gebremst */
-const folge = (frame: number, stellen: [number, number][]) => {
+export const folge = (frame: number, stellen: [number, number][]) => {
   const i = stellen.findIndex(([f]) => frame < f)
   if (i === 0) return stellen[0][1]
   if (i < 0) return stellen[stellen.length - 1][1]
@@ -52,7 +52,7 @@ const ZEIGER: [number, number, number][] = [
 ]
 
 /** Mauszeiger mit Klickwelle, bleibt bei jeder Vergrößerung gleich groß */
-const Zeiger: React.FC<{ x: number; y: number; klick: number; von: number; bis: number; scale: number }> = ({ x, y, klick, von, bis, scale }) => {
+export const Zeiger: React.FC<{ x: number; y: number; klick: number; von: number; bis: number; scale: number }> = ({ x, y, klick, von, bis, scale }) => {
   const frame = useCurrentFrame()
   if (frame < von || frame > bis) return null
   const g = 74 / scale, d = frame - klick
@@ -109,6 +109,16 @@ const Browserfenster: React.FC = () => {
 }
 
 /** Die kopierte Nachricht, wie sie in der Zwischenablage liegt */
+export const Nachrichtenkarte: React.FC<{ text: string }> = ({ text }) => (
+  <div style={{ background: '#fff', borderRadius: 26, overflow: 'hidden', boxShadow: '0 30px 70px rgba(0,0,0,.4)' }}>
+    <div style={{ background: C.green, color: '#fff', fontFamily: body, fontWeight: 700, fontSize: 32, padding: '22px 34px', display: 'flex', alignItems: 'center', gap: 16 }}>
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke={C.goldLight} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12.5l5.2 5.2L20 7" /></svg>
+      Nachricht kopiert
+    </div>
+    <div style={{ whiteSpace: 'pre-line', fontFamily: body, fontSize: 28.5, lineHeight: 1.38, color: C.ink, padding: '28px 34px 34px' }}>{text}</div>
+  </div>
+)
+
 const Nachricht: React.FC = () => {
   const frame = useCurrentFrame()
   const { fps } = useVideoConfig()
@@ -119,13 +129,7 @@ const Nachricht: React.FC = () => {
   return (
     <>
       <div style={{ position: 'absolute', inset: 0, background: `rgba(26,26,24,${0.42 * rein * (1 - raus)})` }} />
-      <div style={{ position: 'absolute', left: 44, right: 44, top: 74, background: '#fff', borderRadius: 26, overflow: 'hidden', boxShadow: '0 30px 70px rgba(0,0,0,.4)', transform: `translateY(${(1 - rein + raus) * 1000}px) rotate(${(1 - rein) * 3}deg)` }}>
-        <div style={{ background: C.green, color: '#fff', fontFamily: body, fontWeight: 700, fontSize: 32, padding: '22px 34px', display: 'flex', alignItems: 'center', gap: 16 }}>
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke={C.goldLight} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12.5l5.2 5.2L20 7" /></svg>
-          Nachricht kopiert
-        </div>
-        <div style={{ whiteSpace: 'pre-line', fontFamily: body, fontSize: 28.5, lineHeight: 1.38, color: C.ink, padding: '28px 34px 34px' }}>{nachricht}</div>
-      </div>
+      <div style={{ position: 'absolute', left: 44, right: 44, top: 74, transform: `translateY(${(1 - rein + raus) * 1000}px) rotate(${(1 - rein) * 3}deg)` }}><Nachrichtenkarte text={nachricht} /></div>
     </>
   )
 }

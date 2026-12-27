@@ -29,7 +29,7 @@ export const Brand: React.FC<{ light?: boolean }> = ({ light }) => (
   <div style={{ position: 'absolute', left: 70, top: 70, display: 'flex', alignItems: 'center', gap: 16 }}>
     <Img src={staticFile(light ? 'logo-white.png' : 'logo-c.png')} style={{ width: 60, height: 60 }} />
     <div style={{ fontFamily: display, fontSize: 40, color: light ? '#fff' : C.green, fontWeight: 600 }}>
-      Immo<span style={{ color: C.gold }}> Prüf</span>
+      Immo<span style={{ color: C.gold }}>Prüf</span>
     </div>
   </div>
 )
