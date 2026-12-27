@@ -49,7 +49,7 @@ function applyOverlay(o, safeTop, safeBottom) {
     root.id = '__ov'
     root.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:2147483647;font-family:"DM Sans",system-ui,sans-serif'
     root.innerHTML =
-      '<div id="__cap" style="position:absolute;left:50%;transform:translateX(-50%);max-width:88%;background:#1a3c2a;color:#f7f5f0;' +
+      '<div id="__cap" style="position:absolute;left:50%;transform:translateX(-50%);box-sizing:border-box;width:max-content;max-width:92%;background:#1a3c2a;color:#f7f5f0;' +
       'font-size:21px;font-weight:700;line-height:1.25;padding:11px 18px;border-radius:14px;text-align:center;' +
       'box-shadow:0 6px 24px rgba(0,0,0,.28);border:1.5px solid rgba(201,168,76,.9);white-space:pre-line"></div>' +
       '<div id="__tap" style="position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;' +
@@ -163,7 +163,7 @@ const go = async (path) => {
 await card(
   `<div class="a gold" style="--d:.02;font-size:22px;font-weight:700;letter-spacing:.3px">Traumimmobilie gefunden?</div>
    <div class="a serif" style="--d:.14;font-size:47px;font-weight:600;line-height:1.12;margin-top:14px">Was verschweigt<br>das Exposé?</div>
-   <div class="a" style="--d:.36;font-size:21px;margin-top:22px;opacity:.9">Der Check in wenigen Minuten</div>`,
+   <div class="a" style="--d:.36;font-size:21px;margin-top:22px;opacity:.9">Ergebnis meist in 30 Minuten</div>`,
   2.6,
 )
 
@@ -209,7 +209,7 @@ await card(
      <div class="a" style="--d:.34"><span class="gold">✓</span> Marktdaten werden recherchiert</div>
      <div class="a" style="--d:.6"><span class="gold">✓</span> Kosten werden nachgerechnet</div>
    </div>
-   <div class="a" style="--d:.7;font-size:14px;opacity:.7;margin-top:22px">In echt dauert das wenige Minuten</div>`,
+   <div class="a" style="--d:.7;font-size:14px;opacity:.7;margin-top:22px">In echt dauert das meist rund 30 Minuten</div>`,
   2.4,
 )
 
