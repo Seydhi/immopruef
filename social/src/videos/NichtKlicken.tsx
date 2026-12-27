@@ -20,20 +20,20 @@ const { inserat, fenster, nachricht } = aufnahme
 const M = fenster.marken
 
 /** Kurzes Wackeln nach einem Einschlag */
-const wackeln = (frame: number, ab: number, staerke = 16) => {
+export const wackeln = (frame: number, ab: number, staerke = 16) => {
   const d = frame - ab, k = d < 0 || d > 9 ? 0 : staerke * (1 - d / 10) ** 2
   return `translate(${(random(`x${ab}/${d}`) - 0.5) * 2 * k}px, ${(random(`y${ab}/${d}`) - 0.5) * 2 * k}px)`
 }
 
 /** Knallt groß herein und sitzt nach fünf Bildern. ab < 0: steht schon da */
-const Rums: React.FC<{ ab: number; dreh?: number; style?: React.CSSProperties; children: React.ReactNode }> = ({ ab, dreh = 0, style, children }) => {
+export const Rums: React.FC<{ ab: number; dreh?: number; style?: React.CSSProperties; children: React.ReactNode }> = ({ ab, dreh = 0, style, children }) => {
   const d = useCurrentFrame() - ab
   if (d < 0) return null
   return <div style={{ ...style, transform: `rotate(${dreh}deg) scale(${interpolate(d, [0, 4, 7], [1.55, 0.97, 1], grenzen)})`, opacity: interpolate(d, [0, 2], [0.2, 1], grenzen) }}>{children}</div>
 }
 
 /** Handschrift mit rotem Stift, schreibt sich Zeile für Zeile */
-const Rotstift: React.FC<{ ab: number; text: string; groesse: number; dreh?: number; farbe?: string; tempo?: number; style?: React.CSSProperties }> = ({ ab, text, groesse, dreh = -3, farbe = ROT, tempo = 7, style }) => {
+export const Rotstift: React.FC<{ ab: number; text: string; groesse: number; dreh?: number; farbe?: string; tempo?: number; style?: React.CSSProperties }> = ({ ab, text, groesse, dreh = -3, farbe = ROT, tempo = 7, style }) => {
   const frame = useCurrentFrame()
   if (frame < ab) return null
   return (
@@ -66,7 +66,7 @@ const Zettel: React.FC<{ ab: number; text: string; groesse: number; strich?: num
 }
 
 /** Von Hand gezogener Kreis um eine Stelle */
-const Kreis: React.FC<{ ab: number; box: Box; dicke?: number }> = ({ ab, box: { x, y, w, h }, dicke = 9 }) => {
+export const Kreis: React.FC<{ ab: number; box: Box; dicke?: number }> = ({ ab, box: { x, y, w, h }, dicke = 9 }) => {
   const frame = useCurrentFrame()
   if (frame < ab) return null
   const px = (a: number, b: number) => `${x + w * a} ${y + h * b}`
@@ -75,7 +75,7 @@ const Kreis: React.FC<{ ab: number; box: Box; dicke?: number }> = ({ ab, box: { 
 }
 
 /** Pfeil von Hand: Bogen über den Punkt (mx, my), dann die Spitze */
-const Pfeil: React.FC<{ ab: number; von: [number, number]; mitte: [number, number]; nach: [number, number]; dicke?: number }> = ({ ab, von, mitte, nach, dicke = 10 }) => {
+export const Pfeil: React.FC<{ ab: number; von: [number, number]; mitte: [number, number]; nach: [number, number]; dicke?: number }> = ({ ab, von, mitte, nach, dicke = 10 }) => {
   const frame = useCurrentFrame()
   if (frame < ab) return null
   const w = Math.atan2(nach[1] - mitte[1], nach[0] - mitte[0]), l = dicke * 4.4
@@ -92,12 +92,12 @@ const Etikett: React.FC<{ style?: React.CSSProperties; children: React.ReactNode
   <div style={{ position: 'absolute', fontFamily: body, fontWeight: 700, fontSize: 30, letterSpacing: 2.5, textTransform: 'uppercase', color: C.goldLight, ...style }}>{children}</div>
 )
 
-/** Ausschnitt aus dem echten Fenster der Erweiterung, roll = oberste sichtbare Zeile in CSS-Pixeln */
-const Fenster: React.FC<{ y: number; h: number; roll: number; w?: number; style?: React.CSSProperties; children?: (scale: number) => React.ReactNode }> = ({ y, h, roll, w = 920, style, children }) => (
+/** Ausschnitt aus dem echten Fenster der Erweiterung, roll = oberste sichtbare Zeile in CSS-Pixeln, daten = Aufnahme */
+export const Fenster: React.FC<{ y: number; h: number; roll: number; w?: number; daten?: Pick<typeof fenster, 'w' | 'kacheln'>; style?: React.CSSProperties; children?: (scale: number) => React.ReactNode }> = ({ y, h, roll, w = 920, daten = fenster, style, children }) => (
   <div style={{ position: 'absolute', left: (W - w) / 2, top: y, width: w, height: h, borderRadius: 30, overflow: 'hidden', background: C.cream, boxShadow: '0 30px 80px rgba(0,0,0,.5), 0 0 0 8px rgba(255,255,255,.12)', ...style }}>
-    <div style={{ position: 'absolute', left: 0, top: 0, width: fenster.w, transformOrigin: '0 0', transform: `scale(${w / fenster.w}) translateY(${-roll}px)` }}>
-      {fenster.kacheln.map((k) => <Img key={k.datei} src={staticFile(k.datei)} style={{ position: 'absolute', left: 0, top: k.y, width: fenster.w, height: k.h }} />)}
-      {children?.(w / fenster.w)}
+    <div style={{ position: 'absolute', left: 0, top: 0, width: daten.w, transformOrigin: '0 0', transform: `scale(${w / daten.w}) translateY(${-roll}px)` }}>
+      {daten.kacheln.map((k) => <Img key={k.datei} src={staticFile(k.datei)} style={{ position: 'absolute', left: 0, top: k.y, width: daten.w, height: k.h }} />)}
+      {children?.(w / daten.w)}
     </div>
   </div>
 )

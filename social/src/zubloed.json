@@ -1,0 +1,128 @@
+{
+ "inserat": {
+  "datei": "shots/zb-inserat.png",
+  "w": 600,
+  "h": 850,
+  "preis": {
+   "x": 24,
+   "y": 472.9,
+   "w": 164.6,
+   "h": 37.8
+  },
+  "worte": {
+   "Liebhaberobjekt": {
+    "x": 24,
+    "y": 372.8,
+    "w": 248,
+    "h": 44
+   },
+   "sofort bezugsfrei": {
+    "x": 289.4,
+    "y": 372.8,
+    "w": 259.9,
+    "h": 44
+   }
+  }
+ },
+ "fenster": {
+  "w": 420,
+  "h": 2811,
+  "kacheln": [
+   {
+    "datei": "shots/zb-fenster-0.png",
+    "y": 0,
+    "h": 700
+   },
+   {
+    "datei": "shots/zb-fenster-1.png",
+    "y": 700,
+    "h": 700
+   },
+   {
+    "datei": "shots/zb-fenster-2.png",
+    "y": 1400,
+    "h": 700
+   },
+   {
+    "datei": "shots/zb-fenster-3.png",
+    "y": 2100,
+    "h": 700
+   },
+   {
+    "datei": "shots/zb-fenster-4.png",
+    "y": 2800,
+    "h": 11
+   }
+  ],
+  "marken": {
+   "preis": {
+    "x": 37,
+    "y": 235.5,
+    "w": 204.3,
+    "h": 27,
+    "text": "Der Preis im Vergleich"
+   },
+   "klartext": {
+    "x": 37,
+    "y": 711.3,
+    "w": 244.2,
+    "h": 27,
+    "text": "Maklersprache im Klartext"
+   },
+   "liebhaber": {
+    "x": 51,
+    "y": 795.3,
+    "w": 321.8,
+    "h": 59.1,
+    "text": "„Liebhaberobjekt“Schwer mit anderen Häusern zu vergleichen. Auch die Bank tut sich mit der Bewertung schwer."
+   },
+   "bezugsfrei": {
+    "x": 51,
+    "y": 869.5,
+    "w": 293.5,
+    "h": 38,
+    "text": "„sofort bezugsfrei“Steht wohl leer. Fragen Sie, seit wann und warum."
+   },
+   "fehlt": {
+    "x": 37,
+    "y": 999.1,
+    "w": 302.4,
+    "h": 27,
+    "text": "4 von 6 wichtigen Angaben fehlen"
+   },
+   "kopieren": {
+    "x": 58,
+    "y": 1617.6,
+    "w": 196,
+    "h": 18,
+    "text": "Fragen als Nachricht kopieren"
+   },
+   "kosten": {
+    "x": 37,
+    "y": 1802.9,
+    "w": 308.8,
+    "h": 27,
+    "text": "Was die Immobilie wirklich kostet"
+   },
+   "gesamt": {
+    "x": 310.5,
+    "y": 2023.4,
+    "w": 72.5,
+    "h": 24,
+    "text": "435.952 €"
+   }
+  },
+  "knopf": {
+   "x": 37,
+   "y": 1605.6,
+   "w": 238,
+   "h": 42
+  },
+  "kopiert": {
+   "datei": "shots/zb-kopiert.png",
+   "y": 1599.6,
+   "h": 54
+  }
+ },
+ "nachricht": "Guten Tag,\n\nich interessiere mich für das Haus in Essen für 389.000 €. Vor einer Besichtigung habe ich noch einige Fragen:\n\n1. Können Sie mir den vollständigen Energieausweis vorab schicken?\n2. Wann wurde die Heizung eingebaut und zuletzt gewartet?\n3. Wann wurden Dach und Fenster zuletzt erneuert?\n4. Wie lautet die genaue Adresse des Objekts?\n\nVielen Dank und freundliche Grüße"
+}

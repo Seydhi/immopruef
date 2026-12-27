@@ -1,4 +1,4 @@
-// Aufnahmen für die Videos „Erweiterung“ und „NichtKlicken“: node scripts/capture-erweiterung.mjs <demo-inserat.html> [Ordner der Erweiterung] [erweiterung|nichtklicken]
+// Aufnahmen für die Videos „Erweiterung“, „NichtKlicken“ und „ZuBloed“: node scripts/capture-erweiterung.mjs <demo-inserat.html> [Ordner der Erweiterung] [erweiterung|nichtklicken|zubloed]
 // Ohne zweiten Wert gilt dist-erweiterung/chrome (vorher im Hauptordner `npm run erweiterung`). Nimmt das erfundene Beispielangebot und das echte Fenster der
 // Erweiterung auf, dazu die Lage der Stellen, die das Video zeigt. Ergebnis: public/shots/erw-*.png und src/erweiterung.json (bei „nichtklicken“: nk-*.png und src/nichtklicken.json)
 import fs from 'node:fs'
@@ -10,7 +10,7 @@ const SOCIAL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'),
 const inseratDatei = process.argv[2]
 if (!inseratDatei) throw new Error('Pfad zum Beispielangebot fehlt')
 const puppeteer = createRequire(path.join(HAUPT, 'package.json'))('puppeteer')
-const NAME = process.argv[4] ?? 'erweiterung', VOR = { erweiterung: 'erw', nichtklicken: 'nk' }[NAME], HOCH = { erweiterung: 760, nichtklicken: 880 }[NAME]
+const NAME = process.argv[4] ?? 'erweiterung', VOR = { erweiterung: 'erw', nichtklicken: 'nk', zubloed: 'zb' }[NAME], HOCH = { erweiterung: 760, nichtklicken: 880, zubloed: 850 }[NAME]
 if (!VOR) throw new Error('Unbekannter Name: ' + NAME)
 const ziel = path.join(SOCIAL, 'public/shots'), DICHTE = 3, KACHEL = 700
 fs.mkdirSync(ziel, { recursive: true })
@@ -26,6 +26,12 @@ await inserat.goto(pathToFileURL(inseratDatei).href, { waitUntil: 'load' })
 const text = await inserat.evaluate(() => document.body.innerText)
 await inserat.screenshot({ path: path.join(ziel, VOR + '-inserat.png') })
 const preis = await inserat.evaluate(() => { const r = document.querySelector('.werte b').getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height } })
+
+/** Lage einzelner Wörter in der Überschrift, zum Anstreichen im Video */
+const worte = await inserat.evaluate((liste) => Object.fromEntries(liste.map((w) => {
+  const k = document.querySelector('h1').firstChild, i = k.data.toLowerCase().indexOf(w.toLowerCase()); if (i < 0) return [w, null]
+  const r = document.createRange(); r.setStart(k, i); r.setEnd(k, i + w.length); const q = r.getBoundingClientRect(); return [w, { x: q.x, y: q.y, w: q.width, h: q.height }]
+})), NAME === 'zubloed' ? ['Liebhaberobjekt', 'sofort bezugsfrei'] : [])
 
 // 2. Fenster der Erweiterung in voller Länge
 const p = await b.newPage()
@@ -67,6 +73,12 @@ const STELLEN = NAME === 'nichtklicken' ? {
   lage: '„verkehrsgünstiger Lage“\\s*Kann eine laute Straße oder Bahnstrecke bedeuten\\. Fahren Sie zu verschiedenen Zeiten hin\\.',
   schnell: '„für Schnellentschlossene“\\s*Das soll Druck machen\\. Nehmen Sie sich Zeit für die Unterlagen\\.',
   fehlt: '\\d von \\d wichtigen Angaben fehlen', kopieren: 'Fragen als Nachricht kopieren',
+} : NAME === 'zubloed' ? {
+  preis: 'Der Preis im Vergleich', klartext: 'Maklersprache im Klartext',
+  liebhaber: '„[^“]*Liebhaberobjekt“\\s*Schwer mit anderen Häusern zu vergleichen\\. Auch die Bank tut sich mit der Bewertung schwer\\.',
+  bezugsfrei: '„sofort bezugsfrei“\\s*Steht wohl leer\\. Fragen Sie, seit wann und warum\\.',
+  fehlt: '\\d von \\d wichtigen Angaben fehlen', kopieren: 'Fragen als Nachricht kopieren',
+  kosten: 'Was die Immobilie wirklich kostet', gesamt: '43\\d\\.\\d{3} €',
 } : {
   preis: 'Der Preis im Vergleich', mehr: '\\d+ % mehr', durchschnitt: '[\\d.]+ €/m² für [^,]+, \\d+ Verkäufe',
   klartext: 'Maklersprache im Klartext', potenzial: 'Heißt oft: Hier ist viel zu tun\\. Die Kosten dafür tragen Sie\\.',
@@ -88,7 +100,7 @@ await b.close()
 
 const rund = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === 'number' ? Math.round(v * 10) / 10 : v]))
 const daten = {
-  inserat: { datei: `shots/${VOR}-inserat.png`, w: 600, h: HOCH, preis: rund(preis) },
+  inserat: { datei: `shots/${VOR}-inserat.png`, w: 600, h: HOCH, preis: rund(preis), ...(NAME === 'zubloed' && { worte: Object.fromEntries(Object.entries(worte).map(([n, m]) => [n, rund(m)])) }) },
   fenster: { w: 420, h: hoehe, kacheln, marken: Object.fromEntries(Object.entries(marken).map(([n, m]) => [n, rund(m)])), knopf: rund(feld), kopiert: { datei: `shots/${VOR}-kopiert.png`, y: Math.round((feld.y - 6) * 10) / 10, h: Math.round((feld.h + 12) * 10) / 10 } },
   nachricht,
 }
