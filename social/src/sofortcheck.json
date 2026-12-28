@@ -1,0 +1,114 @@
+{
+ "w": 390,
+ "leer": {
+  "feld": {
+   "x": 45,
+   "y": 650.5,
+   "w": 300,
+   "h": 182
+  },
+  "knopf": {
+   "x": 45,
+   "y": 851.9,
+   "w": 300,
+   "h": 52.4
+  },
+  "kacheln": [
+   {
+    "datei": "shots/sc-leer-0.png",
+    "y": 0,
+    "h": 700
+   },
+   {
+    "datei": "shots/sc-leer-1.png",
+    "y": 700,
+    "h": 700
+   }
+  ]
+ },
+ "voll": {
+  "feld": {
+   "x": 45,
+   "y": 650.5,
+   "w": 300,
+   "h": 182
+  },
+  "knopf": {
+   "x": 45,
+   "y": 851.9,
+   "w": 300,
+   "h": 52.4
+  },
+  "kacheln": [
+   {
+    "datei": "shots/sc-voll-0.png",
+    "y": 0,
+    "h": 700
+   },
+   {
+    "datei": "shots/sc-voll-1.png",
+    "y": 700,
+    "h": 700
+   }
+  ]
+ },
+ "ergebnis": {
+  "h": 3853,
+  "ab": 949,
+  "kacheln": [
+   {
+    "datei": "shots/sc-ergebnis-0.png",
+    "y": 0,
+    "h": 700
+   },
+   {
+    "datei": "shots/sc-ergebnis-1.png",
+    "y": 700,
+    "h": 700
+   },
+   {
+    "datei": "shots/sc-ergebnis-2.png",
+    "y": 1400,
+    "h": 700
+   },
+   {
+    "datei": "shots/sc-ergebnis-3.png",
+    "y": 2100,
+    "h": 700
+   },
+   {
+    "datei": "shots/sc-ergebnis-4.png",
+    "y": 2800,
+    "h": 700
+   },
+   {
+    "datei": "shots/sc-ergebnis-5.png",
+    "y": 3500,
+    "h": 353
+   }
+  ],
+  "marken": {
+   "liebhaber": {
+    "x": 59,
+    "y": 1708.9,
+    "w": 265.4,
+    "h": 80.3,
+    "text": "„Liebhaberobjekt“Schwer mit anderen Häusern zu vergleichen. Auch die Bank tut sich mit der Bewertung schwer."
+   },
+   "bezugsfrei": {
+    "x": 59,
+    "y": 1804.3,
+    "w": 246.9,
+    "h": 59.1,
+    "text": "„sofort bezugsfrei“Steht wohl leer. Fragen Sie, seit wann und warum."
+   },
+   "gesamt": {
+    "x": 272.5,
+    "y": 3063.8,
+    "w": 72.5,
+    "h": 24,
+    "text": "435.952 €"
+   }
+  }
+ }
+}

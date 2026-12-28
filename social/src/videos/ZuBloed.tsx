@@ -4,21 +4,22 @@ import { loadFont } from '@remotion/google-fonts/CabinSketch'
 import { Brand } from '../components/Chrome'
 import { Highlight } from '../components/Screen'
 import { C, W, body, display } from '../brand'
-import { Zeiger, folge, grenzen } from './Erweiterung'
-import { Fenster, Kreis, Pfeil, Rotstift, Rums, wackeln } from './NichtKlicken'
-import { DAUER, DREI, EINS, ENDKLICK, ERLAUBT, FRAGE, HAKEN, KLICK, KNOPF, NOTE, T, WENDE, type Szene } from './zubloed-takt'
+import { folge, grenzen } from './Erweiterung'
+import { Kreis, Pfeil, Rotstift, Rums, wackeln } from './NichtKlicken'
+import { ADRESSE, DAUER, DREI, EINS, ENDKLICK, ERLAUBT, FRAGE, HAKEN, KLICK, KNOPF, NOTE, T, TEXT, WENDE, type Szene } from './zubloed-takt'
 import aufnahme from '../zubloed.json'
+import check from '../sofortcheck.json'
 
-// „Zu blöd, um ein Exposé zu checken?“: Schultest mit drei Fragen, null Punkten und der Erweiterung als Hilfsmittel.
-// Das Angebot ist erfunden (public/expose/liebhaberhaus.html). Antworten und Nebenkosten zeigt das echte Fenster der Erweiterung dazu.
+// „Zu blöd, um ein Exposé zu checken?“: Schultest mit drei Fragen, null Punkten und dem kostenlosen Sofort-Check als Hilfsmittel.
+// Das Angebot ist erfunden (public/expose/liebhaberhaus.html). Antworten und Nebenkosten zeigt der echte Sofort-Check auf immopruef.de dazu.
 // Vor dem Rendern einmal ausführen:
 //   node scripts/capture-erweiterung.mjs public/expose/liebhaberhaus.html ../dist-erweiterung/chrome zubloed
+//   node scripts/capture-sofortcheck.mjs
 //   node scripts/ton-mischen.mjs public/ton/roh public/ton/zu-bloed.wav musik-quiz-b public/ton/stimmen/julian-2d.mp3 --reel=zubloed   (Klänge und Stimme: scripts/ton-klaenge.json)
 
 const kreide = loadFont('normal', { weights: ['700'], subsets: ['latin'] }).fontFamily
 const TAFEL = '#1f3a2f', ROT = '#e3331d', BLAU = '#2547b8', GRUEN = '#1f8a4c', WEISS = '#f6f3e8'
-const { inserat, fenster } = aufnahme
-const M = fenster.marken
+const { inserat } = aufnahme
 
 // ---------- Untergründe
 
@@ -214,84 +215,111 @@ const Wende: React.FC = () => {
   )
 }
 
-// ---------- 6. Hilfsmittel erlaubt: ein Klick, drei Antworten
+// ---------- 6. Hilfsmittel erlaubt: der kostenlose Sofort-Check am Handy, drei Antworten
 
-const LEISTE = 52, SYMBOL = { x: 566, y: LEISTE / 2 }, AUSSCHNITT = { x: 70, y: 800, w: 940, h: 700 }
+const E = check.ergebnis.marken, LEISTE = 92, KANTE = 14
 const TREFFER = [
-  { stelle: M.liebhaber, kurz: 'Schwer zu bewerten' },
-  { stelle: M.bezugsfrei, kurz: 'Steht leer. Nachfragen!' },
-  { stelle: M.gesamt, kurz: '435.952 € statt 389.000 €' },
+  { stelle: E.liebhaber, kurz: 'Schwer zu bewerten' },
+  { stelle: E.bezugsfrei, kurz: 'Steht leer. Nachfragen!' },
+  { stelle: E.gesamt, kurz: '435.952 € statt 389.000 €' },
 ]
-const Hilfsmittel: React.FC = () => {
-  const frame = useCurrentFrame() + T.klick
-  const { fps } = useVideoConfig()
-  const klick = KLICK, offen = frame >= klick + 14
-  const zoom = folge(frame, [[T.klick, 1.5], [klick - 6, 2.2], [klick + 2, 2.2], [klick + 13, 1]])
-  const s = (AUSSCHNITT.w / inserat.w) * zoom, links = Math.min(inserat.w - AUSSCHNITT.w / s, SYMBOL.x - (AUSSCHNITT.w - 150) / s)
-  const auf = spring({ frame: frame - klick - 2, fps, config: { damping: 15, stiffness: 210 }, durationInFrames: 14 })
-  const weg: [number, number, number][] = [[T.klick + 6, 430, 220], [T.klick + 40, 500, 120], [klick - 3, SYMBOL.x + 2, SYMBOL.y + 3]]
-  const hoch = 860 / (920 / fenster.w), oben = M.klartext.y - 18, unten = M.gesamt.y - hoch * 0.6
-  const roll = folge(frame, [[klick + 14, oben], [HAKEN[1] + 10, oben], [HAKEN[2] - 6, unten]])
+
+/** Handy mit der echten Seite, läuft unten aus dem Bild. children bekommt den Maßstab und zeichnet in Seitenpunkten */
+const Handy: React.FC<{ x: number; y: number; w: number; roll: number; kacheln: { datei: string; y: number; h: number }[]; style?: React.CSSProperties; children?: (s: number) => React.ReactNode }> = ({ x, y, w, roll, kacheln, style, children }) => {
+  const s = (w - KANTE * 2) / check.w
   return (
-    <Tafel wackelt={[KLICK - T.klick, EINS - T.klick]}>
+    <div style={{ position: 'absolute', left: x, top: y, width: w, height: 1980 - y, background: '#111', borderRadius: '74px 74px 0 0', boxShadow: '0 30px 80px rgba(0,0,0,.55), 0 0 0 4px rgba(255,255,255,.16)', ...style }}>
+      <div style={{ position: 'absolute', left: KANTE, right: KANTE, top: KANTE, bottom: 0, borderRadius: '60px 60px 0 0', overflow: 'hidden', background: C.cream }}>
+        <div style={{ position: 'absolute', left: 0, top: LEISTE, transformOrigin: '0 0', transform: `scale(${s}) translateY(${-roll}px)` }}>
+          {kacheln.map((k) => <Img key={k.datei} src={staticFile(k.datei)} style={{ position: 'absolute', left: 0, top: k.y, width: check.w, height: k.h }} />)}
+          {children?.(s)}
+        </div>
+        <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: LEISTE, background: '#e6e8ec', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ width: '74%', height: 60, lineHeight: '58px', borderRadius: 30, background: '#fff', textAlign: 'center', fontFamily: body, fontWeight: 700, fontSize: 36, color: '#23272e' }}>immopruef.de</div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/** Fingerkuppe: drückt bei jedem Tipp und schlägt eine Welle */
+const Finger: React.FC<{ x: number; y: number; tipps: number[]; von: number; bis?: number; g: number }> = ({ x, y, tipps, von, bis = 9999, g }) => {
+  const frame = useCurrentFrame()
+  if (frame < von || frame > bis) return null
+  const druck = Math.min(...tipps.map((t) => interpolate(frame, [t - 4, t, t + 6], [1, 0.76, 1], grenzen))), welle = tipps.map((t) => frame - t).find((d) => d >= 0 && d < 16)
+  return (
+    <div style={{ position: 'absolute', left: x, top: y, width: 0, height: 0, opacity: interpolate(frame, [von, von + 5], [0, 1], grenzen) }}>
+      {welle !== undefined ? <div style={{ position: 'absolute', left: -g / 2, top: -g / 2, width: g, height: g, borderRadius: '50%', boxSizing: 'border-box', border: `${g * 0.09}px solid ${C.gold}`, transform: `scale(${1 + welle / 9})`, opacity: 1 - welle / 16 }} /> : null}
+      <div style={{ position: 'absolute', left: -g / 2, top: -g / 2, width: g, height: g, borderRadius: '50%', boxSizing: 'border-box', background: 'rgba(212,184,122,.62)', border: `${g * 0.06}px solid #fff`, boxShadow: '0 4px 14px rgba(0,0,0,.4)', transform: `scale(${druck})` }} />
+    </div>
+  )
+}
+
+const Hilfsmittel: React.FC = () => {
+  const lokal = useCurrentFrame(), frame = lokal + T.check
+  const { fps } = useVideoConfig()
+  const z = (bild: number) => bild - T.check, offen = frame >= KLICK + 3, voll = frame >= TEXT + 1
+  const auf = spring({ frame: lokal - 2, fps, config: { damping: 17, stiffness: 150 }, durationInFrames: 18 })
+  const oben = E.liebhaber.y - 92, unten = E.gesamt.y - 178
+  const roll = folge(frame, [[KLICK + 3, oben - 330], [KLICK + 16, oben], [HAKEN[1] + 12, oben], [HAKEN[2] - 4, unten]])
+  const { feld, knopf } = check.voll, einfuegen = { x: feld.x + 62, y: feld.y + 66 }
+  return (
+    <Tafel wackelt={[z(KLICK), z(EINS)]}>
       {offen ? (
         <>
           {TREFFER.map(({ kurz }, i) => (
-            <div key={kurz} style={{ position: 'absolute', left: 84, top: 218 + i * 112, height: 96, display: 'flex', alignItems: 'center', gap: 34, fontFamily: body, fontWeight: 700, fontSize: 60, letterSpacing: -1, color: frame >= HAKEN[i] ? '#fff' : 'rgba(255,255,255,.4)', whiteSpace: 'nowrap' }}>
-              <div style={{ position: 'relative', width: 74, height: 74, border: '6px solid currentColor', borderRadius: 12, boxSizing: 'border-box' }}><Zeichen ab={HAKEN[i] - T.klick} art="haken" farbe="#5fe39a" groesse={78} dicke={15} style={{ left: -4, top: -14 }} /></div>
+            <div key={kurz} style={{ position: 'absolute', left: 84, top: 218 + i * 108, height: 96, display: 'flex', alignItems: 'center', gap: 34, fontFamily: body, fontWeight: 700, fontSize: 60, letterSpacing: -1, color: frame >= HAKEN[i] ? '#fff' : 'rgba(255,255,255,.4)', whiteSpace: 'nowrap' }}>
+              <div style={{ position: 'relative', width: 74, height: 74, border: '6px solid currentColor', borderRadius: 12, boxSizing: 'border-box' }}><Zeichen ab={z(HAKEN[i])} art="haken" farbe="#5fe39a" groesse={78} dicke={15} style={{ left: -4, top: -14 }} /></div>
               {frame >= HAKEN[i] ? kurz : `Frage ${i + 1}`}
             </div>
           ))}
-          <Fenster y={640} h={860} roll={roll} daten={fenster}>
-            {(k) => TREFFER.map(({ stelle, kurz }, i) => <Highlight key={kurz} box={stelle} from={HAKEN[i] - T.klick - 4} to={i < 2 ? HAKEN[1] - T.klick + 14 : undefined} scale={k} pad={8} color={GRUEN} />)}
-          </Fenster>
-          <Stempel ab={DREI - T.klick} text="3 von 3" groesse={124} farbe={GRUEN} dreh={-7} style={{ left: 96, top: 1050 }} />
-          <Rums ab={EINS - T.klick} dreh={5} style={{ position: 'absolute', left: 600, top: 1090, width: 380, height: 380, borderRadius: '50%', background: '#fdfcf6', boxShadow: '0 26px 60px rgba(0,0,0,.4)' }}>
-            <Kreis ab={-99} box={{ x: 26, y: 24, w: 328, h: 332 }} dicke={16} />
-            <svg viewBox="0 0 100 100" width={230} height={230} style={{ position: 'absolute', left: 66, top: 74 }} fill="none" stroke={ROT} strokeWidth="15" strokeLinecap="round" strokeLinejoin="round"><path d="M22 44 C36 34 50 20 60 6 C58 36 55 66 52 96" /></svg>
+          <Handy x={80} y={590} w={860} roll={roll} kacheln={check.ergebnis.kacheln}>
+            {(s) => TREFFER.map(({ stelle, kurz }, i) => <Highlight key={kurz} box={stelle} from={z(HAKEN[i]) - 4} to={i < 2 ? z(HAKEN[1]) + 14 : undefined} scale={s} pad={7} color={GRUEN} />)}
+          </Handy>
+          <Stempel ab={z(DREI)} text="3 von 3" groesse={106} farbe={GRUEN} dreh={-7} style={{ left: 72, top: 1196, background: 'rgba(253,252,246,.94)', borderRadius: 20 }} />
+          <Rums ab={z(EINS)} dreh={5} style={{ position: 'absolute', left: 600, top: 1142, width: 360, height: 360, borderRadius: '50%', background: '#fdfcf6', boxShadow: '0 26px 60px rgba(0,0,0,.4)' }}>
+            <Kreis ab={-99} box={{ x: 24, y: 22, w: 312, h: 316 }} dicke={16} />
+            <svg viewBox="0 0 100 100" width={218} height={218} style={{ position: 'absolute', left: 62, top: 70 }} fill="none" stroke={ROT} strokeWidth="15" strokeLinecap="round" strokeLinejoin="round"><path d="M22 44 C36 34 50 20 60 6 C58 36 55 66 52 96" /></svg>
           </Rums>
         </>
       ) : (
         <>
-          <Kreide ab={2} text={'Unsere\nChrome-Erweiterung'} groesse={97} style={{ left: 80, top: 236 }} tempo={12} />
-          <div style={{ position: 'absolute', left: 80, top: 530, width: 900, height: 170, ...KARO, transform: 'rotate(-1.4deg)', boxShadow: '0 20px 50px rgba(0,0,0,.4)', borderRadius: 4 }}>
-            <div style={{ position: 'absolute', left: 36, top: 52, fontFamily: body, fontWeight: 700, fontSize: 54, color: C.ink }}>Hilfsmittel:</div>
-            <Rotstift ab={-99} text="keine" groesse={72} farbe={BLAU} dreh={-1} style={{ position: 'absolute', left: 366, top: 44 }} />
-            <svg viewBox="0 0 100 10" preserveAspectRatio="none" style={{ position: 'absolute', left: 350, top: 76, width: 220, height: 34, clipPath: `inset(-40% ${100 - interpolate(frame, [ERLAUBT - 8, ERLAUBT - 2], [0, 100], grenzen)}% -40% 0)` }}><path d="M0 6 C25 3 60 7 100 3 L99.6 6 C60 9 30 6 .4 9Z" fill={ROT} /></svg>
-            <Rotstift ab={ERLAUBT - T.klick} text="erlaubt!" groesse={76} farbe={ROT} dreh={-4} style={{ position: 'absolute', left: 586, top: 38 }} />
+          <Kreide ab={2} text="Unser kostenloser" groesse={96} style={{ left: 80, top: 222 }} tempo={10} />
+          <Kreide ab={12} text="Sofort-Check" groesse={158} farbe="#ffe14a" style={{ left: 78, top: 318 }} tempo={10} />
+          <div style={{ position: 'absolute', left: 80, top: 524, width: 860, height: 132, ...KARO, transform: 'rotate(-1.4deg)', boxShadow: '0 20px 50px rgba(0,0,0,.4)', borderRadius: 4 }}>
+            <div style={{ position: 'absolute', left: 36, top: 34, fontFamily: body, fontWeight: 700, fontSize: 50, color: C.ink }}>Hilfsmittel:</div>
+            <Rotstift ab={-99} text="keine" groesse={64} farbe={BLAU} dreh={-1} style={{ position: 'absolute', left: 332, top: 28 }} />
+            <svg viewBox="0 0 100 10" preserveAspectRatio="none" style={{ position: 'absolute', left: 318, top: 56, width: 196, height: 32, clipPath: `inset(-40% ${100 - interpolate(frame, [ERLAUBT - 8, ERLAUBT - 2], [0, 100], grenzen)}% -40% 0)` }}><path d="M0 6 C25 3 60 7 100 3 L99.6 6 C60 9 30 6 .4 9Z" fill={ROT} /></svg>
+            <Rotstift ab={z(ERLAUBT)} text="erlaubt!" groesse={66} farbe={ROT} dreh={-3} style={{ position: 'absolute', left: 538, top: 26 }} />
           </div>
-          <div style={{ position: 'absolute', left: AUSSCHNITT.x, top: AUSSCHNITT.y, width: AUSSCHNITT.w, height: AUSSCHNITT.h, borderRadius: 34, overflow: 'hidden', background: '#fff', boxShadow: '0 30px 80px rgba(0,0,0,.5), 0 0 0 8px rgba(255,255,255,.14)' }}>
-            <div style={{ position: 'absolute', left: 0, top: 0, transformOrigin: '0 0', transform: `scale(${s}) translateX(${-links}px)` }}>
-              <Img src={staticFile(inserat.datei)} style={{ position: 'absolute', left: 0, top: LEISTE, width: inserat.w, height: inserat.h }} />
-              <div style={{ position: 'absolute', left: 0, top: 0, width: inserat.w, height: LEISTE, background: '#e6e8ec', display: 'flex', alignItems: 'center', padding: '0 16px', boxSizing: 'border-box' }}>
-                <div style={{ marginLeft: 60, marginRight: 52, flex: 1, height: 32, lineHeight: '32px', borderRadius: 16, background: '#fff', color: '#555b66', fontFamily: body, fontSize: 15, paddingLeft: 16 }}>makler.example/expose/2711</div>
-              </div>
-              <div style={{ position: 'absolute', left: SYMBOL.x - 18, top: SYMBOL.y - 18, width: 36, height: 36, borderRadius: 9, background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Img src={staticFile('logo-c.png')} style={{ width: 26, height: 26 }} /></div>
-              {frame >= klick + 2 ? (
-                <div style={{ position: 'absolute', left: 164, top: LEISTE + 4, width: fenster.w, height: 600, borderRadius: 12, overflow: 'hidden', background: C.cream, boxShadow: '0 18px 44px rgba(0,0,0,.4), 0 0 0 1px rgba(0,0,0,.12)', transform: `scale(${0.4 + 0.6 * auf})`, transformOrigin: `${SYMBOL.x - 164}px ${SYMBOL.y - LEISTE}px` }}>
-                  <Img src={staticFile(fenster.kacheln[0].datei)} style={{ width: fenster.w, height: fenster.kacheln[0].h }} />
-                </div>
-              ) : null}
-              <Zeiger x={folge(frame, weg.map(([f, x]) => [f, x]))} y={folge(frame, weg.map(([f, , y]) => [f, y]))} klick={klick - T.klick} von={6} bis={DAUER.klick} scale={s / 1.5} />
-            </div>
-          </div>
+          <Handy x={110} y={694 + (1 - auf) * 900} w={760} roll={522} kacheln={voll ? check.voll.kacheln : check.leer.kacheln}>
+            {(s) => (
+              <>
+                {frame >= TEXT - 16 && !voll ? (
+                  <div style={{ position: 'absolute', left: einfuegen.x - 62, top: einfuegen.y - 24, width: 124, height: 48, lineHeight: '47px', borderRadius: 12, background: '#23272e', color: '#fff', textAlign: 'center', fontFamily: body, fontWeight: 700, fontSize: 21, boxShadow: '0 6px 18px rgba(0,0,0,.35)' }}>Einfügen</div>
+                ) : null}
+                {voll ? <div style={{ position: 'absolute', left: feld.x - 3, top: feld.y - 3, width: feld.w, height: feld.h, borderRadius: 12, border: `3px solid ${GRUEN}`, background: 'rgba(95,227,154,.35)', opacity: interpolate(frame, [TEXT + 1, TEXT + 14], [1, 0], grenzen) }} /> : null}
+                <Finger x={folge(frame, [[TEXT - 14, einfuegen.x + 110], [TEXT - 5, einfuegen.x + 26], [TEXT + 8, einfuegen.x + 26], [KLICK - 6, knopf.x + knopf.w * 0.72]])} y={folge(frame, [[TEXT - 14, einfuegen.y + 150], [TEXT - 5, einfuegen.y + 14], [TEXT + 8, einfuegen.y + 14], [KLICK - 6, knopf.y + knopf.h * 0.6]])} tipps={[z(TEXT), z(KLICK)]} von={z(TEXT) - 14} g={78 / s} />
+              </>
+            )}
+          </Handy>
         </>
       )}
-      <AbsoluteFill style={{ background: '#fff', opacity: interpolate(frame, [klick, klick + 1, klick + 6], [0, 0.8, 0], grenzen) }} />
+      <AbsoluteFill style={{ background: '#fff', opacity: interpolate(frame, [KLICK, KLICK + 2, KLICK + 8], [0, 0.8, 0], grenzen) }} />
     </Tafel>
   )
 }
 
-// ---------- 7. Schluss: Den Knopf finden Sie aber, oder?
+// ---------- 7. Schluss: kostenlos, die Adresse, der Knopf
 
 const Ende: React.FC = () => {
   const frame = useCurrentFrame()
   const { fps } = useVideoConfig()
   const p = (ab: number) => spring({ frame: frame - ab, fps, config: { damping: 200 }, durationInFrames: 12 })
-  const klick = ENDKLICK - T.ende, knopf = KNOPF - T.ende, puls = frame < klick && frame > knopf ? ((frame - knopf) % 20) / 20 : 0
+  const klick = ENDKLICK - T.ende, knopf = KNOPF - T.ende, adresse = ADRESSE - T.ende, puls = frame < klick && frame > knopf ? ((frame - knopf) % 20) / 20 : 0
   const druck = interpolate(frame, [klick - 2, klick + 1, klick + 6], [1, 0.93, 1], grenzen)
   const chip = (text: string) => (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '12px 28px 14px 22px', borderRadius: 99, background: 'rgba(255,255,255,.14)', fontFamily: body, fontWeight: 700, fontSize: 38, whiteSpace: 'nowrap', color: '#fff' }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 26px 14px 20px', borderRadius: 99, background: 'rgba(255,255,255,.14)', fontFamily: body, fontWeight: 700, fontSize: 36, whiteSpace: 'nowrap', color: '#fff' }}>
       <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#5fe39a" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"><path d="M4 13 L9.500 18.500 L20 6" /></svg>{text}
     </div>
   )
@@ -299,21 +327,23 @@ const Ende: React.FC = () => {
     <AbsoluteFill style={{ background: C.green, overflow: 'hidden' }}>
       <div style={{ position: 'absolute', right: -260, top: 420, width: 1100, height: 1100, borderRadius: '50%', background: 'radial-gradient(circle, rgba(212,184,122,.28), rgba(212,184,122,0) 70%)' }} />
       <Rums ab={0} style={{ position: 'absolute', left: 78, top: 212, fontFamily: display, fontWeight: 700, fontSize: 178, lineHeight: 1, letterSpacing: -6, color: '#fff' }}>Kostenlos.</Rums>
-      <div style={{ position: 'absolute', left: 80, top: 456, display: 'flex', alignItems: 'center', gap: 40, opacity: p(5), transform: `translateY(${(1 - p(5)) * 40}px)` }}>
-        <div style={{ width: 190, height: 190, borderRadius: 44, background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 26px 60px rgba(0,0,0,.35)' }}><Img src={staticFile('logo-c.png')} style={{ width: 136, height: 136 }} /></div>
-        <div style={{ color: '#fff', fontFamily: body, fontWeight: 700, fontSize: 70, lineHeight: 1.12, letterSpacing: -1.4 }}>ImmoPrüf<div style={{ fontWeight: 700, fontSize: 50, letterSpacing: -0.5, color: C.goldLight, marginTop: 6 }}>Unsere Chrome-Erweiterung</div></div>
+      <div style={{ position: 'absolute', left: 80, top: 440, width: 920, height: 176, borderRadius: 88, background: '#fff', boxShadow: '0 26px 60px rgba(0,0,0,.35)', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: p(8), transform: `translateY(${(1 - p(8)) * 40}px) scale(${interpolate(frame, [adresse, adresse + 5, adresse + 14], [1, 1.045, 1], grenzen)})` }}>
+        <div style={{ fontFamily: body, fontWeight: 700, fontSize: 84, letterSpacing: -2, color: C.green, whiteSpace: 'nowrap', marginTop: -8 }}>immopruef.de<span style={{ color: frame >= adresse ? ROT : C.green }}>/check</span></div>
       </div>
-      <div style={{ position: 'absolute', left: 80, top: 712, display: 'flex', gap: 18, opacity: p(12), transform: `translateY(${(1 - p(12)) * 30}px)` }}>{chip('Chrome')}{chip('Brave')}{chip('ohne Anmeldung')}</div>
-      <Rotstift ab={knopf} text={'Den Knopf finden\nSie aber, oder?'} groesse={96} farbe={C.goldLight} dreh={-3} tempo={14} style={{ position: 'absolute', left: 86, top: 862 }} />
-      <Pfeil ab={knopf + 26} von={[880, 990]} mitte={[1010, 1100]} nach={[930, 1176]} dicke={11} />
-      <Rums ab={8} style={{ position: 'absolute', left: 80, top: 1140, width: 'fit-content' }}>
-        <div style={{ position: 'relative', fontFamily: body, fontWeight: 700, fontSize: 62, letterSpacing: -1, color: C.green, background: '#fff', padding: '30px 54px 34px', borderRadius: 24, whiteSpace: 'nowrap', transform: `scale(${druck})`, boxShadow: `0 0 0 ${puls * 34}px rgba(212,184,122,${0.55 * (1 - puls)}), 0 26px 60px rgba(0,0,0,.3)` }}>
-          Zum Chrome Web Store
-          <Zeiger x={folge(frame, [[knopf + 14, 900], [klick - 3, 560]])} y={folge(frame, [[knopf + 14, 420], [klick - 3, 74]])} klick={klick} von={knopf + 14} bis={999} scale={0.62} />
+      <div style={{ position: 'absolute', left: 80, top: 664, display: 'flex', gap: 18, opacity: p(14), transform: `translateY(${(1 - p(14)) * 30}px)` }}>{chip('am Handy')}{chip('ohne Anmeldung')}{chip('sofort')}</div>
+      <Rotstift ab={knopf} text={'Den Knopf finden\nSie aber, oder?'} groesse={96} farbe={C.goldLight} dreh={-3} tempo={14} style={{ position: 'absolute', left: 86, top: 812 }} />
+      <Pfeil ab={knopf + 26} von={[850, 940]} mitte={[960, 1040]} nach={[800, 1126]} dicke={11} />
+      <Rums ab={20} style={{ position: 'absolute', left: 80, top: 1080, width: 'fit-content' }}>
+        <div style={{ position: 'relative', fontFamily: body, fontWeight: 700, fontSize: 66, letterSpacing: -1, color: C.green, background: '#fff', padding: '30px 58px 36px', borderRadius: 24, whiteSpace: 'nowrap', transform: `scale(${druck})`, boxShadow: `0 0 0 ${puls * 34}px rgba(212,184,122,${0.55 * (1 - puls)}), 0 26px 60px rgba(0,0,0,.3)` }}>
+          Kostenlos testen
+          <Finger x={folge(frame, [[knopf + 30, 760], [klick - 5, 520]])} y={folge(frame, [[knopf + 30, 380], [klick - 5, 92]])} tipps={[klick]} von={knopf + 30} g={96} />
         </div>
       </Rums>
-      <div style={{ position: 'absolute', left: 80, top: 1318, fontFamily: body, fontSize: 37, lineHeight: 1.4, color: '#fff', opacity: p(14) }}>Am Handy: Exposé-Text einfügen auf <b>immopruef.de</b></div>
-      <div style={{ position: 'absolute', left: 80, right: 150, top: 1412, fontFamily: body, fontSize: 25, lineHeight: 1.45, color: 'rgba(255,255,255,.72)', opacity: p(14) }}>Angebot frei erfunden. Nebenkosten für NRW: 6,5 % Grunderwerbsteuer, rund 2 % Notar und Grundbuch, 3,57 % Makler. Chrome ist eine Marke von Google LLC, Brave von Brave Software, Inc.</div>
+      <div style={{ position: 'absolute', left: 80, top: 1282, display: 'flex', alignItems: 'center', gap: 22, fontFamily: body, fontSize: 38, color: '#fff', whiteSpace: 'nowrap', opacity: p(26) }}>
+        <div style={{ width: 68, height: 68, borderRadius: 16, background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Img src={staticFile('logo-c.png')} style={{ width: 48, height: 48 }} /></div>
+        Am Computer auch als Chrome-Erweiterung
+      </div>
+      <div style={{ position: 'absolute', left: 80, right: 160, top: 1392, fontFamily: body, fontSize: 25, lineHeight: 1.45, color: 'rgba(255,255,255,.72)', opacity: p(26) }}>Angebot frei erfunden. Nebenkosten für NRW: 6,5 % Grunderwerbsteuer, rund 2 % Notar und Grundbuch, 3,57 % Makler. Chrome ist eine Marke von Google LLC.</div>
     </AbsoluteFill>
   )
 }
@@ -331,11 +361,11 @@ export const ZuBloed: React.FC = () => {
       {szene('frage3', <Aufgabenblatt i={2} />)}
       {szene('note', <Zeugnis />)}
       {szene('wende', <Wende />)}
-      {szene('klick', <Hilfsmittel />)}
+      {szene('check', <Hilfsmittel />)}
       {szene('ende', <Ende />)}
       <Brand light={!papier} />
       <Html5Audio src={staticFile('ton/zu-bloed.wav')} />
-      {frame < T.ende ? <div style={{ position: 'absolute', left: 80, top: 1560, fontFamily: body, fontSize: 26, color: papier ? 'rgba(26,26,24,.6)' : 'rgba(255,255,255,.66)' }}>Angebot frei erfunden</div> : null}
+      {frame < T.ende ? <div style={{ position: 'absolute', ...(frame < T.check ? { left: 80, top: 1560 } : { right: 80, top: 84 }), fontFamily: body, fontSize: 26, color: papier ? 'rgba(26,26,24,.6)' : 'rgba(255,255,255,.72)' }}>Angebot frei erfunden</div> : null}
     </AbsoluteFill>
   )
 }
