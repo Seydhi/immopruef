@@ -3,6 +3,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/check",
+      "destination": "/kostenloser-expose-check",
+      "permanent": false
+    },
+    {
       "source": "/blog/immobilie-bewerten-leitfaden",
       "destination": "/blog/angebotspreis-fair",
       "permanent": true

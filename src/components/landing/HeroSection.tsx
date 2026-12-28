@@ -19,16 +19,22 @@ export default function HeroSection({ onCta }: HeroSectionProps) {
       <p className="text-ink-light text-sm sm:text-base font-light max-w-xl mx-auto mb-8 leading-relaxed">
         Unabhängig vom Makler, mit Quellenangaben und klar markierten Schätzwerten.
       </p>
-      <button
-        onClick={onCta}
-        className="bg-green text-cream px-8 py-3.5 rounded-lg font-medium text-base hover:bg-green-mid active:scale-[0.98] transition-all shadow-sm"
-      >
-        Exposé jetzt prüfen, ab {PREIS.einzel}
-      </button>
-      <p className="mt-3 text-sm">
-        <a href="/kostenloser-expose-check" className="text-green underline underline-offset-4 hover:text-green-mid">
-          Oder zuerst kostenlos prüfen: Text aus dem Angebot einfügen, Ergebnis sofort sehen
+      <div className="mx-auto flex max-w-xs flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
+        <button
+          onClick={onCta}
+          className="border-2 border-green bg-green text-cream px-6 py-3 rounded-lg font-medium text-base hover:border-green-mid hover:bg-green-mid active:scale-[0.98] transition-all shadow-sm"
+        >
+          Exposé jetzt prüfen, ab {PREIS.einzel}
+        </button>
+        <a
+          href="/kostenloser-expose-check"
+          className="border-2 border-green bg-white text-green px-6 py-3 rounded-lg font-medium text-base hover:bg-green hover:text-cream active:scale-[0.98] transition-all"
+        >
+          Kostenlos testen
         </a>
+      </div>
+      <p className="mt-3 text-sm text-ink-mid">
+        Kostenlos: Text aus dem Angebot einfügen, Ergebnis sofort sehen, ohne Anmeldung
       </p>
       <div className="mt-6 flex items-center justify-center gap-6 text-xs text-ink-light">
         <span className="flex items-center gap-1.5">
