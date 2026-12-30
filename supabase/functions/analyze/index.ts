@@ -7,6 +7,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2'
 import Stripe from 'npm:stripe@17'
 import { STANDARD_SCHEMA, PREMIUM_SCHEMA } from './schema.ts'
 import { repariereFeldnamen } from './feldnamen.ts'
+import { fortsetzungVon, frageVon, mitFrage, ohneInternes, pausiert, type Fortsetzung } from './fortsetzung.ts'
 
 // ═══════════════════════════════════════════════════════════════
 // CORS
@@ -602,12 +603,12 @@ DAS premiumReport-Objekt MUSS im JSON enthalten sein. Es ist NICHT optional. Der
 // AI Provider Switch
 // ═══════════════════════════════════════════════════════════════
 
-// Seit 11.11.2026: Standard = Claude Sonnet 5.5 (2$/10$ pro MTok, Cache-Lesen 0,10$),
-// Premium = Claude Opus 5.5 (4$/20$ pro MTok). Beide: Thinking nicht abschaltbar
-// (adaptive), kein erzwungenes tool_choice, Effort explizit setzen (Opus-5.5-Default
+// Standard = Claude Sonnet 5.6 seit 30.12.2026 (2$/10$ pro MTok, Cache-Lesen 0,10$),
+// Premium = Claude Opus 5.5 seit 11.11.2026 (4$/20$ pro MTok). Beide: Thinking nicht
+// abschaltbar (adaptive), kein erzwungenes tool_choice, Effort explizit setzen (Default
 // ist medium). Per Env-Var ohne Deploy übersteuerbar (ANTHROPIC_MODEL /
 // ANTHROPIC_MODEL_PREMIUM), z. B. für einen schnellen Rückweg.
-const ANTHROPIC_MODEL = Deno.env.get('ANTHROPIC_MODEL') || 'claude-sonnet-5-5'
+const ANTHROPIC_MODEL = Deno.env.get('ANTHROPIC_MODEL') || 'claude-sonnet-5-6'
 const ANTHROPIC_MODEL_PREMIUM = Deno.env.get('ANTHROPIC_MODEL_PREMIUM') || 'claude-opus-5-5'
 // Structured Outputs (JSON-Schema-Zwang) — per Env abschaltbar; bei Schema-Fehlern
 // der API fällt die betroffene Analyse automatisch auf freies JSON zurück.
@@ -657,6 +658,7 @@ interface BatchMessage {
   content: Array<{ type: string; text?: string }>
   stop_reason?: string
   usage?: Record<string, unknown>
+  container?: { id?: string } | null
 }
 
 interface BatchResultEntry {
@@ -673,7 +675,7 @@ function buildMessageParams(
   structured: boolean,
   // Fortsetzung nach stop_reason "pause_turn": der pausierte Assistant-Inhalt wird
   // unverändert angehängt — die API setzt die Server-Tool-Schleife dann fort.
-  resumeContent?: unknown[]
+  resume?: Fortsetzung | null
 ): Record<string, unknown> {
   // Premium gets more web searches for deeper research
   const webSearchMaxUses = isPremium ? 28 : 12
@@ -704,29 +706,11 @@ function buildMessageParams(
     // userContent: Text-Block (URL-Fall) ODER document/image-Blöcke + Instruktions-
     // Text (PDF-/Foto-Upload). cache_control sitzt auf dem LETZTEN Block und cached
     // damit den gesamten Prefix inkl. der Dokumente.
-    messages: resumeContent?.length
-      ? [{ role: 'user', content: userContent }, { role: 'assistant', content: resumeContent }]
+    messages: resume
+      ? [{ role: 'user', content: userContent }, { role: 'assistant', content: resume.content }]
       : [{ role: 'user', content: userContent }],
+    ...(resume?.container ? { container: resume.container } : {}),
   }
-}
-
-// Max. Fortsetzungen eines pausierten Turns, bevor der normale Retry-Pfad greift.
-const MAX_CONTINUATIONS = 4
-
-type ContinueState = { n: number; content: unknown[] }
-const continueOf = (row: unknown): ContinueState | null => {
-  const c = (row as { result?: { _continue?: ContinueState } } | null)?.result?._continue
-  return c && Array.isArray(c.content) && c.content.length > 0 ? c : null
-}
-
-/** Interne Felder (pausierter Turn, Diagnose) gehören nicht in die Client-Antwort. */
-function publicRows<T extends { result?: unknown }>(rows: T[] | null | undefined): T[] {
-  return (rows || []).map((row) => {
-    const res = row.result as Record<string, unknown> | null | undefined
-    if (!res || typeof res !== 'object' || !('_continue' in res || '_debug_last_error' in res)) return row
-    const { _continue: _c, _debug_last_error: _d, ...rest } = res
-    return { ...row, result: Object.keys(rest).length ? rest : null }
-  })
 }
 
 async function submitBatch(
@@ -2037,7 +2021,7 @@ Deno.serve(async (req) => {
     const allDone = allAnalyses.every((a: { status: string }) => a.status === 'completed' || a.status === 'failed')
     if (allDone) {
       await supabase.from('orders').update({ status: 'completed' }).eq('id', order.id)
-      return jsonResponse({ order_status: 'completed', analyses: publicRows(allAnalyses) })
+      return jsonResponse({ order_status: 'completed', analyses: ohneInternes(allAnalyses) })
     }
 
     // ═══ Batch-Verarbeitung: Phase B (Ergebnisse abholen) → Phase A (submitten) ═══
@@ -2045,10 +2029,9 @@ Deno.serve(async (req) => {
     const systemPrompt = isPremium
       ? SYSTEM_PROMPT_STANDARD + SYSTEM_PROMPT_PREMIUM_ADDITION
       : SYSTEM_PROMPT_STANDARD
-    // Headroom für Sonnet-5-Tokenizer (~30% mehr Tokens) + Adaptive-Thinking-Anteil.
-    // Thinking-Tokens zählen gegen max_tokens — mit effort 'high' braucht Premium
-    // mehr Luft, sonst wird das JSON abgeschnitten (stop_reason max_tokens).
-    const maxTokens = isPremium ? 72000 : 32000
+    // Thinking und verworfene Schema-Versuche zählen gegen max_tokens. Zu wenig Luft
+    // schneidet das JSON ab (stop_reason max_tokens); nicht genutzte Tokens kosten nichts.
+    const maxTokens = isPremium ? 72000 : 64000
     const anthropicKeys_ = anthropicKeys()
     const appUrl = Deno.env.get('APP_URL') || 'https://immopruef.de'
 
@@ -2498,21 +2481,24 @@ ${kaeuferBlock(opts)}`,
           // Iterationslimit erreicht — KEIN Fehler und keine fertige Antwort. Inhalt
           // sichern und denselben Turn fortsetzen, ohne einen Retry zu verbrauchen.
           if (r.message.stop_reason === 'pause_turn') {
-            const prev = continueOf(a)
-            const n = (prev?.n ?? 0) + 1
-            if (n <= MAX_CONTINUATIONS) {
+            const weiter = pausiert(a, r.message)
+            if (weiter) {
               const prevErr = (a as unknown as { result?: { _debug_last_error?: unknown } }).result?._debug_last_error
               await supabase.from('analyses').update({
                 status: 'pending', batch_id: null, processing_started_at: null,
                 result: {
-                  _continue: { n, content: [...(prev?.content ?? []), ...r.message.content] },
+                  _continue: weiter,
                   ...(prevErr ? { _debug_last_error: prevErr } : {}),
                 },
               }).eq('id', a.id)
-              console.log(`Analyse ${a.id}: pause_turn → Fortsetzung ${n}/${MAX_CONTINUATIONS}`)
+              console.log(`Analyse ${a.id}: pause_turn → Fortsetzung ${weiter.n}`)
               continue
             }
-            lastError.detail = `pause_turn nach ${MAX_CONTINUATIONS} Fortsetzungen`
+            lastError.detail = 'pause_turn: zu viele Fortsetzungen'
+          } else if (r.message.stop_reason === 'schema_enforcement_failed') {
+            // Sonnet 5.6 / Opus 5.6: Antwort passt nicht zum Schema und ist unbrauchbar.
+            // Der Neustart läuft ohne Schema-Zwang.
+            lastError.schema_failed = true
           } else
           try {
             const parsed = extractClaudeJson(r.message) as Record<string, unknown>
@@ -2589,6 +2575,7 @@ ${kaeuferBlock(opts)}`,
     const pendings = ((afterB || []) as Row[]).filter((a) => a.status === 'pending')
     if (pendings.length > 0) {
       const requests: Array<{ custom_id: string; params: Record<string, unknown> }> = []
+      const fragen = new Map<string, Record<string, unknown>>()
       for (const a of pendings) {
         // Atomarer Claim — parallele Polls prallen ab
         const { data: claimed } = await supabase
@@ -2612,14 +2599,18 @@ ${kaeuferBlock(opts)}`,
         }
 
         try {
-          const userContent = hasFiles
-            ? await buildFileUserContent(a)
-            : [{ type: 'text', text: await buildUserMessage(a), cache_control: { type: 'ephemeral' } }]
+          const resume = fortsetzungVon(a)
+          const userContent = mitFrage(
+            hasFiles
+              ? await buildFileUserContent(a)
+              : [{ type: 'text', text: resume?.frage ?? await buildUserMessage(a), cache_control: { type: 'ephemeral' } }],
+            resume?.frage
+          )
           // Schema-Zwang nur, wenn die API ihn für diese Analyse nicht bereits abgelehnt hat
           const prevErr = (a as unknown as { result?: { _debug_last_error?: { schema_failed?: boolean } } }).result?._debug_last_error
           const structured = STRUCTURED_OUTPUT && !prevErr?.schema_failed
-          const resume = continueOf(a)
-          requests.push({ custom_id: a.id, params: buildMessageParams(systemPrompt, userContent, maxTokens, isPremium, structured, resume?.content) })
+          requests.push({ custom_id: a.id, params: buildMessageParams(systemPrompt, userContent, maxTokens, isPremium, structured, resume) })
+          fragen.set(a.id, { ...((a as unknown as { result?: Record<string, unknown> | null }).result ?? {}), _frage: frageVon(userContent) })
         } catch (e) {
           console.error(`buildUserMessage fehlgeschlagen für ${a.id}:`, e)
           // Claim lösen — nächster Poll versucht es erneut
@@ -2631,7 +2622,7 @@ ${kaeuferBlock(opts)}`,
         try {
           const batch = await submitBatch(requests, anthropicKeys_)
           for (const r of requests) {
-            await supabase.from('analyses').update({ batch_id: batch.id }).eq('id', r.custom_id)
+            await supabase.from('analyses').update({ batch_id: batch.id, result: fragen.get(r.custom_id) }).eq('id', r.custom_id)
           }
           console.log(`Batch ${batch.id} submitted: ${requests.length} Analyse(n), ${ANTHROPIC_MODEL}/${ANTHROPIC_MODEL_PREMIUM}, Schlüssel ${batch.keyIndex + 1}`)
         } catch (e) {
@@ -2661,7 +2652,7 @@ ${kaeuferBlock(opts)}`,
     await finalize()
     const { data: finalState } = await supabase.from('analyses').select('*').eq('order_id', order.id)
     const done = ((finalState || []) as Row[]).every((a) => a.status === 'completed' || a.status === 'failed')
-    return jsonResponse({ order_status: done ? 'completed' : 'processing', analyses: publicRows(finalState) })
+    return jsonResponse({ order_status: done ? 'completed' : 'processing', analyses: ohneInternes(finalState) })
 
   } catch (err) {
     console.error('Analyze error:', err)

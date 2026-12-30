@@ -11,7 +11,7 @@ Deno.serve(async (req) => {
   if (!key) return json({ ok: false, error: 'ANTHROPIC_API_KEY fehlt' }, 500)
 
   const models = [
-    Deno.env.get('ANTHROPIC_MODEL') || 'claude-sonnet-5-5',
+    Deno.env.get('ANTHROPIC_MODEL') || 'claude-sonnet-5-6',
     Deno.env.get('ANTHROPIC_MODEL_PREMIUM') || 'claude-opus-5-5',
   ]
   const results = await Promise.all(models.map(async (model) => {
