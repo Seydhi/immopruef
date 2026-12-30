@@ -240,6 +240,16 @@ export default function SofortCheck() {
           echten Verkäufen liegt, welche Angaben fehlen, was die Maklersprache bedeuten kann und was Sie fragen sollten.
           Kostenlos, ohne Anmeldung, ohne E-Mail. Der Text bleibt in Ihrem Browser.
         </p>
+        <div className="mt-4 bg-green text-cream rounded-xl px-5 py-4 sm:flex sm:items-center sm:justify-between sm:gap-6">
+          <p className="text-sm leading-relaxed">
+            <strong className="font-medium">Lieber gleich der ganze Bericht?</strong>{' '}
+            <span className="text-cream/80">Preis, Lage, Energie und Risiken Ihres Angebots.</span>
+          </p>
+          <div className="mt-3 sm:mt-0 flex items-center gap-4 shrink-0">
+            <a href="/#analyse-form" onClick={() => track('check_zur_analyse', `${SEITE}/oben`)} className="inline-block bg-cream text-green font-medium text-sm px-5 py-3 rounded-lg hover:bg-cream/90 transition-colors whitespace-nowrap">{`Analyse starten, ab ${PREIS.einzel}`}</a>
+            <a href="/beispiel-analyse" className="text-cream text-sm underline underline-offset-2 hover:text-cream/80 py-3">Beispiel</a>
+          </div>
+        </div>
       </header>
 
       <section onFocusCapture={(ev) => { if (ev.target.matches('input, textarea, select')) track('check_gestartet') }} className="bg-white border border-ink/15 rounded-xl p-5 shadow-sm">

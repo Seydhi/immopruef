@@ -191,6 +191,14 @@ export default function CheckErgebnis({ e, da, ausText = false, warnzeichen = []
       <Ueberblick ziele={ziele}><ErgebnisKopieren text={text} /></Ueberblick>
       <PreisImVergleich e={e} stand={stand} stellen={stellen} ortsname={ortsname} warnungen={warnungen} seite={seite} />
 
+      {/* Das Ergebnis ist am Handy gut vier Bildschirme lang, der Kasten am Ende käme für viele zu spät. */}
+      {!seite && (
+        <div className="bg-white border border-green/40 rounded-xl px-5 py-4 sm:flex sm:items-center sm:justify-between sm:gap-6">
+          <p className="text-sm text-ink leading-relaxed">Der Sofort-Check vergleicht nur mit Durchschnittswerten. Die Analyse bewertet auch Lage, Energie und Risiken.</p>
+          <a href={`/#${bestellung}`} onClick={() => track('check_zur_analyse')} className="mt-3 sm:mt-0 inline-block shrink-0 bg-green text-cream font-medium text-sm px-5 py-3 rounded-lg hover:bg-green-mid transition-colors whitespace-nowrap">{`Analyse starten, ab ${PREIS.einzel}`}</a>
+        </div>
+      )}
+
       {warnzeichen.length > 0 && (
         <div className={KARTE} id="ce-auffaellig">
           <h2 className={`${H2} mb-3`}>Das fällt im Text auf</h2>

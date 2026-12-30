@@ -94,7 +94,7 @@ function zeitraum(alle, laenge, d) {
     <div class="karte"><h2>Gewählte Zahlungsart</h2>${liste(zahlungen.map((x) => ({ n: x.n, text: ZAHLUNG[x.art] })), 'Noch niemand auf der Bezahlseite.')}</div>
   </div>` : ''}
   <div class="karte"><h2>Tag für Tag: Wo der Besuch endete</h2>${tage(zeilen)}</div>
-  <div class="karte"><h2>Der kostenlose Check</h2>${trichter(zeilen, CHECK, 'Weg durch den kostenlosen Check')}<h3>Was sie aufgehalten hat</h3>${liste(gruende(zeilen, CHECK), 'Bisher nichts.')}</div>
+  <div class="karte"><h2>Der kostenlose Check</h2>${trichter(zeilen, CHECK, 'Weg durch den kostenlosen Check')}<p>Ohne Check direkt zur Analyse, über den Button ganz oben: ${zeilen.filter((z) => z.name === 'check_zur_analyse' && z.path === '/kostenloser-expose-check/oben').reduce((s, z) => s + z.n, 0)}</p><h3>Was sie aufgehalten hat</h3>${liste(gruende(zeilen, CHECK), 'Bisher nichts.')}</div>
 </section>`
 }
 
