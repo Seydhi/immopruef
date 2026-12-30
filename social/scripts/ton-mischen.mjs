@@ -133,7 +133,7 @@ const alsSprachnachricht = (bereiche) => {
     for (let i = a; i < b; i++) {
       tief += (zufall() - tief) * 0.12
       const rand = Math.min(1, (i - a) / 240, (b - i) / 240), griff = (t) => (t < 0 ? 0 : Math.sin(t * 2 * Math.PI * 170) * Math.exp(-t * 90) + tief * 2.2 * Math.exp(-t * 45))
-      ein[i] += (tief * 0.007 + (griff((i - a) / R) + griff(0.05 - (b - i) / R)) * 0.01) * rand
+      ein[i] += (tief * 0.003 + (griff((i - a) / R) + griff(0.05 - (b - i) / R)) * 0.006) * rand
     }
   }
   const lauf = (args, input) => { const p = spawnSync('ffmpeg', ['-loglevel', 'error', ...args], { input, maxBuffer: 1 << 28 }); if (p.status) throw new Error(p.stderr.toString().slice(-400)); return p.stdout }
