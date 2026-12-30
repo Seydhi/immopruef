@@ -1,8 +1,10 @@
 // Tonplan zu „Du Idiot!“ (Schwager Ralf) für scripts/ton-mischen.mjs
-import { ADRESSE, ANTWORT, DU, FRAGE, FUND, GUCK, HANDWERKER, IDIOT, JA, KANNST, LINK, NIX, POTENZIAL, RAT, SCHLAG, SCHWAGER_FRAMES, SUMME, T, TRAUM, WA } from '../../src/videos/schwager-takt.ts'
+import { ADRESSE, ANTWORT, DU, FRAGE, FUND, GUCK, HANDWERKER, IDIOT, JA, KANNST, LINK, NIX, POTENZIAL, RAT, SCHLAG, SCHLUSS, SCHWAGER_FRAMES, STOPP, SUMME, T, TRAUM, WA } from '../../src/videos/schwager-takt.ts'
 
 export { SCHLAG }
 export const BILDER = SCHWAGER_FRAMES
+/** Die Musik läuft ruhig durch und weicht der Stimme nur wenig aus, sonst pumpt sie in den kurzen Pausen */
+export const MUSIK_UNTER_STIMME = 0.4, EINSATZ_AUF_BILD = true
 
 /** Name, erstes Bild, spätestes Ende, wahlweise dB. Die Fenster sind so weit, dass kein Satz beschleunigt wird */
 export const SAETZE = [
@@ -42,14 +44,13 @@ export const geraeusche = (effekt) => {
   effekt(ADRESSE + 2, 'glocke', -12, { hall: 0.3 })
   effekt(NIX, 'stempel', -4, { duck: 2 })
   effekt(FRAGE, 'nachricht', 0, { tempo: 0.9 })
-  effekt(ANTWORT - 6, 'nachricht', -2)
 }
 
-/** Musik musik-tuba-a, Einsatz = Schlag 16: davor schleicht nur die Tuba mit Fingerschnipsen, ab dem Einsatz voller Beat, Schlusston bei Schlag 45,5 */
+/** Letzter Schlag des Stücks: `musik-sketch-b` 42,5, `musik-sketch-a` 44 */
+const SCHLUSSTON = 42.5
+/** Ein Stück ohne Schnitt vom ersten Bild bis zur Rückfrage, Stille vor „Frag nicht.“, danach nur noch der Schlusston. Einsatz = Schlag 0 */
 export const musik = (spiele) => {
   const s = (bild) => bild / SCHLAG
-  spiele(0, -s(T.bericht), s(T.bericht), 13, { hall: 0 })                            // Tuba schleicht unter der Sprachnachricht
-  spiele(s(T.bericht), 0, s(T.potenzial) - s(T.bericht), 0, { hall: 0.5 })           // voller Beat unter dem Bericht
-  spiele(s(JA) - 0.2, 12, s(T.tipp) - s(JA), 0, { hall: 0.4 })                       // kurz Stille vor „Ja.“
-  spiele(s(T.tipp), 16, s(FRAGE) - s(T.tipp), -2, { hall: 0.4 })                     // Beat unter der Adresse
+  spiele(0, 0, s(STOPP), -7, { hall: 0.5 })
+  spiele(s(SCHLUSS), SCHLUSSTON, 1.4, -5, { hall: 0 })
 }

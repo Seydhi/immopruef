@@ -10,6 +10,8 @@ import path from 'node:path'
 import { promisify } from 'node:util'
 
 const reel = process.argv.find((a) => a.startsWith('--reel='))?.slice(7) ?? 'nichtklicken', plan = await import(`./ton-plaene/${reel}.mjs`), { SCHLAG, BILDER, SAETZE } = plan
+/** Je Reel im Tonplan: wie weit die Stimme alles andere wegdrückt (1 = ganz), und ob der hörbare Einsatz eines Satzes auf dem Bild liegt statt des Atems davor */
+const { MUSIK_UNTER_STIMME = 0.78, EINSATZ_AUF_BILD = false } = plan
 const R = 48000, BILD = R / 30, ENDE = Math.round(BILDER * BILD), TAKT = SCHLAG * BILD
 const nurMusik = process.argv.includes('--nur-musik'), [ordner = 'public/ton/roh', ziel = `public/ton/${reel}.wav`, musikname = 'musik', stimmdatei] = process.argv.slice(2).filter((a) => !a.startsWith('--'))
 const mischung = [new Float64Array(ENDE), new Float64Array(ENDE)], raum = [new Float64Array(ENDE), new Float64Array(ENDE)], stimme = new Float64Array(ENDE), platz = new Float64Array(ENDE), ducken = new Float64Array(ENDE).fill(1)
@@ -87,7 +89,7 @@ const spiele = (schlag, ab, n, db, { hall = 0.5, auf = 0 } = {}) => {
     const p = nach + i, q = von + i
     if (p < 0 || p >= ENDE || q < 0 || q >= musik.k[0].length) continue
     const rand = Math.min(1, (i + 1) / (auf ? auf * TAKT : 96), (lang - i) / (0.012 * R)), schluss = i > lang - 0.16 * R ? hall : 0
-    for (const c of [0, 1]) { const x = musik.k[c][q] * musik.v * faktor(db) * rand * (1 - 0.78 * platz[p]); mischung[c][p] += x * ducken[p]; raum[c][p] += x * schluss }
+    for (const c of [0, 1]) { const x = musik.k[c][q] * musik.v * faktor(db) * rand * (1 - MUSIK_UNTER_STIMME * platz[p]); mischung[c][p] += x * ducken[p]; raum[c][p] += x * schluss }
   }
 }
 
@@ -107,13 +109,14 @@ const sprich = async () => {
     const an = Math.max(0, h.findIndex(laut) - 2), aus = Math.min(h.length, h.findLastIndex(laut) + 6), teile = []
     for (let i = an, still = 0; i < aus; i++) { still = laut(h[i]) ? 0 : still + 1; if (still <= 9 || i > aus - 6) teile.push(roh.slice(i * f, (i + 1) * f)); else teile.at(-1).forEach((_, j, a) => { a[j] = a[j] * (1 - j / a.length) + roh[i * f + j] * (j / a.length) }) }
     let satz = Float32Array.from({ length: teile.length * f }, (_, i) => teile[Math.floor(i / f)][i % f])
-    const wo = Math.round(von * BILD), raumBis = Math.round(bis * BILD) - wo, eile = Math.max(1, satz.length / raumBis)
+    const hs = huelle([satz, satz], 10), laut1 = hs.reduce((a, v) => Math.max(a, v), 0), vorlauf = EINSATZ_AUF_BILD ? Math.max(0, hs.findIndex((v) => v > laut1 * 0.22)) * f : 0
+    const wo = Math.max(0, Math.round(von * BILD) - vorlauf), raumBis = Math.round(bis * BILD) - wo, eile = Math.max(1, satz.length / raumBis)
     if (eile > 1) { const p = spawnSync('ffmpeg', ['-loglevel', 'error', '-f', 'f32le', '-ar', String(R), '-ac', '1', '-i', '-', '-af', `atempo=${Math.min(1.25, eile).toFixed(4)}`, '-f', 'f32le', '-'], { input: Buffer.from(satz.buffer), maxBuffer: 1 << 26 }).stdout; satz = new Float32Array(p.buffer.slice(p.byteOffset, p.byteOffset + p.length)) }
     const e = huelle([satz, satz], 10).filter((v) => v > spitze * 0.12), v = 0.2 * faktor(db) / mittel(e)
     for (let i = 0; i < satz.length && wo + i < ENDE; i++) stimme[wo + i] += satz[i] * v * Math.min(1, i / 96, (satz.length - i) / 480)
     for (let i = -0.07 * R; i < satz.length + 0.22 * R; i++) { const p = Math.round(wo + i); if (p >= 0 && p < ENDE) platz[p] = Math.max(platz[p], Math.min(1, 1 + i / (0.07 * R), 1 - (i - satz.length) / (0.22 * R))) }
     gesprochen.push([text, wo, wo + satz.length])
-    console.log(`${(von / 30).toFixed(2)} bis ${((wo + satz.length) / R).toFixed(2)} s, ${eile > 1 ? `${((eile - 1) * 100).toFixed(0)} % schneller` : 'unverändert'}: ${text}${eile > 1.25 ? '  ZU LANG' : ''}`)
+    console.log(`${vorlauf ? `(${Math.round((vorlauf / R) * 1000)} ms früher) ` : ''}${(von / 30).toFixed(2)} bis ${((wo + satz.length) / R).toFixed(2)} s, ${eile > 1 ? `${((eile - 1) * 100).toFixed(0)} % schneller` : 'unverändert'}: ${text}${eile > 1.25 ? '  ZU LANG' : ''}`)
   }))
 }
 

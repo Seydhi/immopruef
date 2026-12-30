@@ -132,7 +132,7 @@ const Potenzial: React.FC = () => {
 const Tipp: React.FC = () => {
   const lokal = useCurrentFrame(), z = (b: number) => b - T.tipp, frame = lokal + T.tipp
   const an = interpolate(frame, [ADRESSE, ADRESSE + 5, ADRESSE + 14], [1, 1.04, 1], grenzen)
-  const zustand = frame >= FRAGE + 14 && frame < ANTWORT - 4 ? 'nimmt eine Sprachnachricht auf …' : 'online'
+  const zustand = frame >= FRAGE + 10 && frame < ANTWORT ? 'nimmt eine Sprachnachricht auf …' : 'online'
   return (
     <Chat name="Schwager Ralf" zustand={zustand}>
       <Hinweis hell style={{ left: 60, right: 60, top: 316, textAlign: 'center' }} />
@@ -152,8 +152,8 @@ const Tipp: React.FC = () => {
       </Blase>
       <Knall ab={z(NIX)} text="Kostet nix!" groesse={96} dreh={-5} style={{ left: 390, top: 985 }} />
       <Blase ab={z(FRAGE)} ich y={1124} style={{ right: 150 }}><Text groesse={62} style={{ padding: '8px 24px 10px', whiteSpace: 'nowrap' }}>Und bei deinem Haus?</Text></Blase>
-      {frame >= ANTWORT - 6 ? <Blase ab={z(ANTWORT) - 6} y={1258}><Sprache von={z(ANTWORT)} bis={z(ANTWORT) + 34} laenge={1} breit={26} saat="f" /></Blase> : null}
-      <Knall ab={z(ANTWORT) + 4} text="Frag nicht." groesse={110} grund="#fff" farbe={C.ink} dreh={-3} style={{ left: 60, top: 1412 }} />
+      {frame >= ANTWORT ? <Blase ab={z(ANTWORT)} y={1258}><Sprache von={z(ANTWORT)} bis={z(ANTWORT) + 24} laenge={1} breit={26} saat="f" /></Blase> : null}
+      <Knall ab={z(ANTWORT)} text="Frag nicht." groesse={110} grund="#fff" farbe={C.ink} dreh={-3} style={{ left: 60, top: 1412 }} />
     </Chat>
   )
 }
