@@ -9,7 +9,9 @@ import { Erweiterung, ERWEITERUNG_FRAMES } from './videos/Erweiterung'
 import { NichtKlicken } from './videos/NichtKlicken'
 import { NICHT_KLICKEN_FRAMES } from './videos/nichtklicken-takt'
 import { ZuBloed } from './videos/ZuBloed'
+import { Schwager } from './videos/Schwager'
 import { ZU_BLOED_FRAMES } from './videos/zubloed-takt'
+import { SCHWAGER_FRAMES } from './videos/schwager-takt'
 
 export const Root: React.FC = () => (
   <>
@@ -19,6 +21,7 @@ export const Root: React.FC = () => (
     <Composition id="Erweiterung" component={Erweiterung} durationInFrames={ERWEITERUNG_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="NichtKlicken" component={NichtKlicken} durationInFrames={NICHT_KLICKEN_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="ZuBloed" component={ZuBloed} durationInFrames={ZU_BLOED_FRAMES} fps={FPS} width={W} height={H} />
+    <Composition id="Schwager" component={Schwager} durationInFrames={SCHWAGER_FRAMES} fps={FPS} width={W} height={H} />
     <Still id="Avatar" component={Avatar} width={720} height={720} />
     <Still id="FbCover" component={FbCover} width={1640} height={624} />
   </>

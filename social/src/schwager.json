@@ -1,0 +1,87 @@
+{
+ "inserat": {
+  "datei": "shots/tr-inserat.png",
+  "w": 600,
+  "h": 900,
+  "marken": {
+   "potenzial": {
+    "x": 260.5,
+    "y": 372.8,
+    "w": 201.7,
+    "h": 44,
+    "text": "viel Potenzial"
+   }
+  }
+ },
+ "bericht": {
+  "w": 390,
+  "h": 19786,
+  "kacheln": [
+   {
+    "datei": "shots/tr-bericht-0.png",
+    "y": 0,
+    "h": 700
+   },
+   {
+    "datei": "shots/tr-bericht-1.png",
+    "y": 700,
+    "h": 700
+   },
+   {
+    "datei": "shots/tr-bericht-2.png",
+    "y": 1400,
+    "h": 700
+   },
+   {
+    "datei": "shots/tr-bericht-6.png",
+    "y": 4200,
+    "h": 700
+   },
+   {
+    "datei": "shots/tr-bericht-7.png",
+    "y": 4900,
+    "h": 700
+   },
+   {
+    "datei": "shots/tr-bericht-8.png",
+    "y": 5600,
+    "h": 700
+   },
+   {
+    "datei": "shots/tr-bericht-9.png",
+    "y": 6300,
+    "h": 700
+   }
+  ],
+  "marken": {
+   "energie": {
+    "x": 212,
+    "y": 924.5,
+    "w": 82.5,
+    "h": 37.3,
+    "text": "EnergieklasseG"
+   },
+   "preis": {
+    "x": 67,
+    "y": 1060.4,
+    "w": 225.1,
+    "h": 38,
+    "text": "Abweichung +27,2%"
+   },
+   "sanierung": {
+    "x": 39,
+    "y": 5263.4,
+    "w": 86.9,
+    "h": 17,
+    "text": "ca. 105.000 €"
+   },
+   "gesamt": {
+    "x": 40,
+    "y": 5376,
+    "w": 100.5,
+    "h": 32,
+    "text": "608.194 €"
+   }
+  }
+ }
+}

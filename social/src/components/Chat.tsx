@@ -1,0 +1,68 @@
+import React from 'react'
+import { AbsoluteFill, Img, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion'
+import { C, body, display } from '../brand'
+
+// Eigener, schlichter Chat für die Reels: kein Nachbau einer bestimmten App. Personen und Nachrichten sind erfunden.
+const MEINE = '#f4e3bd', SEINE = '#ffffff'
+
+/** Ganzer Bildschirm: Kopfzeile mit Namen und Zustand, darunter die Nachrichten */
+export const Chat: React.FC<{ name: string; zustand: string; roll?: number; style?: React.CSSProperties; children: React.ReactNode }> = ({ name, zustand, roll = 0, style, children }) => (
+  <AbsoluteFill style={{ background: '#e9e3d4', overflow: 'hidden', ...style }}>
+    <AbsoluteFill style={{ backgroundImage: 'radial-gradient(rgba(45,74,62,.12) 3px, transparent 3.500px)', backgroundSize: '46px 46px' }} />
+    <div style={{ position: 'absolute', inset: 0, transform: `translateY(${-roll}px)` }}>{children}</div>
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 296, background: C.green, boxShadow: '0 10px 30px rgba(0,0,0,.22)' }}>
+      <svg width="40" height="64" viewBox="0 0 20 32" style={{ position: 'absolute', left: 66, top: 198 }} fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"><path d="M16 4 L5 16 L16 28" /></svg>
+      <div style={{ position: 'absolute', left: 140, top: 178, width: 100, height: 100, borderRadius: '50%', background: C.goldLight, color: C.green, fontFamily: display, fontWeight: 700, fontSize: 62, lineHeight: '92px', textAlign: 'center' }}>{name.split(' ').at(-1)![0]}</div>
+      <div style={{ position: 'absolute', left: 270, top: 176, fontFamily: body, fontWeight: 700, fontSize: 52, lineHeight: 1.15, color: '#fff', whiteSpace: 'nowrap' }}>{name}</div>
+      <div style={{ position: 'absolute', left: 270, top: 236, fontFamily: body, fontSize: 34, color: 'rgba(255,255,255,.8)', whiteSpace: 'nowrap' }}>{zustand}</div>
+    </div>
+  </AbsoluteFill>
+)
+
+/** Sprechblase, springt bei `ab` auf. ab < 0: steht schon da */
+export const Blase: React.FC<{ ab: number; ich?: boolean; y: number; w?: number; uhr?: string; style?: React.CSSProperties; children: React.ReactNode }> = ({ ab, ich, y, w, uhr, style, children }) => {
+  const frame = useCurrentFrame(), { fps } = useVideoConfig()
+  if (frame < ab) return null
+  const p = ab < 0 ? 1 : spring({ frame: frame - ab, fps, config: { damping: 15, stiffness: 220 }, durationInFrames: 14 })
+  return (
+    <div style={{ position: 'absolute', top: y, ...(ich ? { right: 60 } : { left: 60 }), width: w, background: ich ? MEINE : SEINE, borderRadius: 40, borderTopRightRadius: ich ? 10 : 40, borderTopLeftRadius: ich ? 40 : 10, padding: 18, boxShadow: '0 6px 18px rgba(40,40,30,.16)', transformOrigin: ich ? '100% 0' : '0 0', transform: `scale(${0.6 + 0.4 * p})`, opacity: Math.min(1, p * 2), fontFamily: body, color: C.ink, ...style }}>
+      {children}
+      {uhr ? <div style={{ position: 'absolute', right: 30, bottom: 14, fontSize: 28, color: C.inkLight }}>{uhr}</div> : null}
+    </div>
+  )
+}
+
+export const Text: React.FC<{ groesse?: number; style?: React.CSSProperties; children: React.ReactNode }> = ({ groesse = 54, style, children }) => (
+  <div style={{ fontSize: groesse, fontWeight: 500, lineHeight: 1.25, letterSpacing: -0.6, padding: '8px 16px 10px', whiteSpace: 'pre-line', ...style }}>{children}</div>
+)
+
+/** Sprachnachricht: die Wellen füllen sich beim Abspielen von `von` bis `bis` */
+export const Sprache: React.FC<{ von: number; bis: number; laenge: number; breit?: number; saat?: string }> = ({ von, bis, laenge, breit = 34, saat = 'r' }) => {
+  const frame = useCurrentFrame(), p = interpolate(frame, [von, bis], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }), laeuft = frame >= von && frame < bis
+  const sek = Math.max(0, Math.round(laeuft || p === 1 ? p * laenge : laenge))
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 26, padding: '8px 12px 6px 6px' }}>
+      <div style={{ flex: '0 0 auto', width: 112, height: 112, borderRadius: '50%', background: C.green, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <svg width="52" height="52" viewBox="0 0 24 24" fill="#fff">{laeuft ? <path d="M5 3h5v18H5zM14 3h5v18h-5z" /> : <path d="M6 3 L21 12 L6 21Z" />}</svg>
+      </div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, height: 120 }}>
+        {Array.from({ length: breit }, (_, i) => {
+          const h = 18 + (0.35 + 0.65 * Math.abs(Math.sin(i * 0.9 + 1))) * random(`${saat}${i}`) * 100, an = i / breit < p, nah = laeuft ? Math.max(0, 1 - Math.abs(i / breit - p) * 9) : 0
+          return <div key={i} style={{ width: 9, height: h * (1 + nah * 0.5 * Math.abs(Math.sin(frame * 0.9 + i))), borderRadius: 5, background: an ? C.gold : 'rgba(45,74,62,.32)' }} />
+        })}
+      </div>
+      <div style={{ fontSize: 34, color: C.inkMid, fontVariantNumeric: 'tabular-nums' }}>0:{String(sek).padStart(2, '0')}</div>
+    </div>
+  )
+}
+
+/** Vorschau eines Links: Bild, Titel, Zeile darunter */
+export const Vorschau: React.FC<{ bild: string; bildHoehe: number; lage?: string; titel: string; zeile: string }> = ({ bild, bildHoehe, lage = '50% 50%', titel, zeile }) => (
+  <div style={{ borderRadius: 26, overflow: 'hidden', background: 'rgba(255,255,255,.66)' }}>
+    <Img src={staticFile(bild)} style={{ display: 'block', width: '100%', height: bildHoehe, objectFit: 'cover', objectPosition: lage }} />
+    <div style={{ padding: '16px 24px 20px' }}>
+      <div style={{ fontWeight: 700, fontSize: 48, lineHeight: 1.15, letterSpacing: -1 }}>{titel}</div>
+      <div style={{ fontSize: 38, color: C.inkMid, marginTop: 4 }}>{zeile}</div>
+    </div>
+  </div>
+)

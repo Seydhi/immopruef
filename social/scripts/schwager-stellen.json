@@ -1,0 +1,9 @@
+{
+ "inserat": { "potenzial": "viel Potenzial" },
+ "bericht": {
+  "energie": "ENERGIEKLASSE\\s*G|Energieklasse\\s*G",
+  "preis": "Abweichung \\+27,2\\s?%",
+  "sanierung": "ca\\. 105\\.000 €",
+  "gesamt": "608\\.194 €"
+ }
+}
