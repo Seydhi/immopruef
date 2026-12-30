@@ -3,20 +3,20 @@
 export const SCHLAG = 20
 
 /** Erstes Bild jeder Szene, immer auf einem Schlag */
-export const T = { chat: 0, haus: 140, bericht: 240, potenzial: 440, tipp: 560 }
+export const T = { chat: 0, haus: 160, bericht: 260, potenzial: 460, tipp: 580 }
 export type Szene = keyof typeof T
-export const SCHWAGER_FRAMES = 818
+export const SCHWAGER_FRAMES = 838
 
 const namen = Object.keys(T) as Szene[]
 /** Länge jeder Szene */
 export const DAUER = Object.fromEntries(namen.map((n, i) => [n, (i + 1 < namen.length ? T[namen[i + 1]] : SCHWAGER_FRAMES) - T[n]])) as Record<Szene, number>
 
-/** „Alter, du Idiot!“ (IDIOT = das Schild, DU = das Wort), „Kannst wieder kein“, „Exposé lesen,“, „wa?“ */
-export const IDIOT = 2, DU = 15, KANNST = 60, LESEN = 87, WA = 112
-export const TRAUM = 148, GUCK = 193
+/** „Alter!“, „Du Idiot!“, „Kannst wieder kein“, „Exposé lesen,“, „wa?“, dann ist die Sprachnachricht zu Ende. Jedes Schild kommt mit seinem Wort */
+export const ALTER = 2, DU = 27, KANNST = 78, LESEN = 103, WA = 128, MEMO_ENDE = 140
+export const TRAUM = 168, GUCK = 213
 /** Drei Funde im Bericht, zum dritten gehört noch die Gesamtsumme */
-export const FUND = [242, 293, 361], SUMME = 411
+export const FUND = [262, 313, 381], SUMME = 431
 /** „Viel Potenzial?“, „Ja.“, „Für den Handwerker!“ */
-export const POTENZIAL = 447, JA = 492, HANDWERKER = 512
+export const POTENZIAL = 467, JA = 512, HANDWERKER = 532
 /** Schluss im Chat: Rat, Link, Adresse, „kostet nix“, Rückfrage, Musik stoppt, Antwort, letzter Ton */
-export const RAT = 562, LINK = 598, ADRESSE = 610, NIX = 690, FRAGE = 732, STOPP = 740, ANTWORT = 760, SCHLUSS = 790
+export const RAT = 582, LINK = 618, ADRESSE = 630, NIX = 710, FRAGE = 752, STOPP = 760, ANTWORT = 780, SCHLUSS = 810

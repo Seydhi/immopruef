@@ -1,5 +1,5 @@
 import React from 'react'
-import { AbsoluteFill, Img, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion'
+import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion'
 import { C, body, display } from '../brand'
 
 // Eigener, schlichter Chat für die Reels: kein Nachbau einer bestimmten App. Personen und Nachrichten sind erfunden.
@@ -36,25 +36,36 @@ export const Text: React.FC<{ groesse?: number; style?: React.CSSProperties; chi
   <div style={{ fontSize: groesse, fontWeight: 500, lineHeight: 1.25, letterSpacing: -0.6, padding: '8px 16px 10px', whiteSpace: 'pre-line', ...style }}>{children}</div>
 )
 
-/** Sprachnachricht: die Wellen füllen sich beim Abspielen von `von` bis `bis` */
-export const Sprache: React.FC<{ von: number; bis: number; laenge: number; breit?: number; saat?: string }> = ({ von, bis, laenge, breit = 34, saat = 'r' }) => {
-  const frame = useCurrentFrame(), p = interpolate(frame, [von, bis], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }), laeuft = frame >= von && frame < bis
-  const sek = Math.max(0, Math.round(laeuft || p === 1 ? p * laenge : laenge))
+/** Sprachnachricht: spielt von `von` bis `bis`. `pegel` ist die Lautstärke der echten Stimme in genau diesen Bildern (0 bis 99), daraus entstehen die Wellen */
+export const Sprache: React.FC<{ von: number; bis: number; pegel: number[]; breit?: number }> = ({ von, bis, pegel, breit = 34 }) => {
+  const frame = useCurrentFrame(), p = interpolate(frame, [von, bis], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }), laeuft = frame >= von && frame < bis, laenge = Math.max(1, Math.floor((bis - von) / 30))
+  const sek = laeuft ? Math.min(laenge, Math.floor((frame - von) / 30)) : laenge, breite = breit * 17 - 8
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 26, padding: '8px 12px 6px 6px' }}>
       <div style={{ flex: '0 0 auto', width: 112, height: 112, borderRadius: '50%', background: C.green, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <svg width="52" height="52" viewBox="0 0 24 24" fill="#fff">{laeuft ? <path d="M5 3h5v18H5zM14 3h5v18h-5z" /> : <path d="M6 3 L21 12 L6 21Z" />}</svg>
       </div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, height: 120 }}>
+      <div style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 8, height: 120 }}>
         {Array.from({ length: breit }, (_, i) => {
-          const h = 18 + (0.35 + 0.65 * Math.abs(Math.sin(i * 0.9 + 1))) * random(`${saat}${i}`) * 100, an = i / breit < p, nah = laeuft ? Math.max(0, 1 - Math.abs(i / breit - p) * 9) : 0
-          return <div key={i} style={{ width: 9, height: h * (1 + nah * 0.5 * Math.abs(Math.sin(frame * 0.9 + i))), borderRadius: 5, background: an ? C.gold : 'rgba(45,74,62,.32)' }} />
+          const laut = Math.max(0, ...pegel.slice(Math.floor((i / breit) * pegel.length), Math.ceil(((i + 1) / breit) * pegel.length)))
+          return <div key={i} style={{ width: 9, height: 10 + laut * 1.06, borderRadius: 5, background: (i + 0.5) / breit < p ? C.gold : 'rgba(45,74,62,.32)' }} />
         })}
+        {laeuft ? <div style={{ position: 'absolute', left: p * breite - 15, top: 45, width: 30, height: 30, borderRadius: '50%', background: C.gold, boxShadow: '0 2px 8px rgba(0,0,0,.3)' }} /> : null}
       </div>
       <div style={{ fontSize: 34, color: C.inkMid, fontVariantNumeric: 'tabular-nums' }}>0:{String(sek).padStart(2, '0')}</div>
     </div>
   )
 }
+
+/** Kleiner Abspieler am oberen Rand, wenn die Sprachnachricht außerhalb des Chats weiterläuft. `bild` zählt ab Beginn des Videos, `pegel` ist die Stimme des ganzen Videos */
+export const Weiter: React.FC<{ name: string; bild: number; pegel: number[]; style?: React.CSSProperties }> = ({ name, bild, pegel, style }) => (
+  <div style={{ position: 'absolute', display: 'flex', alignItems: 'center', gap: 14, height: 58, padding: '0 24px 0 8px', borderRadius: 29, background: 'rgba(255,255,255,.16)', fontFamily: body, fontWeight: 700, fontSize: 30, color: '#fff', ...style }}>
+    <div style={{ width: 44, height: 44, borderRadius: '50%', background: C.goldLight, color: C.green, fontFamily: display, fontSize: 28, lineHeight: '40px', textAlign: 'center' }}>{name[0]}</div>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 5, height: 46 }}>
+      {Array.from({ length: 13 }, (_, i) => <div key={i} style={{ width: 6, height: 6 + (pegel[bild - 12 + i] ?? 0) * 0.4, borderRadius: 3, background: C.goldLight }} />)}
+    </div>
+  </div>
+)
 
 /** Vorschau eines Links: Bild, Titel, Zeile darunter */
 export const Vorschau: React.FC<{ bild: string; bildHoehe: number; lage?: string; titel: string; zeile: string }> = ({ bild, bildHoehe, lage = '50% 50%', titel, zeile }) => (

@@ -1,17 +1,18 @@
 import React from 'react'
 import { AbsoluteFill, Easing, Html5Audio, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion'
-import { Blase, Chat, Sprache, Text, Vorschau } from '../components/Chat'
+import { Blase, Chat, Sprache, Text, Vorschau, Weiter } from '../components/Chat'
 import { Highlight } from '../components/Screen'
 import { C, body, display } from '../brand'
 import { folge, grenzen } from './Erweiterung'
 import { Kreis, Rotstift, Rums, wackeln } from './NichtKlicken'
-import { ADRESSE, ANTWORT, DAUER, DU, FRAGE, FUND, GUCK, HANDWERKER, IDIOT, JA, KANNST, LESEN, LINK, NIX, POTENZIAL, SCHWAGER_FRAMES, SUMME, T, TRAUM, WA, type Szene } from './schwager-takt'
+import { ADRESSE, ALTER, ANTWORT, DAUER, DU, FRAGE, FUND, GUCK, HANDWERKER, JA, KANNST, LESEN, LINK, MEMO_ENDE, NIX, POTENZIAL, SCHWAGER_FRAMES, SUMME, T, TRAUM, WA, type Szene } from './schwager-takt'
 import aufnahme from '../schwager.json'
+import stimme from '../schwager-stimme.json'
 
 // „Du Idiot!“: Der Schwager schickt eine Sprachnachricht und zeigt, was ein ImmoPrüf-Bericht über das Traumhaus sagt.
 // Haus und Chat sind erfunden, den Bericht dazu hat das echte Programm geschrieben. Vor dem Rendern einmal ausführen:
 //   node scripts/capture-bericht.mjs <Kennung des eigenen Testberichts>
-//   node scripts/ton-mischen.mjs public/ton/roh public/ton/schwager.wav musik-tuba-a public/ton/stimmen/ralf-a.mp3 --reel=schwager
+//   node scripts/ton-mischen.mjs public/ton/roh public/ton/schwager.wav musik-sketch-b public/ton/stimmen/ralf-a.mp3 --reel=schwager
 
 const ROT = '#e3331d', KANTE = 14, LEISTE = 92
 const { inserat, bericht } = aufnahme
@@ -42,9 +43,10 @@ const Anfang: React.FC = () => {
           <Vorschau bild="expose/img/gewitter.jpg" bildHoehe={286} lage="4% 60%" titel="Traumhaus mit viel Potenzial!" zeile="449.000 € · 59065 Hamm" />
           <Text groesse={50} style={{ paddingBottom: 4, whiteSpace: 'nowrap' }}>Kaufe ich gleich morgen 😍</Text>
         </Blase>
-        <Blase ab={-1} y={920}><Sprache von={IDIOT - 4} bis={T.haus + 420} laenge={18} /></Blase>
+        <Blase ab={-1} y={920}><Sprache von={0} bis={MEMO_ENDE} pegel={stimme.slice(0, MEMO_ENDE)} /></Blase>
       </Chat>
-      <Knall ab={IDIOT} text="DU IDIOT!" groesse={196} dreh={-4} style={{ left: 54, top: 1100 }} />
+      {frame < DU + 3 ? <Knall ab={ALTER} text="Alter!" groesse={150} grund="#fff" farbe={C.ink} dreh={-3} style={{ left: 60, top: 1118 }} /> : null}
+      <Knall ab={DU} text="DU IDIOT!" groesse={196} dreh={-4} style={{ left: 54, top: 1100 }} />
       <Knall ab={KANNST} text="Kannst wieder kein" groesse={94} grund="#fff" farbe={C.ink} dreh={-2} style={{ left: 60, top: 1344 }} />
       <Knall ab={LESEN} text="Exposé lesen," groesse={94} grund="#fff" farbe={C.ink} dreh={-2} style={{ left: 60, top: 1458 }} />
       <Knall ab={WA} text="wa?" groesse={122} grund={C.gold} dreh={6} style={{ left: 696, top: 1452 }} />
@@ -63,6 +65,7 @@ const Haus: React.FC = () => {
       <AbsoluteFill style={{ background: '#dfe8ff', opacity: blitz }} />
       <Rums ab={ab} dreh={-3} style={{ position: 'absolute', left: 60, top: 290, fontFamily: display, fontWeight: 700, fontSize: 166, lineHeight: 1, letterSpacing: -7, color: '#fff', textShadow: '0 12px 40px rgba(0,0,0,.6)', whiteSpace: 'nowrap' }}>Traumhaus?</Rums>
       <Hinweis style={{ left: 66, top: 236 }} />
+      <Weiter name="Ralf" bild={frame + T.haus} pegel={stimme} style={{ right: 140, top: 204 }} />
       <Knall ab={GUCK - T.haus} text={'Guck mal\nin den Bericht!'} groesse={104} grund="#fff" farbe={C.ink} dreh={-2} style={{ left: 60, top: 1250 }} />
     </AbsoluteFill>
   )
@@ -88,6 +91,7 @@ const Bericht: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 30%, #3d6455 0%, ${C.green} 55%, #1f362d 100%)`, overflow: 'hidden', transform: FUNDE.map(({ ab }) => wackeln(frame, ab)).join(' ') }}>
       <Hinweis style={{ left: 84, top: 236 }} />
+      <Weiter name="Ralf" bild={frame} pegel={stimme} style={{ right: 140, top: 226 }} />
       {FUNDE.map(({ ab, kopf, zahl, groesse }, n) => n === i ? (
         <React.Fragment key={kopf}>
           <div style={{ position: 'absolute', left: 84, top: 284, fontFamily: body, fontWeight: 700, fontSize: 60, color: C.goldLight }}>{kopf}</div>
@@ -121,6 +125,7 @@ const Potenzial: React.FC = () => {
         <Kreis ab={POTENZIAL - T.potenzial + 6} box={kreis} dicke={16} />
       </div>
       <Hinweis style={{ left: 66, top: 250 }} />
+      <Weiter name="Ralf" bild={frame + T.potenzial} pegel={stimme} style={{ right: 140, top: 240 }} />
       <Rotstift ab={JA - T.potenzial} text="Ja." groesse={190} farbe="#ff6a52" dreh={-5} tempo={5} style={{ position: 'absolute', left: 80, top: 940 }} />
       <Rotstift ab={das} text={'Für den\nHandwerker!'} groesse={134} farbe="#ff6a52" dreh={-5} tempo={5} style={{ position: 'absolute', left: 80, top: 1120 }} />
     </AbsoluteFill>
@@ -152,7 +157,7 @@ const Tipp: React.FC = () => {
       </Blase>
       <Knall ab={z(NIX)} text="Kostet nix!" groesse={96} dreh={-5} style={{ left: 390, top: 985 }} />
       <Blase ab={z(FRAGE)} ich y={1124} style={{ right: 150 }}><Text groesse={62} style={{ padding: '8px 24px 10px', whiteSpace: 'nowrap' }}>Und bei deinem Haus?</Text></Blase>
-      {frame >= ANTWORT ? <Blase ab={z(ANTWORT)} y={1258}><Sprache von={z(ANTWORT)} bis={z(ANTWORT) + 24} laenge={1} breit={26} saat="f" /></Blase> : null}
+      {frame >= ANTWORT ? <Blase ab={z(ANTWORT)} y={1258}><Sprache von={z(ANTWORT)} bis={z(ANTWORT) + 24} pegel={stimme.slice(ANTWORT, ANTWORT + 24)} breit={26} /></Blase> : null}
       <Knall ab={z(ANTWORT)} text="Frag nicht." groesse={110} grund="#fff" farbe={C.ink} dreh={-3} style={{ left: 60, top: 1412 }} />
     </Chat>
   )

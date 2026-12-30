@@ -1,14 +1,17 @@
 // Tonplan zu „Du Idiot!“ (Schwager Ralf) für scripts/ton-mischen.mjs
-import { ADRESSE, ANTWORT, DU, FRAGE, FUND, GUCK, HANDWERKER, IDIOT, JA, KANNST, LINK, NIX, POTENZIAL, RAT, SCHLAG, SCHLUSS, SCHWAGER_FRAMES, STOPP, SUMME, T, TRAUM, WA } from '../../src/videos/schwager-takt.ts'
+import { ADRESSE, ALTER, ANTWORT, DU, FRAGE, FUND, GUCK, HANDWERKER, JA, KANNST, LINK, MEMO_ENDE, NIX, POTENZIAL, RAT, SCHLAG, SCHLUSS, SCHWAGER_FRAMES, STOPP, SUMME, T, TRAUM, WA } from '../../src/videos/schwager-takt.ts'
 
 export { SCHLAG }
 export const BILDER = SCHWAGER_FRAMES
 /** Die Musik läuft ruhig durch und weicht der Stimme nur wenig aus, sonst pumpt sie in den kurzen Pausen */
 export const MUSIK_UNTER_STIMME = 0.4, EINSATZ_AUF_BILD = true
+/** Ralf spricht im ganzen Video als Sprachnachricht. Von wann bis wann jeweils aufgenommen wird (dort rauscht es leise) */
+export const SPRACHNACHRICHT = [[0, MEMO_ENDE + 2], [TRAUM - 5, T.tipp - 6], [RAT - 4, FRAGE - 1], [ANTWORT - 1, ANTWORT + 25]]
+export const WELLEN = 'src/schwager-stimme.json'
 
 /** Name, erstes Bild, spätestes Ende, wahlweise dB. Die Fenster sind so weit, dass kein Satz beschleunigt wird */
 export const SAETZE = [
-  ['Alter, du Idiot!', IDIOT, KANNST - 2, 1.5], ['Kannst wieder kein Exposé lesen, wa?', KANNST, T.haus - 2, 1],
+  ['Alter, du Idiot!', ALTER, KANNST - 2, 1.5, 200], ['Kannst wieder kein Exposé lesen, wa?', KANNST, T.haus - 2, 1],
   ['Traumhaus?', TRAUM, GUCK - 4], ['Guck mal in den Bericht!', GUCK, T.bericht - 2],
   ['Energieklasse G.', FUND[0], FUND[1] - 4], ['27 Prozent über dem Schnitt.', FUND[1], FUND[2] - 4], ['Und 105.000 Euro Sanierung!', FUND[2], T.potenzial - 2],
   ['Viel Potenzial?', POTENZIAL, JA - 4], ['Ja.', JA, HANDWERKER - 1], ['Für den Handwerker!', HANDWERKER, T.tipp],
@@ -47,7 +50,7 @@ export const geraeusche = (effekt) => {
 }
 
 /** Letzter Schlag des Stücks: `musik-sketch-b` 42,5, `musik-sketch-a` 44 */
-const SCHLUSSTON = 42.5
+const SCHLUSSTON = process.argv.includes('musik-sketch-a') ? 44 : 42.5
 /** Ein Stück ohne Schnitt vom ersten Bild bis zur Rückfrage, Stille vor „Frag nicht.“, danach nur noch der Schlusston. Einsatz = Schlag 0 */
 export const musik = (spiele) => {
   const s = (bild) => bild / SCHLAG
